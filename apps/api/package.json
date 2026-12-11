@@ -9,11 +9,33 @@
   "scripts": {
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "dev": "tsx watch --env-file=.env.local src/server.ts",
+    "start": "tsx --env-file=.env.local src/server.ts",
+    "test:db": "vitest run --config vitest.db.config.mts",
+    "openapi": "tsx scripts/openapi.ts"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@briefready/auth": "*",
+    "@briefready/contracts": "*",
+    "@briefready/db": "*",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/helmet": "^13.2.1",
+    "@fastify/swagger": "^9.10.0",
+    "@fastify/swagger-ui": "^6.1.5",
+    "@temporalio/client": "^1.28.0",
+    "fastify": "^5.12.9",
+    "fastify-type-provider-zod": "^7.0.0",
+    "ioredis": "^5.11.1",
+    "kafkajs": "^2.2.4",
+    "kysely": "^0.29.9",
+    "openapi-types": "^12.1.3",
+    "zod": "4.6.7",
+    "@briefready/observability": "*"
+  },
   "devDependencies": {
     "@briefready/eslint-config": "*",
-    "@briefready/tsconfig": "*"
+    "@briefready/tsconfig": "*",
+    "tsx": "^4.23.15"
   }
 }

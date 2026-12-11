@@ -1,2 +1,1 @@
-// Fastify HTTP API (Phase 10).
-export {};
+export { buildApp, type AppDeps } from "./app";

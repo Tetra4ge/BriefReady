@@ -1,0 +1,290 @@
+import * as api from "@briefready/contracts/v2";
+import { z } from "zod";
+import { TEXT_BODY_LIMIT } from "./config";
+import type { Request } from "./context";
+import * as projects from "./services/projects";
+import * as review from "./services/review";
+import * as sources from "./services/sources";
+import * as workspaces from "./services/workspaces";
+
+export type Route = {
+  method: "GET" | "POST" | "PATCH" | "DELETE";
+  url: string;
+  body?: z.ZodType;
+  response?: z.ZodType;
+  status?: 200 | 201 | 204;
+  bodyLimit?: number;
+  /** An extra limit, counted only after the role check. */
+  limit?: "sources" | "uploads";
+  handler: (request: Request, body: never) => Promise<unknown>;
+};
+
+const W = "/v1/workspaces/:workspaceId";
+const P = `${W}/projects/:projectId`;
+const list = <T extends z.ZodType>(item: T) => z.array(item);
+const Session = z.object({
+  userId: z.uuid(),
+  email: z.string().nullable(),
+  workspaces: list(api.WorkspaceSummary),
+});
+
+/** docs/02-technical/api-v2.md */
+export const ROUTES: Route[] = [
+  {
+    method: "POST",
+    url: "/v1/session",
+    response: Session,
+    handler: workspaces.session,
+  },
+  {
+    method: "POST",
+    url: "/v1/workspaces",
+    body: api.CreateWorkspace,
+    response: api.WorkspaceSummary,
+    status: 201,
+    handler: workspaces.createWorkspace,
+  },
+  {
+    method: "GET",
+    url: W,
+    response: api.WorkspaceDetail,
+    handler: workspaces.getWorkspace,
+  },
+  {
+    method: "PATCH",
+    url: `${W}/settings`,
+    body: api.UpdateSettings,
+    response: api.Settings,
+    handler: workspaces.updateSettings,
+  },
+  {
+    method: "POST",
+    url: `${W}/invites`,
+    body: api.InviteMember,
+    response: api.Invite,
+    status: 201,
+    handler: workspaces.inviteMember,
+  },
+  {
+    method: "PATCH",
+    url: `${W}/members/:userId`,
+    body: api.ChangeRole,
+    response: api.Member,
+    handler: workspaces.changeRole,
+  },
+  {
+    method: "DELETE",
+    url: `${W}/members/:userId`,
+    status: 204,
+    handler: workspaces.removeMember,
+  },
+
+  {
+    method: "GET",
+    url: `${W}/clients`,
+    response: list(api.Client),
+    handler: projects.listClients,
+  },
+  {
+    method: "POST",
+    url: `${W}/clients`,
+    body: api.CreateClient,
+    response: api.Client,
+    status: 201,
+    handler: projects.createClient,
+  },
+  {
+    method: "PATCH",
+    url: `${W}/clients/:clientId`,
+    body: api.UpdateClient,
+    response: api.Client,
+    handler: projects.updateClient,
+  },
+  {
+    method: "DELETE",
+    url: `${W}/clients/:clientId`,
+    status: 204,
+    handler: projects.deleteClient,
+  },
+  {
+    method: "GET",
+    url: `${W}/projects`,
+    response: list(api.Project),
+    handler: projects.listProjects,
+  },
+  {
+    method: "POST",
+    url: `${W}/projects`,
+    body: api.CreateProject,
+    response: api.Project,
+    status: 201,
+    handler: projects.createProject,
+  },
+  {
+    method: "GET",
+    url: P,
+    response: api.Project,
+    handler: projects.getProject,
+  },
+  {
+    method: "PATCH",
+    url: P,
+    body: api.UpdateProject,
+    response: api.Project,
+    handler: projects.updateProject,
+  },
+  { method: "DELETE", url: P, status: 204, handler: projects.deleteProject },
+  {
+    method: "POST",
+    url: `${P}/status`,
+    body: api.ChangeProjectStatus,
+    response: api.Project,
+    handler: projects.changeStatus,
+  },
+
+  {
+    method: "GET",
+    url: `${P}/sources`,
+    response: list(api.Source),
+    handler: sources.listSources,
+  },
+  {
+    method: "POST",
+    url: `${P}/sources`,
+    body: api.AddMessageSource,
+    response: api.Source,
+    status: 201,
+    bodyLimit: TEXT_BODY_LIMIT,
+    limit: "sources",
+    handler: sources.addMessageSource,
+  },
+  {
+    method: "GET",
+    url: `${P}/sources/:sourceId`,
+    response: api.SourceDetail,
+    handler: sources.getSource,
+  },
+  {
+    method: "POST",
+    url: `${P}/sources/:sourceId/retry`,
+    response: api.Source,
+    handler: sources.retrySource,
+  },
+  {
+    method: "POST",
+    url: `${P}/uploads`,
+    body: api.RequestUpload,
+    response: api.Upload,
+    status: 201,
+    limit: "uploads",
+    handler: sources.requestUpload,
+  },
+  {
+    method: "POST",
+    url: `${P}/uploads/confirm`,
+    body: api.ConfirmUpload,
+    response: api.Source,
+    status: 201,
+    limit: "sources",
+    handler: sources.confirmUpload,
+  },
+  {
+    method: "POST",
+    url: `${W}/quick-import`,
+    body: api.QuickImport,
+    response: api.QuickImportResult,
+    status: 201,
+    bodyLimit: TEXT_BODY_LIMIT,
+    limit: "sources",
+    handler: sources.quickImport,
+  },
+
+  {
+    method: "GET",
+    url: `${P}/items`,
+    response: list(api.Item),
+    handler: review.listItems,
+  },
+  {
+    method: "GET",
+    url: `${P}/items/:itemId/history`,
+    response: list(api.ItemVersion),
+    handler: review.itemHistory,
+  },
+  {
+    method: "POST",
+    url: `${P}/items/:itemId/override`,
+    body: api.OverrideItem,
+    response: api.Item,
+    handler: review.overrideItem,
+  },
+  {
+    method: "POST",
+    url: `${P}/items/:itemId/hidden`,
+    body: api.HideItem,
+    response: api.Item,
+    handler: review.hideItem,
+  },
+  {
+    method: "POST",
+    url: `${P}/assumptions`,
+    body: api.AddAssumption,
+    response: api.Item,
+    status: 201,
+    handler: review.addAssumption,
+  },
+  {
+    method: "GET",
+    url: `${P}/questions`,
+    response: list(api.Question),
+    handler: review.listQuestions,
+  },
+  {
+    method: "PATCH",
+    url: `${P}/questions/:questionId`,
+    body: api.EditQuestion,
+    response: api.Question,
+    handler: review.editQuestion,
+  },
+  {
+    method: "POST",
+    url: `${P}/questions/:questionId/dismiss`,
+    body: api.DismissQuestion,
+    response: api.Question,
+    handler: review.dismissQuestion,
+  },
+  {
+    method: "POST",
+    url: `${P}/questions/order`,
+    body: api.QuestionSet,
+    response: list(api.Question),
+    handler: review.reorderQuestions,
+  },
+  {
+    method: "POST",
+    url: `${P}/questions/approve`,
+    body: api.QuestionSet,
+    response: api.Approval,
+    status: 201,
+    handler: review.approveQuestions,
+  },
+  {
+    method: "GET",
+    url: `${W}/approvals`,
+    response: list(api.Approval),
+    handler: review.listApprovals,
+  },
+  {
+    method: "POST",
+    url: `${W}/approvals/:approvalId/decision`,
+    body: api.DecideApproval,
+    response: api.Approval,
+    handler: review.decideApproval,
+  },
+  {
+    method: "GET",
+    url: `${P}/runs`,
+    response: list(api.AgentRun),
+    handler: review.listRuns,
+  },
+];
