@@ -89,7 +89,7 @@ export type Speaker = "client" | "unknown" | "you";
 
 export type TensionStatus = "open" | "resolved";
 
-export type TextSource = "model" | "template" | "user";
+export type TextSource = "model" | "template";
 
 export type Timestamp = ColumnType<Date, Date | string, Date | string>;
 

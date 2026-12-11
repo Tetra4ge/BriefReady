@@ -18,7 +18,7 @@ create type changed_by as enum ('agent', 'user', 'system');
 create type match_method as enum ('exact', 'normalised', 'trimmed');
 create type evidence_role as enum ('statement', 'proposal', 'assent');
 create type tension_status as enum ('open', 'resolved');
-create type text_source as enum ('model', 'template', 'user');
+create type text_source as enum ('model', 'template');
 create type question_tier as enum ('ask_first', 'next', 'later');
 create type question_status as enum ('draft', 'approved', 'sent', 'asked_on_call', 'answered', 'dismissed');
 create type approval_kind as enum ('portal_link', 'recap_email', 'follow_up', 'change_request', 'proposal', 'brief_send');
