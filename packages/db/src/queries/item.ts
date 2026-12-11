@@ -161,40 +161,112 @@ export async function revise(
   return get(tx, scope.projectId, item.id);
 }
 
-export async function addAssumption(
+export type NewItem = {
+  slot: string;
+  label: Label;
+  summary: string;
+  reason: string;
+  origin: "model" | "rule" | "checklist" | "user";
+  isAssumption?: boolean;
+  evidence?: {
+    segmentId: string;
+    /** Relative to the segment text; the database checks the quote. */
+    start: number;
+    end: number;
+    quote: string;
+    matchMethod: "exact" | "normalised" | "trimmed";
+    proposedQuote?: string;
+  }[];
+};
+
+type NewVersion = Omit<NewItem, "slot" | "isAssumption">;
+
+/** One version and its evidence, made the current one. */
+async function writeVersion(
+  tx: Tx,
+  cause: Cause,
+  scope: ProjectScope,
+  itemId: string,
+  number: number,
+  { evidence = [], ...version }: NewVersion,
+) {
+  const made = await tx
+    .insertInto("itemVersion")
+    .values({
+      ...version,
+      workspaceId: scope.workspaceId,
+      itemId,
+      number,
+      changedBy: cause.actor.kind === "client" ? "system" : cause.actor.kind,
+      userId: cause.actor.kind === "user" ? cause.actor.id : null,
+    })
+    .returning("id")
+    .executeTakeFirstOrThrow();
+  if (evidence.length)
+    await tx
+      .insertInto("evidence")
+      .values(
+        evidence.map((e) => ({
+          ...e,
+          workspaceId: scope.workspaceId,
+          itemVersionId: made.id,
+        })),
+      )
+      .execute();
+  await tx
+    .updateTable("item")
+    .set({ currentVersionId: made.id })
+    .where("id", "=", itemId)
+    .execute();
+}
+
+/** What an agent learned from a later source. */
+export async function addVersion(
+  tx: Tx,
+  cause: Cause,
+  scope: ProjectScope,
+  item: NonNullable<Awaited<ReturnType<typeof get>>>,
+  next: NewVersion,
+) {
+  await writeVersion(tx, cause, scope, item.id, item.current.number + 1, next);
+  await audit(tx, cause, scope, "revise", "item", item.id);
+  await emit(tx, cause, scope, "items.changed", {
+    items: [{ itemId: item.id, from: item.current.label, to: next.label }],
+  });
+  return (await get(tx, scope.projectId, item.id))!;
+}
+
+/** A new item with its first version and evidence. */
+export async function add(
+  tx: Tx,
+  cause: Cause,
+  scope: ProjectScope,
+  input: NewItem,
+) {
+  const { slot, isAssumption = false, ...version } = input;
+  const { id } = await tx
+    .insertInto("item")
+    .values({ ...scope, slot, isAssumption })
+    .returning("id")
+    .executeTakeFirstOrThrow();
+  await writeVersion(tx, cause, scope, id, 1, version);
+  await audit(tx, cause, scope, "create", "item", id);
+  await emit(tx, cause, scope, "items.changed", {
+    items: [{ itemId: id, from: null, to: input.label }],
+  });
+  return (await get(tx, scope.projectId, id))!;
+}
+
+export const addAssumption = (
   tx: Tx,
   cause: Cause,
   scope: ProjectScope,
   input: { slot: string; summary: string },
-) {
-  const { id } = await tx
-    .insertInto("item")
-    .values({ ...scope, slot: input.slot, isAssumption: true })
-    .returning("id")
-    .executeTakeFirstOrThrow();
-  const version = await tx
-    .insertInto("itemVersion")
-    .values({
-      workspaceId: scope.workspaceId,
-      itemId: id,
-      number: 1,
-      label: "assumption",
-      summary: input.summary,
-      reason: "Recorded as an assumption by a team member.",
-      origin: "user",
-      changedBy: "user",
-      userId: cause.actor.id,
-    })
-    .returning("id")
-    .executeTakeFirstOrThrow();
-  await tx
-    .updateTable("item")
-    .set({ currentVersionId: version.id })
-    .where("id", "=", id)
-    .execute();
-  await audit(tx, cause, scope, "create", "item", id);
-  await emit(tx, cause, scope, "items.changed", {
-    items: [{ itemId: id, from: null, to: "assumption" }],
+) =>
+  add(tx, cause, scope, {
+    ...input,
+    label: "assumption",
+    reason: "Recorded as an assumption by a team member.",
+    origin: "user",
+    isAssumption: true,
   });
-  return (await get(tx, scope.projectId, id))!;
-}

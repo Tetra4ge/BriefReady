@@ -1,4 +1,4 @@
-import type { Updateable } from "kysely";
+import type { Insertable, Updateable } from "kysely";
 import type { Tx } from "../client";
 import type { Question } from "../types";
 import { audit, emit, type Cause, type Scope } from "./record";
@@ -83,3 +83,27 @@ export const setStatus = (
     .where("id", "in", ids)
     .where("status", "=", from)
     .execute();
+
+export type NewQuestion = Pick<
+  Insertable<Question>,
+  "slot" | "tensionId" | "text" | "why" | "textSource" | "score" | "tier"
+>;
+
+/** The planner's questions, appended in the order given. */
+export async function add(
+  tx: Tx,
+  cause: Cause,
+  scope: ProjectScope,
+  planned: NewQuestion[],
+) {
+  if (!planned.length) return [];
+  const first = (await list(tx, scope.projectId)).length;
+  const rows = await tx
+    .insertInto("question")
+    .values(planned.map((q, i) => ({ ...q, ...scope, position: first + i })))
+    .returning("id")
+    .execute();
+  const ids = rows.map((r) => r.id);
+  await replanned(tx, cause, scope, ids);
+  return ids;
+}

@@ -6,20 +6,25 @@
   "exports": {
     ".": "./src/index.ts",
     "./guard": "./src/guard.ts",
-    "./fixtures/*": "./fixtures/*"
+    "./fixtures/*": "./fixtures/*",
+    "./seed": "./src/seed.ts"
   },
   "scripts": {
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "test:db": "vitest run --config vitest.db.config.mts",
+    "seed": "tsx src/seed-local.ts"
   },
   "dependencies": {
     "@briefready/contracts": "*",
     "@briefready/config": "*",
-    "@briefready/core": "*"
+    "@briefready/core": "*",
+    "@briefready/db": "*"
   },
   "devDependencies": {
     "@briefready/eslint-config": "*",
-    "@briefready/tsconfig": "*"
+    "@briefready/tsconfig": "*",
+    "tsx": "^4.0.0"
   }
 }

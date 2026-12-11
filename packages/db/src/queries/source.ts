@@ -1,5 +1,7 @@
 import type { SourceAuthor, SourceKind } from "@briefready/contracts/v2";
+import type { Insertable } from "kysely";
 import type { Tx } from "../client";
+import type { RuleHit, Segment } from "../types";
 import { audit, emit, type Cause, type Scope } from "./record";
 
 type ProjectScope = Scope & { projectId: string };
@@ -116,4 +118,71 @@ export async function retry(
     author: row.author,
   });
   return get(tx, scope.projectId, id);
+}
+
+export type NewSegment = Pick<
+  Insertable<Segment>,
+  | "text"
+  | "startInSource"
+  | "endInSource"
+  | "speaker"
+  | "startedMs"
+  | "endedMs"
+  | "confidence"
+> & {
+  /** Spans are relative to the segment text. */
+  ruleHits?: Omit<
+    Insertable<RuleHit>,
+    "id" | "workspaceId" | "segmentId" | "createdAt" | "updatedAt"
+  >[];
+};
+
+/** The segmenter's result: stored together, then announced once. */
+export async function saveSegments(
+  tx: Tx,
+  cause: Cause,
+  scope: ProjectScope,
+  sourceId: string,
+  segments: NewSegment[],
+) {
+  const saved: { id: string; position: number }[] = [];
+  let ruleHitCount = 0;
+  for (const [index, { ruleHits = [], ...segment }] of segments.entries()) {
+    const row = await tx
+      .insertInto("segment")
+      .values({
+        ...segment,
+        workspaceId: scope.workspaceId,
+        sourceId,
+        position: index + 1,
+      })
+      .returning(["id", "position"])
+      .executeTakeFirstOrThrow();
+    saved.push(row);
+    ruleHitCount += ruleHits.length;
+    if (ruleHits.length)
+      await tx
+        .insertInto("ruleHit")
+        .values(
+          ruleHits.map((hit) => ({
+            ...hit,
+            workspaceId: scope.workspaceId,
+            segmentId: row.id,
+          })),
+        )
+        .execute();
+  }
+  await tx
+    .updateTable("source")
+    .set({ status: "ingested" })
+    .where("id", "=", sourceId)
+    .where("projectId", "=", scope.projectId)
+    .execute();
+  await audit(tx, cause, scope, "ingest", "source", sourceId);
+  await emit(tx, cause, scope, "source.ingested", {
+    sourceId,
+    segmentCount: saved.length,
+    ruleHitCount,
+  });
+  return saved;
 }
