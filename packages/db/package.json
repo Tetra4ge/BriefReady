@@ -13,7 +13,8 @@
     "test": "vitest run --passWithNoTests",
     "test:db": "vitest run --config vitest.db.config.mts",
     "types": "kysely-codegen --camel-case --dialect postgres --url postgresql://postgres:postgres@127.0.0.1:54322/postgres --default-schema public --include-pattern \"public.*\" --out-file src/types.ts",
-    "seed": "tsx src/seed.ts"
+    "seed": "tsx src/seed.ts",
+    "types:check": "kysely-codegen --camel-case --dialect postgres --url postgresql://postgres:postgres@127.0.0.1:54322/postgres --default-schema public --include-pattern \"public.*\" --out-file src/types.ts --verify"
   },
   "dependencies": {
     "@briefready/contracts": "*",
