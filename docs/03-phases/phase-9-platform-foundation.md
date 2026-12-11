@@ -2,6 +2,8 @@
 
 # Phase 9 — Platform Foundation
 
+> **Built.** The folders were later regrouped into `frontend/`, `backend/`, `shared/` and `tooling/`. Where this plan says `apps/`, `packages/` or `services/`, it records what was planned at the time; do not recreate those folders. See the [handover](handover-after-phase-10.md).
+
 | | |
 |---|---|
 | **Branch** | `phase-9-platform-foundation` |
@@ -61,26 +63,26 @@ From the end of this phase, new apps and packages can be added without touching 
 ### 4. Target state
 
 The tree in `codebase-structure-v2.md` section 2, populated with:
-- `apps/web`;
-- `packages/contracts`, `packages/config`, `packages/core`, `packages/llm`, `packages/testing`, `packages/tsconfig`, `packages/eslint-config`.
+- `frontend/web`;
+- `shared/contracts`, `shared/config`, `shared/core`, `backend/llm`, `tooling/testing`, `tooling/tsconfig`, `tooling/eslint-config`.
 
 Empty but scaffolded packages (README, build and test tasks wired, an empty public entry point):
-- `apps/api`, `apps/realtime`, `apps/workers`;
-- `services/extractor`;
-- `packages/db`, `packages/events`, `packages/agents`, `packages/auth`, `packages/observability`.
+- `backend/api`, `backend/realtime`, `backend/workers`;
+- `backend/extractor`;
+- `backend/db`, `backend/events`, `backend/agents`, `backend/auth`, `backend/observability`.
 
 ### 5. Deliverables
 
 1. Root workspace definition listing `apps/*`, `packages/*` and (for task orchestration only) `services/*`.
 2. Task-runner configuration with the pipelines build, lint, type-check, test, test-e2e and eval, with correct dependencies and caching. For example, the web build depends on the core build, and test depends on build only where a package's tests import built output.
-3. `packages/tsconfig`: base, library and Next.js presets. Strict mode as in v1.
-4. `packages/eslint-config`: the v1 rules plus an import-boundary rule implementing `codebase-structure-v2.md` section 4.
+3. `tooling/tsconfig`: base, library and Next.js presets. Strict mode as in v1.
+4. `tooling/eslint-config`: the v1 rules plus an import-boundary rule implementing `codebase-structure-v2.md` section 4.
 5. The moves listed in `codebase-structure-v2.md` section 3, each package with a README (purpose, may import, public entry points).
-6. Zod-to-JSON-Schema export task in `packages/contracts`, and a Python model generation task in `services/extractor` (empty schema set for now). CI checks that the generated files are up to date.
+6. Zod-to-JSON-Schema export task in `shared/contracts`, and a Python model generation task in `backend/extractor` (empty schema set for now). CI checks that the generated files are up to date.
 7. Updated CI:
    - an "affected" job that runs tasks only for changed packages and their dependents;
    - a nightly full run;
-   - the key-leak check now targets `apps/web`'s build output.
+   - the key-leak check now targets `frontend/web`'s build output.
 8. Updated root README "Project structure" and "Run it locally" sections. Every command now runs from the root through the task runner.
 9. `docs/02-technical/codebase-structure-v2.md` updated with any deviation found during the move, and the reason for it.
 
@@ -109,38 +111,38 @@ Empty but scaffolded packages (README, build and test tasks wired, an empty publ
 #### Step 3. Move the pure code into packages (12:00–13:30)
 
 Move in dependency order, running the moved tests after each step:
-1. `src/lib/contracts` → `packages/contracts/src/v1`.
+1. `src/lib/contracts` → `shared/contracts/src/v1`.
    - Export everything from the package entry point under the same names, so callers only change their import path.
-2. `src/config` → `packages/config`, including `recorded/`, `demo.json` and `guard-rules.json`.
+2. `src/config` → `shared/config`, including `recorded/`, `demo.json` and `guard-rules.json`.
    - The configuration loader and its validation move with it.
    - JSON files are read the same way as before. If the framework bundled JSON through imports, keep that mechanism, and check it still works from a package.
-3. `src/lib/text`, `rules`, `checklists`, `guard`, `gaps`, `questions`, `compose`, `export`, `pipeline`, `trust.ts`, `utils` → `packages/core/src/...`.
+3. `src/lib/text`, `rules`, `checklists`, `guard`, `gaps`, `questions`, `compose`, `export`, `pipeline`, `trust.ts`, `utils` → `shared/core/src/...`.
    - The package entry point exports the same functions the app uses today.
    - Nothing in core may import the framework, the network or the clock. Fix any violation by injecting the dependency, which v1 already does for time.
-4. `src/lib/llm` → `packages/llm`.
+4. `src/lib/llm` → `backend/llm`.
    - The Groq provider, prompt builder and parser.
    - The v1 pipeline in core receives the provider through its options, as it already does (`AnalyzeOptions.provider`), so core does not import `llm`.
-5. `tests/fixtures`, `tests/helpers` → `packages/testing`.
+5. `tests/fixtures`, `tests/helpers` → `tooling/testing`.
    - Fixtures keep their file names, so the snapshot and planted-fixture tests find them.
-6. Unit tests move beside their package, for example the guard tests into `packages/core/tests`. Snapshot folders move with their test files.
+6. Unit tests move beside their package, for example the guard tests into `shared/core/tests`. Snapshot folders move with their test files.
 
 #### Step 4. Move the web app (13:30–14:30)
-1. Move `src/app`, `src/components`, `src/state`, `public` and the web-specific configuration into `apps/web`:
+1. Move `src/app`, `src/components`, `src/state`, `public` and the web-specific configuration into `frontend/web`:
    - framework config;
    - the `next-env` declaration;
    - the Playwright config;
    - the end-to-end tests.
 2. Group components by feature as listed in the migration map. Fill the README-only placeholder folders with the real files, then remove the placeholders.
 3. Put the marketing pages (landing, trust, how-it-works) in a `(marketing)` route group. Route groups do not change URLs; confirm in the installed framework's docs. As `AGENTS.md` warns, this framework version differs from older ones, so read the bundled docs in `node_modules/next/dist/docs/`.
-4. Move `src/lib/server` (rate limit, security headers, health, the v1 analyse handler) into `apps/web/src/server`. Leave a note in `packages/observability` and `apps/api` that the rate limiter and headers will be generalised in Phase 10.
-5. Rewire imports from the `@/` alias to package names for moved code. Keep `@/` only for app-internal paths in `apps/web`.
+4. Move `src/lib/server` (rate limit, security headers, health, the v1 analyse handler) into `frontend/web/src/server`. Leave a note in `backend/observability` and `backend/api` that the rate limiter and headers will be generalised in Phase 10.
+5. Rewire imports from the `@/` alias to package names for moved code. Keep `@/` only for app-internal paths in `frontend/web`.
 6. The framework may need to be told to transpile workspace packages that ship TypeScript source. Check the current option for that in the framework docs.
 
 #### Step 5. Evaluation, scripts and CI (14:30–15:30)
 1. Point the evaluation runner and its config at `@briefready/core`.
 2. Recreate the npm scripts at the root as task-runner commands with the same names (`dev`, `build`, `test`, `test:e2e`, `lint`, `typecheck`, `format`, `format:check`, `eval`, `record`), so the README stays familiar.
 3. Rewrite CI as two workflows:
-   - **pull request and push:** install, then for affected packages lint, format check, type-check, test and build; the key-leak check on `apps/web`; end-to-end tests when `apps/web` or its dependencies changed;
+   - **pull request and push:** install, then for affected packages lint, format check, type-check, test and build; the key-leak check on `frontend/web`; end-to-end tests when `frontend/web` or its dependencies changed;
    - **nightly:** everything, plus the evaluation smoke run.
 4. Add the import-boundary lint rule and fix every violation it reports.
 5. Add the JSON Schema export and the "generated files up to date" check (empty for now).
@@ -170,7 +172,7 @@ Move in dependency order, running the moved tests after each step:
 
 - **Snapshot paths.** Snapshot files record the test file path. Move them with their tests, and confirm the runner finds them rather than writing new ones. A newly written snapshot means something broke.
 - **JSON imports.** Configuration files imported as JSON modules need the right module-resolution settings in the package's TypeScript preset.
-- **Environment files.** `.env.local` moves to `apps/web/.env.local` on each developer machine. **Never commit it.** Check the ignore rules cover the new location.
+- **Environment files.** `.env.local` moves to `frontend/web/.env.local` on each developer machine. **Never commit it.** Check the ignore rules cover the new location.
 - **The `.superpowers` ledger and `test-results`** are tooling output: leave them at the root, and keep `test-results` ignored.
 
 ### 9. Acceptance criteria
@@ -212,7 +214,7 @@ One command starts the whole v2 platform on a developer laptop, with health chec
 | Redis | Realtime fan-out, rate limits, presence, cache | |
 | Mail catcher (for example Mailpit) | Captures outgoing emails locally, with a web inbox | No real email leaves a laptop |
 | OpenTelemetry collector + a local trace viewer | Traces from every service | An all-in-one local observability image (for example Grafana's LGTM image) or Jaeger; choose one |
-| Python extractor runtime | For Phase 11 | Runs as a container built from `services/extractor`, or natively with its dependency manager |
+| Python extractor runtime | For Phase 11 | Runs as a container built from `backend/extractor`, or natively with its dependency manager |
 
 ### 3. Deliverables
 
@@ -243,7 +245,7 @@ One command starts the whole v2 platform on a developer laptop, with health chec
 ### 4. Detailed steps
 
 #### Step 1. Supabase local stack (13:00–14:30)
-1. Initialise the Supabase project folder inside `packages/db` (or at the root if the CLI requires it; record which), so migrations live with the schema package.
+1. Initialise the Supabase project folder inside `backend/db` (or at the root if the CLI requires it; record which), so migrations live with the schema package.
 2. Start the stack and record the ports and the keys it prints (local, anonymous and service keys) in `apps/*/.env.local`. **Never commit them.**
 3. Enable the `vector` extension through the first migration (Phase 10). Here, only confirm it is available.
 4. Configure Postgres for logical replication:

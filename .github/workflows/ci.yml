@@ -28,7 +28,7 @@ jobs:
       - run: npx turbo run lint typecheck test build --affected
       - name: Fail if the API key variable name reached the client bundle
         run: |
-          if [ -d apps/web/.next/static ] && grep -r "GROQ_API_KEY" apps/web/.next/static; then
+          if [ -d frontend/web/.next/static ] && grep -r "GROQ_API_KEY" frontend/web/.next/static; then
             echo "GROQ_API_KEY found in client files"; exit 1
           fi
       - name: Is the web app affected?

@@ -2,7 +2,7 @@
 
 # BriefReady v2 — Event Catalogue and Messaging Rules
 
-Binding specification for `packages/events`, the Redpanda topics and every producer and consumer.
+Binding specification for `backend/events`, the Redpanda topics and every producer and consumer.
 
 ---
 
@@ -80,6 +80,8 @@ Payloads carry **ids and small facts, never client text**. Consumers read text f
 2. No service publishes to Redpanda directly. The only exceptions are the STT bridge's `call.segment.final`, which goes through the outbox too but is also handled in-process for latency, and the dead-letter mover.
 3. The payload is validated against its schema before insert; a validation failure aborts the transaction.
 4. The `event_id` is the outbox row id. Debezium's outbox router must be configured to use it as the message id header (check the router's current option names).
+
+**As built:** the headers are `id` and `eventType`, and header values are JSON, so a consumer must `JSON.parse` them. The value is the whole envelope; the key is the project id (the workspace id when there is no project). See `infra/debezium/README.md`.
 
 ---
 

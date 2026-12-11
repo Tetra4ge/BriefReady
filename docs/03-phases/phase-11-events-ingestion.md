@@ -2,6 +2,8 @@
 
 # Phase 11 — Event Pipeline and Ingestion
 
+> **Before you start:** read the [handover](handover-after-phase-10.md). It gives the folder layout, how to add code, and what Phases 9 and 10 built differently. No phase tags exist, so do not wait for one.
+
 | | |
 |---|---|
 | **Branch** | `phase-11-events-ingestion` |
@@ -44,13 +46,13 @@ Make events flow reliably, so that:
 
 ### 2. Deliverables
 
-1. **Debezium relay** configured for the real outbox table from Phase 10:
+1. **Debezium relay** for the outbox table from Phase 10. It is already configured in `infra/debezium` and publishing; verify it against these rules and extend it where needed:
    - topic routing by event family;
    - key = project id;
    - headers carrying event id, event type, schema version and trace parent.
-2. **Polling relay** in `packages/events` with the identical output, run as a small process in `apps/workers` behind a configuration switch (`EVENT_RELAY=debezium|polling`).
+2. **Polling relay** in `backend/events` with the identical output, run as a small process in `backend/workers` behind a configuration switch (`EVENT_RELAY=debezium|polling`).
 3. **Producer side:** nothing new. Services only write outbox rows (Phase 10). Document this clearly in the package README.
-4. **Consumer framework** in `packages/events`:
+4. **Consumer framework** in `backend/events`:
    - Kafka-compatible client wrapper. Choose a maintained Node Kafka client (check current maintenance status; for example Confluent's JavaScript client) and record the choice.
    - Consumer group per consumer.
    - Envelope parsing and payload validation by event type and schema version.
@@ -62,10 +64,10 @@ Make events flow reliably, so that:
    - Graceful shutdown that finishes in-flight messages.
 5. **Consumer registry:** a single place listing every consumer with its event types, group name and effect. It is also used to generate a table in the docs.
 6. **Dead-letter tools:**
-   - API routes (Phase 10 admin group) to list, replay and discard;
+   - API routes to list, replay and discard (Phase 10 did not build them: add rows to `backend/api/src/routes.ts` and to `api-v2.md`);
    - a small admin page in the web app for the team's workspace;
    - every action audited.
-7. **Event test kit** in `packages/testing`:
+7. **Event test kit** in `tooling/testing`:
    - build any event from the catalogue with valid defaults;
    - publish to a test topic;
    - wait for a consumer effect.
@@ -189,23 +191,23 @@ Rule hits are computed per segment. The result is announced with `source.ingeste
 
 ### 3. Deliverables
 
-1. `services/extractor` (Python), with:
-   - generated data models from `packages/contracts` JSON Schema (never edited by hand);
+1. `backend/extractor` (Python), with:
+   - generated data models from `shared/contracts` JSON Schema (never edited by hand);
    - a Redpanda consumer for `source.created` that handles only file and audio kinds;
    - one extractor module per input type;
    - storage download through pre-signed internal URLs or the storage SDK with the service key;
    - writing `plain_text` and `extraction_meta` to the source through an **internal API endpoint** (preferred, keeps all writes in TypeScript services) or directly through the database with the internal role. Choose the internal endpoint unless latency forbids it, and record the choice.
    - emitting `source.extracted` (through the internal endpoint, which writes the outbox row) or `source.failed` with a reason code;
-   - its own tests with sample files in `services/extractor/tests/fixtures` (made by the team, never downloaded from the web).
-2. **Internal API endpoint** in `apps/api`: "complete extraction". Service-to-service authentication uses a shared secret or signed service token, never a user token. It accepts plain text, structure hints and metadata, validates, updates the source and writes `source.extracted`, all in one transaction.
-3. **Segmenter** in `packages/core/src/segmenter`:
+   - its own tests with sample files in `backend/extractor/tests/fixtures` (made by the team, never downloaded from the web).
+2. **Internal API endpoint** in `backend/api`: "complete extraction". Service-to-service authentication uses a shared secret or signed service token, never a user token. It accepts plain text, structure hints and metadata, validates, updates the source and writes `source.extracted`, all in one transaction.
+3. **Segmenter** in `shared/core/src/segmenter`:
    - reuses v1's cleaning, normalisation and sentence indexer;
    - respects structure hints: never merges across a page, message or utterance boundary;
    - carries the speaker, timestamps and confidence onto segments;
    - assigns positions;
    - computes `start_in_source` and `end_in_source`;
    - pure function with exhaustive tests.
-4. **Segmentation activity** in `apps/workers`:
+4. **Segmentation activity** in `backend/workers`:
    - triggered by the source router for text sources, and by `source.extracted` for others;
    - loads the source;
    - runs the segmenter and the v1 rules engine per segment;
@@ -234,7 +236,7 @@ Rule hits are computed per segment. The result is announced with `source.ingeste
 ### 4. Detailed steps
 
 #### Step 1. Contracts and generation (06:00–07:00)
-1. Add the extractor message shapes to `packages/contracts/src/v2/extractor`: the extraction request (from the event), the completion request (to the internal endpoint) and the structure hints. The hints are boundaries as character positions in the plain text, plus a speaker, a time range and a confidence per hinted unit.
+1. Add the extractor message shapes to `shared/contracts/src/v2/extractor`: the extraction request (from the event), the completion request (to the internal endpoint) and the structure hints. The hints are boundaries as character positions in the plain text, plus a speaker, a time range and a confidence per hinted unit.
 2. Export JSON Schema, generate the Python models, and commit both. CI staleness check.
 
 #### Step 2. Segmenter (06:30–10:00)

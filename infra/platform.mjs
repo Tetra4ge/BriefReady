@@ -9,7 +9,7 @@ import { failures, table } from "./lib/status.mjs";
 import { topicExists, topics } from "./lib/topics.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const dbDir = `${root}packages/db`;
+const dbDir = `${root}backend/db`;
 const composeEnv = `${root}infra/compose/.env`;
 const observability = process.env.BR_OBSERVABILITY !== "off";
 const EXCLUDE =
@@ -106,7 +106,7 @@ function writeEnvFiles(env) {
   const header =
     "# Written by `npm run platform:up`. Local development only; never commit.\n";
   writeFileSync(
-    `${root}apps/api/.env.local`,
+    `${root}backend/api/.env.local`,
     header +
       [
         `DATABASE_URL=postgresql://br_api:${env.API_DB_PASSWORD}@127.0.0.1:54322/postgres`,
@@ -121,7 +121,7 @@ function writeEnvFiles(env) {
       "\n",
   );
   writeFileSync(
-    `${root}apps/web/.env.development.local`,
+    `${root}frontend/web/.env.development.local`,
     header +
       [
         `NEXT_PUBLIC_SUPABASE_URL=${local.API_URL}`,
@@ -337,8 +337,12 @@ async function up() {
   if (
     psql("select 1 from pg_publication where pubname = 'br_outbox'").trim() ===
     "1"
-  )
-    compose(["--profile", "relay", "up", "-d", "--quiet-pull", "debezium"]);
+  ) {
+    // recreated each time: `platform:down` removes the database's network, and a
+    // kept container still points at it. Its offsets live in a volume.
+    const relay = ["--profile", "relay", "up", "-d", "--quiet-pull"];
+    compose([...relay, "--force-recreate", "debezium"]);
+  }
   writeEnvFiles(env);
   report(await waitForAll());
 }

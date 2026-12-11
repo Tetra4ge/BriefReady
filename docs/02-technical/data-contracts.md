@@ -18,7 +18,7 @@
 
 </details>
 
-Every shape that crosses a module boundary is defined here. These shapes are implemented as runtime schemas in `src/lib/contracts`, and all types derive from them. Any change happens here first.
+Every shape that crosses a module boundary is defined here. These shapes are implemented as runtime schemas in `shared/contracts/src/v1`, and all types derive from them. Any change happens here first.
 
 Conventions:
 - Positions are zero-based character offsets into the **original** text (after line endings are unified). `start` is inclusive and `end` is exclusive.

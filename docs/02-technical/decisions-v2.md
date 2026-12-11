@@ -41,7 +41,7 @@ The first v2 architecture draft proposed Python services.
 3. Run the TypeScript engines behind an internal HTTP service called from Python services.
 
 **Decision.** Option 2.
-- The engines move unchanged into `packages/core`.
+- The engines move unchanged into `shared/core`.
 - The API, realtime gateway and workers are Node.js and TypeScript.
 - Python runs only inside the ingest extractor: PDF, DOCX, email, chat export, OCR and audio-file transcription.
 
@@ -60,7 +60,7 @@ The first v2 architecture draft proposed Python services.
 **Decision.**
 - **Workspaces:** one repository with npm workspaces, because the project already uses npm and Node 24.
 - **Task runner:** Turborepo (check its current version and npm-workspaces support) for cached builds, tests and lint across packages.
-- **Python:** the extractor lives in `services/extractor` with its own dependency manager (uv or Poetry; choose one and record it).
+- **Python:** the extractor lives in `backend/extractor` with its own dependency manager (uv or Poetry; choose one and record it).
 
 **Consequences.**
 - One pull request can change a contract and all its users together.
@@ -81,7 +81,7 @@ The first v2 architecture draft proposed Python services.
 - **Database:** Postgres with the pgvector extension.
 - **Cloud:** hosted on Supabase, which also supplies Auth and Storage.
 - **Local:** runs through the Supabase CLI local stack (verify its current commands and the containers it starts).
-- **Migrations:** live in `packages/db/migrations` and are applied by CI.
+- **Migrations:** live in `backend/db/supabase/migrations` and are applied by CI.
 
 **Options rejected.**
 - Neon plus separate auth and storage: more vendors.
@@ -161,7 +161,7 @@ The first v2 architecture draft proposed Python services.
 
 **Decision.**
 - Every source becomes plain text with structure hints (pages, messages, speakers, timestamps, confidence).
-- The TypeScript **segmenter** in `packages/core` turns that into segments, reusing the v1 sentence indexer.
+- The TypeScript **segmenter** in `shared/core` turns that into segments, reusing the v1 sentence indexer.
 - Evidence always points to `(segment id, start, end)`, relative to the segment text.
 - Source-level positions are derived, never stored as the primary key of evidence.
 
@@ -174,7 +174,7 @@ The first v2 architecture draft proposed Python services.
 ## ADR-009 — Contracts once, exported for Python
 
 **Decision.**
-- Zod schemas in `packages/contracts` are the single source of truth.
+- Zod schemas in `shared/contracts` are the single source of truth.
 - A build step exports JSON Schema for the event payloads and extractor messages (check Zod's current JSON Schema export feature).
 - Python data models are generated from that JSON Schema (check a current generator such as datamodel-code-generator).
 - CI fails if the generated files are stale.

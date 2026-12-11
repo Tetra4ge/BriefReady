@@ -2,6 +2,8 @@
 
 # Phase 14 — Live Discovery-Call Coach (Round 3 improvement 1)
 
+> **Before you start:** read the [handover](handover-after-phase-10.md). It gives the folder layout, how to add code, and what Phases 9 and 10 built differently. No phase tags exist, so do not wait for one.
+
 | | |
 |---|---|
 | **Branch** | `phase-14-live-discovery-call` |
@@ -36,7 +38,7 @@ During a real client call, in any meeting tool running in a browser tab, BriefRe
    - microphone capture through the media devices API;
    - meeting-tab capture by sharing a browser tab with audio (supported in Chromium browsers; check the current support for each browser and OS, and show a clear message where unsupported);
    - an audio worklet per channel converting to the STT provider's expected format (typically 16 kHz mono 16-bit PCM; confirm), sending frames of about 100 ms;
-   - one WebSocket to `apps/realtime` carrying both channels, tagged, with a short-lived call ticket;
+   - one WebSocket to `backend/realtime` carrying both channels, tagged, with a short-lived call ticket;
    - level meters per channel, so the user knows both channels work;
    - mute per channel;
    - local buffering during reconnects (up to 10 s).
@@ -47,13 +49,13 @@ During a real client call, in any meeting tool running in a browser tab, BriefRe
    - capture cannot start without it (database check constraint from Phase 10).
 
    An optional line for the user to read aloud is offered.
-3. **STT bridge** (`apps/realtime/src/call`):
+3. **STT bridge** (`backend/realtime/src/call`):
    - an adapter interface with one primary and one backup streaming provider (choose from `ARCHITECTURE-v2.md` section 8.5, check current APIs, prices and free credits, and record the choice);
    - one streaming session per channel;
    - interim results pushed to the browser as captions only, never stored;
    - final results become segments in the channel's Source (kind `call_channel`, speaker from the channel), with timestamps and confidence;
    - writes `call.segment.final` (outbox) and hands the segment to the live coach in-process.
-4. **Live coach graph** (`packages/agents`), run in-process by the realtime gateway for latency, with results persisted through the same core functions:
+4. **Live coach graph** (`backend/agents`), run in-process by the realtime gateway for latency, with results persisted through the same core functions:
 
    | Node | Trigger | Does |
    |---|---|---|
@@ -86,7 +88,7 @@ During a real client call, in any meeting tool running in a browser tab, BriefRe
    - both fail: record locally in the browser, upload at the end as a voice note (Phase 11 path);
    - LLM circuit open: captions and segments continue, extraction resumes when the circuit closes, and the wrap-up catches up;
    - tab audio not supported: microphone-only mode with speaker `unknown`, where G8 keeps everything at most Unclear unless assent applies.
-9. **Replay test harness** in `packages/testing`:
+9. **Replay test harness** in `tooling/testing`:
    - pre-recorded two-channel audio fixtures (recorded by the team, with consent, scripted conversations) streamed at real-time speed through the gateway;
    - asserts the final radar state and measures latency.
 

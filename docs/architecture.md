@@ -23,15 +23,15 @@ If the AI is unavailable, slow, blocked or returns something unreadable, the gua
 
 | Layer | Runs on | Code | Responsibility |
 |---|---|---|---|
-| Screens | Browser | `src/components`, `src/app` | Input, review workspace, draft studio, Trust and How it works pages |
-| Client state | Browser | `src/state` | Result plus the user's overrides, assumptions and edits; nothing is persisted except standard terms |
-| API | Server | `src/app/api`, `src/lib/server` | Validate, rate-limit, run the pipeline, log without request text |
-| Pipeline | Server | `src/lib/pipeline` | Calls the modules in order and chooses full or rules-only mode |
-| Text and rules | Server and browser | `src/lib/text`, `src/lib/rules` | Exact positions, vague words, dates, amounts, project-type hints |
-| AI layer | Server | `src/lib/llm` | Prompt, provider adapter, response parsing |
-| Trust layer | Server | `src/lib/guard`, `src/lib/gaps` | Assumption Guard, full checklist coverage, conflicts |
-| Outputs | Server and browser | `src/lib/questions`, `src/lib/compose`, `src/lib/export` | Ranking, brief, checklist, copy formats |
-| Configuration | Bundled JSON | `src/config` | Slots, checklists, lexicon, patterns, templates, examples |
+| Screens | Browser | `frontend/web/src/components`, `frontend/web/src/app` | Input, review workspace, draft studio, Trust and How it works pages |
+| Client state | Browser | `frontend/web/src/state` | Result plus the user's overrides, assumptions and edits; nothing is persisted except standard terms |
+| API | Server | `frontend/web/src/app/api`, `frontend/web/src/server` | Validate, rate-limit, run the pipeline, log without request text |
+| Pipeline | Server | `shared/core/src/pipeline` | Calls the modules in order and chooses full or rules-only mode |
+| Text and rules | Server and browser | `shared/core/src/text`, `shared/core/src/rules` | Exact positions, vague words, dates, amounts, project-type hints |
+| AI layer | Server | `backend/llm`, `shared/core/src/model` | Prompt, provider adapter, response parsing |
+| Trust layer | Server | `shared/core/src/guard`, `shared/core/src/gaps` | Assumption Guard, full checklist coverage, conflicts |
+| Outputs | Server and browser | `shared/core/src/questions`, `shared/core/src/compose`, `shared/core/src/export` | Ranking, brief, checklist, copy formats |
+| Configuration | Bundled JSON | `shared/config/src` | Slots, checklists, lexicon, patterns, templates, examples |
 | Evaluation | Developer machine | `eval` | Dataset, runner and the results files the Trust page reads |
 
 The same text, rules and composer code runs in the browser, which is why vague words are highlighted before the server answers and the brief updates as soon as you change a label.

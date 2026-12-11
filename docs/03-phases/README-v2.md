@@ -141,8 +141,8 @@ All rules in `CLAUDE.md` still apply:
 In addition:
 
 1. **Quick analyse never breaks.** Every phase's exit gate includes the v1 end-to-end suite passing.
-2. **Contracts first.** Every new payload, event and table is added to its spec document and to `packages/contracts` before any service uses it.
-3. **One implementation of the truth.** The guard, rules and segmenter live only in `packages/core`. No service, and no Python code, reimplements them.
+2. **Contracts first.** Every new payload, event and table is added to its spec document and to `shared/contracts` before any service uses it.
+3. **One implementation of the truth.** The guard, rules and segmenter live only in `shared/core`. No service, and no Python code, reimplements them.
 4. **The model proposes, code decides.** This holds in every agent graph: LLM nodes produce proposals, and code nodes decide.
 5. **Every state change writes its event in the same transaction.** No direct publishing.
 6. **Every consumer is idempotent and tested with duplicate delivery.**

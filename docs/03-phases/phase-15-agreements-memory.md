@@ -2,6 +2,8 @@
 
 # Phase 15 — Signed Briefs, Scope Sentinel and Project Memory (Round 3 improvements 2 and 3)
 
+> **Before you start:** read the [handover](handover-after-phase-10.md). It gives the folder layout, how to add code, and what Phases 9 and 10 built differently. No phase tags exist, so do not wait for one.
+
 | | |
 |---|---|
 | **Branch** | `phase-15-agreements-memory` |
@@ -66,7 +68,7 @@ Turn the brief into an **agreement**:
 4. **Signed-brief export:**
    - print or save as PDF (reusing v1's print stylesheet);
    - plus a "signature block" listing the signer's name, the time, the version number and the content hash.
-5. **Scope sentinel graph** (`packages/agents`), triggered for every ingested source on a project with a signed version:
+5. **Scope sentinel graph** (`backend/agents`), triggered for every ingested source on a project with a signed version:
 
    | Node | Kind | Does |
    |---|---|---|

@@ -128,7 +128,7 @@ Do not include the previous invalid reply, to save tokens. If the retry also fai
 
 ## 6. Recorded outputs
 
-- Every example request and every planted-fabrication fixture has a stored ModelOutput file in `tests/fixtures/model-outputs/`, named after its id.
+- Every example request and every planted-fabrication fixture has a stored ModelOutput file in `tooling/testing/fixtures/model-outputs/`, named after its id. Recorded replies for the examples are in `shared/config/src/recorded/`.
 - Recorded outputs for the seven examples are produced by running the real model once (with the final prompt version) and saving the parsed JSON unchanged. Re-record them after any prompt change.
 - The guard demo fixture is a copy of a real recorded output with planted changes:
   - one invented quote;

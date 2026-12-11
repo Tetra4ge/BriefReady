@@ -30,7 +30,7 @@ Without an AI key the app still runs, using wording rules only, and says so on s
 
 ## How it works
 
-![Request, wording rules, AI proposal, guard, then questions, brief and checklist](public/architecture.svg)
+![Request, wording rules, AI proposal, guard, then questions, brief and checklist](frontend/web/public/architecture.svg)
 
 More in [architecture](docs/architecture.md) and [Assumption Guard](docs/assumption-guard.md).
 
@@ -42,7 +42,7 @@ Needs Node 24 or later.
 
 ```bash
 npm install
-cp apps/web/.env.example apps/web/.env.local   # add GROQ_API_KEY for AI results
+cp frontend/web/.env.example frontend/web/.env.local   # add GROQ_API_KEY for AI results
 npm run dev                  # http://localhost:3000
 ```
 
@@ -60,20 +60,29 @@ Every command runs from the repository root through Turborepo.
 ## Project structure
 
 ```
-apps/web             Next.js: landing, trust, how it works, Quick analyse, its API routes
-apps/api             HTTP API for projects (v2)
-apps/realtime        WebSocket gateway (v2, empty)
-apps/workers         workflows and consumers (v2, empty)
-services/extractor   Python text extraction (v2, empty)
-packages/contracts   every data shape, defined once
-packages/config      checklists, word lists, templates, examples
-packages/core        text, rules, guard, gaps, questions, composers, pipeline
-packages/llm         model providers
-packages/testing     shared fixtures and helpers
-packages/db, auth, events, agents, observability   v2 packages
-infra                local platform definition
-eval                 evaluation runner, labelling guide, results
-docs                 product, technical, phase and quality documents
+frontend/
+  web             Next.js: landing, trust, how it works, Quick analyse, sign-in
+
+backend/
+  api             HTTP API for projects (v2)
+  db              database schema, security rules and queries
+  auth            sign-in token checks
+  llm             model providers
+  observability   tracing helpers
+  extractor       Python text extraction (empty)
+  workers         workflows and consumers (empty)
+  realtime        live updates (empty)
+  events, agents  event handling and AI agents (empty)
+
+shared/           used by both sides
+  contracts       every data shape, defined once
+  config          checklists, word lists, templates, examples
+  core            text, rules, guard, gaps, questions, composers, pipeline
+
+tooling/          development only: testing helpers, TypeScript and lint presets
+infra/            the local platform (Docker)
+eval/             evaluation runner, labelling guide, results
+docs/             product, technical, phase and quality documents
 ```
 
 ## Documentation

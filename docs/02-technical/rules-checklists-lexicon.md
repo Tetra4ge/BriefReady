@@ -18,7 +18,7 @@
 
 </details>
 
-This document is the source for everything in `src/config/`:
+This document is the source for everything in `shared/config/src/`:
 - slot registry;
 - checklists;
 - project-type keywords;

@@ -2,6 +2,8 @@
 
 # Phase 13 — Live App and Client Loop
 
+> **Before you start:** read the [handover](handover-after-phase-10.md). It gives the folder layout, how to add code, and what Phases 9 and 10 built differently. No phase tags exist, so do not wait for one.
+
 | | |
 |---|---|
 | **Branch** | `phase-13-live-app-client-loop` |
@@ -45,14 +47,14 @@ Give BriefReady a real application:
 
 ### 2. Deliverables
 
-1. **`apps/realtime`, push part:**
+1. **`backend/realtime`, push part:**
    - a WebSocket server with ticket-based authentication: the web app asks the API for a short-lived ticket, then connects with it;
    - subscriptions per project, checked against membership;
    - a consumer of the `br.analysis`, `br.sources`, `br.client` and `br.briefs` topics that turns events into small **diff messages**;
    - Redis pub/sub fan-out so any gateway instance can reach any connected browser;
    - heartbeats;
    - resume after reconnect: the client sends the last version it saw per project, and the gateway tells it to refetch if it missed anything.
-2. **Diff message format** (add to `packages/contracts/src/v2/realtime`):
+2. **Diff message format** (add to `shared/contracts/src/v2/realtime`):
    - project id;
    - entity kind (item, question, source, tension, brief, run, approval, portal, call);
    - entity ids;
@@ -89,7 +91,7 @@ Give BriefReady a real application:
 ### 3. Detailed steps
 
 #### Step 1. Gateway (08:00–14:00)
-1. A WebSocket server in `apps/realtime` (choose a maintained Node WebSocket library and record it).
+1. A WebSocket server in `backend/realtime` (choose a maintained Node WebSocket library and record it).
 2. **Ticket flow:**
    - the API issues a ticket (random, 60 seconds, single use, stored in Redis with the user id);
    - the gateway accepts a connection only with a valid ticket.
@@ -193,7 +195,7 @@ Close the loop that a chatbot cannot:
    - expiry (default 14 days);
    - revoke;
    - regenerate (revokes the old link).
-3. **Portal pages** (`apps/web`, route `/p/[token]`, public). The page shows:
+3. **Portal pages** (`frontend/web`, route `/p/[token]`, public). The page shows:
    - the freelancer's name and project title;
    - a short privacy notice;
    - each question with its "why" line and an answer box (at most 2,000 characters);
@@ -207,7 +209,7 @@ Close the loop that a chatbot cannot:
    - creates **one Source per submission**, of kind `portal_answer`, author `client`;
    - stores the answers in its plain text as "Question: … / Answer: …" pairs with structure hints, so each answer is its own segment and question text is never quoted as client evidence (the question text is marked `system` in hints and excluded by G7);
    - writes `portal.submitted` and `source.created`.
-5. **Notifier** (`apps/workers`, task queue `notify`):
+5. **Notifier** (`backend/workers`, task queue `notify`):
    - email through a transactional email provider (choose one with a free tier, for example Resend; check current limits and domain verification needs);
    - locally, all mail goes to the mail catcher;
    - templates: portal link to client, recap to client, follow-up to client, "client answered" to the freelancer, member invite;

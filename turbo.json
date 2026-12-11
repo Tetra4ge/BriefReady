@@ -1,7 +1,7 @@
 {
   "$schema": "https://turborepo.com/schema.json",
   "globalDependencies": [
-    "packages/tsconfig/*.json"
+    "tooling/tsconfig/*.json"
   ],
   "tasks": {
     "dev": {
@@ -41,7 +41,7 @@
       "inputs": [
         "$TURBO_DEFAULT$",
         "$TURBO_ROOT$/eval/results/**",
-        "$TURBO_ROOT$/packages/testing/**"
+        "$TURBO_ROOT$/tooling/testing/**"
       ]
     },
     "test:e2e": {

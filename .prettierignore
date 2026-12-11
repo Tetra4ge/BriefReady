@@ -5,5 +5,5 @@ next-env.d.ts
 generated
 eval/results
 eval/dataset
-packages/db/supabase/config.jsonc
-packages/db/src/types.ts
+backend/db/supabase/config.jsonc
+backend/db/src/types.ts
