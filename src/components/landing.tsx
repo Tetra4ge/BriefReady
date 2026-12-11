@@ -17,10 +17,10 @@ import {
 import Link from "next/link";
 import { config } from "@/config";
 import rules from "@/config/guard-rules.json";
-import { OffsetSquares, SectionTitle } from "./brand";
+import { Glow, OffsetSquares, SectionTitle } from "./brand";
 import { column as wrap } from "./cx";
+import { HeroPreview } from "./hero-preview";
 import { Footer, SiteHeader } from "./shell";
-import { LabelBadge } from "./ui";
 
 const cta =
   "rounded-card inline-flex min-h-12 items-center justify-center gap-2 px-6 font-semibold sm:whitespace-nowrap";
@@ -151,47 +151,25 @@ const PROMISES = [
 
 const number = (i: number) => String(i + 1).padStart(2, "0");
 
-/** A picture of the result, built from the bakery example. */
-function Preview() {
-  return (
-    <figure className="rounded-dialog bg-surface rise relative w-full max-w-md p-5 shadow-2xl [animation-delay:150ms]">
-      <figcaption className="text-small text-text-secondary">
-        Illustration: what a result looks like
-      </figcaption>
-      <blockquote className="mt-3">
-        “I need a website. Something{" "}
-        <mark className="bg-label-unclear-bg">modern and clean</mark>. Can you
-        get it done{" "}
-        <mark className="bg-label-unclear-bg">before Christmas</mark>?”
-      </blockquote>
-      <ul className="mt-4 space-y-2">
-        {(
-          [
-            ["confirmed", "A website", 300],
-            ["unclear", "Which date, exactly?", 500],
-            ["missing", "Who gives final approval?", 700],
-          ] as const
-        ).map(([label, text, delay]) => (
-          <li
-            key={label}
-            className="rise border-border flex flex-wrap items-center gap-3 border-t pt-2"
-            style={{ animationDelay: `${delay}ms` }}
-          >
-            <LabelBadge label={label} />
-            <span>{text}</span>
-          </li>
-        ))}
-      </ul>
-    </figure>
-  );
-}
+const VAGUE = [
+  "ASAP",
+  "modern and clean",
+  "something simple",
+  "around 25k",
+  "before Diwali",
+  "nothing too fancy",
+  "like the big apps",
+];
+
+const panel = "rounded-dialog border border-white/10 bg-white/5";
 
 export function Landing() {
   return (
     <>
       <SiteHeader cta />
-      <main className="flex-1 overflow-x-clip">
-        <section className="bg-brand-charcoal text-white">
+      <main className="canvas bg-brand-charcoal flex-1 overflow-x-clip text-white">
+        <section className="relative">
+          <Glow className="top-1/3 -left-40 size-[36rem]" />
           <div
             className={`${wrap} relative grid items-center gap-12 py-14 lg:grid-cols-2 lg:py-24`}
           >
@@ -235,199 +213,218 @@ export function Landing() {
                 </Link>
               </div>
             </div>
-            <div className="text-text-primary relative flex justify-center lg:justify-end lg:pr-10">
-              <Preview />
+            <div className="relative flex justify-center lg:justify-end lg:pr-10">
+              <HeroPreview />
             </div>
           </div>
         </section>
 
-        <section className={`${wrap} reveal py-16`}>
+        {/* The ribbon carries the cover's gold into the rest of the page. */}
+        <div aria-hidden className="relative py-6">
+          <div className="bg-brand-yellow text-brand-charcoal -mx-4 -rotate-2 overflow-hidden py-4">
+            <p className="slide font-heading text-h1 font-bold whitespace-nowrap">
+              {[...VAGUE, ...VAGUE, ...VAGUE].map((word, i) => (
+                <span key={i} className="mx-4">
+                  “{word}” <span className="ml-6">·</span>
+                </span>
+              ))}
+            </p>
+          </div>
+        </div>
+
+        <section className={`${wrap} relative py-20`}>
+          <Glow className="-top-24 right-0 size-[32rem]" />
           <SectionTitle
             eyebrow="The problem"
             title="What goes wrong with vague requests"
           />
-          <ul className="mt-8 grid gap-6 md:grid-cols-3">
+          <ul className="relative mt-10 grid gap-4 md:grid-cols-3">
             {PROBLEMS.map(([title, words]) => (
-              <li key={title} className="border-brand-yellow border-l-4 pl-4">
-                <h3 className="font-heading text-h2 font-semibold">{title}</h3>
-                <p className="text-text-secondary mt-2">{words}</p>
+              <li key={title} className={`${panel} reveal lift p-6`}>
+                <h3 className="font-heading text-h2 text-brand-yellow font-semibold">
+                  {title}
+                </h3>
+                <p className="mt-2 text-white/70">{words}</p>
               </li>
             ))}
           </ul>
         </section>
 
-        <section className="bg-surface">
-          <div className={`${wrap} py-16`}>
-            <SectionTitle
-              eyebrow="How it works"
-              title="Four steps from message to brief"
-            />
-            <ol className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {STEPS.map(([title, words], i) => (
-                <li key={title} className="reveal">
-                  <span
-                    aria-hidden
-                    className="font-heading text-brand-gold-ink text-display font-bold"
-                  >
-                    {number(i)}
-                  </span>
-                  <h3 className="font-heading text-h2 font-semibold">
-                    {title}
-                  </h3>
-                  <p className="text-text-secondary mt-1">{words}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
+        <section className={`${wrap} relative py-20`}>
+          <Glow className="top-0 -left-56 size-[34rem]" />
+          <SectionTitle
+            eyebrow="How it works"
+            title="Four steps from message to brief"
+          />
+          <span
+            aria-hidden
+            className="draw from-brand-yellow relative mt-12 hidden h-0.5 bg-gradient-to-r to-transparent lg:block"
+          />
+          <ol className="relative mt-10 grid gap-8 sm:grid-cols-2 lg:mt-0 lg:grid-cols-4">
+            {STEPS.map(([title, words], i) => (
+              <li key={title} className="reveal relative lg:pt-8">
+                <span
+                  aria-hidden
+                  className="bg-brand-yellow ring-brand-charcoal absolute -top-2 left-0 hidden size-4 rounded-full ring-4 lg:block"
+                />
+                <span
+                  aria-hidden
+                  className="font-heading text-brand-yellow text-display font-bold"
+                >
+                  {number(i)}
+                </span>
+                <h3 className="font-heading text-h2 font-semibold">{title}</h3>
+                <p className="mt-1 text-white/70">{words}</p>
+              </li>
+            ))}
+          </ol>
         </section>
 
-        <section className={`${wrap} py-16`}>
+        <section className={`${wrap} relative py-20`}>
+          <Glow className="top-1/4 -right-40 size-[40rem]" />
           <SectionTitle
             eyebrow="What's inside"
             title="Everything in BriefReady"
           />
-          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="relative mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map(([Icon, title, words]) => (
-              <li
-                key={title}
-                className="rounded-card border-border bg-surface lift border p-5"
-              >
-                <span className="bg-brand-charcoal text-brand-yellow rounded-card inline-flex size-11 items-center justify-center">
+              <li key={title} className={`${panel} reveal lift group p-6`}>
+                <span className="bg-brand-yellow/15 text-brand-yellow rounded-card group-hover:bg-brand-yellow group-hover:text-brand-charcoal inline-flex size-11 items-center justify-center transition-colors">
                   <Icon aria-hidden className="size-5" />
                 </span>
                 <h3 className="font-heading text-h3 mt-4 font-semibold">
                   {title}
                 </h3>
-                <p className="text-text-secondary mt-1">{words}</p>
+                <p className="mt-1 text-white/70">{words}</p>
               </li>
             ))}
           </ul>
         </section>
 
-        <section className="bg-brand-charcoal text-white">
-          <div className={`${wrap} grid gap-10 py-16 lg:grid-cols-[1fr_2fr]`}>
-            <div>
-              <SectionTitle
-                eyebrow="Plain code, after the AI"
-                title="The Assumption Guard"
-                onDark
-              />
-              <p className="mt-4">
-                The model proposes. Seven rules decide what you are allowed to
-                see.
-              </p>
-              <Link
-                href="/how-it-works"
-                className="text-brand-yellow mt-4 inline-flex min-h-10 items-center underline"
-              >
-                How it works in detail
-              </Link>
-            </div>
-            <ol className="grid gap-4 sm:grid-cols-2">
-              {rules.map(([name, words]) => (
-                <li
-                  key={name}
-                  className="bg-brand-charcoal-soft rounded-card reveal p-4"
-                >
-                  <h3 className="text-brand-yellow flex items-center gap-2 font-semibold">
-                    <BadgeCheck aria-hidden className="size-4" />
-                    {name}
-                  </h3>
-                  <p className="text-small mt-1">{words}</p>
-                </li>
-              ))}
-            </ol>
+        <section
+          className={`${wrap} relative grid gap-10 py-20 lg:grid-cols-[1fr_2fr]`}
+        >
+          <Glow className="top-1/3 -left-48 size-[32rem]" />
+          <div className="relative self-start lg:sticky lg:top-8">
+            <SectionTitle
+              eyebrow="Plain code, after the AI"
+              title="The Assumption Guard"
+            />
+            <p className="mt-4 text-white/70">
+              The model proposes. Seven rules decide what you are allowed to
+              see.
+            </p>
+            <Link
+              href="/how-it-works"
+              className="text-brand-yellow mt-4 inline-flex min-h-10 items-center underline"
+            >
+              How it works in detail
+            </Link>
           </div>
+          <ol className="relative space-y-3">
+            {rules.map(([name, words]) => (
+              <li key={name} className={`${panel} reveal lift p-5`}>
+                <h3 className="text-brand-yellow flex items-center gap-2 font-semibold">
+                  <BadgeCheck aria-hidden className="size-4" />
+                  {name}
+                </h3>
+                <p className="mt-1 text-white/70">{words}</p>
+              </li>
+            ))}
+          </ol>
         </section>
 
-        <section className={`${wrap} reveal py-16`}>
+        <section className={`${wrap} relative py-20`}>
+          <Glow className="-top-10 right-10 size-[28rem]" />
           <SectionTitle
             eyebrow="Examples"
             title="Try it on a real-looking request"
           />
-          <p className="text-text-secondary mt-4">
+          <p className="reveal relative mt-4 text-white/70">
             These messages were written for BriefReady. Pick one and it opens
             ready to analyse.
           </p>
-          <ul className="mt-6 flex flex-wrap gap-3">
+          <ul className="reveal relative mt-8 flex flex-wrap gap-3">
             {config.examples.map((example) => (
               <li key={example.id}>
                 <Link
                   href={`/analyse?example=${example.id}`}
-                  className="rounded-chip border-border bg-surface hover:border-brand-yellow hover:bg-brand-yellow-soft lift inline-flex min-h-11 items-center border px-4"
+                  className="hover:border-brand-yellow hover:bg-brand-yellow hover:text-brand-charcoal lift inline-flex min-h-12 items-center gap-2 rounded-full border border-white/20 px-5 transition-colors"
                 >
                   {example.label}
+                  <ArrowRight aria-hidden className="size-4" />
                 </Link>
               </li>
             ))}
           </ul>
         </section>
 
-        <section className="bg-surface">
-          <div className={`${wrap} reveal py-16`}>
-            <SectionTitle eyebrow="Target users" title="Who it is for" />
-            <ul className="mt-8 grid gap-6 md:grid-cols-3">
-              {USERS.map(([title, words], i) => (
-                <li key={title}>
-                  <span
-                    aria-hidden
-                    className="font-heading text-brand-gold-ink text-h2 font-bold"
-                  >
-                    {number(i)}
-                  </span>
-                  <h3 className="font-heading text-h2 font-semibold">
-                    {title}
-                  </h3>
-                  <p className="text-text-secondary mt-1">{words}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <section className={`${wrap} relative py-20`}>
+          <Glow className="top-0 -left-40 size-[30rem]" />
+          <SectionTitle eyebrow="Target users" title="Who it is for" />
+          <ul className="relative mt-10 grid gap-4 md:grid-cols-3">
+            {USERS.map(([title, words], i) => (
+              <li key={title} className={`${panel} reveal lift p-6`}>
+                <span
+                  aria-hidden
+                  className="font-heading text-brand-yellow text-h2 font-bold"
+                >
+                  {number(i)}
+                </span>
+                <h3 className="font-heading text-h2 font-semibold">{title}</h3>
+                <p className="mt-1 text-white/70">{words}</p>
+              </li>
+            ))}
+          </ul>
         </section>
 
-        <section className={`${wrap} reveal py-16`}>
+        <section className={`${wrap} relative py-20`}>
+          <Glow className="top-0 -right-40 size-[30rem]" />
           <SectionTitle eyebrow="Trust" title="Responsible by design" />
-          <dl className="mt-8 grid gap-6 sm:grid-cols-2">
+          <dl className="relative mt-10 grid gap-x-8 sm:grid-cols-2">
             {PROMISES.map(([title, words]) => (
-              <div key={title}>
-                <dt className="font-heading text-h3 font-semibold">{title}</dt>
-                <dd className="text-text-secondary">{words}</dd>
+              <div key={title} className="reveal border-t border-white/10 py-5">
+                <dt className="font-heading text-h3 text-brand-yellow font-semibold">
+                  {title}
+                </dt>
+                <dd className="mt-1 text-white/70">{words}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-6">
+          <p className="relative mt-4 text-white/70">
             The request text is sent to an AI provider for analysis.{" "}
-            <Link href="/trust" className="text-info underline">
+            <Link href="/trust" className="text-brand-yellow underline">
               See what has been measured
             </Link>
             .
           </p>
         </section>
 
-        <section className="bg-brand-yellow text-brand-charcoal relative">
-          <div
-            className={`${wrap} flex flex-col items-start gap-6 py-14 md:flex-row md:items-center md:justify-between`}
-          >
-            <div>
-              <h2 className="font-heading text-h1 font-bold">
+        <section className={`${wrap} relative py-20`}>
+          <div className="on-light bg-brand-yellow text-brand-charcoal rounded-dialog reveal relative flex flex-col items-start gap-6 overflow-hidden p-8 md:flex-row md:items-center md:justify-between md:p-12">
+            <span
+              aria-hidden
+              className="dot-grid absolute -top-3 right-8 hidden h-28 w-36 opacity-30 md:block"
+            />
+            <div className="relative">
+              <h2 className="font-heading text-h1 sm:text-display font-bold">
                 Ask the right questions before you quote
               </h2>
-              <p className="mt-1">Paste a message and see what is missing.</p>
+              <p className="mt-2">Paste a message and see what is missing.</p>
             </div>
             <Link
               href="/analyse"
-              className={`${cta} bg-brand-charcoal lift text-white`}
+              className={`${cta} bg-brand-charcoal lift relative shrink-0 text-white`}
             >
               Analyse a request
               <ArrowRight aria-hidden className="size-4" />
             </Link>
           </div>
         </section>
-        <div className="bg-brand-charcoal relative h-28 overflow-hidden">
-          <OffsetSquares className="absolute top-4 right-8" />
-          <p className={`${wrap} text-brand-yellow pt-10 font-semibold`}>
-            Team lsrahul12
-          </p>
+
+        <div className={`${wrap} relative flex h-28 items-center`}>
+          <p className="text-brand-yellow font-semibold">Team lsrahul12</p>
+          <OffsetSquares className="absolute top-2 right-8" />
         </div>
       </main>
       <Footer />

@@ -129,6 +129,52 @@ body {
   box-shadow: 0 8px 20px rgb(0 0 0 / 0.08);
 }
 
+/* The landing page is one dark canvas, so the focus ring turns gold on it. */
+.canvas :focus-visible {
+  outline-color: var(--color-brand-yellow);
+}
+
+.canvas .on-light :focus-visible {
+  outline-color: var(--color-focus-ring);
+}
+
+.glow {
+  position: absolute;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgb(236 185 62 / 0.13),
+    transparent
+  );
+}
+
+/* Both follow the scroll position; neither moves while the reader is still. */
+@supports (animation-timeline: view()) {
+  .slide {
+    animation: slide linear both;
+    animation-timeline: view();
+  }
+
+  .draw {
+    transform-origin: left;
+    animation: draw linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+  }
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-35%);
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 @page {
   margin: 18mm;
 }

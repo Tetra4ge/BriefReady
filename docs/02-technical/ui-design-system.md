@@ -107,7 +107,11 @@ Both fonts are loaded through the framework's font loader, which self-hosts them
 
 ### 2.1b Landing page (`/`)
 
-Follows the Round 1 document: a charcoal cover with the two-line wordmark "Brief / Ready.", a short gold underline, a gold block with a dot grid and offset squares. Sections carry a small uppercase eyebrow, a Poppins heading and the gold underline; steps and features are numbered 01, 02, … in gold.
+Follows the Round 1 document: a charcoal cover with the two-line wordmark "Brief / Ready.", a short gold underline, a gold block with a dot grid and offset squares. Sections carry a small uppercase eyebrow, a Poppins heading and the gold underline; steps are numbered 01, 02, … in gold.
+
+The whole landing page is **one continuous charcoal canvas**: no section has its own background band. Soft gold glows and a tilted gold ribbon of vague words carry the eye from one section to the next; panels are translucent with a thin light border. The only light surfaces are the hero preview card and the closing gold panel.
+
+**Motion** follows the reader: entrances, scroll-linked reveals, the ribbon sliding and the step line drawing. Nothing loops by itself, and "reduce motion" turns all of it off. The hero preview is interactive: choosing a highlighted word selects its finding, and the other way round.
 
 In order: cover with "Analyse a request" and the guard demo link; the problem; the four steps; every feature; the guard rules; example links; who it is for; responsible design; closing call to action.
 

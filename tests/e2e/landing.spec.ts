@@ -89,3 +89,49 @@ test("the analyse button is visible without scrolling on a laptop", async ({
     page.getByRole("button", { name: "Analyse request" }),
   ).toBeInViewport({ ratio: 1 });
 });
+
+test("the landing page is one continuous canvas", async ({ page }) => {
+  await page.goto("/");
+  const main = page.getByRole("main");
+  await expect(main).toHaveCSS("background-color", "rgb(38, 38, 38)");
+  for (const section of await main.locator("section").all())
+    await expect(section).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+});
+
+test("the hero preview links words and findings", async ({ page }) => {
+  await page.goto("/");
+  const preview = page.getByRole("figure");
+  const word = (name: string) =>
+    preview.getByRole("button", { name, exact: true });
+  const finding = (name: RegExp) => preview.getByRole("button", { name });
+
+  await word("modern and clean").click();
+  await expect(finding(/Which sites/)).toHaveAttribute("aria-pressed", "true");
+
+  await finding(/Which date/).click();
+  await expect(word("before Christmas")).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(word("modern and clean")).toHaveAttribute(
+    "aria-pressed",
+    "false",
+  );
+});
+
+test.describe("with motion allowed", () => {
+  test.use({ contextOptions: { reducedMotion: "no-preference" } });
+
+  test("nothing on the landing page loops by itself", async ({ page }) => {
+    await page.goto("/");
+    expect(
+      await page.evaluate(
+        () =>
+          document
+            .getAnimations()
+            .filter((a) => a.effect?.getTiming().iterations === Infinity)
+            .length,
+      ),
+    ).toBe(0);
+  });
+});
