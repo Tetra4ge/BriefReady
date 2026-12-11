@@ -463,6 +463,17 @@ This shape is also the response schema sent to the provider. Keep it flat and sm
 
 ---
 
+### 9.10 DemoFixture (demo.json)
+
+| Field | Type | Description |
+|---|---|---|
+| text | string | The demo request |
+| source | `hand_written` or `recorded` | Where the model output came from. The demo screen says which |
+| output | ModelOutput | The model output with four planted mistakes |
+| plants | list of 4 {description, rule, action, slot} | What each planted mistake is and what the guard must do |
+
+In demo mode a hand-written source adds the warning `demo_hand_written` to the result.
+
 ## 10. Evaluation shapes
 
 ### 10.1 Dataset manifest entry
@@ -494,6 +505,7 @@ This shape is also the response schema sent to the provider. Keep it flat and sm
 | split | `dev`, `heldout` or `all` | Data split used |
 | requestCount | integer | Requests evaluated |
 | metrics | list of Metric | Values |
+| labelAgreement | percent and kappa, optional | Agreement of the two labellers before reconciling |
 | perRequest | list of PerRequestResult | Details for debugging |
 
 ### 10.4 Metric
@@ -503,8 +515,8 @@ This shape is also the response schema sent to the provider. Keep it flat and sm
 | id | string | For example `missing_recall` |
 | name | string | Human name |
 | improvement | 1, 2 or 3 | Which named improvement it measures |
-| baselineMode | string | For example `llm_only` |
-| baselineValue | number | Baseline result |
+| baselineMode | string, optional | For example `llm_only`. Absent when the metric has no baseline |
+| baselineValue | number, optional | Baseline result |
 | value | number | BriefReady result |
 | target | number | Round 2 target |
 | unit | `percent`, `seconds`, `count` | Unit |

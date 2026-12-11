@@ -49,3 +49,6 @@ next-env.d.ts
 /playwright-report/
 test-results/
 playwright-report/
+
+# cached model replies from the evaluation runner
+/eval/cache/

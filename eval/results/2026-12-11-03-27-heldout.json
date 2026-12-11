@@ -1,0 +1,19 @@
+{
+  "runAt": "2026-12-11T03:27:32.604Z",
+  "appVersion": "0.1.0",
+  "promptVersion": "p-2026-12-11.1",
+  "model": "none",
+  "split": "heldout",
+  "requestCount": 0,
+  "metrics": [
+    {
+      "id": "planted_caught",
+      "name": "Planted fakes caught",
+      "improvement": 1,
+      "value": 100,
+      "target": 100,
+      "unit": "percent"
+    }
+  ],
+  "perRequest": []
+}
