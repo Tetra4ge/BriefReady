@@ -9,9 +9,9 @@ import {
   criticalCoverage,
   unsupportedRate,
   median,
-} from "../../eval/runner/metrics";
-import { summarise } from "../../eval/runner/summary";
-import { prepareText } from "@/lib/text";
+} from "../runner/metrics";
+import { summarise } from "../runner/summary";
+import { prepareText } from "@briefready/core/text";
 
 describe("evaluation metrics", () => {
   it("M4 counts recall and precision of Missing slots", () => {

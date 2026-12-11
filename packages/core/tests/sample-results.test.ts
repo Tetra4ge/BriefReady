@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { config } from "@/config";
-import { AnalysisResult } from "@/lib/contracts";
-import bakery from "../fixtures/sample-results/ex-bakery.json";
-import vague from "../fixtures/sample-results/ex-vague.json";
+import { config } from "@briefready/config";
+import { AnalysisResult } from "@briefready/contracts";
+import bakery from "@briefready/testing/fixtures/sample-results/ex-bakery.json";
+import vague from "@briefready/testing/fixtures/sample-results/ex-vague.json";
 
 describe.each([
   ["ex-bakery", bakery],

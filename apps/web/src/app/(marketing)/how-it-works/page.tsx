@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Page, Section } from "@/components/page";
-import rules from "@/config/guard-rules.json";
+import { Page, Section } from "@/components/marketing/page";
+import rules from "@briefready/config/guard-rules.json";
 
 export const metadata: Metadata = { title: "How it works · BriefReady" };
 

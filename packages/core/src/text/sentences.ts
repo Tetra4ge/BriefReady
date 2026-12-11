@@ -1,4 +1,4 @@
-import type { Sentence } from "@/lib/contracts";
+import type { Sentence } from "@briefready/contracts";
 
 const ABBREVIATIONS = new Set(
   "e.g. i.e. etc. mr. mrs. ms. dr. approx. vs. rs. no. st. prof. inc. ltd. co.".split(

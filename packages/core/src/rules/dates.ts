@@ -1,5 +1,5 @@
-import { config } from "@/config";
-import type { DateKind } from "@/lib/contracts";
+import { config } from "@briefready/config";
+import type { DateKind } from "@briefready/contracts";
 import { anyOf, wholeWord, withoutOverlaps, type Match } from "./matches";
 
 export type DateMatch = Match & { kind: DateKind };

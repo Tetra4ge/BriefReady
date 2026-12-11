@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { normalise, prepareText, toOriginalSpan } from "@/lib/text";
+import { normalise, prepareText, toOriginalSpan } from "@briefready/core/text";
 
 const back = (input: string, needle: string) => {
   const t = normalise(input);

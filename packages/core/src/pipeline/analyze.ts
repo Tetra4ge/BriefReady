@@ -1,28 +1,32 @@
-import { config } from "@/config";
-import { resolveChecklist } from "@/lib/checklists";
-import { composeBrief, composeChecklist, readiness } from "@/lib/compose";
+import { config } from "@briefready/config";
+import { resolveChecklist } from "@briefready/core/checklists";
+import {
+  composeBrief,
+  composeChecklist,
+  readiness,
+} from "@briefready/core/compose";
 import type {
   AnalysisResult,
   DegradedReason,
   ModelOutput,
   Mode,
-} from "@/lib/contracts";
-import { parseModelOutput } from "@/lib/llm/parse";
-import { buildPrompt, retryPrompt } from "@/lib/llm/prompt";
+} from "@briefready/contracts";
+import { parseModelOutput } from "@briefready/core/model/parse";
+import { buildPrompt, retryPrompt } from "@briefready/core/model/prompt";
 import {
   ProviderError,
   type LlmProvider,
   type Prompt,
   type ProviderErrorKind,
-} from "@/lib/llm/provider";
+} from "@briefready/contracts";
 import {
   modelQuestionTexts,
   rankQuestions,
   type KnownText,
-} from "@/lib/questions";
-import { runRules } from "@/lib/rules";
-import { prepareText } from "@/lib/text";
-import { mostlyNonLatin } from "@/lib/text/clean";
+} from "@briefready/core/questions";
+import { runRules } from "@briefready/core/rules";
+import { prepareText } from "@briefready/core/text";
+import { mostlyNonLatin } from "@briefready/core/text/clean";
 import { reviewRequest } from "./review";
 
 export type AnalyzeInput = {

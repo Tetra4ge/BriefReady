@@ -1,15 +1,15 @@
 import { z } from "zod";
-import { slot } from "@/lib/checklists";
+import { slot } from "@briefready/core/checklists";
 import {
   ModelOutput,
   ModelType,
   ProjectType,
   type RuleHit,
   type SlotId,
-} from "@/lib/contracts";
-import { config } from "@/config";
-import type { PreparedText } from "@/lib/text";
-import type { Prompt } from "./provider";
+} from "@briefready/contracts";
+import { config } from "@briefready/config";
+import type { PreparedText } from "@briefready/core/text";
+import type { Prompt } from "@briefready/contracts";
 
 // Any edit here needs a new promptVersion in app.json and fresh recorded outputs.
 const SYSTEM = `1. You help a freelancer understand a client's project request. You do not write the brief. You extract findings and cite the client's exact words.

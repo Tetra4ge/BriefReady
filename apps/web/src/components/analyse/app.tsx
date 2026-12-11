@@ -1,11 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { config } from "@/config";
+import { config } from "@briefready/config";
 import { InputView } from "./input-view";
-import { Footer, Header, Toaster } from "./shell";
+import { Footer, Header, Toaster } from "@/components/shell/shell";
 import { AppProvider, useAppContext } from "./store";
-import { Workspace } from "./workspace";
+import { Workspace } from "@/components/workspace/workspace";
 
 function Screen({ runDemo }: { runDemo: boolean }) {
   const { state, analyse } = useAppContext();

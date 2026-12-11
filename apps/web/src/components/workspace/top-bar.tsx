@@ -3,10 +3,10 @@
 import * as Tooltip from "@radix-ui/react-tooltip";
 import { ShieldCheck } from "lucide-react";
 import { useState } from "react";
-import { TYPE_NAMES } from "@/lib/compose/brief";
+import { TYPE_NAMES } from "@briefready/core/compose/brief";
 import { GuardDialog } from "./dialogs";
-import { useAppContext } from "./store";
-import { Button, column, cx } from "./ui";
+import { useAppContext } from "@/components/analyse/store";
+import { Button, column, cx } from "@/components/ui/ui";
 
 export function TopBar() {
   const { state, view, selectItem } = useAppContext();

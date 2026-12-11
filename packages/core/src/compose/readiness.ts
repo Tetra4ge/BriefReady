@@ -1,4 +1,4 @@
-import type { Item, Readiness, SlotId } from "@/lib/contracts";
+import type { Item, Readiness, SlotId } from "@briefready/contracts";
 
 /** A slot is Confirmed only if something in it is Confirmed and nothing is Unclear. */
 export function slotLabel(

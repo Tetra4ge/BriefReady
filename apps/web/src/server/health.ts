@@ -1,4 +1,4 @@
-import { config } from "@/config";
+import { config } from "@briefready/config";
 
 /** Never calls the provider, so anyone can open it freely. */
 export function handleHealth(

@@ -1,5 +1,9 @@
-import type { RuleHit, TypeHint } from "@/lib/contracts";
-import { sentenceAt, toOriginalSpan, type PreparedText } from "@/lib/text";
+import type { RuleHit, TypeHint } from "@briefready/contracts";
+import {
+  sentenceAt,
+  toOriginalSpan,
+  type PreparedText,
+} from "@briefready/core/text";
 import { matchAmounts } from "./amounts";
 import { matchDates } from "./dates";
 import { matchLexicon } from "./lexicon";

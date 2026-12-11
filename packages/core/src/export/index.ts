@@ -1,5 +1,5 @@
-import { slot } from "@/lib/checklists";
-import type { Brief, BriefSection, Question } from "@/lib/contracts";
+import { slot } from "@briefready/core/checklists";
+import type { Brief, BriefSection, Question } from "@briefready/contracts";
 
 export type CopyFormat = "plain" | "markdown" | "whatsapp" | "email";
 

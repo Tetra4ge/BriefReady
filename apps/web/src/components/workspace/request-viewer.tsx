@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { buildSegments } from "@/lib/text/segments";
-import { buildMarks, preview, type Mark } from "@/state/highlight";
-import { useAppContext } from "./store";
-import { cx } from "./ui";
+import { buildSegments } from "@briefready/core/text/segments";
+import { buildMarks, preview, type Mark } from "@/state/quick/highlight";
+import { useAppContext } from "@/components/analyse/store";
+import { cx } from "@/components/ui/ui";
 
 type Evidence = Extract<Mark, { kind: "evidence" }>;
 

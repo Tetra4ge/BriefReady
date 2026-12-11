@@ -1,5 +1,5 @@
-import { config } from "@/config";
-import type { ProjectType, TypeHint } from "@/lib/contracts";
+import { config } from "@briefready/config";
+import type { ProjectType, TypeHint } from "@briefready/contracts";
 import { escapeRegex, wholeWord, withoutOverlaps } from "./matches";
 
 const PATTERNS = config.typeKeywords.flatMap(({ type, keywords }) =>

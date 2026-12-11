@@ -11,9 +11,9 @@ import {
   Trash2,
 } from "lucide-react";
 import { useState } from "react";
-import type { QuestionTier } from "@/lib/contracts";
-import { questionsText, type CopyFormat } from "@/lib/export";
-import { useAppContext } from "./store";
+import type { QuestionTier } from "@briefready/contracts";
+import { questionsText, type CopyFormat } from "@briefready/core/export";
+import { useAppContext } from "@/components/analyse/store";
 import {
   Button,
   EditableText,
@@ -21,7 +21,7 @@ import {
   copyText,
   menuContent,
   menuItem,
-} from "./ui";
+} from "@/components/ui/ui";
 
 const TIERS: [QuestionTier, string][] = [
   ["ask_first", "Ask first"],

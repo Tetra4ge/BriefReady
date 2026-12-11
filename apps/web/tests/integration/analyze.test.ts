@@ -1,11 +1,15 @@
 import { describe, expect, it, vi } from "vitest";
-import { config } from "@/config";
-import { AnalysisResult, ApiError, type ModelOutput } from "@/lib/contracts";
-import { buildPrompt } from "@/lib/llm/prompt";
-import { ProviderError, type LlmProvider } from "@/lib/llm/provider";
-import { handleAnalyze } from "@/lib/server/analyze";
-import { handleHealth } from "@/lib/server/health";
-import { prepareText } from "@/lib/text";
+import { config } from "@briefready/config";
+import {
+  AnalysisResult,
+  ApiError,
+  type ModelOutput,
+} from "@briefready/contracts";
+import { buildPrompt } from "@briefready/core/model/prompt";
+import { ProviderError, type LlmProvider } from "@briefready/contracts";
+import { handleAnalyze } from "@/server/analyze";
+import { handleHealth } from "@/server/health";
+import { prepareText } from "@briefready/core/text";
 
 const bakery = config.examples.find((e) => e.id === "ex-bakery")!.text;
 const GOOD: ModelOutput = {

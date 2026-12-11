@@ -8,3 +8,4 @@ export * from "./outputs";
 export * from "./api";
 export * from "./config";
 export * from "./eval";
+export * from "./provider";

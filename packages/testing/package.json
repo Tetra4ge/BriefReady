@@ -1,0 +1,25 @@
+{
+  "name": "@briefready/testing",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./guard": "./src/guard.ts",
+    "./fixtures/*": "./fixtures/*"
+  },
+  "scripts": {
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@briefready/contracts": "*",
+    "@briefready/config": "*",
+    "@briefready/core": "*"
+  },
+  "devDependencies": {
+    "@briefready/eslint-config": "*",
+    "@briefready/tsconfig": "*"
+  }
+}

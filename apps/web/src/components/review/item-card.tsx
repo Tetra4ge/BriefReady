@@ -4,9 +4,9 @@ import * as Menu from "@radix-ui/react-dropdown-menu";
 import * as Tooltip from "@radix-ui/react-tooltip";
 import { EllipsisVertical, Wrench } from "lucide-react";
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import type { Item, Label, SlotId } from "@/lib/contracts";
-import { deriveView } from "@/state/view";
-import { useAppContext } from "./store";
+import type { Item, Label, SlotId } from "@briefready/contracts";
+import { deriveView } from "@/state/quick/view";
+import { useAppContext } from "@/components/analyse/store";
 import {
   LABELS,
   LabelBadge,
@@ -15,7 +15,7 @@ import {
   cx,
   menuContent,
   menuItem,
-} from "./ui";
+} from "@/components/ui/ui";
 
 const STRIPE: Record<Label, string> = {
   confirmed: "border-l-label-confirmed",

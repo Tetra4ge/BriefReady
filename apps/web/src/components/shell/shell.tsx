@@ -3,8 +3,8 @@
 import { Info, TriangleAlert } from "lucide-react";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
-import { useAppContext } from "./store";
-import { Button, Modal, column, cx } from "./ui";
+import { useAppContext } from "@/components/analyse/store";
+import { Button, Modal, column, cx } from "@/components/ui/ui";
 
 const NAV = [
   ["/how-it-works", "How it works"],

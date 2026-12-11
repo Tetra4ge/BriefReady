@@ -1,8 +1,8 @@
 "use client";
 
 import { Check, Copy } from "lucide-react";
-import { useAppContext } from "./store";
-import { Button, EditableText, copyText } from "./ui";
+import { useAppContext } from "@/components/analyse/store";
+import { Button, EditableText, copyText } from "@/components/ui/ui";
 
 export function ChecklistTab() {
   const { state, view, jumpToSpan, notify } = useAppContext();

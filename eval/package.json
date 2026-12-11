@@ -1,0 +1,22 @@
+{
+  "name": "@briefready/eval",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@briefready/config": "*",
+    "@briefready/contracts": "*",
+    "@briefready/core": "*",
+    "@briefready/llm": "*",
+    "@briefready/testing": "*"
+  },
+  "devDependencies": {
+    "@briefready/eslint-config": "*",
+    "@briefready/tsconfig": "*"
+  }
+}

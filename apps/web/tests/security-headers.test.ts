@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { securityHeaders } from "@/lib/server/security-headers";
+import { securityHeaders } from "@/server/security-headers";
 
 const get = (dev: boolean) =>
   Object.fromEntries(securityHeaders(dev).map((h) => [h.key, h.value]));

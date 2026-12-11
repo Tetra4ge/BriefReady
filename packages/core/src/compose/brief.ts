@@ -1,13 +1,13 @@
-import { config } from "@/config";
-import { slot } from "@/lib/checklists";
+import { config } from "@briefready/config";
+import { slot } from "@briefready/core/checklists";
 import type {
   Brief,
   ChecklistEntry,
   DetectedType,
   Item,
   SlotId,
-} from "@/lib/contracts";
-import { splitList } from "@/lib/text";
+} from "@briefready/contracts";
+import { splitList } from "@briefready/core/text";
 import { slotLabel } from "./readiness";
 
 export const TYPE_NAMES: Record<DetectedType["type"], string> = {

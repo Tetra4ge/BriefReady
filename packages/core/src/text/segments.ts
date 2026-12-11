@@ -1,4 +1,4 @@
-import type { Span } from "@/lib/contracts";
+import type { Span } from "@briefready/contracts";
 
 export type Segment<T> = {
   start: number;

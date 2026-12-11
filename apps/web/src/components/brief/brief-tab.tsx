@@ -1,11 +1,11 @@
 "use client";
 
 import { CircleDashed, Copy, Printer } from "lucide-react";
-import { config } from "@/config";
-import { slot } from "@/lib/checklists";
-import { briefText, sectionText } from "@/lib/export";
-import { useAppContext } from "./store";
-import { Button, EditableText, copyText, cx } from "./ui";
+import { config } from "@briefready/config";
+import { slot } from "@briefready/core/checklists";
+import { briefText, sectionText } from "@briefready/core/export";
+import { useAppContext } from "@/components/analyse/store";
+import { Button, EditableText, copyText, cx } from "@/components/ui/ui";
 
 export function BriefTab() {
   const { state, view, jumpToSpan, notify } = useAppContext();

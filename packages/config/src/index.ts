@@ -10,7 +10,7 @@ import {
   QuestionTemplate,
   Slot,
   TypeKeywords,
-} from "@/lib/contracts";
+} from "@briefready/contracts";
 import amountPatterns from "./amount-patterns.json";
 import app from "./app.json";
 import checklists from "./checklists.json";

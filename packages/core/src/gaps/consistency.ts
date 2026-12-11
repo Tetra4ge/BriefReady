@@ -1,7 +1,13 @@
-import { config } from "@/config";
-import type { Evidence, Item, RuleHit, SlotId, Tension } from "@/lib/contracts";
-import { amountsIn } from "@/lib/rules";
-import { splitList, type PreparedText } from "@/lib/text";
+import { config } from "@briefready/config";
+import type {
+  Evidence,
+  Item,
+  RuleHit,
+  SlotId,
+  Tension,
+} from "@briefready/contracts";
+import { amountsIn } from "@briefready/core/rules";
+import { splitList, type PreparedText } from "@briefready/core/text";
 import { snippet } from "./snippet";
 
 const SCOPE_SLOTS: SlotId[] = [

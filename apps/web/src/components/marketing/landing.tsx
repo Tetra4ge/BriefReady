@@ -15,12 +15,12 @@ import {
   WifiOff,
 } from "lucide-react";
 import Link from "next/link";
-import { config } from "@/config";
-import rules from "@/config/guard-rules.json";
+import { config } from "@briefready/config";
+import rules from "@briefready/config/guard-rules.json";
 import { Glow, OffsetSquares, SectionTitle } from "./brand";
-import { column as wrap } from "./cx";
+import { column as wrap } from "@/components/ui/cx";
 import { HeroPreview } from "./hero-preview";
-import { Footer, SiteHeader } from "./shell";
+import { Footer, SiteHeader } from "@/components/shell/shell";
 
 const cta =
   "rounded-card inline-flex min-h-12 items-center justify-center gap-2 px-6 font-semibold sm:whitespace-nowrap";

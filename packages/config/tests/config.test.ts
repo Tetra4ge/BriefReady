@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { config, parseConfig } from "@/config";
-import { LexiconEntry, SlotId } from "@/lib/contracts";
+import { config, parseConfig } from "@briefready/config";
+import { LexiconEntry, SlotId } from "@briefready/contracts";
 import { z } from "zod";
 
 const slotIds = new Set(config.slots.map((s) => s.id));

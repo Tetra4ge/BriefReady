@@ -1,13 +1,13 @@
-import { config } from "@/config";
-import { slot } from "@/lib/checklists";
-import { slotLabel } from "@/lib/compose/readiness";
+import { config } from "@briefready/config";
+import { slot } from "@briefready/core/checklists";
+import { slotLabel } from "@briefready/core/compose/readiness";
 import type {
   Item,
   ModelQuestion,
   Question,
   SlotId,
   Tension,
-} from "@/lib/contracts";
+} from "@briefready/contracts";
 
 export type KnownText = Record<string, Pick<Question, "text" | "textSource">>;
 

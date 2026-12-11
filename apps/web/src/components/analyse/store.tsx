@@ -11,13 +11,13 @@ import {
   type ReactNode,
 } from "react";
 import { useStore } from "zustand";
-import { requestAnalysis } from "@/state/api";
-import { loadTerms } from "@/state/standard-terms";
-import { deriveView } from "@/state/view";
+import { requestAnalysis } from "@/state/quick/api";
+import { loadTerms } from "@/state/quick/standard-terms";
+import { deriveView } from "@/state/quick/view";
 import {
   createWorkspaceStore,
   type WorkspaceState,
-} from "@/state/workspace-store";
+} from "@/state/quick/workspace-store";
 
 type Toast = { message: string; undo?: () => void; key: number };
 export type Pane = "request" | "results";

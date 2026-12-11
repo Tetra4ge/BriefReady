@@ -1,5 +1,5 @@
-import type { Evidence, RuleHit } from "@/lib/contracts";
-import type { PreparedText } from "@/lib/text";
+import type { Evidence, RuleHit } from "@briefready/contracts";
+import type { PreparedText } from "@briefready/core/text";
 
 const LIMIT = 120;
 

@@ -1,12 +1,12 @@
-import { slot } from "@/lib/checklists";
+import { slot } from "@briefready/core/checklists";
 import type {
   GuardReport,
   Item,
   RuleHit,
   SlotId,
   VagueTermRef,
-} from "@/lib/contracts";
-import { overlaps } from "@/lib/text";
+} from "@briefready/contracts";
+import { overlaps } from "@briefready/core/text";
 import { record } from "./report";
 
 export const MISSING_REASON = "Not mentioned in the request";

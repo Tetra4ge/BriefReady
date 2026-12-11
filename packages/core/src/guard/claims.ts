@@ -1,7 +1,7 @@
-import { config } from "@/config";
-import { matchDates } from "@/lib/rules";
-import { escapeRegex, wholeWord } from "@/lib/rules/matches";
-import { normalise } from "@/lib/text";
+import { config } from "@briefready/config";
+import { matchDates } from "@briefready/core/rules";
+import { escapeRegex, wholeWord } from "@briefready/core/rules/matches";
+import { normalise } from "@briefready/core/text";
 
 const NUMBER_WORDS: Record<string, number> = Object.fromEntries(
   "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty"

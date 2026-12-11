@@ -1,4 +1,4 @@
-import { ModelOutput } from "@/lib/contracts";
+import { ModelOutput } from "@briefready/contracts";
 
 export type Parsed =
   { ok: true; output: ModelOutput } | { ok: false; problem: string };

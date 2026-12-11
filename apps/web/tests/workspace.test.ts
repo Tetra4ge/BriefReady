@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { analyze } from "@/lib/pipeline/analyze";
-import { buildSegments } from "@/lib/text/segments";
-import { deriveView } from "@/state/view";
-import { loadTerms, saveTerms } from "@/state/standard-terms";
-import { createWorkspaceStore } from "@/state/workspace-store";
+import { analyze } from "@briefready/core/pipeline/analyze";
+import { buildSegments } from "@briefready/core/text/segments";
+import { deriveView } from "@/state/quick/view";
+import { loadTerms, saveTerms } from "@/state/quick/standard-terms";
+import { createWorkspaceStore } from "@/state/quick/workspace-store";
 
 const TEXT =
   "Need a website for my business. Make it look good and professional. Want it quickly and cheap.";

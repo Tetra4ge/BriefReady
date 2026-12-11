@@ -1,21 +1,25 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata } from "next";
-import { Page, Section } from "@/components/page";
-import rules from "@/config/guard-rules.json";
-import { EvaluationResult, ManifestEntry } from "@/lib/contracts";
-import { sourceSummary, trustCards } from "@/lib/trust";
+import { Page, Section } from "@/components/marketing/page";
+import rules from "@briefready/config/guard-rules.json";
+import { EvaluationResult, ManifestEntry } from "@briefready/contracts";
+import { sourceSummary, trustCards } from "@briefready/core/trust";
 
 export const metadata: Metadata = { title: "Trust · BriefReady" };
 
 // Read when the site is built: the page shows only committed files.
 function read(path: string): unknown {
-  const full = join(/*turbopackIgnore: true*/ process.cwd(), path);
+  const full = join(/*turbopackIgnore: true*/ process.cwd(), "../..", path);
   return existsSync(full) ? JSON.parse(readFileSync(full, "utf8")) : null;
 }
 
 function runs() {
-  const dir = join(/*turbopackIgnore: true*/ process.cwd(), "eval/results");
+  const dir = join(
+    /*turbopackIgnore: true*/ process.cwd(),
+    "../..",
+    "eval/results",
+  );
   return readdirSync(dir)
     .filter((f) => f.endsWith(".json") && f !== "latest.json")
     .sort()

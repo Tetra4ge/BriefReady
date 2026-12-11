@@ -2,12 +2,12 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { config } from "@/config";
-import { slot } from "@/lib/checklists";
-import type { GuardAction, SlotId } from "@/lib/contracts";
-import type { Assumption } from "@/state/workspace-store";
-import { useAppContext } from "./store";
-import { Button, Modal } from "./ui";
+import { config } from "@briefready/config";
+import { slot } from "@briefready/core/checklists";
+import type { GuardAction, SlotId } from "@briefready/contracts";
+import type { Assumption } from "@/state/quick/workspace-store";
+import { useAppContext } from "@/components/analyse/store";
+import { Button, Modal } from "@/components/ui/ui";
 
 /** Mounted only while open. */
 export function AssumptionDialog({

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import sample from "../fixtures/sample-results/ex-bakery.json" with { type: "json" };
+import sample from "@briefready/testing/fixtures/sample-results/ex-bakery.json" with { type: "json" };
 
 /** A fixed AI result, so the flow does not depend on a model. */
 async function openSample(page: Page) {

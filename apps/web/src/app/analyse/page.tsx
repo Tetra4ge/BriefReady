@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { App } from "@/components/app";
-import { config } from "@/config";
+import { App } from "@/components/analyse/app";
+import { config } from "@briefready/config";
 
 export const metadata: Metadata = { title: "Analyse a request · BriefReady" };
 

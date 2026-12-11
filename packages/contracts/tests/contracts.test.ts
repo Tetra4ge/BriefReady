@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import * as c from "@/lib/contracts";
+import * as c from "@briefready/contracts";
 
 const span = { start: 0, end: 6 };
 const evidence = {

@@ -1,5 +1,5 @@
-import { locateQuote } from "@/lib/guard/quote-matcher";
-import type { PreparedText } from "@/lib/text";
+import { locateQuote } from "@briefready/core/guard/quote-matcher";
+import type { PreparedText } from "@briefready/core/text";
 
 const share = (part: number, whole: number) => (whole ? part / whole : null);
 

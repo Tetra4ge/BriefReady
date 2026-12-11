@@ -1,4 +1,4 @@
-import type { NormalisedText, Sentence, Span } from "@/lib/contracts";
+import type { NormalisedText, Sentence, Span } from "@briefready/contracts";
 import { normalise } from "./normalise";
 import { indexSentences } from "./sentences";
 

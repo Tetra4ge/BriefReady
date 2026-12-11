@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { sourceSummary, trustCards } from "@/lib/trust";
-import latest from "../../eval/results/latest.json";
-import { EvaluationResult } from "@/lib/contracts";
+import { sourceSummary, trustCards } from "@briefready/core/trust";
+import latest from "../../../eval/results/latest.json";
+import { EvaluationResult } from "@briefready/contracts";
 
 describe("Trust page numbers", () => {
   it("reads the committed results file", () => {

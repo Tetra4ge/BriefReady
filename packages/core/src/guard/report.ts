@@ -4,7 +4,7 @@ import type {
   GuardReport,
   GuardRule,
   SlotId,
-} from "@/lib/contracts";
+} from "@briefready/contracts";
 
 export function emptyReport(): GuardReport {
   return {

@@ -1,4 +1,4 @@
-import { handleHealth } from "@/lib/server/health";
+import { handleHealth } from "@/server/health";
 
 export const dynamic = "force-dynamic";
 

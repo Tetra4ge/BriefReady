@@ -1,5 +1,10 @@
 import { createStore } from "zustand/vanilla";
-import type { AnalysisResult, ApiError, Label, SlotId } from "@/lib/contracts";
+import type {
+  AnalysisResult,
+  ApiError,
+  Label,
+  SlotId,
+} from "@briefready/contracts";
 
 export type Assumption = { id: string; slot: SlotId; text: string };
 export type Filter = Label | "all";

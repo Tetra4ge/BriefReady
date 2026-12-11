@@ -1,9 +1,9 @@
-import type { ModelOutput } from "@/lib/contracts";
-import { findTensions } from "@/lib/gaps/consistency";
-import { fillGaps } from "@/lib/gaps/gap-engine";
-import { runGuard } from "@/lib/guard/runner";
-import { runRules } from "@/lib/rules";
-import { prepareText } from "@/lib/text";
+import type { ModelOutput } from "@briefready/contracts";
+import { findTensions } from "@briefready/core/gaps/consistency";
+import { fillGaps } from "@briefready/core/gaps/gap-engine";
+import { runGuard } from "@briefready/core/guard/runner";
+import { runRules } from "@briefready/core/rules";
+import { prepareText } from "@briefready/core/text";
 
 /** Everything deterministic that happens to a model proposal: guard, gaps, tensions. */
 export function reviewRequest(input: string, output: ModelOutput) {

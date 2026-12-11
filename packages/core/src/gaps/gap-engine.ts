@@ -1,5 +1,5 @@
-import { resolveChecklist, slot } from "@/lib/checklists";
-import type { Item, RuleHit } from "@/lib/contracts";
+import { resolveChecklist, slot } from "@briefready/core/checklists";
+import type { Item, RuleHit } from "@briefready/contracts";
 import {
   addVagueTerm,
   downgrade,
@@ -7,10 +7,10 @@ import {
   missingItem,
   refOf,
   vagueReason,
-} from "@/lib/guard/items";
-import { record } from "@/lib/guard/report";
-import type { Guarded } from "@/lib/guard/runner";
-import { overlaps, type PreparedText } from "@/lib/text";
+} from "@briefready/core/guard/items";
+import { record } from "@briefready/core/guard/report";
+import type { Guarded } from "@briefready/core/guard/runner";
+import { overlaps, type PreparedText } from "@briefready/core/text";
 import { snippet } from "./snippet";
 
 /** G3 coverage (no vague word goes unexplained) and G5 (no decision goes unlisted). */

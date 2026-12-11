@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { config } from "@/config";
-import { AnalysisResult } from "@/lib/contracts";
-import { handleAnalyze } from "@/lib/server/analyze";
+import { config } from "@briefready/config";
+import { AnalysisResult } from "@briefready/contracts";
+import { handleAnalyze } from "@/server/analyze";
 
 describe("IN-08 guard demo", () => {
   const generate = vi.fn(async () => "{}");

@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, test, vi } from "vitest";
-import { Footer } from "@/components/shell";
+import { Footer } from "@/components/shell/shell";
 
 afterEach(() => vi.unstubAllEnvs());
 

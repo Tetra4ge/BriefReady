@@ -1,0 +1,7 @@
+{
+  "extends": "@briefready/tsconfig/library.json",
+  "include": [
+    "src",
+    "tests"
+  ]
+}

@@ -1,4 +1,4 @@
-import { config } from "@/config";
+import { config } from "@briefready/config";
 
 type Storage = Pick<globalThis.Storage, "getItem" | "setItem">;
 

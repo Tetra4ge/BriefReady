@@ -1,4 +1,4 @@
-import { cx } from "./cx";
+import { cx } from "@/components/ui/cx";
 
 /** Eyebrow, heading and the short gold underline used on every section. */
 export function SectionTitle({

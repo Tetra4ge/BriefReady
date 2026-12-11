@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import { createGroqProvider } from "@/lib/llm/groq";
-import { buildPrompt } from "@/lib/llm/prompt";
-import { ProviderError } from "@/lib/llm/provider";
-import { prepareText } from "@/lib/text";
+import { createGroqProvider } from "@briefready/llm";
+import { buildPrompt } from "@briefready/core/model/prompt";
+import { ProviderError } from "@briefready/contracts";
+import { prepareText } from "@briefready/core/text";
 
 const prompt = buildPrompt(prepareText("We need a website."), [], ["budget"]);
 const reply = (status: number, body: unknown) =>

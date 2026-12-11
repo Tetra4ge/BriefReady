@@ -1,5 +1,5 @@
-import { config } from "@/config";
-import type { LexiconEntry } from "@/lib/contracts";
+import { config } from "@briefready/config";
+import type { LexiconEntry } from "@briefready/contracts";
 import { escapeRegex, wholeWord, withoutOverlaps, type Match } from "./matches";
 
 export type LexiconMatch = Match & { entry: LexiconEntry };

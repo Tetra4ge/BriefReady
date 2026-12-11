@@ -1,5 +1,5 @@
-import { config } from "@/config";
-import { ProviderError, type LlmProvider } from "./provider";
+import { config } from "@briefready/config";
+import { ProviderError, type LlmProvider } from "@briefready/contracts";
 
 const URL = "https://api.groq.com/openai/v1/chat/completions";
 

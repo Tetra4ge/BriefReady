@@ -1,8 +1,8 @@
-import { config } from "@/config";
-import { recorded } from "@/config/recorded";
-import { createGroqProvider } from "@/lib/llm/groq";
-import { handleAnalyze } from "@/lib/server/analyze";
-import { createRateLimiter } from "@/lib/server/rate-limit";
+import { config } from "@briefready/config";
+import { recorded } from "@briefready/config/recorded";
+import { createGroqProvider } from "@briefready/llm";
+import { handleAnalyze } from "@/server/analyze";
+import { createRateLimiter } from "@/server/rate-limit";
 
 // The model call may take up to 25 s; the rest needs under 2 s.
 export const maxDuration = 30;

@@ -1,4 +1,4 @@
-import type { EvaluationResult, Metric } from "@/lib/contracts";
+import type { EvaluationResult, Metric } from "@briefready/contracts";
 
 /** Every metric the page promises, whether or not it has been measured. */
 const CARDS: {

@@ -1,13 +1,13 @@
 import { describe, expect, it, vi } from "vitest";
-import { config } from "@/config";
-import { buildSegments } from "@/lib/text/segments";
-import { analyze } from "@/lib/pipeline/analyze";
-import { requestAnalysis } from "@/state/api";
-import { buildMarks, previewCounts } from "@/state/highlight";
-import { deriveView } from "@/state/view";
-import { createWorkspaceStore } from "@/state/workspace-store";
-import sample from "../fixtures/sample-results/ex-bakery.json";
-import type { AnalysisResult } from "@/lib/contracts";
+import { config } from "@briefready/config";
+import { buildSegments } from "@briefready/core/text/segments";
+import { analyze } from "@briefready/core/pipeline/analyze";
+import { requestAnalysis } from "@/state/quick/api";
+import { buildMarks, previewCounts } from "@/state/quick/highlight";
+import { deriveView } from "@/state/quick/view";
+import { createWorkspaceStore } from "@/state/quick/workspace-store";
+import sample from "@briefready/testing/fixtures/sample-results/ex-bakery.json";
+import type { AnalysisResult } from "@briefready/contracts";
 
 const result = sample as unknown as AnalysisResult;
 

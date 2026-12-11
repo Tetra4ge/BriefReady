@@ -1,6 +1,6 @@
-import type { AnalysisResult, Item, Span } from "@/lib/contracts";
-import { runRules } from "@/lib/rules";
-import { prepareText } from "@/lib/text";
+import type { AnalysisResult, Item, Span } from "@briefready/contracts";
+import { runRules } from "@briefready/core/rules";
+import { prepareText } from "@briefready/core/text";
 
 export type Mark = Span &
   (

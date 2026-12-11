@@ -1,12 +1,13 @@
 import { readFileSync } from "node:fs";
+import { fixturePath } from "@briefready/testing";
 import { describe, expect, it } from "vitest";
-import { AnalysisResult } from "@/lib/contracts";
-import type { LlmProvider } from "@/lib/llm/provider";
-import { createRateLimiter } from "@/lib/server/rate-limit";
-import { handleAnalyze } from "@/lib/server/analyze";
+import { AnalysisResult } from "@briefready/contracts";
+import type { LlmProvider } from "@briefready/contracts";
+import { createRateLimiter } from "@/server/rate-limit";
+import { handleAnalyze } from "@/server/analyze";
 
 const hard = (name: string) =>
-  readFileSync(`tests/fixtures/requests/hard/${name}.txt`, "utf8");
+  readFileSync(fixturePath(`requests/hard/${name}.txt`), "utf8");
 
 type Options = Parameters<typeof handleAnalyze>[1];
 const post = async (

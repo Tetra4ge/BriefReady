@@ -1,13 +1,13 @@
-import { config } from "@/config";
+import { config } from "@briefready/config";
 import {
   AnalyzeRequest,
   type ApiError,
   type ApiErrorCode,
   type ModelOutput,
-} from "@/lib/contracts";
-import type { LlmProvider } from "@/lib/llm/provider";
-import { analyze } from "@/lib/pipeline/analyze";
-import { cleanInput } from "@/lib/text/clean";
+} from "@briefready/contracts";
+import type { LlmProvider } from "@briefready/contracts";
+import { analyze } from "@briefready/core/pipeline/analyze";
+import { cleanInput } from "@briefready/core/text/clean";
 import { clientKey, type Limiter } from "./rate-limit";
 
 export type ServerOptions = {

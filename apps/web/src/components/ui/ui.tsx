@@ -15,7 +15,7 @@ import {
   type ButtonHTMLAttributes,
   type ReactNode,
 } from "react";
-import type { Label } from "@/lib/contracts";
+import type { Label } from "@briefready/contracts";
 import { column, cx } from "./cx";
 
 export { column, cx };

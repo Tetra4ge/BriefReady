@@ -1,4 +1,4 @@
-import type { ModelOutput } from "@/lib/contracts";
+import type { ModelOutput } from "@briefready/contracts";
 
 /**
  * Real model replies for the example requests, used when the provider is down.

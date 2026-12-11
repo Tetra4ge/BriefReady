@@ -1,11 +1,15 @@
 import { describe, expect, it } from "vitest";
-import { config } from "@/config";
-import type { Item } from "@/lib/contracts";
-import { composeBrief, composeChecklist, readiness } from "@/lib/compose";
-import { briefText, questionsText } from "@/lib/export";
-import { analyze } from "@/lib/pipeline/analyze";
-import { rankQuestions } from "@/lib/questions";
-import { item, review } from "../helpers/guard";
+import { config } from "@briefready/config";
+import type { Item } from "@briefready/contracts";
+import {
+  composeBrief,
+  composeChecklist,
+  readiness,
+} from "@briefready/core/compose";
+import { briefText, questionsText } from "@briefready/core/export";
+import { analyze } from "@briefready/core/pipeline/analyze";
+import { rankQuestions } from "@briefready/core/questions";
+import { item, review } from "@briefready/testing/guard";
 
 const example = (id: string) => config.examples.find((e) => e.id === id)!.text;
 const run = (id: string) => analyze({ text: example(id) }, { provider: null });

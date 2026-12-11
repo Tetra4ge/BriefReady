@@ -1,5 +1,5 @@
-import { config } from "@/config";
-import { normalise, toOriginalSpan } from "@/lib/text";
+import { config } from "@briefready/config";
+import { normalise, toOriginalSpan } from "@briefready/core/text";
 import { anyOf, escapeRegex, type Match } from "./matches";
 
 export type AmountMatch = Match & {

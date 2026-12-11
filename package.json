@@ -2,49 +2,36 @@
   "name": "briefready",
   "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "services/*",
+    "eval"
+  ],
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:e2e": "playwright test",
+    "dev": "turbo run dev --filter=@briefready/web",
+    "build": "turbo run build",
+    "start": "npm run start --workspace=@briefready/web --",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "test:e2e": "turbo run test:e2e",
     "eval": "vitest run --config vitest.eval.config.mts --disableConsoleIntercept",
-    "format": "prettier --write src tests",
-    "format:check": "prettier --check src tests",
-    "record": "vitest run --config vitest.live.config.mts"
-  },
-  "dependencies": {
-    "@radix-ui/react-dialog": "1.3.4",
-    "@radix-ui/react-dropdown-menu": "2.2.4",
-    "@radix-ui/react-tabs": "1.2.4",
-    "@radix-ui/react-toggle-group": "1.2.4",
-    "@radix-ui/react-tooltip": "1.4.4",
-    "lucide-react": "1.89.0",
-    "next": "16.5.1",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "zod": "4.6.7",
-    "zustand": "5.1.0"
+    "record": "npm run record --workspace=@briefready/llm",
+    "format": "prettier --write apps packages eval",
+    "format:check": "prettier --check apps packages eval"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "1.66.0",
-    "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "24.19.5",
-    "@types/react": "19.3.3",
-    "@types/react-dom": "19.3.0",
     "eslint": "10.16.0",
-    "eslint-config-next": "16.5.1",
     "prettier": "3.10.2",
-    "tailwindcss": "4.3.3",
+    "turbo": "^2.11.0",
     "typescript": "5.9.3",
     "vite": "8.4.2",
     "vitest": "5.1.2"
   },
   "engines": {
     "node": ">=24"
-  }
+  },
+  "packageManager": "npm@11.19.0"
 }

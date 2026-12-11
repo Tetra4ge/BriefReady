@@ -1,4 +1,4 @@
-import { resolveChecklist, slot, slotById } from "@/lib/checklists";
+import { resolveChecklist, slot, slotById } from "@briefready/core/checklists";
 import {
   ProjectType,
   type DetectedType,
@@ -10,8 +10,8 @@ import {
   type RuleHit,
   type SlotId,
   type TypeHint,
-} from "@/lib/contracts";
-import { overlaps, type PreparedText } from "@/lib/text";
+} from "@briefready/contracts";
+import { overlaps, type PreparedText } from "@briefready/core/text";
 import { unsupportedClaim } from "./claims";
 import {
   addVagueTerm,

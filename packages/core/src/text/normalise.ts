@@ -1,4 +1,4 @@
-import type { NormalisedText, Span } from "@/lib/contracts";
+import type { NormalisedText, Span } from "@briefready/contracts";
 
 const REPLACEMENTS: Record<string, string> = {
   "‘": "'",

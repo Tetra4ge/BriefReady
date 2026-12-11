@@ -1,4 +1,8 @@
-import { AnalysisResult, ApiError, type AnalyzeRequest } from "@/lib/contracts";
+import {
+  AnalysisResult,
+  ApiError,
+  type AnalyzeRequest,
+} from "@briefready/contracts";
 
 export type Failure = ApiError | { code: "NETWORK"; message: string };
 export type Outcome =

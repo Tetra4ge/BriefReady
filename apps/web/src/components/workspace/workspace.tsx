@@ -4,16 +4,16 @@ import * as Tabs from "@radix-ui/react-tabs";
 import * as ToggleGroup from "@radix-ui/react-toggle-group";
 import { Check, LoaderCircle } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { previewCounts } from "@/state/highlight";
-import { BriefTab } from "./brief-tab";
-import { ChecklistTab } from "./checklist-tab";
-import { QuestionsTab } from "./questions-tab";
+import { previewCounts } from "@/state/quick/highlight";
+import { BriefTab } from "@/components/brief/brief-tab";
+import { ChecklistTab } from "@/components/checklist/checklist-tab";
+import { QuestionsTab } from "@/components/questions/questions-tab";
 import { RequestViewer } from "./request-viewer";
-import { ReviewTab } from "./review-tab";
-import { Banner } from "./shell";
-import { useAppContext, type Pane, type Tab } from "./store";
+import { ReviewTab } from "@/components/review/review-tab";
+import { Banner } from "@/components/shell/shell";
+import { useAppContext, type Pane, type Tab } from "@/components/analyse/store";
 import { TopBar } from "./top-bar";
-import { Button, cx } from "./ui";
+import { Button, cx } from "@/components/ui/ui";
 
 const TABS: [Tab, string][] = [
   ["review", "Review"],

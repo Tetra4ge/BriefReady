@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { LabelBadge, cx } from "./ui";
+import { LabelBadge, cx } from "@/components/ui/ui";
 
 const FINDINGS = [
   ["site", "confirmed", "A website"],

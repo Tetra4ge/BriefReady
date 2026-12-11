@@ -1,5 +1,5 @@
-import type { ModelItem, ModelOutput } from "@/lib/contracts";
-import { reviewRequest } from "@/lib/pipeline/review";
+import type { ModelItem, ModelOutput } from "@briefready/contracts";
+import { reviewRequest } from "@briefready/core/pipeline/review";
 
 export const item = (
   slot: string,

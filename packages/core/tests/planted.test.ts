@@ -1,9 +1,10 @@
 import { readdirSync, readFileSync } from "node:fs";
+import { fixturePath } from "@briefready/testing";
 import { describe, expect, it } from "vitest";
-import { ModelOutput } from "@/lib/contracts";
-import { reviewRequest } from "@/lib/pipeline/review";
+import { ModelOutput } from "@briefready/contracts";
+import { reviewRequest } from "@briefready/core/pipeline/review";
 
-const DIR = "tests/fixtures/model-outputs/planted";
+const DIR = fixturePath("model-outputs/planted");
 const names = readdirSync(DIR).filter((f) => f.endsWith(".json"));
 const read = (path: string) => JSON.parse(readFileSync(path, "utf8"));
 
@@ -13,7 +14,7 @@ describe("planted fabrications", () => {
   });
   it.each(names)("GD-F1 %s", (name) => {
     const { text, output } = read(`${DIR}/${name}`);
-    const expected = read(`tests/fixtures/expected/${name}`);
+    const expected = read(fixturePath(`expected/${name}`));
     const r = reviewRequest(text, ModelOutput.parse(output));
     const entry = r.report.entries.find(
       (e) => e.rule === expected.rule && e.action === expected.action,

@@ -1,7 +1,11 @@
-import { slot } from "@/lib/checklists";
-import { composeBrief, composeChecklist, readiness } from "@/lib/compose";
-import type { Item, Question } from "@/lib/contracts";
-import { rankQuestions, type KnownText } from "@/lib/questions";
+import { slot } from "@briefready/core/checklists";
+import {
+  composeBrief,
+  composeChecklist,
+  readiness,
+} from "@briefready/core/compose";
+import type { Item, Question } from "@briefready/contracts";
+import { rankQuestions, type KnownText } from "@briefready/core/questions";
 import type { WorkspaceState } from "./workspace-store";
 
 type Inputs = Pick<

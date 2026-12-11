@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import sample from "../fixtures/sample-results/ex-bakery.json" with { type: "json" };
+import sample from "@briefready/testing/fixtures/sample-results/ex-bakery.json" with { type: "json" };
 
 async function serious(page: Page) {
   const { violations } = await new AxeBuilder({ page }).analyze();

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { config } from "@/config";
-import { amountsIn, runRules } from "@/lib/rules";
-import { prepareText } from "@/lib/text";
+import { config } from "@briefready/config";
+import { amountsIn, runRules } from "@briefready/core/rules";
+import { prepareText } from "@briefready/core/text";
 
 const run = (s: string) => runRules(prepareText(s));
 const hits = (s: string) => run(s).ruleHits;

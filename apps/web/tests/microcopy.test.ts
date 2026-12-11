@@ -1,7 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { config } from "@/config";
-import { analyze } from "@/lib/pipeline/analyze";
+import { config } from "@briefready/config";
+import { analyze } from "@briefready/core/pipeline/analyze";
 
 const words = (s: string) => s.trim().split(/\s+/).length;
 
@@ -16,13 +16,8 @@ describe("microcopy rules", () => {
     }
   });
   it("has no exclamation marks or AI-powered claims on screen", () => {
-    const files = [
-      "src/components",
-      "src/app",
-      "src/app/trust",
-      "src/app/how-it-works",
-    ].flatMap((dir) =>
-      readdirSync(dir)
+    const files = ["src/components", "src/app"].flatMap((dir) =>
+      readdirSync(dir, { recursive: true, encoding: "utf8" })
         .filter((f) => f.endsWith(".tsx"))
         .map((f) => `${dir}/${f}`),
     );

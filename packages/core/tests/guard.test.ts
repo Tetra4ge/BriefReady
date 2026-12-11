@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import type { Item } from "@/lib/contracts";
-import { prepareText } from "@/lib/text";
-import { item, output, review } from "../helpers/guard";
-import { reviewRequest } from "@/lib/pipeline/review";
+import type { Item } from "@briefready/contracts";
+import { prepareText } from "@briefready/core/text";
+import { item, output, review } from "@briefready/testing/guard";
+import { reviewRequest } from "@briefready/core/pipeline/review";
 
 type Result = ReturnType<typeof review>;
 const of = (r: Result, slot: string) => r.items.filter((i) => i.slot === slot);

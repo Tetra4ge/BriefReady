@@ -3,12 +3,12 @@
 import * as ToggleGroup from "@radix-ui/react-toggle-group";
 import { MoveHorizontal } from "lucide-react";
 import { useState } from "react";
-import type { Item, Label, SlotId } from "@/lib/contracts";
-import type { Filter } from "@/state/workspace-store";
-import { AssumptionDialog } from "./dialogs";
+import type { Item, Label, SlotId } from "@briefready/contracts";
+import type { Filter } from "@/state/quick/workspace-store";
+import { AssumptionDialog } from "@/components/workspace/dialogs";
 import { ItemCard } from "./item-card";
-import { useAppContext } from "./store";
-import { Button, LabelBadge } from "./ui";
+import { useAppContext } from "@/components/analyse/store";
+import { Button, LabelBadge } from "@/components/ui/ui";
 
 /** The weakest label among a slot's items. */
 const groupLabel = (items: Item[]): Label =>

@@ -8,22 +8,22 @@ import {
   writeFileSync,
 } from "node:fs";
 import { it } from "vitest";
-import { config } from "@/config";
-import { resolveChecklist, slot } from "@/lib/checklists";
+import { config } from "@briefready/config";
+import { resolveChecklist, slot } from "@briefready/core/checklists";
 import {
   EvaluationResult,
   GoldLabel,
   ManifestEntry,
   type Metric,
   type SlotId,
-} from "@/lib/contracts";
-import { createGroqProvider } from "@/lib/llm/groq";
-import { parseModelOutput } from "@/lib/llm/parse";
-import { buildPrompt } from "@/lib/llm/prompt";
-import { ProviderError, type LlmProvider } from "@/lib/llm/provider";
-import { analyze } from "@/lib/pipeline/analyze";
-import { runRules } from "@/lib/rules";
-import { prepareText } from "@/lib/text";
+} from "@briefready/contracts";
+import { createGroqProvider } from "@briefready/llm";
+import { parseModelOutput } from "@briefready/core/model/parse";
+import { buildPrompt } from "@briefready/core/model/prompt";
+import { ProviderError, type LlmProvider } from "@briefready/contracts";
+import { analyze } from "@briefready/core/pipeline/analyze";
+import { runRules } from "@briefready/core/rules";
+import { prepareText } from "@briefready/core/text";
 import * as m from "./metrics";
 import { plantedResults } from "./planted";
 import { summarise } from "./summary";
@@ -98,7 +98,7 @@ function review(fields: { mode: string; request: string; value: string }[]) {
 
 it("runs the evaluation", { timeout: 3_600_000 }, async () => {
   try {
-    process.loadEnvFile(".env.local");
+    process.loadEnvFile("apps/web/.env.local");
   } catch {
     // the variables may already be set
   }

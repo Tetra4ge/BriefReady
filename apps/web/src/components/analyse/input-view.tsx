@@ -2,12 +2,12 @@
 
 import { ClipboardPaste, ListChecks, Lock, Send } from "lucide-react";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { config } from "@/config";
-import { loadTerms } from "@/state/standard-terms";
-import { Banner } from "./shell";
+import { config } from "@briefready/config";
+import { loadTerms } from "@/state/quick/standard-terms";
+import { Banner } from "@/components/shell/shell";
 import { useAppContext } from "./store";
 import { TermsDialog } from "./terms-dialog";
-import { Button, cx } from "./ui";
+import { Button, cx } from "@/components/ui/ui";
 
 const { minLength, maxLength } = config.app.input;
 const STEPS = [

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { config } from "@/config";
-import { resolveChecklist } from "@/lib/checklists";
-import { item, review } from "../helpers/guard";
+import { config } from "@briefready/config";
+import { resolveChecklist } from "@briefready/core/checklists";
+import { item, review } from "@briefready/testing/guard";
 
 const example = (id: string) => config.examples.find((e) => e.id === id)!.text;
 

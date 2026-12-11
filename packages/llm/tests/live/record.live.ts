@@ -1,24 +1,25 @@
 // Calls the real model. Run with `npm run record`; never part of CI.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { it } from "vitest";
-import { config } from "@/config";
-import { createGroqProvider } from "@/lib/llm/groq";
-import { parseModelOutput } from "@/lib/llm/parse";
-import { buildPrompt } from "@/lib/llm/prompt";
-import { resolveChecklist } from "@/lib/checklists";
-import { runRules } from "@/lib/rules";
-import { prepareText } from "@/lib/text";
+import { config } from "@briefready/config";
+import { createGroqProvider } from "@briefready/llm";
+import { parseModelOutput } from "@briefready/core/model/parse";
+import { buildPrompt } from "@briefready/core/model/prompt";
+import { resolveChecklist } from "@briefready/core/checklists";
+import { runRules } from "@briefready/core/rules";
+import { prepareText } from "@briefready/core/text";
 
 it("records a reply for every example", { timeout: 600_000 }, async () => {
   try {
-    process.loadEnvFile(".env.local");
+    process.loadEnvFile("../../apps/web/.env.local");
   } catch {
     // the variables may already be set
   }
   const provider = createGroqProvider(process.env);
-  if (!provider) throw new Error("Set GROQ_API_KEY in .env.local first");
+  if (!provider)
+    throw new Error("Set GROQ_API_KEY in apps/web/.env.local first");
 
-  mkdirSync("src/config/recorded", { recursive: true });
+  mkdirSync("../config/src/recorded", { recursive: true });
   const ids: string[] = [];
   for (const [i, example] of config.examples.entries()) {
     // the free tier allows about 8,000 tokens a minute
@@ -35,7 +36,7 @@ it("records a reply for every example", { timeout: 600_000 }, async () => {
     );
     if (!parsed.ok) throw new Error(`${example.id}: ${parsed.problem}`);
     writeFileSync(
-      `src/config/recorded/${example.id}.json`,
+      `../config/src/recorded/${example.id}.json`,
       JSON.stringify(parsed.output, null, 2) + "\n",
     );
     ids.push(example.id);
@@ -44,9 +45,9 @@ it("records a reply for every example", { timeout: 600_000 }, async () => {
   const name = (id: string) =>
     id.replace(/-(\w)/g, (_, c: string) => c.toUpperCase());
   writeFileSync(
-    "src/config/recorded/index.ts",
+    "../config/src/recorded/index.ts",
     [
-      'import type { ModelOutput } from "@/lib/contracts";',
+      'import type { ModelOutput } from "@briefready/contracts";',
       ...ids.map((id) => `import ${name(id)} from "./${id}.json";`),
       "",
       `/** Recorded from ${provider.name}, prompt ${config.app.promptVersion}. Written by \`npm run record\`. */`,

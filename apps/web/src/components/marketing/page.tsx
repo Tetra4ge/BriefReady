@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Footer, SiteHeader } from "./shell";
+import { Footer, SiteHeader } from "@/components/shell/shell";
 
 /** A reading page: header, narrow column, footer. */
 export function Page({

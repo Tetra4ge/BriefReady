@@ -1,10 +1,10 @@
-import type { Evidence } from "@/lib/contracts";
+import type { Evidence } from "@briefready/contracts";
 import {
   normalise,
   sentenceAt,
   toOriginalSpan,
   type PreparedText,
-} from "@/lib/text";
+} from "@briefready/core/text";
 
 export type Located =
   { found: true; evidence: Evidence } | { found: false; note: string };

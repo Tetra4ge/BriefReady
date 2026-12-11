@@ -2,10 +2,10 @@
 
 import { ArrowDown, ArrowUp, Trash2 } from "lucide-react";
 import { useState } from "react";
-import { config } from "@/config";
-import { loadTerms, saveTerms } from "@/state/standard-terms";
+import { config } from "@briefready/config";
+import { loadTerms, saveTerms } from "@/state/quick/standard-terms";
 import { useAppContext } from "./store";
-import { Button, Modal } from "./ui";
+import { Button, Modal } from "@/components/ui/ui";
 
 const { maxStandardTerms, maxStandardTermLength } = config.app.input;
 
