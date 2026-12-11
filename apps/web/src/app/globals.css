@@ -1,0 +1,187 @@
+@import "tailwindcss";
+
+/* Design tokens: docs/02-technical/ui-design-system.md section 1 */
+@theme inline {
+  --color-brand-charcoal: #262626;
+  --color-brand-charcoal-soft: #3a3a3a;
+  --color-brand-yellow: #ecb93e;
+  --color-brand-gold-ink: #8a6516;
+  --color-brand-yellow-soft: #fff4cc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f6f6f4;
+  --color-border: #e3e3df;
+  --color-text-primary: #1f1f1f;
+  --color-text-secondary: #5c5c5c;
+  --color-label-confirmed: #15803d;
+  --color-label-confirmed-bg: #dcfce7;
+  --color-label-unclear: #b45309;
+  --color-label-unclear-bg: #fef3c7;
+  --color-label-missing: #b91c1c;
+  --color-label-missing-bg: #fee2e2;
+  --color-label-assumption: #6d28d9;
+  --color-label-assumption-bg: #ede9fe;
+  --color-info: #1d4ed8;
+  --color-info-bg: #dbeafe;
+  --color-focus-ring: #1d4ed8;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-heading: var(--font-poppins), system-ui, sans-serif;
+
+  --text-display: 2.5rem;
+  --text-display--line-height: 3rem;
+  --text-h1: 1.75rem;
+  --text-h1--line-height: 2.25rem;
+  --text-h2: 1.25rem;
+  --text-h2--line-height: 1.75rem;
+  --text-h3: 1rem;
+  --text-h3--line-height: 1.5rem;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.5rem;
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.25rem;
+
+  /* Spacing uses Tailwind's 4px scale: 1, 2, 3, 4, 6, 8, 12. */
+  --radius-chip: 6px;
+  --radius-card: 10px;
+  --radius-dialog: 14px;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.05);
+
+  --container-workspace: 1280px;
+  --container-text: 760px;
+}
+
+body {
+  background: var(--color-surface-muted);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Sentence numbers are drawn by CSS so that copying the request never picks them up. */
+.sentence-number::before {
+  content: attr(data-sentence);
+  margin-right: 0.25rem;
+  font-size: 0.6875rem;
+  vertical-align: super;
+  color: var(--color-text-secondary);
+  user-select: none;
+}
+
+.evidence-pulse {
+  animation: pulse-evidence 250ms ease-out 2;
+}
+
+@keyframes pulse-evidence {
+  50% {
+    background: var(--color-brand-yellow);
+  }
+}
+
+/* The dot grid from the Round 1 cover. */
+.dot-grid {
+  background-image: radial-gradient(currentColor 3px, transparent 3.5px);
+  background-size: 28px 28px;
+}
+
+/* Entrances only add motion: without animation everything is already visible. */
+.rise {
+  animation: rise 500ms ease-out both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+.lift {
+  transition:
+    transform 150ms ease-out,
+    box-shadow 150ms ease-out;
+}
+
+.lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.08);
+}
+
+/* The landing page is one dark canvas, so the focus ring turns gold on it. */
+.canvas :focus-visible {
+  outline-color: var(--color-brand-yellow);
+}
+
+.canvas .on-light :focus-visible {
+  outline-color: var(--color-focus-ring);
+}
+
+.glow {
+  position: absolute;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side,
+    rgb(236 185 62 / 0.13),
+    transparent
+  );
+}
+
+/* Both follow the scroll position; neither moves while the reader is still. */
+@supports (animation-timeline: view()) {
+  .slide {
+    animation: slide linear both;
+    animation-timeline: view();
+  }
+
+  .draw {
+    transform-origin: left;
+    animation: draw linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
+  }
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(-35%);
+  }
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@page {
+  margin: 18mm;
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+}

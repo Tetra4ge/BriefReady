@@ -1,1 +1,0 @@
-Analysing state panel.

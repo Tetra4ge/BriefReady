@@ -1,0 +1,31 @@
+{
+  "name": "@briefready/db",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./testing": "./tests/helpers.ts"
+  },
+  "scripts": {
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "test:db": "vitest run --config vitest.db.config.mts",
+    "types": "kysely-codegen --camel-case --dialect postgres --url postgresql://postgres:postgres@127.0.0.1:54322/postgres --default-schema public --include-pattern \"public.*\" --out-file src/types.ts",
+    "types:check": "kysely-codegen --camel-case --dialect postgres --url postgresql://postgres:postgres@127.0.0.1:54322/postgres --default-schema public --include-pattern \"public.*\" --out-file src/types.ts --verify"
+  },
+  "dependencies": {
+    "@briefready/contracts": "*",
+    "kysely": "^0.29.9",
+    "pg": "^8.23.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@briefready/eslint-config": "*",
+    "@briefready/tsconfig": "*",
+    "@types/pg": "^8.23.1",
+    "kysely-codegen": "^0.20.0",
+    "supabase": "^3.6.0"
+  }
+}

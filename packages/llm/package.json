@@ -1,0 +1,25 @@
+{
+  "name": "@briefready/llm",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests",
+    "record": "vitest run --config vitest.live.config.mts"
+  },
+  "dependencies": {
+    "@briefready/contracts": "*",
+    "@briefready/config": "*"
+  },
+  "devDependencies": {
+    "@briefready/eslint-config": "*",
+    "@briefready/tsconfig": "*",
+    "@briefready/testing": "*",
+    "@briefready/core": "*"
+  }
+}

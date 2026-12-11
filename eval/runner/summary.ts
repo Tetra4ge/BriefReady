@@ -1,4 +1,4 @@
-import type { EvaluationResult } from "@/lib/contracts";
+import type { EvaluationResult } from "@briefready/contracts";
 
 /** The Markdown table committed beside each results file. */
 export function summarise(result: EvaluationResult) {

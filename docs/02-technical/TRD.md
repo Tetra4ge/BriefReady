@@ -88,7 +88,7 @@ In rules-only mode, steps 7–9 are skipped, and step 11 runs with an empty Mode
 | Fonts | Poppins (headings) and Inter (body) through the framework's font loader | Self-hosted at build time, no layout shift |
 | Client state | One small store library (Zustand) | Single store, selectors per component |
 | Validation | Zod | Runtime schemas for API input, model output and API output; types derived from schemas |
-| LLM provider | Google Gemini, Flash tier, through the official Google Gen AI JavaScript SDK | Structured JSON output with a response schema; model name set by environment variable. Check the current model name and SDK option names in Google's docs at build time |
+| LLM provider | Groq, model `openai/gpt-oss-120b`, called with `fetch` | Free tier available; strict structured JSON output; model name set by environment variable |
 | Unit and integration tests | Vitest | Pure modules and the route with a mocked adapter |
 | End-to-end tests | Playwright | Smoke tests on the deployed preview |
 | Lint and format | ESLint (framework config) and Prettier | Run in CI |
@@ -149,7 +149,7 @@ briefready/
 │   │   ├── text/                     normaliser, index map, sentence indexer, span utilities
 │   │   ├── rules/                    lexicon matcher, date detector, amount detector, project-type detector, rules runner
 │   │   ├── checklists/               checklist resolver, slot registry
-│   │   ├── llm/                      prompt builder, provider adapter interface, Gemini provider, recorded-output provider (demo and tests), response parser
+│   │   ├── llm/                      prompt builder, provider adapter interface, Groq provider, recorded-output provider (demo and tests), response parser
 │   │   ├── guard/                    quote matcher, claim-token extractor, rules G1–G7, guard runner, guard report builder
 │   │   ├── gaps/                     gap engine, consistency checker
 │   │   ├── questions/                scorer, tiering, template filler, question builder
@@ -258,8 +258,8 @@ Exact lists and patterns are in [`rules-checklists-lexicon.md`](rules-checklists
 - **Provider adapter interface.**
   - One operation: send a prompt with a response schema and return raw text, or a typed provider error.
   - The error types are timeout, rate-limited, unavailable, blocked and unknown.
-- **Gemini provider.**
-  - Implements the adapter with the official SDK: temperature 0, JSON response type, response schema derived from the ModelOutput schema, and a maximum output token cap from `app.json`.
+- **Groq provider.**
+  - Implements the adapter with `fetch`: temperature 0, strict JSON schema response format, response schema derived from the ModelOutput schema, and a maximum output token cap from `app.json`.
   - Reads the API key and model name from server-only environment variables.
 - **Recorded-output provider.**
   - Returns a stored ModelOutput for a given fixture id. Used by the guard demo, by tests, and by the example-request fallback.
@@ -391,8 +391,8 @@ Returns status `ok`, the app version, the prompt version and the model name in u
 
 | Variable | Where | Purpose |
 |---|---|---|
-| `GEMINI_API_KEY` | Server only | Provider key; never exposed to the browser |
-| `GEMINI_MODEL` | Server only | Model name (Flash tier); default set in `app.json` |
+| `GROQ_API_KEY` | Server only | Provider key; never exposed to the browser |
+| `GROQ_MODEL` | Server only | Model name; default set in `app.json` |
 | `LLM_TIMEOUT_MS` | Server only | Overrides the default 25,000 |
 | `RATE_LIMIT_PER_10_MIN` | Server only | Overrides the default 10 |
 | `FORCE_RULES_ONLY` | Server only | When `true`, skips the provider (used to test the fallback and as an emergency switch during judging) |

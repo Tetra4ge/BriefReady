@@ -1,0 +1,29 @@
+{
+  "name": "@briefready/core",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./checklists": "./src/checklists/index.ts",
+    "./compose": "./src/compose/index.ts",
+    "./export": "./src/export/index.ts",
+    "./questions": "./src/questions/index.ts",
+    "./rules": "./src/rules/index.ts",
+    "./text": "./src/text/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@briefready/contracts": "*",
+    "@briefready/config": "*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@briefready/eslint-config": "*",
+    "@briefready/tsconfig": "*"
+  }
+}

@@ -64,7 +64,7 @@ Prove, with real measurements against a baseline, that each named improvement wo
 
 ### Step 3. Evaluation runner
 1. **One model call per request.** For each request, call the real model once and cache the raw ModelOutput in `eval/cache/` (git-ignored), keyed by request id, prompt version and model. All modes reuse it, so they are compared fairly and the cost stays low.
-   - Respect the provider's rate limits: add a delay between calls and retry on rate-limit errors. **Check the current free-tier or paid-tier limits for your model in Google's docs.**
+   - Respect the provider's rate limits: add a delay between calls and retry on rate-limit errors. **Check the current free-tier or paid-tier limits for your model in Groq's docs.**
 2. **Modes:**
 
 | Mode | What runs | Used as |

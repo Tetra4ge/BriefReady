@@ -1,0 +1,16 @@
+{
+  "name": "@briefready/eslint-config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./library.js",
+    "./boundaries": "./boundaries.js"
+  },
+  "scripts": {
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "typescript-eslint": "^8.0.0"
+  }
+}

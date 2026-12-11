@@ -1,0 +1,182 @@
+{
+  "input": {
+    "minLength": 10,
+    "maxLength": 6000,
+    "maxStandardTerms": 10,
+    "maxStandardTermLength": 120
+  },
+  "llm": {
+    "model": "openai/gpt-oss-120b",
+    "reasoningEffort": "low",
+    "timeoutMs": 25000,
+    "maxOutputTokens": 4096
+  },
+  "rateLimit": {
+    "perTenMinutes": 10
+  },
+  "questions": {
+    "askFirst": 3,
+    "next": 4,
+    "defaultVisible": 7
+  },
+  "tensions": {
+    "simpleScopeCount": 4,
+    "largeScopeCount": 5
+  },
+  "promptVersion": "p-2026-12-11.1",
+  "features": {
+    "S-01": true,
+    "S-02": true,
+    "S-03": true,
+    "S-04": true,
+    "S-05": true,
+    "S-06": true,
+    "S-07": true,
+    "S-08": true
+  },
+  "briefSections": [
+    {
+      "id": "overview",
+      "title": "Overview",
+      "slots": [
+        "project_type",
+        "deliverables",
+        "goal"
+      ]
+    },
+    {
+      "id": "scope",
+      "title": "Scope",
+      "slots": [
+        "features",
+        "pages",
+        "platforms",
+        "formats_sizes",
+        "concepts_count",
+        "users_roles",
+        "accounts_auth",
+        "backend_data",
+        "integrations_data"
+      ]
+    },
+    {
+      "id": "look",
+      "title": "Look and feel",
+      "slots": [
+        "style"
+      ]
+    },
+    {
+      "id": "timeline",
+      "title": "Timeline",
+      "slots": [
+        "deadline"
+      ]
+    },
+    {
+      "id": "budget",
+      "title": "Budget",
+      "slots": [
+        "budget"
+      ]
+    },
+    {
+      "id": "responsibilities",
+      "title": "Responsibilities",
+      "slots": [
+        "content_owner",
+        "approver"
+      ]
+    },
+    {
+      "id": "acceptance",
+      "title": "Acceptance and revisions",
+      "slots": [
+        "acceptance",
+        "revisions"
+      ]
+    },
+    {
+      "id": "handover",
+      "title": "Technical and handover",
+      "slots": [
+        "domain_hosting",
+        "environment_hosting",
+        "store_publishing",
+        "usage_rights_source_files",
+        "maintenance"
+      ]
+    }
+  ],
+  "technologies": [
+    "WordPress",
+    "Shopify",
+    "Wix",
+    "Webflow",
+    "React",
+    "Next.js",
+    "Angular",
+    "Vue",
+    "Flutter",
+    "React Native",
+    "Kotlin",
+    "Swift",
+    "Java",
+    "Firebase",
+    "Supabase",
+    "AWS",
+    "Azure",
+    "Google Cloud",
+    "Vercel",
+    "Netlify",
+    "Node",
+    "Django",
+    "Laravel",
+    "PHP",
+    "Python",
+    "MySQL",
+    "PostgreSQL",
+    "MongoDB",
+    "Razorpay",
+    "Stripe",
+    "PayPal",
+    "Paytm",
+    "PhonePe",
+    "UPI",
+    "Tally",
+    "Zoho",
+    "Petpooja",
+    "WhatsApp",
+    "Instagram",
+    "Facebook",
+    "Figma",
+    "Canva",
+    "Photoshop",
+    "Illustrator",
+    "Google Analytics",
+    "Android",
+    "iOS"
+  ],
+  "claimStopWords": [
+    "i",
+    "a",
+    "an",
+    "the",
+    "this",
+    "client",
+    "website",
+    "app",
+    "logo",
+    "brand"
+  ],
+  "checklistPrefixes": {
+    "deliverables": "Deliver",
+    "features": "Feature",
+    "pages": "Page",
+    "platforms": "Platform",
+    "formats_sizes": "Format",
+    "users_roles": "User role",
+    "accounts_auth": "Login",
+    "integrations_data": "Integration"
+  }
+}

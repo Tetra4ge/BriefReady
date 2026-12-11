@@ -8,7 +8,39 @@ permissions:
   contents: read
 
 jobs:
-  check:
+  affected:
+    runs-on: ubuntu-latest
+    env:
+      # compare with the pull request base, or with what the push replaced
+      TURBO_SCM_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: astral-sh/setup-uv@v6
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run schemas:check
+      - run: npx turbo run lint typecheck test build --affected
+      - name: Fail if the API key variable name reached the client bundle
+        run: |
+          if [ -d apps/web/.next/static ] && grep -r "GROQ_API_KEY" apps/web/.next/static; then
+            echo "GROQ_API_KEY found in client files"; exit 1
+          fi
+      - name: Is the web app affected?
+        id: web
+        run: |
+          if npx turbo ls --affected | grep -q "@briefready/web"; then echo "run=true" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.web.outputs.run == 'true'
+        run: npx playwright install --with-deps chromium
+      - if: steps.web.outputs.run == 'true'
+        run: npm run test:e2e
+
+  database:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -17,15 +49,6 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run lint
-      - run: npm run format:check
-      - run: npm run typecheck
-      - run: npm test
-      - run: npm run build
-      - name: Fail if the API key variable name reached the client bundle
-        run: |
-          if grep -r "GEMINI_API_KEY" .next/static; then
-            echo "GEMINI_API_KEY found in client files"; exit 1
-          fi
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+      - run: npm run platform:up
+      - run: npm run types:check --workspace=@briefready/db
+      - run: npm run test:db

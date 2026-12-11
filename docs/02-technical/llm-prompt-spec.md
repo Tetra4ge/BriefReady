@@ -17,7 +17,7 @@
 
 The model has one job: read the request and **propose** findings with exact quotes. Code decides what is shown (see [`assumption-guard-spec.md`](assumption-guard-spec.md)). The prompt is written so the model's best behaviour is also what the guard needs. Correctness never depends on the prompt alone.
 
-> **Verify before building.** Model names, SDK option names, structured-output support and "thinking" controls change often. Check every provider detail in this document against Google's current Gemini API documentation before building. Treat any name written here as a placeholder until confirmed.
+> **Verify before changing.** Model names, limits and structured-output support change often. These details were checked against [Groq's documentation](https://console.groq.com/docs/models) on 11 December 2026.
 
 ---
 
@@ -25,18 +25,18 @@ The model has one job: read the request and **propose** findings with exact quot
 
 | Setting | Value | Notes |
 |---|---|---|
-| Provider | Google Gemini API through the official Google Gen AI JavaScript SDK | Server side only |
-| Model | Flash tier, set by the `GEMINI_MODEL` environment variable | Pick the current stable Flash model at build time; record the exact name in `docs/disclosures.md` |
+| Provider | Groq API, OpenAI-compatible chat completions, called with `fetch` | Server side only; no SDK |
+| Model | `openai/gpt-oss-120b`, or the `GROQ_MODEL` environment variable | A production model with strict structured output; record the exact name in `docs/disclosures.md` |
 | Temperature | 0 | Most repeatable output |
-| Response type | JSON | Use the SDK's JSON response type option |
-| Response schema | Derived from the ModelOutput schema in [`data-contracts.md`](data-contracts.md) section 5 | Keep it flat: no unions, no deep nesting, enums as string lists. Check which schema features the provider supports and simplify if one is rejected |
-| Maximum output tokens | 4,096 (in `app.json`) | Enough for about 30 items and 15 questions |
-| Reasoning or "thinking" | As low as the model allows | Reasoning tokens add latency. If the model has a control for it, start at the lowest setting and raise it only if evaluation quality drops |
+| Response format | `json_schema` with `strict: true` | |
+| Response schema | Derived from the ModelOutput schema in [`data-contracts.md`](data-contracts.md) section 5 | Strict mode needs every property required and no extra properties; number bounds are removed |
+| Maximum output tokens | 4,096 (in `app.json`) | Includes reasoning tokens |
+| Reasoning | `reasoning_effort: low`, reasoning not returned | Raise only if evaluation quality drops |
 | Timeout | 25 s (`LLM_TIMEOUT_MS`) | Abort the call; the pipeline falls back |
 | Retries | One retry, only on invalid JSON or schema failure | Timeouts and provider errors go straight to rules-only mode, so the user never waits twice |
-| Safety settings | Provider defaults | A blocked response maps to `provider_blocked` and rules-only mode |
+| Rate limits | 429 and 413 map to `provider_rate_limited` | A filtered reply maps to `provider_blocked` |
 
-Approximate size per call: a 6,000-character request plus about 3,500 characters of instructions and slot list. That is roughly 2,500–3,000 input tokens. This is an estimate, not a measurement; record real token counts from the provider's response metadata during evaluation.
+Approximate size per call: a 6,000-character request gives about 14,000 characters of prompt and schema, roughly 3,500 input tokens; a short request is about half that. This is an estimate, not a measurement; record real token counts during evaluation.
 
 ---
 

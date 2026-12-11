@@ -1,0 +1,33 @@
+-- docs/02-technical/data-model-v2.md. Never edit an applied migration; add a new one.
+create extension if not exists pgcrypto with schema extensions;
+create extension if not exists vector with schema extensions;
+
+create type member_role as enum ('owner', 'editor', 'viewer');
+create type project_status as enum ('discovery', 'awaiting_client', 'ready', 'awaiting_signature', 'signed', 'in_delivery', 'closed');
+create type project_type as enum ('website', 'mobile_app', 'design_branding', 'software_automation');
+create type source_kind as enum ('message', 'file', 'voice_note', 'call_channel', 'portal_answer', 'email');
+create type source_author as enum ('client', 'you', 'system');
+create type source_status as enum ('pending', 'extracting', 'segmenting', 'ingested', 'failed');
+create type speaker as enum ('client', 'you', 'unknown');
+create type rule_hit_kind as enum ('vague_term', 'date', 'amount');
+create type date_kind as enum ('explicit', 'relative', 'partial', 'ambiguous_numeric', 'festival');
+create type amount_kind as enum ('explicit', 'range', 'vague');
+create type item_label as enum ('confirmed', 'unclear', 'missing', 'assumption');
+create type item_origin as enum ('model', 'rule', 'checklist', 'user');
+create type changed_by as enum ('agent', 'user', 'system');
+create type match_method as enum ('exact', 'normalised', 'trimmed');
+create type evidence_role as enum ('statement', 'proposal', 'assent');
+create type tension_status as enum ('open', 'resolved');
+create type text_source as enum ('model', 'template');
+create type question_tier as enum ('ask_first', 'next', 'later');
+create type question_status as enum ('draft', 'approved', 'sent', 'asked_on_call', 'answered', 'dismissed');
+create type approval_kind as enum ('portal_link', 'recap_email', 'follow_up', 'change_request', 'proposal', 'brief_send');
+create type approval_status as enum ('pending', 'approved', 'rejected', 'expired');
+create type brief_status as enum ('draft', 'sent', 'signed', 'superseded');
+create type change_kind as enum ('addition', 'removal', 'change', 'clarification');
+create type change_status as enum ('open', 'accepted', 'rejected');
+create type call_status as enum ('starting', 'live', 'ended', 'failed');
+create type agent_graph as enum ('analysis', 'live_coach', 'wrap_up', 'scope_sentinel', 'proposal', 'follow_up');
+create type agent_run_status as enum ('running', 'waiting_approval', 'succeeded', 'failed');
+create type actor_kind as enum ('user', 'agent', 'system', 'client');
+create type entity_kind as enum ('segment', 'item', 'brief', 'past_project');

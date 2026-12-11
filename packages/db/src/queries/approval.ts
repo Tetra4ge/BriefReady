@@ -1,0 +1,87 @@
+import type { ApprovalKind } from "@briefready/contracts/v2";
+import type { Tx } from "../client";
+import * as question from "./question";
+import { audit, emit, type Cause, type Scope } from "./record";
+
+type ProjectScope = Scope & { projectId: string };
+
+const select = (tx: Tx, workspaceId: string) =>
+  tx
+    .selectFrom("approval")
+    .select(["id", "projectId", "kind", "status", "payload", "createdAt"])
+    .$narrowType<{ payload: Record<string, unknown> }>()
+    .where("workspaceId", "=", workspaceId);
+
+export const pending = (tx: Tx, workspaceId: string) =>
+  select(tx, workspaceId)
+    .where("status", "=", "pending")
+    .orderBy("createdAt")
+    .execute();
+
+export const get = (tx: Tx, workspaceId: string, id: string) =>
+  select(tx, workspaceId).where("id", "=", id).executeTakeFirst();
+
+export async function request(
+  tx: Tx,
+  cause: Cause,
+  scope: ProjectScope,
+  kind: ApprovalKind,
+  payload: Record<string, unknown>,
+) {
+  const { id } = await tx
+    .insertInto("approval")
+    .values({ ...scope, kind, payload: JSON.stringify(payload) })
+    .returning("id")
+    .executeTakeFirstOrThrow();
+  await audit(tx, cause, scope, "request", "approval", id);
+  await emit(tx, cause, scope, "approval.requested", { approvalId: id, kind });
+  return (await get(tx, scope.workspaceId, id))!;
+}
+
+/** Marks a set of draft questions approved and asks for the link to be sent. */
+export async function requestPortalLink(
+  tx: Tx,
+  cause: Cause,
+  scope: ProjectScope,
+  questions: { id: string; text: string }[],
+) {
+  const ids = questions.map((q) => q.id);
+  await question.setStatus(tx, ids, "draft", "approved");
+  return request(tx, cause, scope, "portal_link", {
+    questionIds: ids,
+    questions: questions.map(({ id, text }) => ({ id, text })),
+  });
+}
+
+/** Returns nothing unless the approval was still pending. */
+export async function decide(
+  tx: Tx,
+  cause: Cause,
+  workspaceId: string,
+  id: string,
+  decision: "approved" | "rejected",
+) {
+  const row = await tx
+    .updateTable("approval")
+    .set({
+      status: decision,
+      decidedBy: cause.actor.id,
+      decidedAt: new Date(),
+    })
+    .where("id", "=", id)
+    .where("workspaceId", "=", workspaceId)
+    .where("status", "=", "pending")
+    .returning(["projectId", "kind", "payload"])
+    .executeTakeFirst();
+  if (!row) return undefined;
+  const scope = { workspaceId, projectId: row.projectId };
+  const ids = (row.payload as { questionIds?: string[] }).questionIds;
+  if (decision === "rejected" && row.kind === "portal_link" && ids?.length)
+    await question.setStatus(tx, ids, "approved", "draft");
+  await audit(tx, cause, scope, decision, "approval", id);
+  await emit(tx, cause, scope, "approval.decided", {
+    approvalId: id,
+    decision,
+  });
+  return get(tx, workspaceId, id);
+}

@@ -8,7 +8,7 @@
 flowchart LR
   R[Client request] --> N[Normalise and index sentences]
   N --> W[Wording rules]
-  W --> L[AI proposal<br/>Google Gemini]
+  W --> L[AI proposal<br/>Groq]
   L --> P[Parse and validate<br/>one retry]
   P --> G[Assumption Guard<br/>G1 to G7]
   G --> A[Gap engine and conflict checks]

@@ -24,6 +24,11 @@ What BriefReady does not do well, what has not been checked, and how to operate 
 - The content security policy allows inline scripts, which the framework needs for static pages.
 - Dependency audit on 11 December 2026: no known vulnerabilities.
 
+## AI provider limits
+
+- Groq's documented limits for this model are about 8,000 tokens a minute and 200,000 a day, shared by everyone using the app. By estimate that is one or two analyses a minute and a few dozen a day. Check the limits on your own account.
+- Over the limit, the app falls back to wording rules and says so. Record the example answers before a demo, so the examples still show AI results.
+
 ## Not yet checked
 
 - No run against the live AI model has been made, so there are no recorded example results. Until they exist, an example falls back to rules-only like any other request.

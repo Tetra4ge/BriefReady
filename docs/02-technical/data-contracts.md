@@ -450,7 +450,7 @@ This shape is also the response schema sent to the provider. Keep it flat and sm
 | Field | Type | Description |
 |---|---|---|
 | input | `minLength`, `maxLength`, `maxStandardTerms`, `maxStandardTermLength` | Request limits |
-| llm | `model`, `thinkingLevel`, `timeoutMs`, `maxOutputTokens` | Provider defaults |
+| llm | `model`, `reasoningEffort` (`low`, `medium` or `high`), `timeoutMs`, `maxOutputTokens` | Provider defaults |
 | rateLimit | `perTenMinutes` | Default limit |
 | questions | `askFirst`, `next`, `defaultVisible` | Tier sizes |
 | tensions | `simpleScopeCount`, `largeScopeCount` | Thresholds |

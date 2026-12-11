@@ -1,0 +1,7 @@
+{
+  "namespace": "briefready",
+  "searchAttributes": [
+    { "name": "ProjectId", "type": "Keyword" },
+    { "name": "GraphName", "type": "Keyword" }
+  ]
+}

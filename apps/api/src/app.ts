@@ -1,0 +1,266 @@
+import type { AuthUser } from "@briefready/auth";
+import { traceContext, startSpan } from "@briefready/observability";
+import cors from "@fastify/cors";
+import helmet from "@fastify/helmet";
+import swagger from "@fastify/swagger";
+import swaggerUi from "@fastify/swagger-ui";
+import Fastify, { type FastifyRequest } from "fastify";
+import {
+  hasZodFastifySchemaValidationErrors,
+  jsonSchemaTransform,
+  serializerCompiler,
+  validatorCompiler,
+} from "fastify-type-provider-zod";
+import type { Redis } from "ioredis";
+import { randomUUID } from "node:crypto";
+import { z } from "zod";
+import { BODY_LIMIT, type Limits } from "./config";
+import { inWorkspace, type Request, type Services } from "./context";
+import { AppError, fail, STATUS } from "./errors";
+import { rateLimiter } from "./rate-limit";
+import { ROUTES } from "./routes";
+
+export type AppDeps = Services & {
+  redis: Redis;
+  verify: (token: string) => Promise<AuthUser>;
+  /** Readiness checks by name; each throws when its dependency is unreachable. */
+  health: Record<string, () => Promise<unknown>>;
+  webOrigins: string[];
+  limits: Limits;
+  rateKeyPrefix?: string;
+  logger?: boolean;
+  trustProxy?: boolean;
+  /** Serve the OpenAPI page at /docs (development only). */
+  docs?: boolean;
+};
+
+declare module "fastify" {
+  interface FastifyRequest {
+    trace: { traceId: string; traceParent: string };
+    user: AuthUser | null;
+    endSpan: ((failed?: boolean) => void) | null;
+  }
+}
+
+/** The role needed before an extra rate limit may be counted. */
+const LIMITED_ROLE = "editor";
+
+const isoDates = (value: unknown): unknown =>
+  value instanceof Date
+    ? value.toISOString()
+    : Array.isArray(value)
+      ? value.map(isoDates)
+      : value && typeof value === "object"
+        ? Object.fromEntries(
+            Object.entries(value).map(([k, v]) => [k, isoDates(v)]),
+          )
+        : value;
+
+/** Maps anything thrown to the envelope; unknown causes become INTERNAL. */
+function toAppError(error: unknown): AppError {
+  if (error instanceof AppError) return error;
+  if (hasZodFastifySchemaValidationErrors(error))
+    return new AppError("VALIDATION_FAILED", "The request is not valid.", {
+      details: error.validation.map((v) => ({
+        field: v.instancePath.slice(1).replaceAll("/", "."),
+        message: v.message,
+      })),
+    });
+  const { code, statusCode, message } = (error ?? {}) as {
+    code?: string;
+    statusCode?: number;
+    message?: string;
+  };
+  if (statusCode === 413)
+    return new AppError("PAYLOAD_TOO_LARGE", "The request is too large.");
+  if (code === "23505") return new AppError("CONFLICT", "That already exists.");
+  if (code === "23514" && message?.includes("at least one owner"))
+    return new AppError("CONFLICT", "A workspace needs at least one owner.");
+  if (code?.startsWith("FST_") && statusCode && statusCode < 500)
+    return new AppError("VALIDATION_FAILED", "The request is not valid.");
+  return new AppError("INTERNAL", "Something went wrong on our side.");
+}
+
+export async function buildApp(deps: AppDeps) {
+  const app = Fastify({
+    logger: deps.logger ?? true,
+    bodyLimit: BODY_LIMIT,
+    trustProxy: deps.trustProxy ?? false,
+    genReqId: (raw) => {
+      const given = raw.headers["x-request-id"];
+      return typeof given === "string" && /^[\w-]{8,64}$/.test(given)
+        ? given
+        : randomUUID();
+    },
+  });
+  app.setValidatorCompiler(validatorCompiler);
+  app.setSerializerCompiler(serializerCompiler);
+  const limit = rateLimiter(deps.redis, deps.rateKeyPrefix ?? "br:rate:");
+
+  app.decorateRequest("trace", null as never);
+  app.decorateRequest("user", null);
+  app.decorateRequest("endSpan", null);
+
+  await app.register(helmet, {
+    // the docs page needs inline script; it is only served in development
+    contentSecurityPolicy: deps.docs ? false : undefined,
+    crossOriginResourcePolicy: { policy: "same-site" },
+  });
+  await app.register(cors, {
+    origin: deps.webOrigins,
+    methods: ["GET", "POST", "PATCH", "DELETE"],
+    exposedHeaders: ["retry-after", "x-request-id"],
+  });
+  await app.register(swagger, {
+    openapi: {
+      info: { title: "BriefReady API", version: "2.0.0" },
+      components: {
+        securitySchemes: { bearer: { type: "http", scheme: "bearer" } },
+      },
+    },
+    transform: jsonSchemaTransform,
+  });
+  if (deps.docs) await app.register(swaggerUi, { routePrefix: "/docs" });
+
+  app.addHook("onRequest", async (request, reply) => {
+    request.trace = traceContext(request.headers["traceparent"]);
+    request.endSpan = startSpan(
+      `${request.method} ${request.routeOptions.url ?? "unknown"}`,
+    );
+    reply.header("x-request-id", request.id);
+  });
+  app.addHook("onResponse", async (request, reply) => {
+    request.endSpan?.(reply.statusCode >= 500);
+  });
+  app.addHook("preSerialization", async (_request, _reply, payload) =>
+    isoDates(payload),
+  );
+
+  const send = (
+    request: FastifyRequest,
+    reply: import("fastify").FastifyReply,
+    error: AppError,
+  ) => {
+    if (error.extra.retryAfterSeconds)
+      reply.header("retry-after", error.extra.retryAfterSeconds);
+    return reply
+      .status(STATUS[error.code])
+      .serializer(JSON.stringify)
+      .send({
+        error: {
+          code: error.code,
+          message: error.message,
+          ...error.extra,
+          traceId: request.trace?.traceId,
+        },
+      });
+  };
+  app.setErrorHandler((cause, request, reply) => {
+    const error = toAppError(cause);
+    if (error.code === "INTERNAL") {
+      const { name, code, stack } = cause as Error & { code?: string };
+      // no message or detail: database errors can quote client content
+      request.log.error(
+        {
+          traceId: request.trace?.traceId,
+          name,
+          code,
+          stack: stack?.split("\n").filter((l) => l.startsWith("    at ")),
+        },
+        "request failed",
+      );
+    }
+    return send(request, reply, error);
+  });
+  app.setNotFoundHandler((request, reply) =>
+    send(request, reply, new AppError("NOT_FOUND", "Not found")),
+  );
+
+  const perIp = async (request: FastifyRequest) =>
+    limit(`ip:${request.ip}`, deps.limits.ip);
+  const authenticate = async (request: FastifyRequest) => {
+    const [scheme, token] = (request.headers.authorization ?? "").split(" ");
+    const user =
+      scheme === "Bearer" && token
+        ? await deps.verify(token).catch(() => null)
+        : null;
+    if (!user) fail("UNAUTHENTICATED", "Sign in to continue.");
+    request.user = user;
+    await limit(`user:${user!.userId}`, deps.limits.user);
+  };
+
+  for (const route of ROUTES) {
+    const names = [...route.url.matchAll(/:(\w+)/g)].map((m) => m[1]!);
+    app.route({
+      method: route.method,
+      url: route.url,
+      bodyLimit: route.bodyLimit ?? BODY_LIMIT,
+      schema: {
+        security: [{ bearer: [] }],
+        ...(names.length && {
+          params: z.object(Object.fromEntries(names.map((n) => [n, z.uuid()]))),
+        }),
+        ...(route.body && { body: route.body }),
+        ...(route.response && {
+          response: { [route.status ?? 200]: route.response },
+        }),
+      },
+      onRequest: [perIp, authenticate],
+      handler: async (request, reply) => {
+        const context: Request = {
+          db: deps.db,
+          storage: deps.storage,
+          user: request.user!,
+          params: (request.params ?? {}) as Record<string, string>,
+          cause: {
+            actor: { kind: "user", id: request.user!.userId },
+            traceParent: request.trace.traceParent,
+          },
+        };
+        if (route.limit) {
+          // strangers must not be able to use up a workspace's allowance
+          await inWorkspace(context, LIMITED_ROLE, async () => {});
+          const owner =
+            route.limit === "sources"
+              ? context.params["workspaceId"]!
+              : context.user.userId;
+          await limit(`${route.limit}:${owner}`, deps.limits[route.limit]);
+        }
+        const result = await route.handler(context, request.body as never);
+        reply.status(route.status ?? 200);
+        return route.status === 204 ? reply.send() : result;
+      },
+    });
+  }
+
+  app.get("/health/live", { schema: { hide: true } }, async () => ({
+    status: "ok",
+  }));
+  app.get("/health/ready", { schema: { hide: true } }, async (_req, reply) => {
+    const checks = Object.fromEntries(
+      await Promise.all(
+        Object.entries(deps.health).map(async ([name, check]) => {
+          let timer: NodeJS.Timeout | undefined;
+          try {
+            await Promise.race([
+              check(),
+              new Promise((_, reject) => {
+                timer = setTimeout(reject, 3000);
+              }),
+            ]);
+            return [name, "ok"];
+          } catch {
+            return [name, "failed"];
+          } finally {
+            clearTimeout(timer);
+          }
+        }),
+      ),
+    );
+    const ready = Object.values(checks).every((c) => c === "ok");
+    reply.status(ready ? 200 : 503);
+    return { status: ready ? "ready" : "unready", checks };
+  });
+
+  return app;
+}

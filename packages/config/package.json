@@ -1,0 +1,24 @@
+{
+  "name": "@briefready/config",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./recorded": "./src/recorded/index.ts",
+    "./*.json": "./src/*.json"
+  },
+  "scripts": {
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@briefready/contracts": "*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@briefready/eslint-config": "*",
+    "@briefready/tsconfig": "*"
+  }
+}

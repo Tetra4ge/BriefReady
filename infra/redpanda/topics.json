@@ -1,0 +1,11 @@
+{
+  "deadLetterRetentionDays": 30,
+  "families": [
+    { "name": "br.sources", "partitions": 6, "retentionDays": 7 },
+    { "name": "br.calls", "partitions": 6, "retentionDays": 1 },
+    { "name": "br.analysis", "partitions": 6, "retentionDays": 7 },
+    { "name": "br.client", "partitions": 3, "retentionDays": 7 },
+    { "name": "br.briefs", "partitions": 3, "retentionDays": 30 },
+    { "name": "br.system", "partitions": 1, "retentionDays": 7 }
+  ]
+}
