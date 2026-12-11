@@ -93,7 +93,7 @@ export function Footer() {
         Your request is sent to an AI model for analysis and is not stored by
         BriefReady.
       </span>
-      <span>Version {process.env.NEXT_PUBLIC_APP_VERSION ?? "0.1.0"}</span>
+      <span>Version {process.env.NEXT_PUBLIC_APP_VERSION || "0.1.0"}</span>
       <a className="underline" href="https://github.com/Tetra4ge/BriefReady">
         Repository
       </a>
