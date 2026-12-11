@@ -10,6 +10,10 @@
 
 Debezium logs in as `br_debezium`, which may only read `public.outbox`. A transaction that rolls back publishes nothing.
 
+Header values are JSON, so a consumer must `JSON.parse` them (`"source.created"` arrives with its quotes).
+
+Checked locally on Debezium 3.7.1: a committed outbox row arrived on its topic with the aggregate id as key and both headers, and a rolled-back row did not arrive.
+
 ## Replication slot
 
 The slot `br_outbox` keeps write-ahead log files until Debezium has read them, so a long stop grows the disk. Check the lag in Studio's SQL editor:
