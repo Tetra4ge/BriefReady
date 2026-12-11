@@ -1,0 +1,77 @@
+[← Documentation home](../README.md)
+
+# BriefReady v2 — API
+
+The binding description of `apps/api` (Phase 10). Request and response shapes are the Zod schemas in `packages/contracts/src/v2/api.ts`; change this document first, then the schemas. The generated OpenAPI file is `apps/api/openapi.json`.
+
+## Rules for every route
+
+- Send `Authorization: Bearer <Supabase access token>`.
+- Everything below `/v1/workspaces/{workspaceId}` first checks membership. Someone who is not a member gets `NOT_FOUND`, never `FORBIDDEN`.
+- Roles: a **viewer** reads; an **editor** also changes project data; an **owner** also changes settings and members.
+- JSON field names are camelCase; times are ISO 8601 strings.
+- Items, questions and settings carry `revision`. Send the one you read; a stale one returns `CONFLICT`.
+- Errors: `{ "error": { "code", "message", "details"?, "retryAfterSeconds"?, "traceId" } }`.
+
+| Code | Status |
+|---|---|
+| `UNAUTHENTICATED` | 401 |
+| `FORBIDDEN` | 403 |
+| `NOT_FOUND` | 404 |
+| `CONFLICT` | 409 |
+| `PAYLOAD_TOO_LARGE` | 413 |
+| `UNSUPPORTED_FILE` | 415 |
+| `VALIDATION_FAILED`, `INVALID_TRANSITION` | 422 |
+| `RATE_LIMITED` | 429 |
+| `INTERNAL` | 500 |
+
+## Routes
+
+`W` stands for `/v1/workspaces/{workspaceId}` and `P` for `W/projects/{projectId}`.
+
+| Method and path | Role | Does | Events |
+|---|---|---|---|
+| `GET /health/live`, `GET /health/ready` | none | Liveness; readiness of database, Redpanda and Temporal | |
+| `POST /v1/session` | signed in | Accepts pending invitations; creates a personal workspace on first sign-in; returns the user's workspaces | |
+| `POST /v1/workspaces` | signed in | Creates a workspace; the caller owns it | |
+| `GET W` | viewer | Workspace, own role, settings, members, invitations (owner) | |
+| `PATCH W/settings` | owner | Updates settings (with `revision`) | |
+| `POST W/invites` | owner | Pending membership for an email | |
+| `PATCH W/members/{userId}`, `DELETE W/members/{userId}` | owner | Changes a role or removes a member; the last owner cannot go | |
+| `GET W/clients`, `POST W/clients`, `PATCH W/clients/{id}`, `DELETE W/clients/{id}` | viewer / editor | Clients; one with projects cannot be deleted | |
+| `GET W/projects`, `POST W/projects` | viewer / editor | Projects | |
+| `GET P`, `PATCH P`, `DELETE P` | viewer / editor | One project; title and client; cascading delete | |
+| `POST P/status` | editor | User transitions: discovery→ready, awaiting_signature→ready, signed→in_delivery, in_delivery→closed | |
+| `GET P/sources`, `GET P/sources/{id}` | viewer | Sources; one with its segments | |
+| `POST P/sources` | editor | Adds a message source (at most 20,000 characters) | `source.created` |
+| `POST P/uploads` | editor | Signed upload URL, valid 10 minutes | |
+| `POST P/uploads/confirm` | editor | Checks the stored object and creates the source | `source.created` |
+| `POST P/sources/{id}/retry` | editor | Queues a failed source again | `source.created` |
+| `GET P/items`, `GET P/items/{id}/history` | viewer | Items with current version and evidence; versions | |
+| `POST P/items/{id}/override` | editor | New version with the chosen label | `items.changed` |
+| `POST P/items/{id}/hidden` | editor | Hides or shows an item | `items.changed` |
+| `POST P/assumptions` | editor | Records a user assumption | `items.changed` |
+| `GET P/questions` | viewer | Questions in the user's order | |
+| `PATCH P/questions/{id}`, `POST P/questions/{id}/dismiss`, `POST P/questions/order` | editor | Edit, dismiss, reorder | `questions.replanned` |
+| `POST P/questions/approve` | editor | Approval of kind `portal_link` for draft questions | `approval.requested` |
+| `GET W/approvals` | viewer | Pending approvals | |
+| `POST W/approvals/{id}/decision` | editor | Approve or reject; rejecting returns questions to draft | `approval.decided` |
+| `GET P/runs` | viewer | Agent runs with steps | |
+| `POST W/quick-import` | editor | "Save as project": client, project and message source | `source.created` |
+
+Workspace, client and project changes write an audit record but no event: `events-v2.md` has none for them.
+
+## Limits
+
+| What | Limit | Counted per |
+|---|---|---|
+| Source creation (message, upload confirm, quick import) | 60 per hour | workspace |
+| Upload requests | 30 per hour | user |
+| All authenticated requests | 600 per 10 minutes | user |
+| All requests | 1,200 per 10 minutes | IP address |
+| Request body | 64 KB; 128 KB where text is sent | request |
+| Uploaded file | 20 MB; audio at most 60 minutes | file |
+
+Allowed upload types: PDF, DOCX, plain text (including WhatsApp exports), EML, PNG, JPEG, MP3, M4A, WAV, OGG and WebM audio.
+
+Dead-letter administration is not built yet: it arrives with the dead letters themselves in Phase 11.
