@@ -26,3 +26,16 @@ jobs:
       - run: npm run test:e2e
       # smoke run: no key, so only the planted fixtures and any cached replies
       - run: npm run eval
+
+  database:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run platform:up
+      - run: npm run types:check --workspace=@briefready/db
+      - run: npm run test:db
