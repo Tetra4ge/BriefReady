@@ -7,23 +7,36 @@ import type { ColumnType } from "kysely";
 
 export type ActorKind = "agent" | "client" | "system" | "user";
 
-export type AgentGraph = "analysis" | "follow_up" | "live_coach" | "proposal" | "scope_sentinel" | "wrap_up";
+export type AgentGraph =
+  | "analysis"
+  | "follow_up"
+  | "live_coach"
+  | "proposal"
+  | "scope_sentinel"
+  | "wrap_up";
 
-export type AgentRunStatus = "failed" | "running" | "succeeded" | "waiting_approval";
+export type AgentRunStatus =
+  "failed" | "running" | "succeeded" | "waiting_approval";
 
 export type AmountKind = "explicit" | "range" | "vague";
 
-export type ApprovalKind = "brief_send" | "change_request" | "follow_up" | "portal_link" | "proposal" | "recap_email";
+export type ApprovalKind =
+  | "brief_send"
+  | "change_request"
+  | "follow_up"
+  | "portal_link"
+  | "proposal"
+  | "recap_email";
 
 export type ApprovalStatus = "approved" | "expired" | "pending" | "rejected";
 
-export type ArrayType<T> = ArrayTypeImpl<T> extends (infer U)[]
-  ? U[]
-  : ArrayTypeImpl<T>;
+export type ArrayType<T> =
+  ArrayTypeImpl<T> extends (infer U)[] ? U[] : ArrayTypeImpl<T>;
 
-export type ArrayTypeImpl<T> = T extends ColumnType<infer S, infer I, infer U>
-  ? ColumnType<S[], I[], U[]>
-  : T[];
+export type ArrayTypeImpl<T> =
+  T extends ColumnType<infer S, infer I, infer U>
+    ? ColumnType<S[], I[], U[]>
+    : T[];
 
 export type BriefStatus = "draft" | "sent" | "signed" | "superseded";
 
@@ -35,17 +48,23 @@ export type ChangeKind = "addition" | "change" | "clarification" | "removal";
 
 export type ChangeStatus = "accepted" | "open" | "rejected";
 
-export type DateKind = "ambiguous_numeric" | "explicit" | "festival" | "partial" | "relative";
+export type DateKind =
+  "ambiguous_numeric" | "explicit" | "festival" | "partial" | "relative";
 
 export type EntityKind = "brief" | "item" | "past_project" | "segment";
 
 export type EvidenceRole = "assent" | "proposal" | "statement";
 
-export type Generated<T> = T extends ColumnType<infer S, infer I, infer U>
-  ? ColumnType<S, I | undefined, U>
-  : ColumnType<T, T | undefined, T>;
+export type Generated<T> =
+  T extends ColumnType<infer S, infer I, infer U>
+    ? ColumnType<S, I | undefined, U>
+    : ColumnType<T, T | undefined, T>;
 
-export type Int8 = ColumnType<string, bigint | number | string, bigint | number | string>;
+export type Int8 = ColumnType<
+  string,
+  bigint | number | string,
+  bigint | number | string
+>;
 
 export type ItemLabel = "assumption" | "confirmed" | "missing" | "unclear";
 
@@ -69,11 +88,20 @@ export type MemberRole = "editor" | "owner" | "viewer";
 
 export type Numeric = ColumnType<string, number | string, number | string>;
 
-export type ProjectStatus = "awaiting_client" | "awaiting_signature" | "closed" | "discovery" | "in_delivery" | "ready" | "signed";
+export type ProjectStatus =
+  | "awaiting_client"
+  | "awaiting_signature"
+  | "closed"
+  | "discovery"
+  | "in_delivery"
+  | "ready"
+  | "signed";
 
-export type ProjectType = "design_branding" | "mobile_app" | "software_automation" | "website";
+export type ProjectType =
+  "design_branding" | "mobile_app" | "software_automation" | "website";
 
-export type QuestionStatus = "answered" | "approved" | "asked_on_call" | "dismissed" | "draft" | "sent";
+export type QuestionStatus =
+  "answered" | "approved" | "asked_on_call" | "dismissed" | "draft" | "sent";
 
 export type QuestionTier = "ask_first" | "later" | "next";
 
@@ -81,9 +109,16 @@ export type RuleHitKind = "amount" | "date" | "vague_term";
 
 export type SourceAuthor = "client" | "system" | "you";
 
-export type SourceKind = "call_channel" | "email" | "file" | "message" | "portal_answer" | "voice_note";
+export type SourceKind =
+  | "call_channel"
+  | "email"
+  | "file"
+  | "message"
+  | "portal_answer"
+  | "voice_note";
 
-export type SourceStatus = "extracting" | "failed" | "ingested" | "pending" | "segmenting";
+export type SourceStatus =
+  "extracting" | "failed" | "ingested" | "pending" | "segmenting";
 
 export type Speaker = "client" | "unknown" | "you";
 
@@ -94,400 +129,400 @@ export type TextSource = "model" | "template" | "user";
 export type Timestamp = ColumnType<Date, Date | string, Date | string>;
 
 export interface AgentRun {
-  cost_estimate: Generated<Numeric>;
-  created_at: Generated<Timestamp>;
+  costEstimate: Generated<Numeric>;
+  createdAt: Generated<Timestamp>;
   graph: AgentGraph;
   id: Generated<string>;
-  input_tokens: Generated<number>;
-  model_calls: Generated<number>;
-  output_tokens: Generated<number>;
-  project_id: string;
+  inputTokens: Generated<number>;
+  modelCalls: Generated<number>;
+  outputTokens: Generated<number>;
+  projectId: string;
   status: Generated<AgentRunStatus>;
-  temporal_workflow_id: string | null;
-  trigger_event_id: string;
-  updated_at: Generated<Timestamp>;
-  workspace_id: string;
+  temporalWorkflowId: string | null;
+  triggerEventId: string;
+  updatedAt: Generated<Timestamp>;
+  workspaceId: string;
 }
 
 export interface AgentStep {
-  agent_run_id: string;
-  created_at: Generated<Timestamp>;
+  agentRunId: string;
+  createdAt: Generated<Timestamp>;
   detail: Generated<Json>;
-  duration_ms: number;
-  guard_actions: Generated<Json>;
+  durationMs: number;
+  guardActions: Generated<Json>;
   id: Generated<string>;
   node: string;
   position: number;
   summary: string;
-  workspace_id: string;
+  workspaceId: string;
 }
 
 export interface Approval {
-  created_at: Generated<Timestamp>;
-  decided_at: Timestamp | null;
-  decided_by: string | null;
+  createdAt: Generated<Timestamp>;
+  decidedAt: Timestamp | null;
+  decidedBy: string | null;
   id: Generated<string>;
   kind: ApprovalKind;
   payload: Json;
-  project_id: string;
+  projectId: string;
   status: Generated<ApprovalStatus>;
-  updated_at: Generated<Timestamp>;
-  workspace_id: string;
+  updatedAt: Generated<Timestamp>;
+  workspaceId: string;
 }
 
 export interface AuditEvent {
   action: string;
-  actor_id: string;
-  actor_kind: ActorKind;
-  after_digest: string | null;
-  before_digest: string | null;
-  created_at: Generated<Timestamp>;
+  actorId: string;
+  actorKind: ActorKind;
+  afterDigest: string | null;
+  beforeDigest: string | null;
+  createdAt: Generated<Timestamp>;
   entity: string;
-  entity_id: string;
+  entityId: string;
   id: Generated<string>;
-  project_id: string | null;
-  workspace_id: string;
+  projectId: string | null;
+  workspaceId: string;
 }
 
 export interface BriefVersion {
-  content_hash: string;
-  created_at: Generated<Timestamp>;
+  contentHash: string;
+  createdAt: Generated<Timestamp>;
   id: Generated<string>;
   number: number;
-  project_id: string;
-  signed_at: Timestamp | null;
-  signed_by_name: string | null;
+  projectId: string;
+  signedAt: Timestamp | null;
+  signedByName: string | null;
   snapshot: Json;
   status: Generated<BriefStatus>;
-  updated_at: Generated<Timestamp>;
-  workspace_id: string;
+  updatedAt: Generated<Timestamp>;
+  workspaceId: string;
 }
 
 export interface Call {
-  client_source_id: string | null;
-  consent_confirmed_at: Timestamp | null;
-  created_at: Generated<Timestamp>;
-  ended_at: Timestamp | null;
+  clientSourceId: string | null;
+  consentConfirmedAt: Timestamp | null;
+  createdAt: Generated<Timestamp>;
+  endedAt: Timestamp | null;
   id: Generated<string>;
-  latency_p50_ms: number | null;
-  latency_p95_ms: number | null;
-  project_id: string;
-  started_at: Timestamp | null;
+  latencyP50Ms: number | null;
+  latencyP95Ms: number | null;
+  projectId: string;
+  startedAt: Timestamp | null;
   status: Generated<CallStatus>;
-  stt_model: string | null;
-  stt_provider: string | null;
-  updated_at: Generated<Timestamp>;
-  workspace_id: string;
-  you_source_id: string | null;
+  sttModel: string | null;
+  sttProvider: string | null;
+  updatedAt: Generated<Timestamp>;
+  workspaceId: string;
+  youSourceId: string | null;
 }
 
 export interface ChangeRequest {
-  against_version: number;
-  created_at: Generated<Timestamp>;
-  evidence_id: string;
+  againstVersion: number;
+  createdAt: Generated<Timestamp>;
+  evidenceId: string;
   id: Generated<string>;
-  impact_note: string;
+  impactNote: string;
   kind: ChangeKind;
-  project_id: string;
-  signed_value: string;
+  projectId: string;
+  signedValue: string;
   slot: string;
   status: Generated<ChangeStatus>;
-  updated_at: Generated<Timestamp>;
-  workspace_id: string;
+  updatedAt: Generated<Timestamp>;
+  workspaceId: string;
 }
 
 export interface Client {
-  contact_email: Buffer | null;
-  created_at: Generated<Timestamp>;
-  display_name: string;
+  contactEmail: Buffer | null;
+  createdAt: Generated<Timestamp>;
+  displayName: string;
   id: Generated<string>;
-  updated_at: Generated<Timestamp>;
-  workspace_id: string;
+  updatedAt: Generated<Timestamp>;
+  workspaceId: string;
 }
 
 export interface Embedding {
-  created_at: Generated<Timestamp>;
-  entity_id: string;
-  entity_kind: EntityKind;
+  createdAt: Generated<Timestamp>;
+  entityId: string;
+  entityKind: EntityKind;
   id: Generated<string>;
   model: string;
   vector: string;
-  workspace_id: string;
+  workspaceId: string;
 }
 
 export interface Evidence {
-  created_at: Generated<Timestamp>;
+  createdAt: Generated<Timestamp>;
   end: number;
   id: Generated<string>;
-  item_version_id: string;
-  match_method: MatchMethod;
-  proposed_quote: string | null;
+  itemVersionId: string;
+  matchMethod: MatchMethod;
+  proposedQuote: string | null;
   quote: string;
   role: Generated<EvidenceRole>;
-  segment_id: string;
+  segmentId: string;
   start: number;
-  workspace_id: string;
+  workspaceId: string;
 }
 
 export interface Item {
-  created_at: Generated<Timestamp>;
-  current_version_id: string | null;
+  createdAt: Generated<Timestamp>;
+  currentVersionId: string | null;
   hidden: Generated<boolean>;
   id: Generated<string>;
-  is_assumption: Generated<boolean>;
-  project_id: string;
+  isAssumption: Generated<boolean>;
+  projectId: string;
   revision: Generated<number>;
   slot: string;
-  updated_at: Generated<Timestamp>;
-  workspace_id: string;
+  updatedAt: Generated<Timestamp>;
+  workspaceId: string;
 }
 
 export interface ItemVersion {
-  agent_run_id: string | null;
-  cause_event_id: string | null;
-  changed_by: ChangedBy;
-  created_at: Generated<Timestamp>;
+  agentRunId: string | null;
+  causeEventId: string | null;
+  changedBy: ChangedBy;
+  createdAt: Generated<Timestamp>;
   id: Generated<string>;
-  item_id: string;
+  itemId: string;
   label: ItemLabel;
   number: number;
   origin: ItemOrigin;
   overridden: Generated<boolean>;
   reason: string;
   summary: string;
-  user_id: string | null;
-  workspace_id: string;
+  userId: string | null;
+  workspaceId: string;
 }
 
 export interface Member {
-  created_at: Generated<Timestamp>;
+  createdAt: Generated<Timestamp>;
   id: Generated<string>;
   role: MemberRole;
-  updated_at: Generated<Timestamp>;
-  user_id: string;
-  workspace_id: string;
+  updatedAt: Generated<Timestamp>;
+  userId: string;
+  workspaceId: string;
 }
 
 export interface Outbox {
-  aggregate_id: string;
-  aggregate_type: string;
-  created_at: Generated<Timestamp>;
-  event_type: string;
+  aggregateId: string;
+  aggregateType: string;
+  createdAt: Generated<Timestamp>;
+  eventType: string;
   id: Generated<string>;
-  occurred_at: Generated<Timestamp>;
+  occurredAt: Generated<Timestamp>;
   payload: Json;
-  published_at: Timestamp | null;
+  publishedAt: Timestamp | null;
   seq: Generated<Int8>;
   topic: string;
-  workspace_id: string;
+  workspaceId: string;
 }
 
 export interface PastProject {
-  actual_effort_hours: Numeric | null;
-  completed_at: Timestamp | null;
-  created_at: Generated<Timestamp>;
+  actualEffortHours: Numeric | null;
+  completedAt: Timestamp | null;
+  createdAt: Generated<Timestamp>;
   id: Generated<string>;
-  project_types: Generated<ArrayType<ProjectType>>;
-  scope_summary: Generated<string>;
+  projectTypes: Generated<ArrayType<ProjectType>>;
+  scopeSummary: Generated<string>;
   title: string;
-  updated_at: Generated<Timestamp>;
-  workspace_id: string;
+  updatedAt: Generated<Timestamp>;
+  workspaceId: string;
 }
 
 export interface PortalAnswer {
-  answer_text: string;
-  created_at: Generated<Timestamp>;
+  answerText: string;
+  createdAt: Generated<Timestamp>;
   id: Generated<string>;
-  portal_link_id: string;
-  question_id: string;
-  source_id: string | null;
-  updated_at: Generated<Timestamp>;
-  workspace_id: string;
+  portalLinkId: string;
+  questionId: string;
+  sourceId: string | null;
+  updatedAt: Generated<Timestamp>;
+  workspaceId: string;
 }
 
 export interface PortalLink {
-  brief_version_id: string | null;
-  created_at: Generated<Timestamp>;
-  expires_at: Generated<Timestamp>;
+  briefVersionId: string | null;
+  createdAt: Generated<Timestamp>;
+  expiresAt: Generated<Timestamp>;
   id: Generated<string>;
-  opened_at: Timestamp | null;
-  project_id: string;
-  question_ids: Generated<string[]>;
+  openedAt: Timestamp | null;
+  projectId: string;
+  questionIds: Generated<string[]>;
   revoked: Generated<boolean>;
-  submitted_at: Timestamp | null;
-  token_hash: string;
-  updated_at: Generated<Timestamp>;
-  workspace_id: string;
+  submittedAt: Timestamp | null;
+  tokenHash: string;
+  updatedAt: Generated<Timestamp>;
+  workspaceId: string;
 }
 
 export interface ProcessedEvent {
-  consumer_group: string;
-  created_at: Generated<Timestamp>;
-  event_id: string;
+  consumerGroup: string;
+  createdAt: Generated<Timestamp>;
+  eventId: string;
 }
 
 export interface Project {
-  active_slots: Generated<string[]>;
-  client_id: string;
-  created_at: Generated<Timestamp>;
-  current_brief_version: number | null;
+  activeSlots: Generated<string[]>;
+  clientId: string;
+  createdAt: Generated<Timestamp>;
+  currentBriefVersion: number | null;
   id: Generated<string>;
-  project_types: Generated<ArrayType<ProjectType>>;
-  readiness_percent: Generated<number>;
-  signed_brief_version: number | null;
+  projectTypes: Generated<ArrayType<ProjectType>>;
+  readinessPercent: Generated<number>;
+  signedBriefVersion: number | null;
   status: Generated<ProjectStatus>;
   title: string;
-  updated_at: Generated<Timestamp>;
-  workspace_id: string;
+  updatedAt: Generated<Timestamp>;
+  workspaceId: string;
 }
 
 export interface Question {
-  answered_by_source_id: string | null;
-  created_at: Generated<Timestamp>;
+  answeredBySourceId: string | null;
+  createdAt: Generated<Timestamp>;
   id: Generated<string>;
   position: Generated<number>;
-  project_id: string;
+  projectId: string;
   revision: Generated<number>;
   score: Generated<number>;
   slot: string | null;
   status: Generated<QuestionStatus>;
-  tension_id: string | null;
+  tensionId: string | null;
   text: string;
-  text_source: TextSource;
+  textSource: TextSource;
   tier: QuestionTier;
-  updated_at: Generated<Timestamp>;
-  user_edited: Generated<boolean>;
+  updatedAt: Generated<Timestamp>;
+  userEdited: Generated<boolean>;
   why: Generated<string>;
-  workspace_id: string;
+  workspaceId: string;
 }
 
 export interface RuleHit {
-  amount_kind: AmountKind | null;
+  amountKind: AmountKind | null;
   category: string;
-  created_at: Generated<Timestamp>;
-  date_kind: DateKind | null;
-  dismissal_reason: string | null;
+  createdAt: Generated<Timestamp>;
+  dateKind: DateKind | null;
+  dismissalReason: string | null;
   dismissed: Generated<boolean>;
   end: number;
   id: Generated<string>;
-  is_vague: boolean;
+  isVague: boolean;
   kind: RuleHitKind;
-  segment_id: string;
+  segmentId: string;
   severity: number;
   slot: string;
   start: number;
   term: string;
-  updated_at: Generated<Timestamp>;
-  workspace_id: string;
+  updatedAt: Generated<Timestamp>;
+  workspaceId: string;
 }
 
 export interface Segment {
   confidence: number | null;
-  created_at: Generated<Timestamp>;
-  end_in_source: number;
-  ended_ms: number | null;
+  createdAt: Generated<Timestamp>;
+  endedMs: number | null;
+  endInSource: number;
   id: Generated<string>;
-  is_final: Generated<boolean>;
+  isFinal: Generated<boolean>;
   position: number;
-  source_id: string;
+  sourceId: string;
   speaker: Generated<Speaker>;
-  start_in_source: number;
-  started_ms: number | null;
+  startedMs: number | null;
+  startInSource: number;
   text: string;
-  workspace_id: string;
+  workspaceId: string;
 }
 
 export interface Source {
   author: SourceAuthor;
-  channel_label: Generated<string>;
-  content_hash: string | null;
-  created_at: Generated<Timestamp>;
-  extraction_meta: Generated<Json>;
-  failure_reason: string | null;
-  file_name: string | null;
+  channelLabel: Generated<string>;
+  contentHash: string | null;
+  createdAt: Generated<Timestamp>;
+  extractionMeta: Generated<Json>;
+  failureReason: string | null;
+  fileName: string | null;
   id: Generated<string>;
   kind: SourceKind;
-  mime_type: string | null;
-  plain_text: string | null;
-  project_id: string;
-  received_at: Timestamp;
-  size_bytes: Int8 | null;
+  mimeType: string | null;
+  plainText: string | null;
+  projectId: string;
+  receivedAt: Timestamp;
+  sizeBytes: Int8 | null;
   status: Generated<SourceStatus>;
-  storage_path: string | null;
-  updated_at: Generated<Timestamp>;
-  workspace_id: string;
+  storagePath: string | null;
+  updatedAt: Generated<Timestamp>;
+  workspaceId: string;
 }
 
 export interface Tension {
-  created_at: Generated<Timestamp>;
-  evidence_a: string;
-  evidence_b: string;
+  createdAt: Generated<Timestamp>;
+  evidenceA: string;
+  evidenceB: string;
   explanation: string;
   id: Generated<string>;
-  project_id: string;
-  rule_id: string;
+  projectId: string;
+  ruleId: string;
   status: Generated<TensionStatus>;
   title: string;
-  updated_at: Generated<Timestamp>;
-  workspace_id: string;
+  updatedAt: Generated<Timestamp>;
+  workspaceId: string;
 }
 
 export interface Workspace {
-  created_at: Generated<Timestamp>;
+  createdAt: Generated<Timestamp>;
   id: Generated<string>;
   name: string;
   slug: string;
-  updated_at: Generated<Timestamp>;
+  updatedAt: Generated<Timestamp>;
 }
 
 export interface WorkspaceInvite {
-  created_at: Generated<Timestamp>;
+  createdAt: Generated<Timestamp>;
   email: string;
   id: Generated<string>;
-  invited_by: string;
+  invitedBy: string;
   role: MemberRole;
-  workspace_id: string;
+  workspaceId: string;
 }
 
 export interface WorkspaceSettings {
-  created_at: Generated<Timestamp>;
-  follow_up_hours: Generated<number>;
-  keep_call_audio: Generated<boolean>;
-  readiness_threshold: Generated<number>;
-  redact_personal_details: Generated<boolean>;
-  retention_days: number | null;
+  createdAt: Generated<Timestamp>;
+  followUpHours: Generated<number>;
+  keepCallAudio: Generated<boolean>;
+  readinessThreshold: Generated<number>;
+  redactPersonalDetails: Generated<boolean>;
+  retentionDays: number | null;
   revision: Generated<number>;
-  standard_terms: Generated<string[]>;
-  updated_at: Generated<Timestamp>;
-  workspace_id: string;
+  standardTerms: Generated<string[]>;
+  updatedAt: Generated<Timestamp>;
+  workspaceId: string;
 }
 
 export interface DB {
-  agent_run: AgentRun;
-  agent_step: AgentStep;
+  agentRun: AgentRun;
+  agentStep: AgentStep;
   approval: Approval;
-  audit_event: AuditEvent;
-  brief_version: BriefVersion;
+  auditEvent: AuditEvent;
+  briefVersion: BriefVersion;
   call: Call;
-  change_request: ChangeRequest;
+  changeRequest: ChangeRequest;
   client: Client;
   embedding: Embedding;
   evidence: Evidence;
   item: Item;
-  item_version: ItemVersion;
+  itemVersion: ItemVersion;
   member: Member;
   outbox: Outbox;
-  past_project: PastProject;
-  portal_answer: PortalAnswer;
-  portal_link: PortalLink;
-  processed_event: ProcessedEvent;
+  pastProject: PastProject;
+  portalAnswer: PortalAnswer;
+  portalLink: PortalLink;
+  processedEvent: ProcessedEvent;
   project: Project;
   question: Question;
-  rule_hit: RuleHit;
+  ruleHit: RuleHit;
   segment: Segment;
   source: Source;
   tension: Tension;
   workspace: Workspace;
-  workspace_invite: WorkspaceInvite;
-  workspace_settings: WorkspaceSettings;
+  workspaceInvite: WorkspaceInvite;
+  workspaceSettings: WorkspaceSettings;
 }

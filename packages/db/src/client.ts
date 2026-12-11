@@ -1,4 +1,10 @@
-import { Kysely, PostgresDialect, sql, type Transaction } from "kysely";
+import {
+  CamelCasePlugin,
+  Kysely,
+  PostgresDialect,
+  sql,
+  type Transaction,
+} from "kysely";
 import pg from "pg";
 import type { DB } from "./types";
 
@@ -11,6 +17,8 @@ export const createDb = (connectionString: string, max = 10): Db =>
     dialect: new PostgresDialect({
       pool: new pg.Pool({ connectionString, max }),
     }),
+    // columns are snake_case in SQL and camelCase here; JSON values are left alone
+    plugins: [new CamelCasePlugin({ maintainNestedObjectKeys: true })],
   });
 
 /**
