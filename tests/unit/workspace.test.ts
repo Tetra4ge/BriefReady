@@ -142,3 +142,17 @@ describe("workspace store", () => {
     expect(loadTerms(storage)![1]).toHaveLength(120);
   });
 });
+
+describe("assumption editing", () => {
+  it("changes an assumption in place", () => {
+    const store = createWorkspaceStore();
+    store.getState().addAssumption("revisions", "2 rounds");
+    store.getState().addAssumption("budget", "About 20k");
+    const [first] = store.getState().assumptions;
+    store.getState().updateAssumption(first!.id, "revisions", "3 rounds");
+    expect(store.getState().assumptions.map((a) => a.text)).toEqual([
+      "3 rounds",
+      "About 20k",
+    ]);
+  });
+});

@@ -29,6 +29,7 @@ export type WorkspaceState = Data & {
   setFilter(filter: Filter): void;
   override(itemId: string, label: Label | null): void;
   addAssumption(slot: SlotId, text: string): void;
+  updateAssumption(id: string, slot: SlotId, text: string): void;
   removeAssumption(id: string): void;
   edit(key: string, value: string): void;
   moveQuestion(ids: string[], id: string, by: number): void;
@@ -82,6 +83,13 @@ export const createWorkspaceStore = () => {
             text: text.trim().slice(0, 200),
           },
         ],
+        dirty: true,
+      })),
+    updateAssumption: (id, slot, text) =>
+      set((s) => ({
+        assumptions: s.assumptions.map((a) =>
+          a.id === id ? { id, slot, text: text.trim().slice(0, 200) } : a,
+        ),
         dirty: true,
       })),
     removeAssumption: (id) =>

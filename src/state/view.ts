@@ -102,7 +102,7 @@ export function deriveView(state: Inputs) {
           ...f,
           value: own,
           status: "confirmed" as const,
-          sourceItemIds: [],
+          sourceItemIds: [] as string[],
           mark,
         };
       }),
