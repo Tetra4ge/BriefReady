@@ -45,6 +45,7 @@ ProcessedEvent (per consumer group; idempotency)
 | | user_id | uuid | the auth provider's user id |
 | | role | enum: owner, editor, viewer | at least one owner per workspace (trigger) |
 | | unique | (workspace_id, user_id) | |
+| workspace_invite | workspace_id, email, role, invited_by | | a pending membership; unique (workspace_id, email); becomes a member row when that email first signs in (Phase 13 sends the email) |
 | workspace_settings | workspace_id | uuid | primary key and foreign key |
 | | retention_days | integer, nullable | null means keep until deleted |
 | | keep_call_audio | boolean | default false |
@@ -52,6 +53,7 @@ ProcessedEvent (per consumer group; idempotency)
 | | follow_up_hours | integer | default 48, range 12–336 |
 | | standard_terms | list of text | at most 10, each at most 120 characters (v1 limits) |
 | | readiness_threshold | integer | default 70 (percent), for the proposal drafter |
+| | revision | integer | optimistic concurrency; rises on every update |
 
 ### 2.2 Clients and projects
 
@@ -79,7 +81,8 @@ ProcessedEvent (per consumer group; idempotency)
 | | received_at | timestamptz | as reported by the user or the system |
 | | status | enum: pending, extracting, segmenting, ingested, failed | |
 | | failure_reason | text, nullable | |
-| | content_hash | text | hash of the extracted plain text; unique per project (duplicate detection) |
+| | content_hash | text, nullable | hash of the extracted plain text; unique per project (duplicate detection); null until text exists |
+| | file_name, mime_type, size_bytes | nullable | for uploaded files |
 | | storage_path | text, nullable | object storage path for files and audio |
 | | plain_text | text, nullable | the extracted text the segments index into |
 | | extraction_meta | json | page count, OCR confidence summary, transcript provider and model, language guess |
@@ -105,6 +108,7 @@ ProcessedEvent (per consumer group; idempotency)
 | | current_version_id | uuid | foreign key to item_version |
 | | is_assumption | boolean | user assumptions are items with this flag; never counted as Confirmed |
 | | hidden | boolean | user "hide" action |
+| | revision | integer | optimistic concurrency |
 | item_version | item_id | uuid | |
 | | number | integer | from 1, unique per item |
 | | label | enum: confirmed, unclear, missing, assumption | |
@@ -135,6 +139,9 @@ ProcessedEvent (per consumer group; idempotency)
 | | text, why, text_source, score, tier | | as in v1 |
 | | status | enum: draft, approved, sent, asked_on_call, answered, dismissed | |
 | | answered_by_source_id | uuid, nullable | |
+| | position | integer | the order the user sees |
+| | user_edited | boolean | a re-plan keeps edited questions in place |
+| | revision | integer | optimistic concurrency |
 | approval | project_id | uuid | |
 | | kind | enum: portal_link, recap_email, follow_up, change_request, proposal, brief_send | |
 | | payload | json | the draft as the user will see it |
@@ -146,9 +153,10 @@ ProcessedEvent (per consumer group; idempotency)
 | | expires_at | timestamptz | default 14 days |
 | | opened_at, submitted_at | timestamptz, nullable | |
 | | revoked | boolean | |
+| | brief_version_id | uuid, nullable | set when the link was made for signing |
 | portal_answer | portal_link_id, question_id | uuid | unique pair |
 | | answer_text | text | at most 2,000 characters |
-| | source_id | uuid | the Source created for this submission |
+| | source_id | uuid, nullable | the Source created for this submission; set when the client submits (Phase 13) |
 
 ### 2.6 Briefs and change requests
 
@@ -209,21 +217,34 @@ ProcessedEvent (per consumer group; idempotency)
 
 | Table | Column | Type | Rules |
 |---|---|---|---|
-| outbox | aggregate_type, aggregate_id (project id), event_type, payload (json), occurred_at | | written only inside application transactions; read by Debezium or the polling relay |
+| outbox | aggregate_type, aggregate_id (project id, or workspace id when there is no project), workspace_id, event_type, topic, payload (json), occurred_at | | `payload` holds the complete envelope of `events-v2.md` section 1, so both relays publish it unchanged. `topic` is filled by a trigger from the event type. Written only inside application transactions; read by Debezium or the polling relay |
 | | published_at | timestamptz, nullable | used only by the polling relay |
 | processed_event | consumer_group, event_id | | primary key (consumer_group, event_id); the consumer's idempotency record |
 
 ---
 
+## 2.10 Rules the database adds
+
+- **Tenant integrity.** Every child row repeats `workspace_id`, and its foreign key covers (parent id, workspace_id), so a row can never point into another workspace.
+- **Quote positions** (`evidence.start`, `end`) count UTF-16 code units, as the guard does in TypeScript. The quote check converts them, so text with emoji verifies correctly.
+- **Contact email** is encrypted with `pgcrypto`; the key is a Supabase Vault secret created by a migration, and only `br_encrypt` and `br_decrypt` read it.
+- **Embedding dimension** is 1,024 until Phase 15 chooses a model.
+
+---
+
 ## 3. Row-level security
 
-| Role | Can do |
-|---|---|
-| Workspace member (through the API's per-request identity) | Read rows of workspaces they belong to; writes allowed by role (viewer: none, editor: project data, owner: also settings and members) |
-| Portal role | Read only the questions of one valid, unexpired, unrevoked portal link (matched by token hash); insert portal answers for those questions; insert a signature on the linked brief version when the link was created for signing |
-| Internal service role | Used by workers and the relay; bypasses row-level security; never used by request handlers |
+| Database role | Used by | Can do |
+|---|---|---|
+| `br_member` | The API, for each signed-in request | Read rows of workspaces the user belongs to; writes allowed by member role (viewer: none, editor: project data, owner: also settings and members). Insert into `outbox` and `audit_event` |
+| `br_portal` | The portal endpoints | No table access. Only `br_portal_questions`, `br_portal_answer` and `br_portal_sign`, which hash the token and check expiry and revocation |
+| `br_internal` | Workers and the relay | Bypasses row-level security; never used by request handlers |
+| `br_debezium` | Debezium | Replication, and reading `outbox` only |
+| `br_api` | The API's login | Nothing by itself: it must switch to `br_member` or `br_portal` inside a transaction |
 
-How the API passes identity to the database must follow the host's documented pattern (for Supabase, the per-request JWT claims setting); verify it before writing the policies. Every policy has a test: allowed and denied cases for each role.
+Supabase's own `anon` and `authenticated` roles are given **no** access, so the hosted Data API cannot write around the application services.
+
+**Identity.** Each request runs in one transaction that first does `set local role br_member` and sets `request.jwt.claims` to the verified token's `sub`, which is Supabase's documented pattern. Policies read it through `br_user_id()`. With no identity set, every tenant table returns zero rows. Every policy has a test with allowed and denied cases.
 
 ---
 
