@@ -10,7 +10,6 @@ import {
 } from "lucide-react";
 import {
   useEffect,
-  useId,
   useRef,
   useState,
   type ButtonHTMLAttributes,
@@ -150,7 +149,6 @@ export function EditableText({
   const field = useRef<HTMLTextAreaElement>(null);
   const wasEditing = useRef(false);
   const editing = draft !== null;
-  const textId = useId();
 
   useEffect(() => {
     if (editing && !wasEditing.current) {
@@ -166,15 +164,14 @@ export function EditableText({
       <button
         ref={trigger}
         type="button"
-        aria-label={buttonLabel}
-        aria-describedby={textId}
+        aria-label={`${buttonLabel}: ${value}`}
         onClick={() => setDraft(value)}
         className={cx(
           "rounded-chip hover:bg-surface-muted min-h-8 w-full px-1 text-left whitespace-pre-wrap",
           className,
         )}
       >
-        <span id={textId}>{value}</span>
+        {value}
       </button>
     );
   }

@@ -88,7 +88,7 @@ export function BriefTab() {
                           <button
                             key={item.id}
                             type="button"
-                            aria-label={`Show source in sentence ${e.sentenceId}`}
+                            aria-label={`S${e.sentenceId}: show the source`}
                             onClick={() => jumpToSpan(e.span)}
                             className="rounded-chip bg-surface-muted min-h-8 px-2 print:min-h-0 print:bg-transparent print:p-0"
                           >

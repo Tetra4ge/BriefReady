@@ -53,7 +53,7 @@ export function ChecklistTab() {
               {source && (
                 <button
                   type="button"
-                  aria-label={`Show source in sentence ${source.sentenceId}`}
+                  aria-label={`S${source.sentenceId}: show the source`}
                   onClick={() => jumpToSpan(source.span)}
                   className="rounded-chip bg-surface-muted text-small min-h-8 px-2"
                 >

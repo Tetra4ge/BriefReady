@@ -80,7 +80,8 @@ export function RequestViewer() {
               <span
                 role="button"
                 tabIndex={0}
-                aria-label={`Evidence for ${owners[0]!.slotName}, sentence ${owners[0]!.sentenceId}`}
+                // the name includes the visible words, so voice control can say them
+                aria-label={`Evidence for ${owners[0]!.slotName}, sentence ${owners[0]!.sentenceId}: ${segment.text}`}
                 aria-description={hit && "note" in hit ? hit.note : undefined}
                 title={hit && "note" in hit ? hit.note : undefined}
                 data-selected={selected}

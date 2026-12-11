@@ -157,9 +157,7 @@ test("brief and checklist: standard terms persist and edits are marked", async (
   await expect(
     page.getByRole("heading", { name: /^Project brief/ }),
   ).toBeVisible();
-  await page
-    .getByRole("button", { name: "Edit Approver", exact: true })
-    .click();
+  await page.getByRole("button", { name: /^Edit Approver:/ }).click();
   const field = page.getByRole("textbox", { name: "Approver" });
   await field.fill("The owner");
   await field.press("Enter");
