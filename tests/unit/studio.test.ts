@@ -48,12 +48,12 @@ describe("question ranker", () => {
   it("QN-06 adds a tension question and lifts its slot", () => {
     const r = review("Budget is 40k. Maybe up to 60k.", []);
     const questions = rankQuestions(r.items, r.activeSlots, r.tensions, {
-      "q-tension-T4": { text: "Which budget?", textSource: "template" },
+      "q-tension-T4-budget": { text: "Which budget?", textSource: "template" },
     });
-    const tension = questions.find((q) => q.id === "q-tension-T4")!;
+    const tension = questions.find((q) => q.id === "q-tension-T4-budget")!;
     expect(tension).toMatchObject({
       text: "Which budget?",
-      tensionId: "tension-T4",
+      tensionId: "tension-T4-budget",
       score: 9,
     });
     const plain = rankQuestions(r.items, r.activeSlots, [], {});

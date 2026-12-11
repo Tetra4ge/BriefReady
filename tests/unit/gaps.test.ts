@@ -146,7 +146,7 @@ describe("stated values are never reported as Missing", () => {
   });
   it("quotes only the amounts in the conflict question", () => {
     const r = review("Budget is 40k. We could stretch to 60k.", []);
-    expect(r.tensionQuestions["tension-T4"]).toBe(
+    expect(r.tensionQuestions["tension-T4-budget"]).toBe(
       "You mentioned both 40k and 60k. Which one should we plan around?",
     );
   });

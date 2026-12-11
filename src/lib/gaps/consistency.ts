@@ -78,7 +78,8 @@ export function findTensions(
     evidence: [Evidence, Evidence],
     slots: SlotId[],
   ) => {
-    const id = `tension-${ruleId}`;
+    // two different values can happen once for each slot
+    const id = ruleId === "T4" ? `tension-T4-${slots[0]}` : `tension-${ruleId}`;
     if (tensions.some((t) => t.id === id)) return;
     tensions.push({ id, ruleId, title, explanation, evidence, slots });
     questions[id] = question;

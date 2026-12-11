@@ -22,6 +22,7 @@ import {
 } from "@/lib/questions";
 import { runRules } from "@/lib/rules";
 import { prepareText } from "@/lib/text";
+import { mostlyNonLatin } from "@/lib/text/clean";
 import { reviewRequest } from "./review";
 
 export type AnalyzeInput = {
@@ -197,7 +198,7 @@ export async function analyze(
     readiness: readiness(review.items, review.activeSlots),
     guardReport: review.report,
     standardTerms,
-    warnings: [],
+    warnings: mostlyNonLatin(text.original) ? ["non_english"] : [],
     meta: {
       mode,
       ...(proposal.reason && { degradedReason: proposal.reason }),
