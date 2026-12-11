@@ -1,4 +1,22 @@
+[← Documentation home](../README.md) · Technical
+
 # BriefReady — Rules, Checklists, Lexicon and Templates
+
+<details>
+<summary><b>Contents</b></summary>
+
+- [1. Slot registry (`slots.json`)](#1-slot-registry-slotsjson)
+- [2. Checklists (`checklists.json`)](#2-checklists-checklistsjson)
+- [3. Project-type keywords (`type-keywords.json`)](#3-project-type-keywords-type-keywordsjson)
+- [4. Vague-term lexicon (`lexicon.json`)](#4-vague-term-lexicon-lexiconjson)
+- [5. Date and amount pattern families](#5-date-and-amount-pattern-families)
+- [6. Tension rules (consistency checker)](#6-tension-rules-consistency-checker)
+- [7. Question templates (`question-templates.json`)](#7-question-templates-question-templatesjson)
+- [8. Brief layout](#8-brief-layout)
+- [9. The seven example requests (`examples.json`)](#9-the-seven-example-requests-examplesjson)
+- [10. Ranking recap](#10-ranking-recap)
+
+</details>
 
 This document is the source for everything in `src/config/`:
 - slot registry;
@@ -284,3 +302,7 @@ These texts were written by the team for demonstration. They are not real client
   - Next: positions 4–7.
   - Later: the rest. Seven questions show by default.
 - Ties are broken by slot order (section 1), then by first evidence position, then by slot id.
+
+---
+
+← [Assumption Guard Specification](../02-technical/assumption-guard-spec.md) &nbsp;·&nbsp; [LLM Prompt and Provider Specification](../02-technical/llm-prompt-spec.md) →

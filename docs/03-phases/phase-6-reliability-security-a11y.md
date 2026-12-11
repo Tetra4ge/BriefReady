@@ -1,10 +1,11 @@
+[← Documentation home](../README.md) · Phases
+
 # Phase 6 — Reliability, Security and Accessibility
 
-| | |
+| At a glance | |
 |---|---|
-| **Time box** | Sat 12 Dec, 12:00–23:00 IST (ends at Gate C) |
 | **Depends on** | Phases 1–5 (works on whatever is merged; most items are independent) |
-| **Specs used** | TRD sections 4.10, 4.11, 7, 8, 9; `ui-design-system.md` sections 2.3, 4, 5; PRD sections 10 and 11; `llm-prompt-spec.md` section 5 |
+| **Specs used** | TRD sections 4.10, 4.11, 7, 8, 9; [`ui-design-system.md`](../02-technical/ui-design-system.md) sections 2.3, 4, 5; PRD sections 10 and 11; [`llm-prompt-spec.md`](../02-technical/llm-prompt-spec.md) section 5 |
 
 ## 1. Goal
 
@@ -30,7 +31,7 @@ This phase also adds the instant rule preview, which makes the wait feel short a
 
 ## 3. Detailed steps
 
-### Step 1. Fallback paths (12:00–14:30)
+### Step 1. Fallback paths
 1. Confirm that every provider error type maps to rules-only with the right `degradedReason`:
    - timeout;
    - unavailable;
@@ -44,7 +45,7 @@ This phase also adds the instant rule preview, which makes the wait feel short a
 4. **Client network failure.** Keep the pasted text, show the inline error with a Retry button, and never clear the input on failure.
 5. **Double submit.** Disable Analyse while a request is running. A second click does nothing. New request cancels with an abort signal.
 
-### Step 2. Rate limiting and security (13:00–16:00)
+### Step 2. Rate limiting and security
 1. Implement the token-bucket limiter keyed by client IP, read from the platform's forwarded-for header. Check Vercel's current docs for the right header. The limit is 10 analyses per 10 minutes, and it returns 429 with retry-after.
 2. Note in `docs/limitations.md` that the limiter is per serverless instance and best-effort.
 3. Verify the security headers on production with the browser's network panel:
@@ -60,14 +61,14 @@ This phase also adds the instant rule preview, which makes the wait feel short a
 6. Run the package manager's audit. Fix high-severity issues where a fix exists; otherwise record them in `docs/limitations.md`.
 7. Confirm the logging policy. Server logs contain only timestamp, route, status, mode, duration, error code and error id. Search the code for any log call that includes the body or text.
 
-### Step 3. Instant rule preview (S-06) (14:30–17:00)
+### Step 3. Instant rule preview (S-06)
 1. When Analyse is pressed, run Phase 3's browser bundle on the text immediately.
 2. Show vague, date and amount underlines in the request pane while the API call runs.
 3. The analysing panel's first step line, "Checking wording rules", completes at once with "{n} vague words, {m} dates, {k} amounts found".
 4. When the result arrives, replace the preview highlights with the server's highlights. They should match. If they differ, the server is the source of truth; log a development-only warning.
 5. Must take under 100 ms on 6,000 characters. Measure in the browser's performance panel.
 
-### Step 4. Non-English warning and input hygiene (16:00–17:30)
+### Step 4. Non-English warning and input hygiene
 1. Compute the share of letters outside the Latin script. If it is over 30%, add the `non_english` warning to the result and show the amber banner. The analysis still runs.
 2. **Input hygiene:**
    - strip zero-width characters and control characters except newlines and tabs before validation;
@@ -76,7 +77,7 @@ This phase also adds the instant rule preview, which makes the wait feel short a
    Note: this stripping happens before the "original" is frozen, and the result's `originalText` reflects it.
 3. **Pasting rich text:** the text area receives plain text only (that is the browser default for a plain text area; confirm it in Chrome and Safari).
 
-### Step 5. Accessibility pass (17:00–21:00)
+### Step 5. Accessibility pass
 1. Walk the full keyboard path in the UI spec section 5 on desktop Chrome and Safari:
    - analyse;
    - move through tabs;
@@ -97,7 +98,7 @@ This phase also adds the instant rule preview, which makes the wait feel short a
 6. Turn on reduced motion in the OS settings and confirm the pulse and transitions are gone.
 7. Run an automated accessibility checker (for example the axe browser extension) on the home page, workspace and Trust page. Fix all serious and critical issues.
 
-### Step 6. Hard-case suite (18:00–22:00)
+### Step 6. Hard-case suite
 Create `tests/fixtures/requests/hard/` with these inputs. Write an integration test that runs each one through the pipeline, using the recorded provider where a recording exists and rules-only otherwise. Each must return a schema-valid result with no thrown error.
 
 | Case | Content | Expectation |
@@ -116,15 +117,15 @@ Create `tests/fixtures/requests/hard/` with these inputs. Write an integration t
 | Symbols only | Ten dashes | Passes validation (10 characters); valid result with every slot Missing |
 | Whitespace only | Spaces and newlines | 400 `EMPTY_INPUT`; inline message, no request sent from the UI |
 
-### Step 7. Performance check (21:00–23:00)
+### Step 7. Performance check
 1. Measure on production with the browser's network panel:
    - home page load;
    - analysis time on three examples (five runs each, take the median);
    - re-composition after an edit.
 2. Compare with TRD section 9. Record the numbers in `docs/evaluation.md` under "Performance (spot check)", with the date and the conditions.
-3. If the median analysis time is over 10 s, first lower the model's reasoning setting (`llm-prompt-spec.md` section 1), then shorten the slot descriptions in the prompt. Re-run the dev evaluation after any prompt change.
+3. If the median analysis time is over 10 s, first lower the model's reasoning setting ([`llm-prompt-spec.md`](../02-technical/llm-prompt-spec.md) section 1), then shorten the slot descriptions in the prompt. Re-run the dev evaluation after any prompt change.
 
-## 4. Acceptance criteria (Gate C, Sat 23:00)
+## 4. Acceptance criteria (Gate C)
 
 - [ ] With `FORCE_RULES_ONLY` on a preview, every example and every hard case returns a result with the right banner.
 - [ ] With the provider failing and an example chip used, the recorded banner shows.
@@ -143,4 +144,8 @@ Create `tests/fixtures/requests/hard/` with these inputs. Write an integration t
 
 ## 6. Exit gate
 
-**Gate C: feature freeze at Sat 23:00.** After this, only fixes, tests, docs and visual polish are allowed. Any unfinished Should feature is switched off with its flag in `app.json`, not left half-working.
+**Gate C: feature freeze.** After this, only fixes, tests, docs and visual polish are allowed. Any unfinished Should feature is switched off with its flag in `app.json`, not left half-working.
+
+---
+
+← [Phase 5 — Draft Studio: Questions, Brief, Checklist (named improvement 3)](../03-phases/phase-5-draft-studio.md) &nbsp;·&nbsp; [Phase 7 — Evaluation, Trust Page and Guard Demo](../03-phases/phase-7-evaluation-trust.md) →

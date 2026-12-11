@@ -1,6 +1,27 @@
+[← Documentation home](../README.md) · Technical
+
 # BriefReady — Technical Requirements Document (TRD)
 
-This document defines how BriefReady is built: architecture, stack, repository structure, module responsibilities, interfaces, the API, configuration, error handling, security, performance, testing and deployment. Data shapes are defined in `data-contracts.md`. The guard, rules and prompt have their own specification documents.
+<details>
+<summary><b>Contents</b></summary>
+
+- [1. Architecture overview](#1-architecture-overview)
+- [2. Technology stack](#2-technology-stack)
+- [3. Repository structure](#3-repository-structure)
+- [4. Module specifications](#4-module-specifications)
+- [5. API specification](#5-api-specification)
+- [6. Configuration and environment](#6-configuration-and-environment)
+- [7. Error handling model](#7-error-handling-model)
+- [8. Security and privacy requirements](#8-security-and-privacy-requirements)
+- [9. Performance budgets](#9-performance-budgets)
+- [10. Observability](#10-observability)
+- [11. Testing strategy (summary)](#11-testing-strategy-summary)
+- [12. Deployment](#12-deployment)
+- [13. Coding standards](#13-coding-standards)
+
+</details>
+
+This document defines how BriefReady is built: architecture, stack, repository structure, module responsibilities, interfaces, the API, configuration, error handling, security, performance, testing and deployment. Data shapes are defined in [`data-contracts.md`](data-contracts.md). The guard, rules and prompt have their own specification documents.
 
 ---
 
@@ -61,7 +82,7 @@ In rules-only mode, steps 7–9 are skipped, and step 11 runs with an empty Mode
 |---|---|---|
 | Language | TypeScript in strict mode | One language end to end |
 | Framework | Next.js, current stable major, App Router, `src` directory | UI and API in one repository; serverless route keeps the key private |
-| Styling | Tailwind CSS | Design tokens from `ui-design-system.md` set in the Tailwind theme |
+| Styling | Tailwind CSS | Design tokens from [`ui-design-system.md`](ui-design-system.md) set in the Tailwind theme |
 | Accessible primitives | Radix UI (Tabs, Dialog, Tooltip, Dropdown Menu, Toggle Group) | Keyboard and screen-reader support built in |
 | Icons | Lucide icon set | Consistent line icons |
 | Fonts | Poppins (headings) and Inter (body) through the framework's font loader | Self-hosted at build time, no layout shift |
@@ -174,7 +195,7 @@ Naming rules: kebab-case file names; PascalCase components; one exported respons
 
 ## 4. Module specifications
 
-Each module below lists its responsibility, inputs, outputs and the rules it must follow. Shapes are named as in `data-contracts.md`.
+Each module below lists its responsibility, inputs, outputs and the rules it must follow. Shapes are named as in [`data-contracts.md`](data-contracts.md).
 
 ### 4.1 `lib/text`: normaliser and sentence indexer
 
@@ -203,7 +224,7 @@ Each module below lists its responsibility, inputs, outputs and the rules it mus
 
 ### 4.2 `lib/rules`: rules engine
 
-Exact lists and patterns are in `rules-checklists-lexicon.md`. Every detector returns RuleHits with exact original positions, found through the normalised copy and mapped back.
+Exact lists and patterns are in [`rules-checklists-lexicon.md`](rules-checklists-lexicon.md). Every detector returns RuleHits with exact original positions, found through the normalised copy and mapped back.
 
 - **Lexicon matcher.**
   - Whole-word, case-insensitive matching of single words and phrases.
@@ -232,7 +253,7 @@ Exact lists and patterns are in `rules-checklists-lexicon.md`. Every detector re
 ### 4.4 `lib/llm`: prompt builder, adapter, parser
 
 - **Prompt builder.**
-  - Assembles the system instructions and the user content exactly as described in `llm-prompt-spec.md`.
+  - Assembles the system instructions and the user content exactly as described in [`llm-prompt-spec.md`](llm-prompt-spec.md).
   - Must include the prompt version string from `app.json`.
 - **Provider adapter interface.**
   - One operation: send a prompt with a response schema and return raw text, or a typed provider error.
@@ -249,7 +270,7 @@ Exact lists and patterns are in `rules-checklists-lexicon.md`. Every detector re
 
 ### 4.5 `lib/guard`: Assumption Guard
 
-Specified completely in `assumption-guard-spec.md`. Summary:
+Specified completely in [`assumption-guard-spec.md`](assumption-guard-spec.md). Summary:
 
 - The guard runs the rules in a fixed order (G7, G1, G2, G3, G4, then G5 in the gap engine) over every model item.
 - It returns GuardedItem records and a GuardReport.
@@ -262,7 +283,7 @@ Specified completely in `assumption-guard-spec.md`. Summary:
   - For every active slot with no remaining item, it adds a Missing item, with `origin = checklist` and the template summary and reason.
   - For every rule hit that no item explains and that the model did not dismiss, it adds an Unclear item with `origin = rule` (part of G3, executed here after the guard).
 - **Consistency checker.**
-  - Evaluates the tension rules in `rules-checklists-lexicon.md` section 6 over the final items and rule hits.
+  - Evaluates the tension rules in [`rules-checklists-lexicon.md`](rules-checklists-lexicon.md) section 6 over the final items and rule hits.
   - Each tension cites two evidence spans and produces one question.
 
 ### 4.7 `lib/questions`: ranker
@@ -324,7 +345,7 @@ Specified completely in `assumption-guard-spec.md`. Summary:
 - **Rate limiter.**
   - Token bucket per client IP: 10 analyses per 10 minutes.
   - In-memory per serverless instance, which is best-effort and documented as such in `docs/limitations.md`.
-- **Error mapping.** Every failure maps to an ApiError with a stable code (see `data-contracts.md`). Messages never include the request text.
+- **Error mapping.** Every failure maps to an ApiError with a stable code (see [`data-contracts.md`](data-contracts.md)). Messages never include the request text.
 - **Security headers.** Set for all routes in the framework config:
   - a content security policy allowing self and the font sources;
   - no framing;
@@ -437,7 +458,7 @@ Language detection: if more than 30% of letters are outside the Latin script, th
 
 ## 11. Testing strategy (summary)
 
-The full plan is in `04-quality/test-plan.md`.
+The full plan is in [`04-quality/test-plan.md`](../04-quality/test-plan.md).
 
 - **Unit tests:** every `lib` module, including all seven guard rules, each with positive and negative cases.
 - **Integration tests:** the analyse route with the recorded-output provider (full mode, demo mode), with a failing provider (rules-only mode), and with validation errors.
@@ -453,7 +474,7 @@ The full plan is in `04-quality/test-plan.md`.
   - the `main` branch deploys to production;
   - every pull request gets a preview deploy.
 - Environment variables set for Production and Preview. `FORCE_RULES_ONLY` is unset in production.
-- After each production deploy, run the smoke checklist in `phase-8-polish-deploy-submit.md` (section 3, step 5).
+- After each production deploy, run the smoke checklist in [`phase-8-polish-deploy-submit.md`](../03-phases/phase-8-polish-deploy-submit.md) (section 3, step 5).
 - The final release is tagged `round-2` at Gate D. No deploys after submission except a critical fix, which must also be tagged.
 
 ---
@@ -465,3 +486,7 @@ The full plan is in `04-quality/test-plan.md`.
 - One responsibility per file; files under roughly 250 lines.
 - Every config file is validated against its schema at startup (server) and at build (CI), so a typo in a checklist fails fast.
 - Commit messages describe the change in the imperative mood; small commits; each phase ends with a tagged commit (`phase-0` … `phase-8`) to show progress against the plan.
+
+---
+
+← [Product Requirements Document (PRD)](../01-product/PRD.md) &nbsp;·&nbsp; [Data Contracts](../02-technical/data-contracts.md) →

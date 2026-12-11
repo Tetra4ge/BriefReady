@@ -1,4 +1,22 @@
+[← Documentation home](../README.md) · Technical
+
 # BriefReady — Data Contracts
+
+<details>
+<summary><b>Contents</b></summary>
+
+- [1. Enumerations](#1-enumerations)
+- [2. API shapes](#2-api-shapes)
+- [3. Text shapes](#3-text-shapes)
+- [4. Rules shapes](#4-rules-shapes)
+- [5. Model output (what the LLM must return)](#5-model-output-what-the-llm-must-return)
+- [6. Items and evidence](#6-items-and-evidence)
+- [7. Questions](#7-questions)
+- [8. Output shapes](#8-output-shapes)
+- [9. Configuration shapes](#9-configuration-shapes)
+- [10. Evaluation shapes](#10-evaluation-shapes)
+
+</details>
 
 Every shape that crosses a module boundary is defined here. These shapes are implemented as runtime schemas in `src/lib/contracts`, and all types derive from them. Any change happens here first.
 
@@ -26,7 +44,7 @@ Conventions:
 | Mode | `full`, `rules-only`, `demo`, `recorded` |
 | DegradedReason | `provider_timeout`, `provider_unavailable`, `provider_rate_limited`, `provider_blocked`, `invalid_model_output`, `forced` |
 | ApiErrorCode | `EMPTY_INPUT`, `TOO_SHORT`, `TOO_LONG`, `INVALID_BODY`, `RATE_LIMITED`, `INTERNAL` |
-| SlotId | every id in `rules-checklists-lexicon.md` section 1 (for example `deadline`, `pages`) |
+| SlotId | every id in [`rules-checklists-lexicon.md`](rules-checklists-lexicon.md) section 1 (for example `deadline`, `pages`) |
 
 ---
 
@@ -447,3 +465,7 @@ This shape is also the response schema sent to the provider. Keep it flat and sm
 | value | number | BriefReady result |
 | target | number | Round 2 target |
 | unit | `percent`, `seconds`, `count` | Unit |
+
+---
+
+← [Technical Requirements Document (TRD)](../02-technical/TRD.md) &nbsp;·&nbsp; [Assumption Guard Specification](../02-technical/assumption-guard-spec.md) →

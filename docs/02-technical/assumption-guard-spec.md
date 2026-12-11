@@ -1,4 +1,25 @@
+[← Documentation home](../README.md) · Technical
+
 # BriefReady — Assumption Guard Specification
+
+<details>
+<summary><b>Contents</b></summary>
+
+- [1. Inputs and outputs](#1-inputs-and-outputs)
+- [2. Execution order](#2-execution-order)
+- [3. G7: Source and slot validity](#3-g7-source-and-slot-validity)
+- [4. G1: Quote location](#4-g1-quote-location)
+- [5. G2: Claim support](#5-g2-claim-support)
+- [6. G3: Vague and date override](#6-g3-vague-and-date-override)
+- [7. G4: Missing integrity](#7-g4-missing-integrity)
+- [8. G5: Coverage completion (gap engine)](#8-g5-coverage-completion-gap-engine)
+- [9. Duplicate handling](#9-duplicate-handling)
+- [10. G6: Confirmed-only composition (enforced by composers)](#10-g6-confirmed-only-composition-enforced-by-composers)
+- [11. User overrides (outside the guard)](#11-user-overrides-outside-the-guard)
+- [12. Guard report presentation](#12-guard-report-presentation)
+- [13. Required tests (minimum)](#13-required-tests-minimum)
+
+</details>
 
 The Assumption Guard is the heart of BriefReady and named improvement 1. It is plain, deterministic code that runs after the model and before anything reaches the user. It can **keep, repair, downgrade, remove or add**. It can **never upgrade**: only the user can promote an item, and that is recorded as an override.
 
@@ -110,7 +131,7 @@ Extract these tokens from the item's `summary`:
 | Amounts | Anything the amount detector recognises in the summary |
 | Links and emails | URLs, domains (word.tld) and email addresses |
 | Proper names | Words starting with a capital letter that are not at the start of the summary, not in the common-word stop list (I, A, The, This, Client, Website, App, Logo, Brand and the slot names), and longer than one letter |
-| Technology names | Any word in the technology list in `rules-checklists-lexicon.md` section 4.6 (for example WordPress, React, Shopify, Flutter, Firebase) |
+| Technology names | Any word in the technology list in [`rules-checklists-lexicon.md`](rules-checklists-lexicon.md) section 4.6 (for example WordPress, React, Shopify, Flutter, Firebase) |
 
 ### 5.2 Support test
 
@@ -299,3 +320,7 @@ After G1–G4, several items may share a slot. Apply these rules in order:
 | Same input twice | identical output (determinism) |
 | Rules-only mode (empty model output) | only G3-added Unclear items and G5-added Missing items |
 | Planted-fabrication fixture | the fake quote is removed and the invented detail downgraded |
+
+---
+
+← [Data Contracts](../02-technical/data-contracts.md) &nbsp;·&nbsp; [Rules, Checklists, Lexicon and Templates](../02-technical/rules-checklists-lexicon.md) →

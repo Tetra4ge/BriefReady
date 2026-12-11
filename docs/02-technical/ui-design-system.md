@@ -1,4 +1,19 @@
+[← Documentation home](../README.md) · Technical
+
 # BriefReady — UI and Design System
+
+<details>
+<summary><b>Contents</b></summary>
+
+- [1. Design tokens](#1-design-tokens)
+- [2. Layout and screens](#2-layout-and-screens)
+- [3. Component states](#3-component-states)
+- [4. Banners](#4-banners)
+- [5. Accessibility requirements](#5-accessibility-requirements)
+- [6. Print stylesheet (S-07)](#6-print-stylesheet-s-07)
+- [7. Microcopy reference](#7-microcopy-reference)
+
+</details>
 
 BriefReady should feel like a calm, precise working tool: dark charcoal and warm yellow for the brand (matching the Round 1 submission), with white, readable working surfaces. Label colours carry meaning and are always paired with a word and an icon, so nothing relies on colour alone.
 
@@ -307,3 +322,7 @@ When printing from the Brief tab:
 | Missing reason default | "Not mentioned in the request" |
 | Checklist empty | As in 2.9 |
 | Standard terms empty | "Add terms you use on every project, like '2 rounds of revisions included'. They're saved only in this browser." |
+
+---
+
+← [LLM Prompt and Provider Specification](../02-technical/llm-prompt-spec.md) &nbsp;·&nbsp; [Phase 0 — Foundation](../03-phases/phase-0-foundation.md) →

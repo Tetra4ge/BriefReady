@@ -1,11 +1,12 @@
+[← Documentation home](../README.md) · Phases
+
 # Phase 4 — Review Workspace
 
-| | |
+| At a glance | |
 |---|---|
-| **Time box** | Fri 11 Dec, 13:00 → Sat 12 Dec, 12:00 IST |
-| **Milestones** | Layout and store against sample JSON by Fri 20:00; two-way highlighting and item cards by Fri 23:59; live API wiring, guard dialog, overrides and assumptions by Sat 12:00 |
+| **Milestones** | Layout and store against sample JSON → two-way highlighting and item cards → live API wiring, guard dialog, overrides and assumptions |
 | **Depends on** | Phase 0 (tokens, contracts, sample results); Phase 1 API for live wiring |
-| **Specs used** | `ui-design-system.md` sections 2.1–2.6, 2.10, 3, 5; PRD US-01 to US-04, US-07, US-12; TRD section 4.12 |
+| **Specs used** | [`ui-design-system.md`](../02-technical/ui-design-system.md) sections 2.1–2.6, 2.10, 3, 5; PRD US-01 to US-04, US-07, US-12; TRD section 4.12 |
 
 ## 1. Goal
 
@@ -30,7 +31,7 @@ Turn an AnalysisResult into a clear, fast, accessible review screen where:
 
 ## 3. Detailed steps
 
-### Step 1. Shell and store (13:00–16:00)
+### Step 1. Shell and store
 1. Build the header, footer and banner components with the design tokens. Banners take a type (rules-only, recorded, demo, non-English, rate-limited) and show the text from the UI spec section 4.
 2. Create the workspace store with these fields:
    - status (idle, analysing, ready, error);
@@ -60,7 +61,7 @@ Turn an AnalysisResult into a clear, fast, accessible review screen where:
    - readiness recomputed with overrides. Assumptions never count as Confirmed.
 5. Load the Phase 0 sample results through a developer-only query flag, so the UI can be built before the API is stable.
 
-### Step 2. Layout and states (15:00–20:00)
+### Step 2. Layout and states
 1. One route with three states.
    - **Input:** the home page from the UI spec section 2.2.
    - **Analysing:** the workspace layout, with the analysing panel on the right.
@@ -70,7 +71,7 @@ Turn an AnalysisResult into a clear, fast, accessible review screen where:
 4. New request: if the dirty flag is set, show the confirmation dialog first, then reset the store and focus the text area.
 5. Cancel: pressing New request during analysis aborts the fetch.
 
-### Step 3. Request viewer and highlighting (17:00–23:59)
+### Step 3. Request viewer and highlighting
 1. Render the original text as a sequence of segments built from the sentence index and all spans. The spans are:
    - every evidence span;
    - every rule hit;
@@ -95,7 +96,7 @@ Turn an AnalysisResult into a clear, fast, accessible review screen where:
    - clicking evidence selects the right item;
    - selecting an item scrolls (mock the scroll call).
 
-### Step 4. Item cards and Review tab (19:00–Sat 02:00)
+### Step 4. Item cards and Review tab
 1. **Filter chips** with counts. "All" is the default; filtering never hides tension cards.
 2. **Tension cards** at the top: title, explanation, and two quote chips that select the spans.
 3. **Slot groups** in slot order. The header shows the slot name and the slot's combined label (the weakest of its items).
@@ -115,7 +116,7 @@ Turn an AnalysisResult into a clear, fast, accessible review screen where:
    - assumptions can be edited and removed.
 7. Keyboard: arrow keys move between cards when a card has focus; Enter selects; the menu opens with the menu key or Shift+F10.
 
-### Step 5. Top bar and guard dialog (Sat 02:00–08:00)
+### Step 5. Top bar and guard dialog
 1. **Readiness meter:**
    - a segmented bar in proportion (Confirmed, Unclear, Missing);
    - text "{confirmed} of {total} decisions confirmed";
@@ -125,7 +126,7 @@ Turn an AnalysisResult into a clear, fast, accessible review screen where:
 3. **Guard dialog:** groups and notes exactly as in the guard spec section 12. Each row's slot name links to the item (closes the dialog and selects the item, if the item still exists).
 4. **Project-type chips:** type names. When no type was found, show a "Type unknown" chip linked to the `project_type` question.
 
-### Step 6. Live wiring (Sat 08:00–12:00)
+### Step 6. Live wiring
 1. Replace the sample loading with the real API call. Map ApiError codes to banners or inline messages (TRD section 7).
 2. Show the analysing panel with real step lines (UI spec section 2.3). Phase 6 adds the instant rule preview.
 3. Run the end-to-end smoke test on a preview deploy:
@@ -167,4 +168,8 @@ Turn an AnalysisResult into a clear, fast, accessible review screen where:
 
 ## 7. Exit gate
 
-By Sat 12:00 the review workspace is live on production with the real API. Phase 5 builds the remaining tabs inside it.
+The phase is complete when the review workspace is live on production with the real API. Phase 5 builds the remaining tabs inside it.
+
+---
+
+← [Phase 3 — Gap Detection (named improvement 2)](../03-phases/phase-3-gap-detection.md) &nbsp;·&nbsp; [Phase 5 — Draft Studio: Questions, Brief, Checklist (named improvement 3)](../03-phases/phase-5-draft-studio.md) →

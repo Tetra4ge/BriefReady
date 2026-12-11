@@ -1,11 +1,12 @@
+[← Documentation home](../README.md) · Phases
+
 # Phase 8 — Polish, Deploy and Submit
 
-| | |
+| At a glance | |
 |---|---|
-| **Time box** | Sat 12 Dec, 22:00 → Sun 13 Dec, 08:30 IST |
-| **Milestones** | Repository docs complete by Sun 04:00; **Gate D code freeze Sun 07:00** (tag `round-2`); submission done by Sun 08:30 |
+| **Milestones** | Repository docs complete → **Gate D code freeze** (tag `round-2`) → submission done |
 | **Depends on** | All phases |
-| **Specs used** | README sections 1, 5, 6; `04-quality/acceptance-checklist.md`; `ui-design-system.md` |
+| **Specs used** | README sections 1, 5, 6; [`04-quality/acceptance-checklist.md`](../04-quality/acceptance-checklist.md); [`ui-design-system.md`](../02-technical/ui-design-system.md) |
 
 ## 1. Goal
 
@@ -13,7 +14,7 @@ Hand in a product that looks finished, works on the first try for a judge, and i
 - a polished live app;
 - a clean public repository with clear documentation;
 - an updated project PDF;
-- all three submitted well before the 10:00 deadline.
+- all three submitted and verified.
 
 ## 2. Deliverables
 
@@ -33,7 +34,7 @@ Hand in a product that looks finished, works on the first try for a judge, and i
 
 ## 3. Detailed steps
 
-### Step 1. Polish walk-through (Sat 22:00 → Sun 01:00)
+### Step 1. Polish walk-through
 1. Walk through the app on a laptop and a phone with all seven examples, the guard demo and one fresh request typed from scratch.
 2. Fix, in order of visibility:
    - broken or unclear text;
@@ -50,7 +51,7 @@ Hand in a product that looks finished, works on the first try for a judge, and i
 4. Check the home page reads well in the first five seconds: headline, one line, the paste box and the examples visible without scrolling on a 1,366 × 768 laptop.
 5. Add the favicon and the social preview image (wordmark on charcoal with a yellow accent).
 
-### Step 2. Repository documentation (Sun 00:00–04:00)
+### Step 2. Repository documentation
 1. **`README.md` in the repository**, in this order:
    - name and one-line description;
    - live link and Trust page link;
@@ -87,7 +88,7 @@ Hand in a product that looks finished, works on the first try for a judge, and i
    Then the Round 3 roadmap: client reply merge (Missing to Confirmed with reply quotes) and completion of the three named improvements.
 5. Update `docs/evaluation.md` with the final results (Phase 7).
 
-### Step 3. Updated project PDF (Sun 01:00–05:00)
+### Step 3. Updated project PDF
 Update the Round 1 PDF (same charcoal and yellow design) into a Round 2 progress document. Confirm the exact required contents in the WhatsApp group. In the meantime, use this outline:
 1. **Cover:** product name, team name, round, date, live link and repository link.
 2. **What we built:** a one-paragraph summary and the core workflow, with screenshots.
@@ -101,11 +102,11 @@ Update the Round 1 PDF (same charcoal and yellow design) into a Round 2 progress
 
 Export to PDF. Check that every link in the PDF opens and every number matches the Trust page.
 
-### Step 4. Release candidate and Gate D (Sun 04:00–07:00)
-1. Merge the last fixes by 06:00. After that, only a fix for a broken smoke-check item is allowed.
+### Step 4. Release candidate and Gate D
+1. Merge the last fixes. After that, only a fix for a broken smoke-check item is allowed.
 2. Run the full test suite and the end-to-end tests against the production deploy.
 3. Run the smoke checklist (section 5) on production, on a laptop and a phone.
-4. Run `04-quality/acceptance-checklist.md` and tick every item.
+4. Run [`04-quality/acceptance-checklist.md`](../04-quality/acceptance-checklist.md) and tick every item.
 5. Tag the final commit `round-2` and push the tag. Create a GitHub release named "Round 2 submission" with a short changelog.
 
 ### Step 5. Smoke checklist (production)
@@ -124,7 +125,7 @@ Run this after every production deploy from Gate C onwards, and in full at Gate 
 11. A phone in portrait: Request/Results switch works and copy works.
 12. Rules-only check on the preview deploy (with `FORCE_RULES_ONLY`): banner shows and the result is complete.
 
-### Step 6. Submit (Sun 07:00–08:30)
+### Step 6. Submit
 1. Re-read the Round 2 requirements on the Unstop page and the WhatsApp group.
 2. Upload the updated PDF and enter the live link and repository link.
 3. Open both links in a private browser window to confirm public access. The repository must be public, and the app must not require a login.
@@ -133,18 +134,22 @@ Run this after every production deploy from Gate C onwards, and in full at Gate 
 
 ## 4. Acceptance criteria
 
-- [ ] Every item in `04-quality/acceptance-checklist.md` is ticked.
+- [ ] Every item in [`04-quality/acceptance-checklist.md`](../04-quality/acceptance-checklist.md) is ticked.
 - [ ] The `round-2` tag exists, and production runs that commit.
 - [ ] The PDF numbers match the Trust page, and its links open.
-- [ ] Submission confirmed on Unstop before 08:30.
+- [ ] Submission confirmed on Unstop.
 
 ## 5. Pitfalls
 
-- **Last-minute features.** Gate C was the freeze. A new feature at 05:00 is the most common way to break a working demo.
+- **Last-minute features.** Gate C was the freeze. A new feature after the freeze is the most common way to break a working demo.
 - **Mismatched numbers.** Generate every number in the README and PDF from the same `latest.json`.
 - **Private repository or protected deploy.** Check access from a private window, because preview deploys may require a login.
 - **Missing the real requirement.** The WhatsApp group has the full Round 2 brief. Read it again before submitting.
 
 ## 6. Exit gate
 
-Submitted, confirmed and links verified by 08:30. The remaining 90 minutes before 10:00 are a buffer only.
+The phase is complete when the submission is made, confirmed and its links verified.
+
+---
+
+← [Phase 7 — Evaluation, Trust Page and Guard Demo](../03-phases/phase-7-evaluation-trust.md) &nbsp;·&nbsp; [Test Plan](../04-quality/test-plan.md) →

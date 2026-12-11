@@ -1,10 +1,29 @@
+[← Documentation home](../README.md) · Product
+
 # BriefReady — Product Requirements Document (PRD)
+
+<details>
+<summary><b>Contents</b></summary>
+
+- [1. Problem](#1-problem)
+- [2. Product vision](#2-product-vision)
+- [3. Users](#3-users)
+- [4. Goals and success metrics](#4-goals-and-success-metrics)
+- [5. The three named improvements](#5-the-three-named-improvements)
+- [6. Scope](#6-scope)
+- [7. User stories and acceptance criteria](#7-user-stories-and-acceptance-criteria)
+- [8. Core user flow](#8-core-user-flow)
+- [9. Content requirements](#9-content-requirements)
+- [10. Non-functional requirements](#10-non-functional-requirements)
+- [11. Risks and mitigations](#11-risks-and-mitigations)
+- [12. Release criteria](#12-release-criteria)
+
+</details>
 
 | Field | Value |
 |---|---|
 | Product | BriefReady |
 | Release | Round 2 working prototype |
-| Release date | Sun 13 Dec 2026, before 08:30 IST |
 | Tagline | Turn a vague project request into a clear, editable brief, without guessing. |
 | Principle | Receipts, not guesses: nothing becomes a fact unless the client said it |
 
@@ -86,7 +105,7 @@ Must (all required for submission):
 | F-16 | Trust page showing measured metrics, the guard rules and limitations |
 | F-17 | Guard demo: a clearly labelled demo run with a planted fabricated quote, showing the guard removing it |
 
-Should (build if Gate B is met on time; each is small):
+Should (build once Gate B is met; each is small):
 
 | ID | Feature |
 |---|---|
@@ -256,8 +275,12 @@ As a freelancer, I can record an assumption I intend to make.
 | Too many Missing items on tiny requests | Questions are tiered; only seven show by default |
 | AI provider slow or down during judging | Timeout, one retry, rules-only fallback; demo mode needs no provider |
 | Judges paste unusual input | Validation, length limits, non-English warning; tested on the hard-case set |
-| Time overrun | Gates A–D; Should items are dropped first; the Must list is protected |
+| Scope overrun | Gates A–D; Should items are dropped first; the Must list is protected |
 
 ## 12. Release criteria
 
-All Must features pass their acceptance criteria. Metrics are measured and published on the Trust page. Everything in `04-quality/acceptance-checklist.md` is ticked.
+All Must features pass their acceptance criteria. Metrics are measured and published on the Trust page. Everything in [`04-quality/acceptance-checklist.md`](../04-quality/acceptance-checklist.md) is ticked.
+
+---
+
+[Technical Requirements Document (TRD)](../02-technical/TRD.md) →

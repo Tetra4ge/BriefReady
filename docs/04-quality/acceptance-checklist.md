@@ -1,6 +1,21 @@
+[← Documentation home](../README.md) · Quality
+
 # BriefReady — Round 2 Acceptance Checklist (go / no-go)
 
-Run this list on the **production** deploy before tagging `round-2` (Gate D, Sun 07:00).
+<details>
+<summary><b>Contents</b></summary>
+
+- [1. Core workflow (rubric: 30)](#1-core-workflow-rubric-30)
+- [2. Technical depth and reliability (rubric: 25)](#2-technical-depth-and-reliability-rubric-25)
+- [3. Progress against the plan (rubric: 20)](#3-progress-against-the-plan-rubric-20)
+- [4. The three named improvements (rubric: 15)](#4-the-three-named-improvements-rubric-15)
+- [5. Usability (rubric: 10)](#5-usability-rubric-10)
+- [6. Privacy, honesty and disclosure](#6-privacy-honesty-and-disclosure)
+- [7. Repository and submission](#7-repository-and-submission)
+
+</details>
+
+Run this list on the **production** deploy before tagging `round-2` (Gate D).
 - Every item must be ticked or explicitly marked "cut", with the reason written in `docs/limitations.md`.
 - Must items cannot be cut.
 
@@ -74,4 +89,8 @@ Run this list on the **production** deploy before tagging `round-2` (Gate D, Sun
 - [ ] Production runs the `round-2` tagged commit; GitHub release created.
 - [ ] Updated project PDF: numbers match the Trust page; links open in a private window.
 - [ ] The Round 2 requirements in the WhatsApp group have been re-read, and everything they ask for is included.
-- [ ] Submission completed on Unstop before 08:30, with a screenshot of the confirmation saved.
+- [ ] Submission completed on Unstop, with a screenshot of the confirmation saved.
+
+---
+
+← [Test Plan](../04-quality/test-plan.md)

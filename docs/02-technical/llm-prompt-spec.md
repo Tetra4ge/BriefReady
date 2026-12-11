@@ -1,8 +1,23 @@
+[← Documentation home](../README.md) · Technical
+
 # BriefReady — LLM Prompt and Provider Specification
 
-The model has one job: read the request and **propose** findings with exact quotes. Code decides what is shown (see `assumption-guard-spec.md`). The prompt is written so the model's best behaviour is also what the guard needs. Correctness never depends on the prompt alone.
+<details>
+<summary><b>Contents</b></summary>
 
-> **Verify before building.** Model names, SDK option names, structured-output support and "thinking" controls change often. Check every provider detail in this document against Google's current Gemini API documentation on build day. Treat any name written here as a placeholder until confirmed.
+- [1. Provider settings](#1-provider-settings)
+- [2. Prompt structure](#2-prompt-structure)
+- [3. Retry prompt](#3-retry-prompt)
+- [4. Handling model output](#4-handling-model-output)
+- [5. Prompt-injection defence](#5-prompt-injection-defence)
+- [6. Recorded outputs](#6-recorded-outputs)
+- [7. Prompt change procedure](#7-prompt-change-procedure)
+
+</details>
+
+The model has one job: read the request and **propose** findings with exact quotes. Code decides what is shown (see [`assumption-guard-spec.md`](assumption-guard-spec.md)). The prompt is written so the model's best behaviour is also what the guard needs. Correctness never depends on the prompt alone.
+
+> **Verify before building.** Model names, SDK option names, structured-output support and "thinking" controls change often. Check every provider detail in this document against Google's current Gemini API documentation before building. Treat any name written here as a placeholder until confirmed.
 
 ---
 
@@ -11,10 +26,10 @@ The model has one job: read the request and **propose** findings with exact quot
 | Setting | Value | Notes |
 |---|---|---|
 | Provider | Google Gemini API through the official Google Gen AI JavaScript SDK | Server side only |
-| Model | Flash tier, set by the `GEMINI_MODEL` environment variable | Pick the current stable Flash model on build day; record the exact name in `docs/disclosures.md` |
+| Model | Flash tier, set by the `GEMINI_MODEL` environment variable | Pick the current stable Flash model at build time; record the exact name in `docs/disclosures.md` |
 | Temperature | 0 | Most repeatable output |
 | Response type | JSON | Use the SDK's JSON response type option |
-| Response schema | Derived from the ModelOutput schema in `data-contracts.md` section 5 | Keep it flat: no unions, no deep nesting, enums as string lists. Check which schema features the provider supports and simplify if one is rejected |
+| Response schema | Derived from the ModelOutput schema in [`data-contracts.md`](data-contracts.md) section 5 | Keep it flat: no unions, no deep nesting, enums as string lists. Check which schema features the provider supports and simplify if one is rejected |
 | Maximum output tokens | 4,096 (in `app.json`) | Enough for about 30 items and 15 questions |
 | Reasoning or "thinking" | As low as the model allows | Reasoning tokens add latency. If the model has a control for it, start at the lowest setting and raise it only if evaluation quality drops |
 | Timeout | 25 s (`LLM_TIMEOUT_MS`) | Abort the call; the pipeline falls back |
@@ -134,3 +149,7 @@ Do not include the previous invalid reply, to save tokens. If the retry also fai
 5. Commit the prompt, version, recordings and results together.
 
 The held-out split is run only for the final published numbers (Phase 7). This keeps the published numbers honest.
+
+---
+
+← [Rules, Checklists, Lexicon and Templates](../02-technical/rules-checklists-lexicon.md) &nbsp;·&nbsp; [UI and Design System](../02-technical/ui-design-system.md) →

@@ -1,11 +1,12 @@
+[← Documentation home](../README.md) · Phases
+
 # Phase 2 — Assumption Guard (named improvement 1)
 
-| | |
+| At a glance | |
 |---|---|
-| **Time box** | Fri 11 Dec, 12:00 → Sat 12 Dec, 00:00 IST |
-| **Milestones** | Quote matcher handed to Phase 1 by Fri 16:00; G1–G4 and G7 complete by Fri 21:00; guard report and planted-fabrication fixtures by Sat 00:00 |
+| **Milestones** | Quote matcher handed to Phase 1 → G1–G4 and G7 complete → guard report and planted-fabrication fixtures |
 | **Depends on** | Phase 0 (contracts), Phase 1 text layer (normaliser, index map, sentence index) |
-| **Specs used** | `assumption-guard-spec.md` (primary); `data-contracts.md` sections 6 and 8.6–8.7; `rules-checklists-lexicon.md` sections 4.6 and 5 |
+| **Specs used** | [`assumption-guard-spec.md`](../02-technical/assumption-guard-spec.md) (primary); [`data-contracts.md`](../02-technical/data-contracts.md) sections 6 and 8.6–8.7; [`rules-checklists-lexicon.md`](../02-technical/rules-checklists-lexicon.md) sections 4.6 and 5 |
 
 ## 1. Goal
 
@@ -32,15 +33,15 @@ It must be pure, deterministic, fully unit-tested and fast (well under 50 ms).
 
 ## 3. Detailed steps
 
-### Step 1. Quote matcher first (12:00–16:00)
+### Step 1. Quote matcher first
 1. Implement the exact search inside the cited sentence, then across the whole text, with the nearest-sentence tie rule.
 2. Implement the normalised search: normalise the quote with the Phase 1 normaliser, search the normalised text, and map back through the index map. The returned quote is always the **original** text at the mapped span.
 3. Implement the trimmed variant: strip leading and trailing punctuation and quotation marks, and drop the leading articles and "and".
 4. Implement the length checks (2–200 characters) and span sanity (one sentence, or two adjacent sentences, with the 70% trim rule).
 5. Return a match result: found or not; the span; the method (exact, normalised, trimmed); the original text.
-6. Hand it to Phase 1 by 16:00 with its tests passing. Phase 1 wires it in for Gate A.
+6. Hand it to Phase 1 with its tests passing. Phase 1 wires it in for Gate A.
 
-### Step 2. G7, G1 and G4 (16:00–19:00)
+### Step 2. G7, G1 and G4
 1. **G7:**
    - validate the slot against the registry and the active checklist;
    - implement the "inactive slot with a verified quote is kept, and its slot activated" behaviour. The runner returns the list of slots to add, and the checklist resolver includes them.
@@ -56,7 +57,7 @@ It must be pure, deterministic, fully unit-tested and fast (well under 50 ms).
 
    Run G4 after all Confirmed and Unclear items are processed, so coverage is known.
 
-### Step 3. G2 claim support (17:00–20:00)
+### Step 3. G2 claim support
 1. Write the token extractors from guard spec section 5.1. Reuse the Phase 3 date and amount detectors when ready. Until then, use simple number and currency detection, then switch to the shared detectors.
 2. Number-word equivalence: zero to twenty, plus "dozen", "hundred", "thousand", "lakh", "crore", in both directions.
 3. Amount equivalence by numeric value, including k, lakh, L and crore, and keeping the currency.
@@ -64,7 +65,7 @@ It must be pure, deterministic, fully unit-tested and fast (well under 50 ms).
 5. Support test against the normalised evidence sentence or sentences.
 6. On failure, downgrade with the reason naming the first unsupported token.
 
-### Step 4. G3 per-item override (19:00–21:00)
+### Step 4. G3 per-item override
 1. Collect vague signals inside each Confirmed item's evidence spans:
    - rule hits with `isVague` set, whose slot matches the item's slot (quality-category hits also apply to `acceptance`);
    - the model's `vagueTerms`, located inside the span.
@@ -72,7 +73,7 @@ It must be pure, deterministic, fully unit-tested and fast (well under 50 ms).
 3. Implement dismissal acceptance: severity 1 only, and a non-empty reason. Return accepted dismissals for the report and for the UI's grey underline.
 4. The coverage half of G3 (unexplained rule hits become Unclear items) lives in Phase 3's gap engine. Agree the hand-over shape with Phase 3: the guard returns the guarded items and accepted dismissals; the gap engine reads them.
 
-### Step 5. Runner, duplicates, report (21:00–22:30)
+### Step 5. Runner, duplicates, report
 1. Runner order:
    - G7;
    - G1;
@@ -85,7 +86,7 @@ It must be pure, deterministic, fully unit-tested and fast (well under 50 ms).
 4. The report counts every quote examined (items and types), plus exact, repaired, downgraded and removed. One entry per non-passed action, with the exact note text.
 5. Wire the full guard into the orchestrator in place of the matcher-only step.
 
-### Step 6. Planted-fabrication fixtures (22:00–00:00)
+### Step 6. Planted-fabrication fixtures
 Create 20 fixtures by taking real recorded outputs (from Phase 1 and the examples) and planting one fault in each. Cover these categories, two or three fixtures each:
 
 | Category | What is planted | Expected outcome |
@@ -142,4 +143,8 @@ Write one test that runs all 20 and asserts each expected outcome. This number f
 
 ## 8. Exit gate
 
-By Sat 00:00 the full guard is live on production, and the planted-fixture test passes in CI. Phase 7 can then compute guard metrics.
+The phase is complete when the full guard is live on production, and the planted-fixture test passes in CI. Phase 7 can then compute guard metrics.
+
+---
+
+← [Phase 1 — Core Pipeline (to Gate A)](../03-phases/phase-1-core-pipeline.md) &nbsp;·&nbsp; [Phase 3 — Gap Detection (named improvement 2)](../03-phases/phase-3-gap-detection.md) →

@@ -1,4 +1,19 @@
+[← Documentation home](../README.md) · Quality
+
 # BriefReady — Test Plan
+
+<details>
+<summary><b>Contents</b></summary>
+
+- [1. Test levels and tools](#1-test-levels-and-tools)
+- [2. Unit tests](#2-unit-tests)
+- [3. Integration tests](#3-integration-tests)
+- [4. End-to-end tests (Playwright)](#4-end-to-end-tests-playwright)
+- [5. Evaluation tests](#5-evaluation-tests)
+- [6. Manual checks per gate](#6-manual-checks-per-gate)
+- [7. Defect handling after Gate C](#7-defect-handling-after-gate-c)
+
+</details>
 
 This plan lists every test the Round 2 build needs, grouped by level. Each entry names the test case and its expected result. Unit and integration tests run in CI on every push. End-to-end tests run against preview and production deploys. The evaluation runs on demand (Phase 7).
 
@@ -69,7 +84,7 @@ Rule: no unit or integration test may call the real model. "Live" developer chec
 | GP-05 | Every example | Every active slot has an item |
 
 ### 2.4 Assumption Guard
-All 25 cases in `assumption-guard-spec.md` section 13, numbered GD-01 to GD-25 in table order, plus:
+All 25 cases in [`assumption-guard-spec.md`](../02-technical/assumption-guard-spec.md) section 13, numbered GD-01 to GD-25 in table order, plus:
 
 | Id | Case | Expected |
 |---|---|---|
@@ -182,16 +197,20 @@ See Phase 7 for the full method. The metric functions themselves are unit-tested
 
 | Gate | Manual checks |
 |---|---|
-| A (Fri 18:00) | Phase 1 acceptance list on production |
-| B (Sat 14:00) | Every example end to end; questions and brief present; plain copy works |
-| C (Sat 23:00) | Phase 6 acceptance list; feature flags set for anything cut |
-| D (Sun 07:00) | Phase 8 smoke checklist on laptop and phone; acceptance checklist |
+| A | Phase 1 acceptance list on production |
+| B | Every example end to end; questions and brief present; plain copy works |
+| C | Phase 6 acceptance list; feature flags set for anything cut |
+| D | Phase 8 smoke checklist on laptop and phone; acceptance checklist |
 
 ---
 
 ## 7. Defect handling after Gate C
 
 - **Severity 1** (workflow broken, wrong label shown as Confirmed, crash): fix immediately and redeploy.
-- **Severity 2** (feature wrong but the workflow is intact): fix if under 30 minutes, else switch the feature off with its flag.
-- **Severity 3** (cosmetic): fix during polish if time allows.
+- **Severity 2** (feature wrong but the workflow is intact): fix if the fix is small, else switch the feature off with its flag.
+- **Severity 3** (cosmetic): fix during polish if worthwhile.
 - Every fix gets a regression test before merging.
+
+---
+
+← [Phase 8 — Polish, Deploy and Submit](../03-phases/phase-8-polish-deploy-submit.md) &nbsp;·&nbsp; [Round 2 Acceptance Checklist (go / no-go)](../04-quality/acceptance-checklist.md) →
