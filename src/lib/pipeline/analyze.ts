@@ -1,6 +1,6 @@
 import { config } from "@/config";
 import { resolveChecklist } from "@/lib/checklists";
-import { readiness } from "@/lib/compose/readiness";
+import { composeBrief, composeChecklist, readiness } from "@/lib/compose";
 import type {
   AnalysisResult,
   DegradedReason,
@@ -15,6 +15,11 @@ import {
   type Prompt,
   type ProviderErrorKind,
 } from "@/lib/llm/provider";
+import {
+  modelQuestionTexts,
+  rankQuestions,
+  type KnownText,
+} from "@/lib/questions";
 import { runRules } from "@/lib/rules";
 import { prepareText } from "@/lib/text";
 import { reviewRequest } from "./review";
@@ -152,6 +157,29 @@ export async function analyze(
 
   const review = reviewRequest(text.original, proposal.output);
   const reviewed = now();
+  const known: KnownText = modelQuestionTexts(
+    proposal.output.questions,
+    text.original,
+  );
+  for (const [id, question] of Object.entries(review.tensionQuestions)) {
+    known[`q-${id}`] = { text: question, textSource: "template" };
+  }
+  const questions = rankQuestions(
+    review.items,
+    review.activeSlots,
+    review.tensions,
+    known,
+  );
+  const ranked = now();
+  const standardTerms = input.standardTerms ?? [];
+  const brief = composeBrief(
+    review.items,
+    review.activeSlots,
+    review.projectTypes,
+    standardTerms,
+  );
+  const checklist = composeChecklist(review.items);
+  const composed = now();
   const total = now() - started;
 
   return {
@@ -163,18 +191,12 @@ export async function analyze(
     items: review.items,
     ruleHits,
     tensions: review.tensions,
-    questions: [],
-    brief: {
-      title: "Project brief",
-      sections: [],
-      notCovered: [],
-      standardTerms: [],
-      assumptions: [],
-    },
-    checklist: [],
+    questions,
+    brief,
+    checklist,
     readiness: readiness(review.items, review.activeSlots),
     guardReport: review.report,
-    standardTerms: input.standardTerms ?? [],
+    standardTerms,
     warnings: [],
     meta: {
       mode,
@@ -188,8 +210,8 @@ export async function analyze(
         parse: proposal.parseMs,
         guard: reviewed - modelDone,
         gaps: 0,
-        questions: 0,
-        compose: 0,
+        questions: ranked - reviewed,
+        compose: composed - ranked,
         total,
       },
       retried: proposal.retried,

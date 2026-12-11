@@ -459,6 +459,7 @@ This shape is also the response schema sent to the provider. Keep it flat and sm
 | briefSections | list of `id`, `title`, `slots` | Brief layout from the rules document section 8, without the three special sections |
 | technologies | list of string | Technology names from the rules document section 4.6 |
 | claimStopWords | list of string | Capitalised words that guard rule G2 does not treat as proper names |
+| checklistPrefixes | map of SlotId to string | Wording in front of each checklist entry, per slot |
 
 ---
 

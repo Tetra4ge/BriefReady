@@ -93,6 +93,7 @@ export const AppConfig = z.strictObject({
   ),
   technologies: words,
   claimStopWords: words,
+  checklistPrefixes: z.partialRecord(SlotId, z.string()),
 });
 
 export type Slot = z.infer<typeof Slot>;

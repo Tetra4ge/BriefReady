@@ -168,5 +168,15 @@
     "app",
     "logo",
     "brand"
-  ]
+  ],
+  "checklistPrefixes": {
+    "deliverables": "Deliver",
+    "features": "Feature",
+    "pages": "Page",
+    "platforms": "Platform",
+    "formats_sizes": "Format",
+    "users_roles": "User role",
+    "accounts_auth": "Login",
+    "integrations_data": "Integration"
+  }
 }
