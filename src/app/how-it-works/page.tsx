@@ -33,7 +33,7 @@ export default function HowItWorks() {
           src="/architecture.svg"
           alt="The request goes through the wording rules, then the AI, then the guard, and ends as questions, a brief and a checklist."
           width={720}
-          height={200}
+          height={100}
           unoptimized
           className="h-auto w-full"
         />
