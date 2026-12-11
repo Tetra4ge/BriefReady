@@ -14,8 +14,8 @@ BriefReady reads one pasted client request and labels every point **Confirmed**,
 
 ## Try it in 30 seconds
 
-1. Choose **See the guard catch a fake quote** to watch four planted mistakes get caught.
-2. Or pick an example and choose **Analyse request**.
+1. On the landing page, choose **See the guard catch a fake quote** to watch four planted mistakes get caught.
+2. Or choose **Analyse a request** (`/analyse`), pick an example and choose **Analyse request**.
 3. Open the **Guard** badge, then copy the questions from the **Questions** tab.
 
 Without an AI key the app still runs, using wording rules only, and says so on screen.
