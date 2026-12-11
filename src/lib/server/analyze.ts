@@ -7,12 +7,15 @@ import {
 } from "@/lib/contracts";
 import type { LlmProvider } from "@/lib/llm/provider";
 import { analyze } from "@/lib/pipeline/analyze";
+import { cleanInput } from "@/lib/text/clean";
+import { clientKey, type Limiter } from "./rate-limit";
 
 export type ServerOptions = {
   provider: LlmProvider | null;
   env: Record<string, string | undefined>;
   recorded?: Record<string, ModelOutput>;
   log?: (line: string) => void;
+  limiter?: Limiter;
 };
 
 const NO_STORE = { "Cache-Control": "no-store" };
@@ -27,13 +30,14 @@ const MESSAGES: Record<ApiErrorCode, string> = {
 };
 
 function validate(body: unknown): ApiErrorCode | AnalyzeRequest {
-  const text = (body as { text?: unknown } | null)?.text;
-  if (typeof text !== "string") return "INVALID_BODY";
+  const raw = (body as { text?: unknown } | null)?.text;
+  if (typeof raw !== "string") return "INVALID_BODY";
+  const text = cleanInput(raw);
   const length = text.trim().length;
   if (!length) return "EMPTY_INPUT";
   if (length < config.app.input.minLength) return "TOO_SHORT";
   if (length > config.app.input.maxLength) return "TOO_LONG";
-  const parsed = AnalyzeRequest.safeParse(body);
+  const parsed = AnalyzeRequest.safeParse({ ...(body as object), text });
   if (!parsed.success) return "INVALID_BODY";
   const { exampleId } = parsed.data;
   if (exampleId && !config.examples.some((e) => e.id === exampleId))
@@ -87,6 +91,15 @@ export async function handleAnalyze(
     }
     const input = validate(body);
     if (typeof input === "string") return fail(400, input);
+
+    const allowed = options.limiter?.(clientKey(request.headers));
+    if (allowed && !allowed.ok) {
+      const response = fail(429, "RATE_LIMITED", {
+        retryAfterSeconds: allowed.retryAfterSeconds,
+      });
+      response.headers.set("Retry-After", String(allowed.retryAfterSeconds));
+      return response;
+    }
 
     const result = await analyze(input, {
       provider: options.provider,
