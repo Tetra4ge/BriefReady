@@ -19,7 +19,9 @@
     "eval": "vitest run --config vitest.eval.config.mts --disableConsoleIntercept",
     "record": "npm run record --workspace=@briefready/llm",
     "format": "prettier --write apps packages eval",
-    "format:check": "prettier --check apps packages eval"
+    "format:check": "prettier --check apps packages eval",
+    "schemas": "npm run schemas --workspace=@briefready/contracts && sh services/extractor/generate.sh",
+    "schemas:check": "npm run schemas && test -z \"$(git status --porcelain -- packages/contracts/schemas services/extractor/generated)\""
   },
   "devDependencies": {
     "@types/node": "24.19.5",

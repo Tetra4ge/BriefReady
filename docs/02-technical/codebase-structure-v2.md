@@ -121,6 +121,18 @@ briefready/
 
 ---
 
+### Deviations found during the move (Phase 9)
+
+| Planned | Done | Reason |
+|---|---|---|
+| The prompt builder and reply parser move to `packages/llm` | They are in `packages/core/src/model` | The v1 pipeline calls both, and the prompt reads the checklists and prepared text. `core` may not import `llm` and `llm` may not import `core`; both pieces are pure code |
+| The provider interface lives with the provider | `ProviderError`, `Prompt` and `LlmProvider` are in `packages/contracts` | Both `core` and `llm` need them |
+| `core` has one entry point | It has one subpath per engine (`@briefready/core/text`, `/rules`, `/pipeline/analyze`, …) | Callers changed only their import path |
+| Boundary rules apply to each package | They apply to `src/`, not tests | Tests use the shared helpers in `packages/testing`, which sit above `core` |
+| `core` lists `testing` as a development dependency | It does not | The task runner rejects the cycle; the test task lists the fixtures as inputs instead |
+
+---
+
 ## 4. Package dependency rules
 
 | Package | May import | Must not import |

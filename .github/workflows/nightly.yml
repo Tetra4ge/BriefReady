@@ -1,0 +1,28 @@
+name: Nightly
+
+on:
+  schedule:
+    - cron: "30 20 * * *" # 02:00 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  everything:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: astral-sh/setup-uv@v6
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run schemas:check
+      - run: npx turbo run lint typecheck test build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      # smoke run: no key, so only the planted fixtures and any cached replies
+      - run: npm run eval

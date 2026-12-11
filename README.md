@@ -42,29 +42,38 @@ Needs Node 24 or later.
 
 ```bash
 npm install
-cp .env.example .env.local   # add GROQ_API_KEY for AI results
+cp apps/web/.env.example apps/web/.env.local   # add GROQ_API_KEY for AI results
 npm run dev                  # http://localhost:3000
 ```
 
 | Command | What it does |
 |---|---|
-| `npm test` | Unit and integration tests (no model calls) |
+| `npm test` | Unit and integration tests in every package (no model calls) |
 | `npm run test:e2e` | Browser and accessibility tests (first: `npx playwright install chromium`) |
 | `npm run lint`, `npm run typecheck`, `npm run format:check` | Code checks |
 | `npm run record` | Records real AI answers for the examples (needs a key) |
 | `npm run eval` | Runs the evaluation and writes `eval/results/` |
+| `npm run schemas` | Exports JSON Schema and regenerates the Python models (needs `uv` once there are schemas) |
+
+Every command runs from the repository root through Turborepo.
 
 ## Project structure
 
 ```
-src/app          pages and API routes
-src/components   screens
-src/state        client state
-src/lib          text, rules, AI layer, guard, gaps, questions, composers
-src/config       checklists, word lists, templates, examples
-tests            unit, integration, browser
-eval             evaluation runner, labelling guide, results
-docs             product, technical, phase and quality documents
+apps/web             Next.js: landing, trust, how it works, Quick analyse, its API routes
+apps/api             HTTP API for projects (v2)
+apps/realtime        WebSocket gateway (v2, empty)
+apps/workers         workflows and consumers (v2, empty)
+services/extractor   Python text extraction (v2, empty)
+packages/contracts   every data shape, defined once
+packages/config      checklists, word lists, templates, examples
+packages/core        text, rules, guard, gaps, questions, composers, pipeline
+packages/llm         model providers
+packages/testing     shared fixtures and helpers
+packages/db, auth, events, agents, observability   v2 packages
+infra                local platform definition
+eval                 evaluation runner, labelling guide, results
+docs                 product, technical, phase and quality documents
 ```
 
 ## Documentation
