@@ -57,6 +57,12 @@ test("hero buttons keep their labels on one line on a small laptop", async ({
     "See the guard catch a fake quote",
   ]) {
     const button = page.getByRole("main").getByRole("link", { name }).first();
-    expect((await button.boundingBox())!.height).toBeLessThanOrEqual(50);
+    const lines = await button.evaluate((el) => {
+      const range = document.createRange();
+      range.selectNode(el.firstChild!);
+      return new Set([...range.getClientRects()].map((r) => Math.round(r.top)))
+        .size;
+    });
+    expect(lines, name).toBe(1);
   }
 });
