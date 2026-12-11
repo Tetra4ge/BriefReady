@@ -337,8 +337,12 @@ async function up() {
   if (
     psql("select 1 from pg_publication where pubname = 'br_outbox'").trim() ===
     "1"
-  )
-    compose(["--profile", "relay", "up", "-d", "--quiet-pull", "debezium"]);
+  ) {
+    // recreated each time: `platform:down` removes the database's network, and a
+    // kept container still points at it. Its offsets live in a volume.
+    const relay = ["--profile", "relay", "up", "-d", "--quiet-pull"];
+    compose([...relay, "--force-recreate", "debezium"]);
+  }
   writeEnvFiles(env);
   report(await waitForAll());
 }
