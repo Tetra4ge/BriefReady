@@ -1,0 +1,115 @@
+# Everything local except Supabase, which its CLI runs. Start with `npm run platform:up`.
+# Host ports are in the 1xxxx range so they never meet the web app or Supabase (543xx).
+name: briefready
+
+services:
+  redpanda:
+    image: redpandadata/redpanda:v26.2.8
+    container_name: br-redpanda
+    command:
+      - redpanda
+      - start
+      - --mode=dev-container
+      - --smp=1
+      - --memory=700M
+      - --reserve-memory=0M
+      - --kafka-addr=internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr=internal://redpanda:9092,external://localhost:19092
+      - --rpc-addr=redpanda:33145
+      - --advertise-rpc-addr=redpanda:33145
+    ports: ["127.0.0.1:19092:19092"]
+    volumes: [redpanda-data:/var/lib/redpanda/data]
+    mem_limit: 1g
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -qE 'Healthy:.+true'"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  console:
+    image: redpandadata/console:v3.15.0
+    container_name: br-console
+    environment:
+      KAFKA_BROKERS: redpanda:9092
+    ports: ["127.0.0.1:18080:8080"]
+    mem_limit: 256m
+    depends_on:
+      redpanda: { condition: service_healthy }
+
+  redis:
+    image: redis:8.6.10-alpine
+    container_name: br-redis
+    command: ["redis-server", "--save", "", "--appendonly", "no"]
+    ports: ["127.0.0.1:16379:6379"]
+    mem_limit: 128m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  temporal:
+    image: temporalio/temporal:1.10.2
+    container_name: br-temporal
+    user: root
+    command:
+      [
+        "server",
+        "start-dev",
+        "--ip",
+        "0.0.0.0",
+        "--db-filename",
+        "/data/temporal.db",
+      ]
+    ports: ["127.0.0.1:17233:7233", "127.0.0.1:18233:8233"]
+    volumes: [temporal-data:/data]
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "temporal", "operator", "cluster", "health"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  debezium:
+    image: quay.io/debezium/server:3.7.1.Final
+    container_name: br-debezium
+    profiles: [relay] # started once the database has its outbox publication
+    environment:
+      DEBEZIUM_DB_PASSWORD: ${DEBEZIUM_DB_PASSWORD:-}
+    volumes:
+      - ../debezium/application.properties:/debezium/config/application.properties:ro
+      - debezium-data:/debezium/data
+    ports: ["127.0.0.1:18085:8080"]
+    mem_limit: 768m
+    networks: [default, supabase]
+    depends_on:
+      redpanda: { condition: service_healthy }
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.167.0
+    container_name: br-otel
+    profiles: [observability]
+    command: ["--config=/etc/otel/config.yaml"]
+    volumes: [../otel/collector.yaml:/etc/otel/config.yaml:ro]
+    ports: ["127.0.0.1:14317:4317", "127.0.0.1:14318:4318"]
+    mem_limit: 192m
+    depends_on: [jaeger]
+
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0
+    container_name: br-jaeger
+    profiles: [observability]
+    ports: ["127.0.0.1:16686:16686"]
+    mem_limit: 256m
+
+volumes:
+  redpanda-data:
+  temporal-data:
+  debezium-data:
+
+networks:
+  default:
+    name: briefready
+  supabase:
+    name: supabase_network_briefready
+    external: true

@@ -6,10 +6,11 @@
     "apps/*",
     "packages/*",
     "services/*",
-    "eval"
+    "eval",
+    "infra"
   ],
   "scripts": {
-    "dev": "turbo run dev --filter=@briefready/web",
+    "dev": "npm run platform:up && turbo run dev",
     "build": "turbo run build",
     "start": "npm run start --workspace=@briefready/web --",
     "lint": "turbo run lint",
@@ -18,10 +19,16 @@
     "test:e2e": "turbo run test:e2e",
     "eval": "vitest run --config vitest.eval.config.mts --disableConsoleIntercept",
     "record": "npm run record --workspace=@briefready/llm",
-    "format": "prettier --write apps packages eval",
-    "format:check": "prettier --check apps packages eval",
+    "format": "prettier --write apps packages eval infra",
+    "format:check": "prettier --check apps packages eval infra",
     "schemas": "npm run schemas --workspace=@briefready/contracts && sh services/extractor/generate.sh",
-    "schemas:check": "npm run schemas && test -z \"$(git status --porcelain -- packages/contracts/schemas services/extractor/generated)\""
+    "schemas:check": "npm run schemas && test -z \"$(git status --porcelain -- packages/contracts/schemas services/extractor/generated)\"",
+    "platform:up": "node infra/platform.mjs up",
+    "platform:down": "node infra/platform.mjs down",
+    "platform:reset": "node infra/platform.mjs reset",
+    "platform:status": "node infra/platform.mjs status",
+    "platform:seed": "npm run seed --workspace=@briefready/db",
+    "dev:web": "turbo run dev --filter=@briefready/web"
   },
   "devDependencies": {
     "@types/node": "24.19.5",

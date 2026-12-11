@@ -55,3 +55,6 @@ playwright-report/
 
 # cached model replies from the evaluation runner
 /eval/cache/
+
+# local platform secrets
+infra/compose/.env

@@ -12,10 +12,15 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@briefready/contracts": "*"
+    "@briefready/contracts": "*",
+    "kysely": "^0.29.9",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
     "@briefready/eslint-config": "*",
-    "@briefready/tsconfig": "*"
+    "@briefready/tsconfig": "*",
+    "@types/pg": "^8.23.1",
+    "kysely-codegen": "^0.20.0",
+    "supabase": "^3.6.0"
   }
 }
