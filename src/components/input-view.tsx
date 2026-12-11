@@ -1,0 +1,175 @@
+"use client";
+
+import { ClipboardPaste, ListChecks, Lock, Send } from "lucide-react";
+import { useEffect, useState, useSyncExternalStore } from "react";
+import { config } from "@/config";
+import { loadTerms } from "@/state/standard-terms";
+import { Banner } from "./shell";
+import { useAppContext } from "./store";
+import { TermsDialog } from "./terms-dialog";
+import { Button, cx } from "./ui";
+
+const { minLength, maxLength } = config.app.input;
+const STEPS = [
+  { Icon: ClipboardPaste, word: "Paste" },
+  { Icon: ListChecks, word: "Review" },
+  { Icon: Send, word: "Send questions" },
+];
+const never = () => () => {};
+const count = (n: number) => n.toLocaleString("en-US");
+
+export function InputView() {
+  const { state, analyse, exampleId, setExampleId } = useAppContext();
+  const [text, setText] = useState(state.requestText);
+  const [termsOpen, setTermsOpen] = useState(false);
+  // false on the server and during hydration
+  const storage = useSyncExternalStore(
+    never,
+    () => loadTerms() !== null,
+    () => false,
+  );
+
+  const length = text.trim().length;
+  const hint =
+    length > maxLength
+      ? `That's ${count(length)} characters. The limit is ${count(maxLength)}. Paste the part about the project.`
+      : length < minLength
+        ? "Paste at least a sentence or two from the client."
+        : "";
+  const run = () => !hint && analyse(text, exampleId);
+  const error = state.status === "error" ? state.error : null;
+
+  return (
+    <main className="max-w-text mx-auto w-full flex-1 px-4 py-8 sm:px-6 sm:py-12">
+      <h1 className="font-heading text-h1 sm:text-display font-bold">
+        Turn a vague client request into a brief you can trust.
+      </h1>
+      <p className="text-text-secondary mt-4">
+        Every point is labelled Confirmed, Unclear or Missing, with the
+        client&apos;s own words as proof.
+      </p>
+      <ol className="text-text-secondary mt-6 flex flex-wrap gap-x-6 gap-y-2">
+        {STEPS.map(({ Icon, word }, i) => (
+          <li key={word} className="flex items-center gap-2">
+            <Icon aria-hidden className="size-4" />
+            {i + 1}. {word}
+          </li>
+        ))}
+      </ol>
+
+      {error && (
+        <div className="mt-6">
+          {error.code === "RATE_LIMITED" ? (
+            <RateLimited
+              seconds={
+                "retryAfterSeconds" in error ? error.retryAfterSeconds : 0
+              }
+            />
+          ) : (
+            <p
+              role="alert"
+              className="rounded-card bg-label-missing-bg text-label-missing flex flex-wrap items-center justify-between gap-2 px-4 py-2"
+            >
+              {error.message}
+              <Button onClick={run}>Try again</Button>
+            </p>
+          )}
+        </div>
+      )}
+
+      <div className="mt-6">
+        <textarea
+          aria-label="Client request"
+          aria-describedby="request-hint"
+          autoFocus
+          rows={10}
+          placeholder="Paste the client's message here…"
+          value={text}
+          onChange={(e) => {
+            setText(e.target.value);
+            setExampleId(undefined);
+          }}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) run();
+          }}
+          className="rounded-card border-border bg-surface w-full border p-4"
+        />
+        <div className="text-small flex justify-between gap-4">
+          <span id="request-hint" className="text-text-secondary">
+            {hint}
+          </span>
+          <span
+            className={cx(
+              "shrink-0",
+              length > maxLength
+                ? "text-label-missing font-semibold"
+                : "text-text-secondary",
+            )}
+          >
+            {count(length)} / {count(maxLength)}
+          </span>
+        </div>
+      </div>
+
+      <div
+        role="group"
+        aria-label="Examples"
+        className="mt-4 flex flex-wrap gap-2"
+      >
+        {config.examples.map((example) => (
+          <button
+            key={example.id}
+            type="button"
+            aria-pressed={exampleId === example.id}
+            onClick={() => {
+              setText(example.text);
+              setExampleId(example.id);
+            }}
+            className="rounded-chip border-border bg-surface aria-pressed:bg-brand-yellow-soft aria-pressed:border-brand-yellow text-small min-h-10 border px-3"
+          >
+            {example.label}
+          </button>
+        ))}
+      </div>
+
+      <div className="mt-6">
+        <Button
+          variant="primary"
+          disabled={!!hint}
+          onClick={run}
+          className="w-full sm:w-auto sm:px-8"
+        >
+          Analyse request
+        </Button>
+      </div>
+      <p className="text-small text-text-secondary mt-4 flex items-start gap-2">
+        <Lock aria-hidden className="mt-0.5 size-4 shrink-0" />
+        Text is sent to the AI provider for analysis and not saved by
+        BriefReady.
+      </p>
+      {storage && config.app.features["S-02"] && (
+        <button
+          type="button"
+          onClick={() => setTermsOpen(true)}
+          className="text-info mt-2 min-h-10 underline"
+        >
+          Your standard terms
+        </button>
+      )}
+      {termsOpen && <TermsDialog onClose={() => setTermsOpen(false)} />}
+    </main>
+  );
+}
+
+function RateLimited({ seconds = 0 }: { seconds?: number }) {
+  const [left, setLeft] = useState(seconds);
+  useEffect(() => {
+    const timer = setInterval(() => setLeft((s) => Math.max(0, s - 1)), 1000);
+    return () => clearInterval(timer);
+  }, []);
+  return (
+    <Banner tone="warning">
+      Too many analyses in a short time. Try again in {left} seconds.
+    </Banner>
+  );
+}
