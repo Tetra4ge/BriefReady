@@ -81,7 +81,7 @@ The first v2 architecture draft proposed Python services.
 - **Database:** Postgres with the pgvector extension.
 - **Cloud:** hosted on Supabase, which also supplies Auth and Storage.
 - **Local:** runs through the Supabase CLI local stack (verify its current commands and the containers it starts).
-- **Migrations:** live in `backend/db/migrations` and are applied by CI.
+- **Migrations:** live in `backend/db/supabase/migrations` and are applied by CI.
 
 **Options rejected.**
 - Neon plus separate auth and storage: more vendors.

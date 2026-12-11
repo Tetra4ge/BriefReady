@@ -2,6 +2,8 @@
 
 # Phase 9 — Platform Foundation
 
+> **Built.** The folders were later regrouped into `frontend/`, `backend/`, `shared/` and `tooling/`. Where this plan says `apps/`, `packages/` or `services/`, it records what was planned at the time; do not recreate those folders. See the [handover](handover-after-phase-10.md).
+
 | | |
 |---|---|
 | **Branch** | `phase-9-platform-foundation` |

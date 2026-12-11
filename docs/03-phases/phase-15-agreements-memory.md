@@ -2,6 +2,8 @@
 
 # Phase 15 — Signed Briefs, Scope Sentinel and Project Memory (Round 3 improvements 2 and 3)
 
+> **Before you start:** read the [handover](handover-after-phase-10.md). It gives the folder layout, how to add code, and what Phases 9 and 10 built differently. No phase tags exist, so do not wait for one.
+
 | | |
 |---|---|
 | **Branch** | `phase-15-agreements-memory` |

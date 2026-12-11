@@ -14,6 +14,30 @@ Follow [local development](../local-development.md): `npm install`, `npm run pla
 
 Check your setup with `npm run test` (no Docker needed) and `npm run test:db` (platform running).
 
+## Folders
+
+| Folder | Holds |
+|---|---|
+| `frontend/web` | The Next.js app |
+| `backend/` | `api`, `workers`, `realtime`, `extractor`, `db`, `auth`, `events`, `llm`, `agents`, `observability` |
+| `shared/` | `contracts`, `config`, `core`: used by both sides |
+| `tooling/` | `testing` (fixtures and the demo seed), `tsconfig`, `eslint-config` |
+
+Do not create `apps/`, `packages/` or `services/`: nothing builds them.
+
+## Adding code without build errors
+
+| You are adding | Also do this |
+|---|---|
+| A dependency on another of our packages | Add `"@briefready/<name>": "*"` to your `package.json`, then `npm install` at the root |
+| An import between packages | Check it is allowed in `tooling/eslint-config/boundaries.js`, or lint fails |
+| A folder in `shared/core/src` with an `index.ts` (such as `segmenter`) | Add an entry under `exports` in `shared/core/package.json`; without it `@briefready/core/segmenter` does not resolve |
+| A new module in the v2 contracts | Export it from `shared/contracts/src/v2/index.ts` |
+| Database tests in a package without them | Copy `vitest.config.mts` and `vitest.db.config.mts` from `backend/db`, add a `test:db` script, name the files `*.db.test.ts` |
+| A program that `npm run dev` should start (workers, realtime) | Give its `package.json` a `dev` script |
+| Environment variables for workers or realtime | `platform:up` writes env files for the API and web only. Extend `infra/platform.mjs`, and add a `.env.example` |
+| A development dependency from `core` on `testing` | Don't: the task runner rejects the cycle |
+
 ## What you can build on
 
 | Need | Use |

@@ -2,6 +2,8 @@
 
 # Phase 11 — Event Pipeline and Ingestion
 
+> **Before you start:** read the [handover](handover-after-phase-10.md). It gives the folder layout, how to add code, and what Phases 9 and 10 built differently. No phase tags exist, so do not wait for one.
+
 | | |
 |---|---|
 | **Branch** | `phase-11-events-ingestion` |
@@ -44,7 +46,7 @@ Make events flow reliably, so that:
 
 ### 2. Deliverables
 
-1. **Debezium relay** configured for the real outbox table from Phase 10:
+1. **Debezium relay** for the outbox table from Phase 10. It is already configured in `infra/debezium` and publishing; verify it against these rules and extend it where needed:
    - topic routing by event family;
    - key = project id;
    - headers carrying event id, event type, schema version and trace parent.
@@ -62,7 +64,7 @@ Make events flow reliably, so that:
    - Graceful shutdown that finishes in-flight messages.
 5. **Consumer registry:** a single place listing every consumer with its event types, group name and effect. It is also used to generate a table in the docs.
 6. **Dead-letter tools:**
-   - API routes (Phase 10 admin group) to list, replay and discard;
+   - API routes to list, replay and discard (Phase 10 did not build them: add rows to `backend/api/src/routes.ts` and to `api-v2.md`);
    - a small admin page in the web app for the team's workspace;
    - every action audited.
 7. **Event test kit** in `tooling/testing`:

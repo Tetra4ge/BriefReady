@@ -105,7 +105,7 @@ Phase 9 moved the app into `apps/`, `packages/` and `services/`. After Phase 10 
 | `src/config/*` | `shared/config/` | Includes `recorded/`, `demo.json`, `guard-rules.json` |
 | `src/lib/text`, `rules`, `checklists`, `guard`, `gaps`, `questions`, `compose`, `export`, `pipeline`, `trust.ts` | `shared/core/src/<same name>` | Pure code; no framework imports allowed |
 | `src/lib/llm/*` | `backend/llm/src/` | The Groq provider and prompt move here; the v1 pipeline imports them through the package |
-| `src/lib/server/*` | `frontend/web/src/server/` (Quick analyse) and `backend/observability`, `backend/api/src/plugins` (shared parts) | Rate limit and security headers are reused by `backend/api` through a shared helper |
+| `src/lib/server/*` | `frontend/web/src/server/` (Quick analyse) and `backend/observability`, `backend/api/src` (shared parts) | Rate limit and security headers are reused by `backend/api` through a shared helper |
 | `src/lib/utils` | `shared/core/src/utils` | |
 | `tests/unit`, `tests/integration` | Beside the package they test, for example `shared/core/tests/` | Snapshot files move with their tests |
 | `tests/e2e` | `frontend/web/tests/e2e` | |

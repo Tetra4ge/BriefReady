@@ -81,6 +81,8 @@ Payloads carry **ids and small facts, never client text**. Consumers read text f
 3. The payload is validated against its schema before insert; a validation failure aborts the transaction.
 4. The `event_id` is the outbox row id. Debezium's outbox router must be configured to use it as the message id header (check the router's current option names).
 
+**As built:** the headers are `id` and `eventType`, and header values are JSON, so a consumer must `JSON.parse` them. The value is the whole envelope; the key is the project id (the workspace id when there is no project). See `infra/debezium/README.md`.
+
 ---
 
 ## 5. Consumer rules

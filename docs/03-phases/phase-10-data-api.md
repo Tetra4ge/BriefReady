@@ -2,6 +2,8 @@
 
 # Phase 10 — Data Model and API
 
+> **Built.** What differs from this plan is listed in the [codebase structure](../02-technical/codebase-structure-v2.md) deviations and the [handover](handover-after-phase-10.md).
+
 | | |
 |---|---|
 | **Branch** | `phase-10-data-api` |
@@ -49,7 +51,7 @@ After this phase, every table in `data-model-v2.md` exists and is protected, and
 
 | Concern | Choice | Notes |
 |---|---|---|
-| Migration format | SQL migration files in `backend/db/migrations`, applied by the Supabase CLI locally and by CI in the cloud | One ordered folder; never edit an applied migration, add a new one |
+| Migration format | SQL migration files in `backend/db/supabase/migrations`, applied by the Supabase CLI locally and by CI in the cloud | One ordered folder; never edit an applied migration, add a new one |
 | Typed queries | A TypeScript query builder or ORM with good Postgres support (for example Drizzle or Kysely) whose types are **generated from the database** after migrations | Generated types are committed and checked for staleness in CI |
 | Encryption of contact fields | The column-encryption mechanism your host supports (for example Supabase Vault or the pgcrypto extension) | Verify availability; document the key management |
 | Vectors | pgvector; the index type chosen per pgvector's current guidance for the expected row count | The dimension depends on the embedding model chosen in Phase 15; create the table now with the dimension as a migration parameter, and change it with a migration if needed |

@@ -2,6 +2,8 @@
 
 # Phase 12 — LLM Gateway and Agent Runtime
 
+> **Before you start:** read the [handover](handover-after-phase-10.md). It gives the folder layout, how to add code, and what Phases 9 and 10 built differently. No phase tags exist, so do not wait for one.
+
 | | |
 |---|---|
 | **Branch** | `phase-12-agent-runtime` |
