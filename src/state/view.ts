@@ -64,21 +64,22 @@ export function deriveView(state: Inputs) {
     textSource: "template",
   }));
 
-  // the user's order wins; anything they have not moved keeps its ranked place
-  const position = new Map(state.questionOrder.map((id, i) => [id, i]));
-  const visible = [
+  const listed = [
     ...ranked.filter((q) => q.tier !== "later"),
     ...added,
     ...ranked.filter((q) => q.tier === "later"),
-  ];
-  const questions = visible
-    .filter((q) => !state.deletedQuestions.includes(q.id))
-    .sort(
-      (a, b) =>
-        (position.get(a.id) ?? Infinity) - (position.get(b.id) ?? Infinity) ||
-        0,
-    )
-    .map((q) => ({ ...q, text: edits[`q:${q.id}`] ?? q.text }));
+  ].filter((q) => !state.deletedQuestions.includes(q.id));
+
+  // Moved questions trade places among themselves; tiers belong to the places,
+  // so each tier header stays in one block.
+  const position = new Map(state.questionOrder.map((id, i) => [id, i]));
+  const moved = listed
+    .filter((q) => position.has(q.id))
+    .sort((a, b) => position.get(a.id)! - position.get(b.id)!);
+  const questions = listed.map((place) => {
+    const q = position.has(place.id) ? moved.shift()! : place;
+    return { ...q, tier: place.tier, text: edits[`q:${q.id}`] ?? q.text };
+  });
 
   const composed = composeBrief(
     items,
@@ -92,14 +93,18 @@ export function deriveView(state: Inputs) {
       ...s,
       fields: s.fields.map((f) => {
         const own = edits[`b:${f.id}`];
-        return own === undefined
-          ? f
-          : {
-              ...f,
-              value: own,
-              status: "confirmed" as const,
-              sourceItemIds: [],
-            };
+        if (own === undefined) return { ...f, mark: undefined };
+        const mark =
+          f.status === "confirmed"
+            ? ("edited" as const)
+            : ("added by you" as const);
+        return {
+          ...f,
+          value: own,
+          status: "confirmed" as const,
+          sourceItemIds: [],
+          mark,
+        };
       }),
     })),
   };

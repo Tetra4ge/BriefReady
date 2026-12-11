@@ -104,9 +104,10 @@ describe("workspace store", () => {
     store.getState().restoreQuestion(third!);
     expect(ids()).toContain(third);
     store.getState().addQuestion("Anything else?");
-    expect(deriveView(store.getState())!.questions.at(-1)!.text).toBe(
-      "Anything else?",
+    const visible = deriveView(store.getState())!.questions.filter(
+      (q) => q.tier !== "later",
     );
+    expect(visible.at(-1)!.text).toBe("Anything else?");
     store.getState().reset();
     expect(store.getState()).toMatchObject({
       result: null,
