@@ -57,7 +57,7 @@ export function matchAmounts(normalised: string): AmountMatch[] {
     // "and" only joins two amounts after "between"
     const second = g["and"] && !g["between"] ? undefined : g["n2"];
     const isRange = second !== undefined;
-    let start = m.index;
+    const start = m.index;
     let end = m.index + m[0].length;
     if (g["and"] && !g["between"]) end = m.index + m[0].indexOf(g["and"]);
 
