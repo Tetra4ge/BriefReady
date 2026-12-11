@@ -1,0 +1,9 @@
+[
+  ["G1 Quote location", "Every quote must be the client's exact words at an exact place. A quote that is not there is removed."],
+  ["G2 Claim support", "A Confirmed summary may not add numbers, dates, prices, links, names or technologies the client did not write."],
+  ["G3 Vague wording", "Words like \"ASAP\" or \"cheap\" cannot be Confirmed for the decision they affect."],
+  ["G4 Missing stays honest", "If the words are there, a Missing finding becomes Unclear."],
+  ["G5 Complete coverage", "Every decision on the checklist ends with a finding."],
+  ["G6 Confirmed only", "The brief and deliverables checklist use Confirmed findings only."],
+  ["G7 Real decisions", "Findings about unknown decisions are removed."]
+]

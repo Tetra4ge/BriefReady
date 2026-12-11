@@ -52,7 +52,7 @@ function useApp() {
   }, [toast]);
 
   const analyse = useCallback(
-    async (text: string, example?: string) => {
+    async (text: string, example?: string, demo?: "guard") => {
       if (running.current) return;
       const controller = new AbortController();
       running.current = controller;
@@ -65,6 +65,7 @@ function useApp() {
         {
           text,
           ...(example && { exampleId: example }),
+          ...(demo && { demo }),
           ...(standardTerms.length && { standardTerms }),
         },
         controller.signal,

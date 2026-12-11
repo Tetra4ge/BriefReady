@@ -1,9 +1,50 @@
 "use client";
 
 import { Info, TriangleAlert } from "lucide-react";
+import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { useAppContext } from "./store";
 import { Button, Modal, cx } from "./ui";
+
+const NAV = [
+  ["/how-it-works", "How it works"],
+  ["/trust", "Trust"],
+];
+
+export function SiteHeader({
+  newTab = false,
+  children,
+}: {
+  /** In the workspace, links open beside it so the work in memory is not lost. */
+  newTab?: boolean;
+  children?: ReactNode;
+}) {
+  return (
+    <header className="bg-brand-charcoal flex min-h-14 shrink-0 flex-wrap items-center justify-between gap-x-4 px-4 sm:px-6 print:hidden">
+      <Link
+        href="/"
+        className="font-heading text-h2 flex min-h-10 items-center font-bold text-white"
+      >
+        Brief<span className="text-brand-yellow">Ready</span>
+      </Link>
+      <div className="flex items-center gap-2 sm:gap-4">
+        <nav aria-label="Pages" className="flex gap-2 sm:gap-4">
+          {NAV.map(([href, label]) => (
+            <Link
+              key={href}
+              href={href!}
+              target={newTab ? "_blank" : undefined}
+              className="text-small flex min-h-10 items-center text-white underline"
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
+        {children}
+      </div>
+    </header>
+  );
+}
 
 export function Header() {
   const { state, startOver } = useAppContext();
@@ -11,18 +52,17 @@ export function Header() {
   const inWorkspace = state.status === "analysing" || state.status === "ready";
 
   return (
-    <header className="bg-brand-charcoal flex h-14 shrink-0 items-center justify-between px-4 sm:px-6 print:hidden">
-      <span className="font-heading text-h2 font-bold text-white">
-        Brief<span className="text-brand-yellow">Ready</span>
-      </span>
-      {inWorkspace && (
-        <Button
-          variant="dark"
-          onClick={() => (state.dirty ? setConfirming(true) : startOver())}
-        >
-          New request
-        </Button>
-      )}
+    <>
+      <SiteHeader newTab={inWorkspace}>
+        {inWorkspace && (
+          <Button
+            variant="dark"
+            onClick={() => (state.dirty ? setConfirming(true) : startOver())}
+          >
+            New request
+          </Button>
+        )}
+      </SiteHeader>
       <Modal
         open={confirming}
         onClose={() => setConfirming(false)}
@@ -42,7 +82,7 @@ export function Header() {
           </Button>
         </div>
       </Modal>
-    </header>
+    </>
   );
 }
 

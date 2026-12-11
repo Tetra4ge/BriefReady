@@ -23,7 +23,7 @@ const TABS: [Tab, string][] = [
 ];
 
 function Banners() {
-  const { state } = useAppContext();
+  const { state, startOver } = useAppContext();
   const result = state.result;
   if (!result) return null;
   const { mode } = result.meta;
@@ -34,6 +34,16 @@ function Banners() {
           The AI is unavailable right now, so this result uses wording rules
           only. Missing decisions are complete; some details may need your
           review.
+        </Banner>
+      )}
+      {mode === "demo" && (
+        <Banner tone="info">
+          {result.warnings.includes("demo_hand_written")
+            ? "Demo: this uses a hand-written sample reply with four planted mistakes, not a live AI answer. Watch the guard catch them."
+            : "Demo: this uses a recorded AI response with four planted mistakes. Watch the guard catch them."}{" "}
+          <button type="button" onClick={startOver} className="underline">
+            Try your own request
+          </button>
         </Banner>
       )}
       {mode === "recorded" && (

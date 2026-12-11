@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import { config } from "@/config";
 import { slot } from "@/lib/checklists";
 import type { GuardAction, SlotId } from "@/lib/contracts";
 import type { Assumption } from "@/state/workspace-store";
@@ -97,8 +99,9 @@ export function GuardDialog({
   open: boolean;
   onClose: () => void;
 }) {
-  const { view, selectItem } = useAppContext();
+  const { state, view, selectItem, startOver } = useAppContext();
   if (!view) return null;
+  const demo = state.result?.meta.mode === "demo";
   const report = view.guardReport;
   const counts = [
     [report.quotesChecked, "quotes checked"],
@@ -119,6 +122,33 @@ export function GuardDialog({
           </div>
         ))}
       </dl>
+      {demo && (
+        <section
+          aria-label="Planted mistakes"
+          className="rounded-card bg-info-bg mt-4 p-3"
+        >
+          <h3 className="text-h3 font-semibold">Planted mistakes</h3>
+          <ul>
+            {config.demo.plants.map((plant) => {
+              const caught = report.entries.some(
+                (e) =>
+                  e.rule === plant.rule &&
+                  e.action === plant.action &&
+                  e.slot === plant.slot,
+              );
+              return (
+                <li key={plant.description} className="py-1">
+                  {plant.description}
+                  <span className="text-small block">
+                    <strong>{caught ? "Caught" : "Not caught"}</strong> by{" "}
+                    {plant.rule}: {plant.action}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
       {GROUPS.map(([action, title]) => {
         const entries = report.entries.filter((e) => e.action === action);
         if (!entries.length) return null;
@@ -156,9 +186,21 @@ export function GuardDialog({
       })}
       <p className="border-border text-small text-text-secondary mt-6 border-t pt-4">
         The guard is plain code that runs after the AI. It can only lower
-        confidence or remove findings, never raise them.
+        confidence or remove findings, never raise them.{" "}
+        <Link
+          href="/how-it-works"
+          target="_blank"
+          className="text-info underline"
+        >
+          How it works
+        </Link>
       </p>
-      <div className="mt-3 flex justify-end">
+      <div className="mt-3 flex flex-wrap justify-end gap-2">
+        {demo && (
+          <Button variant="primary" onClick={startOver}>
+            Try your own request
+          </Button>
+        )}
         <Button onClick={onClose}>Done</Button>
       </div>
     </Modal>

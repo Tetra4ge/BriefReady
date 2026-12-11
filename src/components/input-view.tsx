@@ -147,6 +147,13 @@ export function InputView() {
         Text is sent to the AI provider for analysis and not saved by
         BriefReady.
       </p>
+      <button
+        type="button"
+        onClick={() => analyse(config.demo.text, undefined, "guard")}
+        className="text-info mt-2 mr-6 min-h-10 underline"
+      >
+        See the guard catch a fake quote
+      </button>
       {storage && config.app.features["S-02"] && (
         <button
           type="button"

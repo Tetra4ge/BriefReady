@@ -11,6 +11,8 @@ import { Button } from "./ui";
 export function TopBar() {
   const { state, view, selectItem } = useAppContext();
   const [guardOpen, setGuardOpen] = useState(false);
+  // the demo opens the report by itself, once
+  const [demoSeen, setDemoSeen] = useState(false);
   if (!view || !state.result) return null;
 
   const { confirmed, unclear, missing, total } = view.readiness;
@@ -79,7 +81,13 @@ export function TopBar() {
           </button>
         )}
       </div>
-      <GuardDialog open={guardOpen} onClose={() => setGuardOpen(false)} />
+      <GuardDialog
+        open={guardOpen || (state.result.meta.mode === "demo" && !demoSeen)}
+        onClose={() => {
+          setGuardOpen(false);
+          setDemoSeen(true);
+        }}
+      />
     </div>
   );
 }
