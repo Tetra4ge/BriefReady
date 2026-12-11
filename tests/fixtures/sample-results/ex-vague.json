@@ -1,0 +1,872 @@
+{
+  "requestId": "sample-ex-vague",
+  "originalText": "Need a website for my business. Make it look good and professional. Want it quickly and cheap.",
+  "sentences": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 31,
+      "text": "Need a website for my business."
+    },
+    {
+      "id": 2,
+      "start": 32,
+      "end": 67,
+      "text": "Make it look good and professional."
+    },
+    {
+      "id": 3,
+      "start": 68,
+      "end": 94,
+      "text": "Want it quickly and cheap."
+    }
+  ],
+  "projectTypes": [
+    {
+      "type": "website",
+      "evidence": [
+        {
+          "source": "request",
+          "quote": "Need a website",
+          "span": {
+            "start": 0,
+            "end": 14
+          },
+          "sentenceId": 1,
+          "repaired": false
+        }
+      ],
+      "source": "model"
+    }
+  ],
+  "activeSlots": [
+    "deliverables",
+    "goal",
+    "features",
+    "pages",
+    "style",
+    "deadline",
+    "budget",
+    "content_owner",
+    "approver",
+    "acceptance",
+    "revisions",
+    "domain_hosting",
+    "maintenance"
+  ],
+  "items": [
+    {
+      "id": "deliverables-0",
+      "slot": "deliverables",
+      "slotName": "Deliverables",
+      "label": "confirmed",
+      "originalLabel": "confirmed",
+      "summary": "A website for the business",
+      "reason": "Stated directly",
+      "evidence": [
+        {
+          "source": "request",
+          "quote": "Need a website",
+          "span": {
+            "start": 0,
+            "end": 14
+          },
+          "sentenceId": 1,
+          "repaired": false
+        }
+      ],
+      "vagueTerms": [],
+      "origin": "model",
+      "guard": {
+        "action": "passed",
+        "rules": [],
+        "note": ""
+      },
+      "overridden": false
+    },
+    {
+      "id": "goal-missing",
+      "slot": "goal",
+      "slotName": "Goal",
+      "label": "missing",
+      "originalLabel": "missing",
+      "summary": "Goal not stated",
+      "reason": "The request does not mention this",
+      "evidence": [],
+      "vagueTerms": [],
+      "origin": "checklist",
+      "guard": {
+        "action": "added",
+        "rules": [
+          "G5"
+        ],
+        "note": "Added by the checklist"
+      },
+      "overridden": false
+    },
+    {
+      "id": "features-missing",
+      "slot": "features",
+      "slotName": "Features",
+      "label": "missing",
+      "originalLabel": "missing",
+      "summary": "Features not stated",
+      "reason": "The request does not mention this",
+      "evidence": [],
+      "vagueTerms": [],
+      "origin": "checklist",
+      "guard": {
+        "action": "added",
+        "rules": [
+          "G5"
+        ],
+        "note": "Added by the checklist"
+      },
+      "overridden": false
+    },
+    {
+      "id": "pages-missing",
+      "slot": "pages",
+      "slotName": "Pages",
+      "label": "missing",
+      "originalLabel": "missing",
+      "summary": "Pages not stated",
+      "reason": "The request does not mention this",
+      "evidence": [],
+      "vagueTerms": [],
+      "origin": "checklist",
+      "guard": {
+        "action": "added",
+        "rules": [
+          "G5"
+        ],
+        "note": "Added by the checklist"
+      },
+      "overridden": false
+    },
+    {
+      "id": "style-32",
+      "slot": "style",
+      "slotName": "Look and feel",
+      "label": "unclear",
+      "originalLabel": "unclear",
+      "summary": "Wants it to look good and professional",
+      "reason": "These words can mean many designs",
+      "evidence": [
+        {
+          "source": "request",
+          "quote": "Make it look good and professional",
+          "span": {
+            "start": 32,
+            "end": 66
+          },
+          "sentenceId": 2,
+          "repaired": false
+        }
+      ],
+      "vagueTerms": [
+        {
+          "term": "look good",
+          "span": {
+            "start": 40,
+            "end": 49
+          },
+          "ruleHitId": "rh-40"
+        },
+        {
+          "term": "professional",
+          "span": {
+            "start": 54,
+            "end": 66
+          },
+          "ruleHitId": "rh-54"
+        }
+      ],
+      "origin": "model",
+      "guard": {
+        "action": "passed",
+        "rules": [],
+        "note": ""
+      },
+      "overridden": false
+    },
+    {
+      "id": "deadline-68",
+      "slot": "deadline",
+      "slotName": "Deadline",
+      "label": "unclear",
+      "originalLabel": "unclear",
+      "summary": "Wants it quickly",
+      "reason": "No date given",
+      "evidence": [
+        {
+          "source": "request",
+          "quote": "Want it quickly",
+          "span": {
+            "start": 68,
+            "end": 83
+          },
+          "sentenceId": 3,
+          "repaired": false
+        }
+      ],
+      "vagueTerms": [
+        {
+          "term": "quickly",
+          "span": {
+            "start": 76,
+            "end": 83
+          },
+          "ruleHitId": "rh-76"
+        }
+      ],
+      "origin": "model",
+      "guard": {
+        "action": "passed",
+        "rules": [],
+        "note": ""
+      },
+      "overridden": false
+    },
+    {
+      "id": "budget-88",
+      "slot": "budget",
+      "slotName": "Budget",
+      "label": "unclear",
+      "originalLabel": "unclear",
+      "summary": "Wants it cheap",
+      "reason": "No amount given",
+      "evidence": [
+        {
+          "source": "request",
+          "quote": "cheap",
+          "span": {
+            "start": 88,
+            "end": 93
+          },
+          "sentenceId": 3,
+          "repaired": false
+        }
+      ],
+      "vagueTerms": [
+        {
+          "term": "cheap",
+          "span": {
+            "start": 88,
+            "end": 93
+          },
+          "ruleHitId": "rh-88"
+        }
+      ],
+      "origin": "model",
+      "guard": {
+        "action": "passed",
+        "rules": [],
+        "note": ""
+      },
+      "overridden": false
+    },
+    {
+      "id": "content_owner-missing",
+      "slot": "content_owner",
+      "slotName": "Content provider",
+      "label": "missing",
+      "originalLabel": "missing",
+      "summary": "Content provider not stated",
+      "reason": "The request does not mention this",
+      "evidence": [],
+      "vagueTerms": [],
+      "origin": "checklist",
+      "guard": {
+        "action": "added",
+        "rules": [
+          "G5"
+        ],
+        "note": "Added by the checklist"
+      },
+      "overridden": false
+    },
+    {
+      "id": "approver-missing",
+      "slot": "approver",
+      "slotName": "Approver",
+      "label": "missing",
+      "originalLabel": "missing",
+      "summary": "Approver not stated",
+      "reason": "The request does not mention this",
+      "evidence": [],
+      "vagueTerms": [],
+      "origin": "checklist",
+      "guard": {
+        "action": "added",
+        "rules": [
+          "G5"
+        ],
+        "note": "Added by the checklist"
+      },
+      "overridden": false
+    },
+    {
+      "id": "acceptance-missing",
+      "slot": "acceptance",
+      "slotName": "Acceptance criteria",
+      "label": "missing",
+      "originalLabel": "missing",
+      "summary": "Acceptance criteria not stated",
+      "reason": "The request does not mention this",
+      "evidence": [],
+      "vagueTerms": [],
+      "origin": "checklist",
+      "guard": {
+        "action": "added",
+        "rules": [
+          "G5"
+        ],
+        "note": "Added by the checklist"
+      },
+      "overridden": false
+    },
+    {
+      "id": "revisions-missing",
+      "slot": "revisions",
+      "slotName": "Revision rounds",
+      "label": "missing",
+      "originalLabel": "missing",
+      "summary": "Revision rounds not stated",
+      "reason": "The request does not mention this",
+      "evidence": [],
+      "vagueTerms": [],
+      "origin": "checklist",
+      "guard": {
+        "action": "added",
+        "rules": [
+          "G5"
+        ],
+        "note": "Added by the checklist"
+      },
+      "overridden": false
+    },
+    {
+      "id": "domain_hosting-missing",
+      "slot": "domain_hosting",
+      "slotName": "Domain and hosting",
+      "label": "missing",
+      "originalLabel": "missing",
+      "summary": "Domain and hosting not stated",
+      "reason": "The request does not mention this",
+      "evidence": [],
+      "vagueTerms": [],
+      "origin": "checklist",
+      "guard": {
+        "action": "added",
+        "rules": [
+          "G5"
+        ],
+        "note": "Added by the checklist"
+      },
+      "overridden": false
+    },
+    {
+      "id": "maintenance-missing",
+      "slot": "maintenance",
+      "slotName": "Maintenance",
+      "label": "missing",
+      "originalLabel": "missing",
+      "summary": "Maintenance not stated",
+      "reason": "The request does not mention this",
+      "evidence": [],
+      "vagueTerms": [],
+      "origin": "checklist",
+      "guard": {
+        "action": "added",
+        "rules": [
+          "G5"
+        ],
+        "note": "Added by the checklist"
+      },
+      "overridden": false
+    }
+  ],
+  "ruleHits": [
+    {
+      "id": "rh-40",
+      "kind": "vague_term",
+      "text": "look good",
+      "span": {
+        "start": 40,
+        "end": 49
+      },
+      "sentenceId": 2,
+      "slot": "style",
+      "category": "style",
+      "severity": 1,
+      "isVague": true
+    },
+    {
+      "id": "rh-54",
+      "kind": "vague_term",
+      "text": "professional",
+      "span": {
+        "start": 54,
+        "end": 66
+      },
+      "sentenceId": 2,
+      "slot": "style",
+      "category": "style",
+      "severity": 1,
+      "isVague": true
+    },
+    {
+      "id": "rh-76",
+      "kind": "vague_term",
+      "text": "quickly",
+      "span": {
+        "start": 76,
+        "end": 83
+      },
+      "sentenceId": 3,
+      "slot": "deadline",
+      "category": "time",
+      "severity": 2,
+      "isVague": true
+    },
+    {
+      "id": "rh-88",
+      "kind": "vague_term",
+      "text": "cheap",
+      "span": {
+        "start": 88,
+        "end": 93
+      },
+      "sentenceId": 3,
+      "slot": "budget",
+      "category": "budget",
+      "severity": 2,
+      "isVague": true
+    }
+  ],
+  "tensions": [],
+  "questions": [
+    {
+      "id": "q-deadline",
+      "text": "You mentioned \"quickly\". What exact date should we plan for?",
+      "slot": "deadline",
+      "itemIds": [
+        "deadline-68"
+      ],
+      "score": 12,
+      "why": "Needed to schedule the work",
+      "textSource": "template",
+      "tier": "ask_first"
+    },
+    {
+      "id": "q-budget",
+      "text": "You mentioned \"cheap\". Could you share a budget range so we can plan the scope?",
+      "slot": "budget",
+      "itemIds": [
+        "budget-88"
+      ],
+      "score": 11,
+      "why": "Needed to price the work",
+      "textSource": "template",
+      "tier": "ask_first"
+    },
+    {
+      "id": "q-features",
+      "text": "Which features must it have on day one?",
+      "slot": "features",
+      "itemIds": [
+        "features-missing"
+      ],
+      "score": 10,
+      "why": "Needed to price the work",
+      "textSource": "template",
+      "tier": "ask_first"
+    },
+    {
+      "id": "q-pages",
+      "text": "Which pages do you need, for example Home, About, Services or Contact?",
+      "slot": "pages",
+      "itemIds": [
+        "pages-missing"
+      ],
+      "score": 10,
+      "why": "Needed to price the work",
+      "textSource": "template",
+      "tier": "next"
+    },
+    {
+      "id": "q-acceptance",
+      "text": "How will you decide the work is complete and ready?",
+      "slot": "acceptance",
+      "itemIds": [
+        "acceptance-missing"
+      ],
+      "score": 7,
+      "why": "Prevents disputes at handover",
+      "textSource": "template",
+      "tier": "next"
+    },
+    {
+      "id": "q-style",
+      "text": "You said \"look good\". Could you share two or three examples of the look you like?",
+      "slot": "style",
+      "itemIds": [
+        "style-32"
+      ],
+      "score": 6,
+      "why": "Avoids rework",
+      "textSource": "template",
+      "tier": "next"
+    },
+    {
+      "id": "q-content_owner",
+      "text": "Who will provide the text, photos and logo?",
+      "slot": "content_owner",
+      "itemIds": [
+        "content_owner-missing"
+      ],
+      "score": 6,
+      "why": "Delays usually start here",
+      "textSource": "template",
+      "tier": "next"
+    },
+    {
+      "id": "q-goal",
+      "text": "What is the main thing this project should achieve for your business?",
+      "slot": "goal",
+      "itemIds": [
+        "goal-missing"
+      ],
+      "score": 5,
+      "why": "Shapes every design choice",
+      "textSource": "template",
+      "tier": "later"
+    },
+    {
+      "id": "q-approver",
+      "text": "Who will give final approval on the work?",
+      "slot": "approver",
+      "itemIds": [
+        "approver-missing"
+      ],
+      "score": 5,
+      "why": "Avoids late changes",
+      "textSource": "template",
+      "tier": "later"
+    },
+    {
+      "id": "q-revisions",
+      "text": "How many rounds of changes would you expect?",
+      "slot": "revisions",
+      "itemIds": [
+        "revisions-missing"
+      ],
+      "score": 4,
+      "why": "Needed to price the work",
+      "textSource": "template",
+      "tier": "later"
+    },
+    {
+      "id": "q-domain_hosting",
+      "text": "Do you already have a domain and hosting, or should we arrange them?",
+      "slot": "domain_hosting",
+      "itemIds": [
+        "domain_hosting-missing"
+      ],
+      "score": 3,
+      "why": "Affects cost and ownership",
+      "textSource": "template",
+      "tier": "later"
+    },
+    {
+      "id": "q-maintenance",
+      "text": "Do you need support or updates after launch? If so, for how long?",
+      "slot": "maintenance",
+      "itemIds": [
+        "maintenance-missing"
+      ],
+      "score": 3,
+      "why": "Affects ongoing cost",
+      "textSource": "template",
+      "tier": "later"
+    }
+  ],
+  "brief": {
+    "title": "Project brief: website",
+    "sections": [
+      {
+        "id": "overview",
+        "title": "Overview",
+        "fields": [
+          {
+            "id": "deliverables",
+            "label": "Deliverables",
+            "value": "A website for the business",
+            "status": "confirmed",
+            "sourceItemIds": [
+              "deliverables-0"
+            ]
+          },
+          {
+            "id": "goal",
+            "label": "Goal",
+            "value": "To be confirmed",
+            "status": "to_be_confirmed",
+            "sourceItemIds": []
+          }
+        ]
+      },
+      {
+        "id": "scope",
+        "title": "Scope",
+        "fields": [
+          {
+            "id": "features",
+            "label": "Features",
+            "value": "To be confirmed",
+            "status": "to_be_confirmed",
+            "sourceItemIds": []
+          },
+          {
+            "id": "pages",
+            "label": "Pages",
+            "value": "To be confirmed",
+            "status": "to_be_confirmed",
+            "sourceItemIds": []
+          }
+        ]
+      },
+      {
+        "id": "look",
+        "title": "Look and feel",
+        "fields": [
+          {
+            "id": "style",
+            "label": "Look and feel",
+            "value": "To be confirmed",
+            "status": "to_be_confirmed",
+            "sourceItemIds": [],
+            "clientWording": "Make it look good and professional"
+          }
+        ]
+      },
+      {
+        "id": "timeline",
+        "title": "Timeline",
+        "fields": [
+          {
+            "id": "deadline",
+            "label": "Deadline",
+            "value": "To be confirmed",
+            "status": "to_be_confirmed",
+            "sourceItemIds": [],
+            "clientWording": "Want it quickly"
+          }
+        ]
+      },
+      {
+        "id": "budget",
+        "title": "Budget",
+        "fields": [
+          {
+            "id": "budget",
+            "label": "Budget",
+            "value": "To be confirmed",
+            "status": "to_be_confirmed",
+            "sourceItemIds": [],
+            "clientWording": "cheap"
+          }
+        ]
+      },
+      {
+        "id": "responsibilities",
+        "title": "Responsibilities",
+        "fields": [
+          {
+            "id": "content_owner",
+            "label": "Content provider",
+            "value": "To be confirmed",
+            "status": "to_be_confirmed",
+            "sourceItemIds": []
+          },
+          {
+            "id": "approver",
+            "label": "Approver",
+            "value": "To be confirmed",
+            "status": "to_be_confirmed",
+            "sourceItemIds": []
+          }
+        ]
+      },
+      {
+        "id": "acceptance",
+        "title": "Acceptance and revisions",
+        "fields": [
+          {
+            "id": "acceptance",
+            "label": "Acceptance criteria",
+            "value": "To be confirmed",
+            "status": "to_be_confirmed",
+            "sourceItemIds": []
+          },
+          {
+            "id": "revisions",
+            "label": "Revision rounds",
+            "value": "To be confirmed",
+            "status": "to_be_confirmed",
+            "sourceItemIds": []
+          }
+        ]
+      },
+      {
+        "id": "handover",
+        "title": "Technical and handover",
+        "fields": [
+          {
+            "id": "domain_hosting",
+            "label": "Domain and hosting",
+            "value": "To be confirmed",
+            "status": "to_be_confirmed",
+            "sourceItemIds": []
+          },
+          {
+            "id": "maintenance",
+            "label": "Maintenance",
+            "value": "To be confirmed",
+            "status": "to_be_confirmed",
+            "sourceItemIds": []
+          }
+        ]
+      }
+    ],
+    "notCovered": [
+      "goal",
+      "features",
+      "pages",
+      "content_owner",
+      "approver",
+      "acceptance",
+      "revisions",
+      "domain_hosting",
+      "maintenance"
+    ],
+    "standardTerms": [],
+    "assumptions": []
+  },
+  "checklist": [
+    {
+      "id": "check-deliverables-0",
+      "text": "A website for the business",
+      "sourceItemId": "deliverables-0"
+    }
+  ],
+  "readiness": {
+    "confirmed": 1,
+    "unclear": 3,
+    "missing": 9,
+    "total": 13,
+    "percent": 8
+  },
+  "guardReport": {
+    "quotesChecked": 5,
+    "exact": 5,
+    "repaired": 0,
+    "downgraded": 1,
+    "removed": 0,
+    "addedMissing": 9,
+    "addedFromRules": 0,
+    "dismissedHits": 0,
+    "entries": [
+      {
+        "rule": "G3",
+        "action": "downgraded",
+        "slot": "budget",
+        "proposed": "A low budget",
+        "note": "'cheap' does not settle the budget"
+      },
+      {
+        "rule": "G5",
+        "action": "added",
+        "slot": "goal",
+        "proposed": "",
+        "note": "Added by the checklist"
+      },
+      {
+        "rule": "G5",
+        "action": "added",
+        "slot": "features",
+        "proposed": "",
+        "note": "Added by the checklist"
+      },
+      {
+        "rule": "G5",
+        "action": "added",
+        "slot": "pages",
+        "proposed": "",
+        "note": "Added by the checklist"
+      },
+      {
+        "rule": "G5",
+        "action": "added",
+        "slot": "content_owner",
+        "proposed": "",
+        "note": "Added by the checklist"
+      },
+      {
+        "rule": "G5",
+        "action": "added",
+        "slot": "approver",
+        "proposed": "",
+        "note": "Added by the checklist"
+      },
+      {
+        "rule": "G5",
+        "action": "added",
+        "slot": "acceptance",
+        "proposed": "",
+        "note": "Added by the checklist"
+      },
+      {
+        "rule": "G5",
+        "action": "added",
+        "slot": "revisions",
+        "proposed": "",
+        "note": "Added by the checklist"
+      },
+      {
+        "rule": "G5",
+        "action": "added",
+        "slot": "domain_hosting",
+        "proposed": "",
+        "note": "Added by the checklist"
+      },
+      {
+        "rule": "G5",
+        "action": "added",
+        "slot": "maintenance",
+        "proposed": "",
+        "note": "Added by the checklist"
+      }
+    ]
+  },
+  "standardTerms": [],
+  "warnings": [],
+  "meta": {
+    "mode": "recorded",
+    "model": "",
+    "promptVersion": "p-2026-12-11.1",
+    "appVersion": "0.1.0",
+    "timings": {
+      "rules": 0,
+      "llm": 0,
+      "parse": 0,
+      "guard": 0,
+      "gaps": 0,
+      "questions": 0,
+      "compose": 0,
+      "total": 0
+    },
+    "retried": false
+  }
+}
