@@ -5,6 +5,7 @@
 - Never add Claude or any AI assistant as author, co-author or contributor. No `Co-Authored-By` trailer and no "Generated with" line in commit messages or pull request descriptions.
 - Commit with the repository's configured git user as the only author.
 - Write commit messages in the imperative mood, one small change per commit.
+- Name branches after the phase's technical name (`phase-1-core-pipeline`, `phase-2-assumption-guard`, …) and prefix commit messages with it, for example `core-pipeline: add the text layer`.
 
 ## How to build
 

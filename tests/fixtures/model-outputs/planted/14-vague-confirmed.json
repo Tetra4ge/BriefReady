@@ -1,0 +1,19 @@
+{
+  "text": "Need a website for my business. Make it look good and professional. Want it quickly and cheap.",
+  "output": {
+    "projectTypes": [],
+    "items": [
+      {
+        "slot": "budget",
+        "label": "confirmed",
+        "quote": "cheap",
+        "sentenceId": 1,
+        "summary": "Wants it cheap",
+        "reason": "stated",
+        "vagueTerms": []
+      }
+    ],
+    "dismissedHits": [],
+    "questions": []
+  }
+}

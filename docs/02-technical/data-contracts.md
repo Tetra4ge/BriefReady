@@ -450,7 +450,7 @@ This shape is also the response schema sent to the provider. Keep it flat and sm
 | Field | Type | Description |
 |---|---|---|
 | input | `minLength`, `maxLength`, `maxStandardTerms`, `maxStandardTermLength` | Request limits |
-| llm | `model`, `timeoutMs`, `maxOutputTokens` | Provider defaults |
+| llm | `model`, `thinkingLevel`, `timeoutMs`, `maxOutputTokens` | Provider defaults |
 | rateLimit | `perTenMinutes` | Default limit |
 | questions | `askFirst`, `next`, `defaultVisible` | Tier sizes |
 | tensions | `simpleScopeCount`, `largeScopeCount` | Thresholds |
@@ -458,8 +458,21 @@ This shape is also the response schema sent to the provider. Keep it flat and sm
 | features | map of `S-01` to `S-08` to boolean | Feature flags |
 | briefSections | list of `id`, `title`, `slots` | Brief layout from the rules document section 8, without the three special sections |
 | technologies | list of string | Technology names from the rules document section 4.6 |
+| claimStopWords | list of string | Capitalised words that guard rule G2 does not treat as proper names |
+| checklistPrefixes | map of SlotId to string | Wording in front of each checklist entry, per slot |
 
 ---
+
+### 9.10 DemoFixture (demo.json)
+
+| Field | Type | Description |
+|---|---|---|
+| text | string | The demo request |
+| source | `hand_written` or `recorded` | Where the model output came from. The demo screen says which |
+| output | ModelOutput | The model output with four planted mistakes |
+| plants | list of 4 {description, rule, action, slot} | What each planted mistake is and what the guard must do |
+
+In demo mode a hand-written source adds the warning `demo_hand_written` to the result.
 
 ## 10. Evaluation shapes
 
@@ -492,6 +505,7 @@ This shape is also the response schema sent to the provider. Keep it flat and sm
 | split | `dev`, `heldout` or `all` | Data split used |
 | requestCount | integer | Requests evaluated |
 | metrics | list of Metric | Values |
+| labelAgreement | percent and kappa, optional | Agreement of the two labellers before reconciling |
 | perRequest | list of PerRequestResult | Details for debugging |
 
 ### 10.4 Metric
@@ -501,8 +515,8 @@ This shape is also the response schema sent to the provider. Keep it flat and sm
 | id | string | For example `missing_recall` |
 | name | string | Human name |
 | improvement | 1, 2 or 3 | Which named improvement it measures |
-| baselineMode | string | For example `llm_only` |
-| baselineValue | number | Baseline result |
+| baselineMode | string, optional | For example `llm_only`. Absent when the metric has no baseline |
+| baselineValue | number, optional | Baseline result |
 | value | number | BriefReady result |
 | target | number | Round 2 target |
 | unit | `percent`, `seconds`, `count` | Unit |

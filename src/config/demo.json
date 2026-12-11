@@ -1,0 +1,97 @@
+{
+  "text": "We need a website for our dental clinic. Patients should be able to book appointments online. We want it live ASAP. My assistant will send the photos.",
+  "source": "hand_written",
+  "output": {
+    "projectTypes": [
+      {
+        "type": "website",
+        "quote": "need a website",
+        "sentenceId": 1
+      }
+    ],
+    "items": [
+      {
+        "slot": "deliverables",
+        "label": "confirmed",
+        "quote": "need a website for our dental clinic",
+        "sentenceId": 1,
+        "summary": "A WordPress website for the dental clinic",
+        "reason": "Stated",
+        "vagueTerms": []
+      },
+      {
+        "slot": "features",
+        "label": "confirmed",
+        "quote": "book appointments online",
+        "sentenceId": 2,
+        "summary": "Patients book appointments online",
+        "reason": "Stated",
+        "vagueTerms": []
+      },
+      {
+        "slot": "budget",
+        "label": "confirmed",
+        "quote": "our budget is 60k",
+        "sentenceId": 3,
+        "summary": "Budget of 60k",
+        "reason": "Stated",
+        "vagueTerms": []
+      },
+      {
+        "slot": "accounts_auth",
+        "label": "confirmed",
+        "quote": "Patients should be able to log in",
+        "sentenceId": 2,
+        "summary": "Patients log in to their account",
+        "reason": "Stated",
+        "vagueTerms": []
+      },
+      {
+        "slot": "deadline",
+        "label": "confirmed",
+        "quote": "live ASAP",
+        "sentenceId": 3,
+        "summary": "Live as soon as possible",
+        "reason": "Stated",
+        "vagueTerms": []
+      },
+      {
+        "slot": "content_owner",
+        "label": "confirmed",
+        "quote": "My assistant will send the photos",
+        "sentenceId": 4,
+        "summary": "The client's assistant sends the photos",
+        "reason": "Stated",
+        "vagueTerms": []
+      }
+    ],
+    "dismissedHits": [],
+    "questions": []
+  },
+  "plants": [
+    {
+      "description": "An invented quote about the budget",
+      "rule": "G1",
+      "action": "removed",
+      "slot": "budget"
+    },
+    {
+      "description": "A quote with altered words about logging in",
+      "rule": "G1",
+      "action": "removed",
+      "slot": "accounts_auth"
+    },
+    {
+      "description": "A technology (WordPress) the client never named",
+      "rule": "G2",
+      "action": "downgraded",
+      "slot": "deliverables"
+    },
+    {
+      "description": "A confirmed deadline built on \"ASAP\"",
+      "rule": "G3",
+      "action": "downgraded",
+      "slot": "deadline"
+    }
+  ]
+}

@@ -21,8 +21,9 @@ export const Metric = z.object({
   id: z.string(),
   name: z.string(),
   improvement: z.union([z.literal(1), z.literal(2), z.literal(3)]),
-  baselineMode: z.string(),
-  baselineValue: z.number(),
+  // absent when a metric has no baseline (fixed fixtures, completion, time)
+  baselineMode: z.string().optional(),
+  baselineValue: z.number().optional(),
   value: z.number(),
   target: z.number(),
   unit: z.enum(["percent", "seconds", "count"]),
@@ -35,6 +36,10 @@ export const EvaluationResult = z.object({
   split: z.enum(["dev", "heldout", "all"]),
   requestCount: z.int().nonnegative(),
   metrics: z.array(Metric),
+  // slot labels of the two labellers before they were reconciled
+  labelAgreement: z
+    .object({ percent: z.number(), kappa: z.number() })
+    .optional(),
   // Shape is fixed in Phase 7 with the runner; the spec leaves it open.
   perRequest: z.array(z.record(z.string(), z.unknown())),
 });

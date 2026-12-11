@@ -6,7 +6,8 @@
     "maxStandardTermLength": 120
   },
   "llm": {
-    "model": "gemini-flash-latest",
+    "model": "gemini-3.6-flash",
+    "thinkingLevel": "MINIMAL",
     "timeoutMs": 25000,
     "maxOutputTokens": 4096
   },
@@ -155,5 +156,27 @@
     "Google Analytics",
     "Android",
     "iOS"
-  ]
+  ],
+  "claimStopWords": [
+    "i",
+    "a",
+    "an",
+    "the",
+    "this",
+    "client",
+    "website",
+    "app",
+    "logo",
+    "brand"
+  ],
+  "checklistPrefixes": {
+    "deliverables": "Deliver",
+    "features": "Feature",
+    "pages": "Page",
+    "platforms": "Platform",
+    "formats_sizes": "Format",
+    "users_roles": "User role",
+    "accounts_auth": "Login",
+    "integrations_data": "Integration"
+  }
 }

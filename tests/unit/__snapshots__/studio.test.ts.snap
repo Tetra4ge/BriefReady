@@ -1,0 +1,299 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`copy formats > EX-01..04 snapshots for ex-architect > brief-markdown 1`] = `
+"# Project brief: Website
+
+## Overview
+- **Deliverables:** *To be confirmed*
+- **Goal:** *To be confirmed*
+
+## Scope
+- **Features:** *To be confirmed* (you wrote "We need a simple website for our architecture firm with 8 pages, a project gallery, a blog, a client login, a careers")
+- **Pages:** *To be confirmed*
+- **Formats and sizes:** *To be confirmed*
+- **Number of concepts:** *To be confirmed*
+
+## Look and feel
+- **Look and feel:** *To be confirmed*
+
+## Timeline
+- **Deadline:** *To be confirmed* (you wrote "Launch by 03/04.")
+
+## Budget
+- **Budget:** *To be confirmed* (you wrote "Budget is 40k.")
+
+## Responsibilities
+- **Content provider:** *To be confirmed*
+- **Approver:** *To be confirmed*
+
+## Acceptance and revisions
+- **Acceptance criteria:** *To be confirmed*
+- **Revision rounds:** *To be confirmed*
+
+## Technical and handover
+- **Domain and hosting:** *To be confirmed*
+- **Usage rights and source files:** *To be confirmed*
+- **Maintenance:** *To be confirmed*
+
+## Not covered until confirmed
+- Deliverables
+- Goal
+- Pages
+- Formats and sizes
+- Number of concepts
+- Look and feel
+- Content provider
+- Approver
+- Acceptance criteria
+- Revision rounds
+- Domain and hosting
+- Usage rights and source files
+- Maintenance"
+`;
+
+exports[`copy formats > EX-01..04 snapshots for ex-architect > brief-plain 1`] = `
+"Project brief: Website
+
+OVERVIEW
+Deliverables: To be confirmed
+Goal: To be confirmed
+
+SCOPE
+Features: To be confirmed (you wrote "We need a simple website for our architecture firm with 8 pages, a project gallery, a blog, a client login, a careers")
+Pages: To be confirmed
+Formats and sizes: To be confirmed
+Number of concepts: To be confirmed
+
+LOOK AND FEEL
+Look and feel: To be confirmed
+
+TIMELINE
+Deadline: To be confirmed (you wrote "Launch by 03/04.")
+
+BUDGET
+Budget: To be confirmed (you wrote "Budget is 40k.")
+
+RESPONSIBILITIES
+Content provider: To be confirmed
+Approver: To be confirmed
+
+ACCEPTANCE AND REVISIONS
+Acceptance criteria: To be confirmed
+Revision rounds: To be confirmed
+
+TECHNICAL AND HANDOVER
+Domain and hosting: To be confirmed
+Usage rights and source files: To be confirmed
+Maintenance: To be confirmed
+
+NOT COVERED UNTIL CONFIRMED
+- Deliverables
+- Goal
+- Pages
+- Formats and sizes
+- Number of concepts
+- Look and feel
+- Content provider
+- Approver
+- Acceptance criteria
+- Revision rounds
+- Domain and hosting
+- Usage rights and source files
+- Maintenance"
+`;
+
+exports[`copy formats > EX-01..04 snapshots for ex-architect > email 1`] = `
+"Subject: A few questions about your project
+
+Hi,
+
+Before I share a quote, I have a few questions:
+
+1. What exactly should we hand over at the end, for example a live website, app files or design files?
+2. You mentioned "03/04". What exact date should we plan for?
+3. You mentioned "simple". Which specific features must be included?
+
+4. You mentioned "Budget is 40k.". Could you share a budget range so we can plan the scope?
+5. Which pages do you need, for example Home, About, Services or Contact?
+6. Which formats and sizes do you need, and are they for print, digital, or both?
+7. You mentioned both 40k and 60k. Which one should we plan around?
+
+Thanks,
+[Your name]"
+`;
+
+exports[`copy formats > EX-01..04 snapshots for ex-architect > markdown 1`] = `
+"## Questions
+
+1. What exactly should we hand over at the end, for example a live website, app files or design files?
+2. You mentioned "03/04". What exact date should we plan for?
+3. You mentioned "simple". Which specific features must be included?
+4. You mentioned "Budget is 40k.". Could you share a budget range so we can plan the scope?
+5. Which pages do you need, for example Home, About, Services or Contact?
+6. Which formats and sizes do you need, and are they for print, digital, or both?
+7. You mentioned both 40k and 60k. Which one should we plan around?"
+`;
+
+exports[`copy formats > EX-01..04 snapshots for ex-architect > plain 1`] = `
+"1. What exactly should we hand over at the end, for example a live website, app files or design files?
+2. You mentioned "03/04". What exact date should we plan for?
+3. You mentioned "simple". Which specific features must be included?
+4. You mentioned "Budget is 40k.". Could you share a budget range so we can plan the scope?
+5. Which pages do you need, for example Home, About, Services or Contact?
+6. Which formats and sizes do you need, and are they for print, digital, or both?
+7. You mentioned both 40k and 60k. Which one should we plan around?"
+`;
+
+exports[`copy formats > EX-01..04 snapshots for ex-architect > whatsapp 1`] = `
+"Hi! Before I share a quote, a few quick questions:
+
+1. What exactly should we hand over at the end, for example a live website, app files or design files?
+2. You mentioned "03/04". What exact date should we plan for?
+3. You mentioned "simple". Which specific features must be included?
+4. You mentioned "Budget is 40k.". Could you share a budget range so we can plan the scope?
+5. Which pages do you need, for example Home, About, Services or Contact?
+6. Which formats and sizes do you need, and are they for print, digital, or both?
+7. You mentioned both 40k and 60k. Which one should we plan around?"
+`;
+
+exports[`copy formats > EX-01..04 snapshots for ex-bakery > brief-markdown 1`] = `
+"# Project brief: Website
+
+## Overview
+- **Deliverables:** *To be confirmed*
+- **Goal:** *To be confirmed*
+
+## Scope
+- **Features:** *To be confirmed* (you wrote "Hi, I run a small bakery in Coimbatore and need a website.")
+- **Pages:** *To be confirmed*
+
+## Look and feel
+- **Look and feel:** *To be confirmed* (you wrote "Something modern and clean, nothing too fancy.")
+
+## Timeline
+- **Deadline:** *To be confirmed* (you wrote "Can you get it done before Christmas?")
+
+## Budget
+- **Budget:** *To be confirmed* (you wrote "Budget is around 25k.")
+
+## Responsibilities
+- **Content provider:** *To be confirmed*
+- **Approver:** *To be confirmed*
+
+## Acceptance and revisions
+- **Acceptance criteria:** *To be confirmed*
+- **Revision rounds:** *To be confirmed*
+
+## Technical and handover
+- **Domain and hosting:** *To be confirmed*
+- **Maintenance:** *To be confirmed*
+
+## Not covered until confirmed
+- Deliverables
+- Goal
+- Pages
+- Content provider
+- Approver
+- Acceptance criteria
+- Revision rounds
+- Domain and hosting
+- Maintenance"
+`;
+
+exports[`copy formats > EX-01..04 snapshots for ex-bakery > brief-plain 1`] = `
+"Project brief: Website
+
+OVERVIEW
+Deliverables: To be confirmed
+Goal: To be confirmed
+
+SCOPE
+Features: To be confirmed (you wrote "Hi, I run a small bakery in Coimbatore and need a website.")
+Pages: To be confirmed
+
+LOOK AND FEEL
+Look and feel: To be confirmed (you wrote "Something modern and clean, nothing too fancy.")
+
+TIMELINE
+Deadline: To be confirmed (you wrote "Can you get it done before Christmas?")
+
+BUDGET
+Budget: To be confirmed (you wrote "Budget is around 25k.")
+
+RESPONSIBILITIES
+Content provider: To be confirmed
+Approver: To be confirmed
+
+ACCEPTANCE AND REVISIONS
+Acceptance criteria: To be confirmed
+Revision rounds: To be confirmed
+
+TECHNICAL AND HANDOVER
+Domain and hosting: To be confirmed
+Maintenance: To be confirmed
+
+NOT COVERED UNTIL CONFIRMED
+- Deliverables
+- Goal
+- Pages
+- Content provider
+- Approver
+- Acceptance criteria
+- Revision rounds
+- Domain and hosting
+- Maintenance"
+`;
+
+exports[`copy formats > EX-01..04 snapshots for ex-bakery > email 1`] = `
+"Subject: A few questions about your project
+
+Hi,
+
+Before I share a quote, I have a few questions:
+
+1. What exactly should we hand over at the end, for example a live website, app files or design files?
+2. You mentioned "before Christmas". What exact date should we plan for?
+3. You mentioned "small". Which specific features must be included?
+
+4. Which pages do you need, for example Home, About, Services or Contact?
+5. You mentioned "Budget is around 25k.". Could you share a budget range so we can plan the scope?
+6. How will you decide the work is complete and ready?
+7. You said "clean". Could you share two or three examples of the look you like?
+
+Thanks,
+[Your name]"
+`;
+
+exports[`copy formats > EX-01..04 snapshots for ex-bakery > markdown 1`] = `
+"## Questions
+
+1. What exactly should we hand over at the end, for example a live website, app files or design files?
+2. You mentioned "before Christmas". What exact date should we plan for?
+3. You mentioned "small". Which specific features must be included?
+4. Which pages do you need, for example Home, About, Services or Contact?
+5. You mentioned "Budget is around 25k.". Could you share a budget range so we can plan the scope?
+6. How will you decide the work is complete and ready?
+7. You said "clean". Could you share two or three examples of the look you like?"
+`;
+
+exports[`copy formats > EX-01..04 snapshots for ex-bakery > plain 1`] = `
+"1. What exactly should we hand over at the end, for example a live website, app files or design files?
+2. You mentioned "before Christmas". What exact date should we plan for?
+3. You mentioned "small". Which specific features must be included?
+4. Which pages do you need, for example Home, About, Services or Contact?
+5. You mentioned "Budget is around 25k.". Could you share a budget range so we can plan the scope?
+6. How will you decide the work is complete and ready?
+7. You said "clean". Could you share two or three examples of the look you like?"
+`;
+
+exports[`copy formats > EX-01..04 snapshots for ex-bakery > whatsapp 1`] = `
+"Hi! Before I share a quote, a few quick questions:
+
+1. What exactly should we hand over at the end, for example a live website, app files or design files?
+2. You mentioned "before Christmas". What exact date should we plan for?
+3. You mentioned "small". Which specific features must be included?
+4. Which pages do you need, for example Home, About, Services or Contact?
+5. You mentioned "Budget is around 25k.". Could you share a budget range so we can plan the scope?
+6. How will you decide the work is complete and ready?
+7. You said "clean". Could you share two or three examples of the look you like?"
+`;

@@ -1,0 +1,19 @@
+{
+  "text": "Hi, I run a small bakery in Coimbatore and need a website. Something modern and clean, nothing too fancy. It should have our menu, photos of our cakes, and a way for people to place cake orders. Can you get it done before Christmas? Budget is around 25k. My nephew will send the photos.",
+  "output": {
+    "projectTypes": [],
+    "items": [
+      {
+        "slot": "maintenance",
+        "label": "confirmed",
+        "quote": "monthly maintenance included",
+        "sentenceId": 1,
+        "summary": "Monthly maintenance",
+        "reason": "stated",
+        "vagueTerms": []
+      }
+    ],
+    "dismissedHits": [],
+    "questions": []
+  }
+}

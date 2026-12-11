@@ -1,5 +1,12 @@
 import { z } from "zod";
-import { LexiconCategory, ProjectType, SlotId } from "./enums";
+import {
+  LexiconCategory,
+  ProjectType,
+  SlotId,
+  GuardAction,
+  GuardRule,
+} from "./enums";
+import { ModelOutput } from "./model-output";
 
 // Strict objects, so a typo in a config file fails fast.
 const words = z.array(z.string().min(1)).min(1);
@@ -64,6 +71,7 @@ export const AppConfig = z.strictObject({
   }),
   llm: z.strictObject({
     model: z.string(),
+    thinkingLevel: z.enum(["MINIMAL", "LOW", "MEDIUM", "HIGH"]),
     timeoutMs: z.int(),
     maxOutputTokens: z.int(),
   }),
@@ -91,8 +99,27 @@ export const AppConfig = z.strictObject({
     }),
   ),
   technologies: words,
+  claimStopWords: words,
+  checklistPrefixes: z.partialRecord(SlotId, z.string()),
 });
 
+export const DemoFixture = z.strictObject({
+  text: z.string(),
+  source: z.enum(["hand_written", "recorded"]),
+  output: ModelOutput,
+  plants: z
+    .array(
+      z.strictObject({
+        description: z.string(),
+        rule: GuardRule,
+        action: GuardAction,
+        slot: SlotId,
+      }),
+    )
+    .length(4),
+});
+
+export type DemoFixture = z.infer<typeof DemoFixture>;
 export type Slot = z.infer<typeof Slot>;
 export type Checklist = z.infer<typeof Checklist>;
 export type LexiconEntry = z.infer<typeof LexiconEntry>;

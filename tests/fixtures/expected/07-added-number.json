@@ -1,0 +1,5 @@
+{
+  "rule": "G2",
+  "action": "downgraded",
+  "slot": "features"
+}

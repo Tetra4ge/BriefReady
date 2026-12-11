@@ -234,6 +234,8 @@ Keyboard: the text area has focus on load, and Ctrl/Cmd + Enter runs the analysi
 
 The demo runs in the normal workspace with a blue banner: "Demo: this uses a recorded AI response with four planted mistakes. Watch the guard catch them."
 
+Until a real recorded response exists, the fixture is written by hand and the banner says so instead: "Demo: this uses a hand-written sample reply with four planted mistakes, not a live AI answer."
+
 The guard report opens automatically and lists the four plants, each with its outcome, and a "Try your own request" button.
 
 ### 2.12 Trust page

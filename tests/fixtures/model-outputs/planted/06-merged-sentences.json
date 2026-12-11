@@ -1,0 +1,19 @@
+{
+  "text": "I am launching an organic skincare brand called Verdant Leaf and need a logo and basic branding. It should feel premium but earthy. I need the logo, business cards and five Instagram post templates. Please show me 3 logo concepts first. Deadline is 15 January 2027 and I will approve everything myself.",
+  "output": {
+    "projectTypes": [],
+    "items": [
+      {
+        "slot": "approver",
+        "label": "confirmed",
+        "quote": "Verdant Leaf will approve everything myself",
+        "sentenceId": 1,
+        "summary": "Approves",
+        "reason": "stated",
+        "vagueTerms": []
+      }
+    ],
+    "dismissedHits": [],
+    "questions": []
+  }
+}

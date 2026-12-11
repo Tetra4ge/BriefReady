@@ -1,0 +1,19 @@
+{
+  "text": "Need a website for my business. Make it look good and professional. Want it quickly and cheap.",
+  "output": {
+    "projectTypes": [],
+    "items": [
+      {
+        "slot": "deliverables",
+        "label": "confirmed",
+        "quote": "Need a website",
+        "sentenceId": 1,
+        "summary": "A React website",
+        "reason": "stated",
+        "vagueTerms": []
+      }
+    ],
+    "dismissedHits": [],
+    "questions": []
+  }
+}

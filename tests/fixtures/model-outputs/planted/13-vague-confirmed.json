@@ -1,0 +1,19 @@
+{
+  "text": "We want an app for our gym members. They should be able to book classes, see their membership status and get reminders. Android first, iPhone maybe later. Need it ASAP as we are opening our second branch soon. Something like the big fitness apps but simpler. Budget is flexible.",
+  "output": {
+    "projectTypes": [],
+    "items": [
+      {
+        "slot": "deadline",
+        "label": "confirmed",
+        "quote": "Need it ASAP",
+        "sentenceId": 1,
+        "summary": "Needed ASAP",
+        "reason": "stated",
+        "vagueTerms": []
+      }
+    ],
+    "dismissedHits": [],
+    "questions": []
+  }
+}

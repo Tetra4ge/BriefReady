@@ -11,9 +11,10 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "eval": "echo \"Evaluation runner arrives in Phase 7\"",
+    "eval": "vitest run --config vitest.eval.config.mts --disableConsoleIntercept",
     "format": "prettier --write src tests",
-    "format:check": "prettier --check src tests"
+    "format:check": "prettier --check src tests",
+    "record": "vitest run --config vitest.live.config.mts"
   },
   "dependencies": {
     "@google/genai": "3.9.0",
@@ -30,6 +31,7 @@
     "zustand": "5.1.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "1.66.0",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "24.19.5",

@@ -4,6 +4,7 @@ import {
   AppConfig,
   Checklist,
   DatePatterns,
+  DemoFixture,
   Example,
   LexiconEntry,
   QuestionTemplate,
@@ -14,6 +15,7 @@ import amountPatterns from "./amount-patterns.json";
 import app from "./app.json";
 import checklists from "./checklists.json";
 import datePatterns from "./date-patterns.json";
+import demo from "./demo.json";
 import examples from "./examples.json";
 import lexicon from "./lexicon.json";
 import questionTemplates from "./question-templates.json";
@@ -56,4 +58,5 @@ export const config = {
   ),
   examples: parseConfig("examples.json", z.array(Example), examples),
   app: parseConfig("app.json", AppConfig, app),
+  demo: parseConfig("demo.json", DemoFixture, demo),
 };

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 50 720 100" width="720" height="100" font-family="system-ui, sans-serif" font-size="12">
+<rect y="50" width="720" height="100" rx="10" fill="#ffffff" stroke="#e3e3df"/>
+<rect x="12" y="70" width="120" height="60" rx="8" fill="#f6f6f4" stroke="#5c5c5c"/>
+<text x="72" y="105" text-anchor="middle" fill="#1f1f1f" font-weight="600">Client request</text>
+<path d="M134 100h18m-6-5 6 5-6 5" fill="none" stroke="#2b2b2b" stroke-width="1.5"/>
+<rect x="156" y="70" width="120" height="60" rx="8" fill="#f6f6f4" stroke="#5c5c5c"/>
+<text x="216" y="96" text-anchor="middle" fill="#1f1f1f" font-weight="600">Wording rules</text>
+<text x="216" y="114" text-anchor="middle" fill="#5c5c5c">plain code</text>
+<path d="M278 100h18m-6-5 6 5-6 5" fill="none" stroke="#2b2b2b" stroke-width="1.5"/>
+<rect x="300" y="70" width="120" height="60" rx="8" fill="#f6f6f4" stroke="#5c5c5c"/>
+<text x="360" y="96" text-anchor="middle" fill="#1f1f1f" font-weight="600">AI proposal</text>
+<text x="360" y="114" text-anchor="middle" fill="#5c5c5c">quotes required</text>
+<path d="M422 100h18m-6-5 6 5-6 5" fill="none" stroke="#2b2b2b" stroke-width="1.5"/>
+<rect x="444" y="70" width="120" height="60" rx="8" fill="#fff4cc" stroke="#f5b700"/>
+<text x="504" y="96" text-anchor="middle" fill="#1f1f1f" font-weight="600">Assumption Guard</text>
+<text x="504" y="114" text-anchor="middle" fill="#5c5c5c">plain code</text>
+<path d="M566 100h18m-6-5 6 5-6 5" fill="none" stroke="#2b2b2b" stroke-width="1.5"/>
+<rect x="588" y="70" width="120" height="60" rx="8" fill="#f6f6f4" stroke="#5c5c5c"/>
+<text x="648" y="96" text-anchor="middle" fill="#1f1f1f" font-weight="600">Questions, brief,</text>
+<text x="648" y="114" text-anchor="middle" fill="#5c5c5c">checklist</text>
+</svg>

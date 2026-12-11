@@ -4,22 +4,73 @@
 
 BriefReady reads one pasted client request and labels every point **Confirmed**, **Unclear** or **Missing**. Confirmed and Unclear points carry a quote that code has verified in the original text. The gaps become a ranked list of questions ready to send.
 
-## Documentation
+**Live app:** not deployed yet. Run it locally with the steps below.
 
-| Start here | |
+| Workspace | Guard report |
 |---|---|
-| [Overview](docs/README.md) | Milestones, document map, phases, rules of the build |
-| [Product](docs/01-product/PRD.md) | What we build and why |
-| [Technical](docs/02-technical/TRD.md) | Architecture and specifications |
-| [Phases](docs/03-phases/phase-0-foundation.md) | Step-by-step build, Phase 0 to 8 |
-| [Quality](docs/04-quality/test-plan.md) | Test plan and acceptance checklist |
+| ![The request beside its labelled findings](docs/images/workspace.png) | ![The guard report listing four caught mistakes](docs/images/guard-report.png) |
 
-## Run it
+*Both screenshots show the built-in demo, which uses a hand-written reply with planted mistakes.*
+
+## Try it in 30 seconds
+
+1. Choose **See the guard catch a fake quote** to watch four planted mistakes get caught.
+2. Or pick an example and choose **Analyse request**.
+3. Open the **Guard** badge, then copy the questions from the **Questions** tab.
+
+Without an AI key the app still runs, using wording rules only, and says so on screen.
+
+## The three improvements
+
+| Improvement | What it does | Measured |
+|---|---|---|
+| Quote verification (Assumption Guard) | Locates every quote, downgrades unsupported claims, removes invented evidence | 20 of 20 planted fakes caught (fixtures written alongside the guard) |
+| Vague-term and missing-decision detection | Word list, date and amount patterns, and a decision checklist per project type | Not measured yet |
+| Prioritised, copy-ready questions | Ranks gaps by how much they block a quote; copies as text, Markdown, WhatsApp or email | Not measured yet |
+
+## How it works
+
+![Request, wording rules, AI proposal, guard, then questions, brief and checklist](public/architecture.svg)
+
+More in [architecture](docs/architecture.md) and [Assumption Guard](docs/assumption-guard.md).
+
+**Built with:** Next.js, React, TypeScript, Tailwind CSS, Radix UI, Zod, Zustand, Google Gemini.
+
+## Run it locally
+
+Needs Node 24 or later.
 
 ```bash
 npm install
-npm run dev     # http://localhost:3000
-npm test
+cp .env.example .env.local   # add GEMINI_API_KEY for AI results
+npm run dev                  # http://localhost:3000
 ```
 
-Needs Node 24 or later. Copy `.env.example` to `.env.local` and fill in the values.
+| Command | What it does |
+|---|---|
+| `npm test` | Unit and integration tests (no model calls) |
+| `npm run test:e2e` | Browser and accessibility tests (first: `npx playwright install chromium`) |
+| `npm run lint`, `npm run typecheck`, `npm run format:check` | Code checks |
+| `npm run record` | Records real AI answers for the examples (needs a key) |
+| `npm run eval` | Runs the evaluation and writes `eval/results/` |
+
+## Project structure
+
+```
+src/app          pages and API routes
+src/components   screens
+src/state        client state
+src/lib          text, rules, AI layer, guard, gaps, questions, composers
+src/config       checklists, word lists, templates, examples
+tests            unit, integration, browser
+eval             evaluation runner, labelling guide, results
+docs             product, technical, phase and quality documents
+```
+
+## Documentation
+
+[Overview](docs/README.md) · [Evaluation](docs/evaluation.md) · [Limitations and roadmap](docs/limitations.md) · [Disclosures](docs/disclosures.md) · [Plan versus built](docs/round-2-progress.md)
+
+## Licence
+
+[MIT](LICENSE)

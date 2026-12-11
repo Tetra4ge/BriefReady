@@ -70,3 +70,34 @@ body {
     transition: none !important;
   }
 }
+
+/* Sentence numbers are drawn by CSS so that copying the request never picks them up. */
+.sentence-number::before {
+  content: attr(data-sentence);
+  margin-right: 0.25rem;
+  font-size: 0.6875rem;
+  vertical-align: super;
+  color: var(--color-text-secondary);
+  user-select: none;
+}
+
+.evidence-pulse {
+  animation: pulse-evidence 250ms ease-out 2;
+}
+
+@keyframes pulse-evidence {
+  50% {
+    background: var(--color-brand-yellow);
+  }
+}
+
+@page {
+  margin: 18mm;
+}
+
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+}
