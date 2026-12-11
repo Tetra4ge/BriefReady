@@ -10,12 +10,12 @@ export const metadata: Metadata = { title: "Trust · BriefReady" };
 
 // Read when the site is built: the page shows only committed files.
 function read(path: string): unknown {
-  const full = join(process.cwd(), path);
+  const full = join(/*turbopackIgnore: true*/ process.cwd(), path);
   return existsSync(full) ? JSON.parse(readFileSync(full, "utf8")) : null;
 }
 
 function runs() {
-  const dir = join(process.cwd(), "eval/results");
+  const dir = join(/*turbopackIgnore: true*/ process.cwd(), "eval/results");
   return readdirSync(dir)
     .filter((f) => f.endsWith(".json") && f !== "latest.json")
     .sort()
