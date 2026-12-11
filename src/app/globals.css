@@ -2,9 +2,10 @@
 
 /* Design tokens: docs/02-technical/ui-design-system.md section 1 */
 @theme inline {
-  --color-brand-charcoal: #2b2b2b;
+  --color-brand-charcoal: #262626;
   --color-brand-charcoal-soft: #3a3a3a;
-  --color-brand-yellow: #f5b700;
+  --color-brand-yellow: #ecb93e;
+  --color-brand-gold-ink: #8a6516;
   --color-brand-yellow-soft: #fff4cc;
   --color-surface: #ffffff;
   --color-surface-muted: #f6f6f4;
@@ -89,6 +90,43 @@ body {
   50% {
     background: var(--color-brand-yellow);
   }
+}
+
+/* The dot grid from the Round 1 cover. */
+.dot-grid {
+  background-image: radial-gradient(currentColor 3px, transparent 3.5px);
+  background-size: 28px 28px;
+}
+
+/* Entrances only add motion: without animation everything is already visible. */
+.rise {
+  animation: rise 500ms ease-out both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+.lift {
+  transition:
+    transform 150ms ease-out,
+    box-shadow 150ms ease-out;
+}
+
+.lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgb(0 0 0 / 0.08);
 }
 
 @page {

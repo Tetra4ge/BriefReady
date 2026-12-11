@@ -20,7 +20,10 @@ const count = (n: number) => n.toLocaleString("en-US");
 
 export function InputView() {
   const { state, analyse, exampleId, setExampleId } = useAppContext();
-  const [text, setText] = useState(state.requestText);
+  const [text, setText] = useState(
+    state.requestText ||
+      (config.examples.find((e) => e.id === exampleId)?.text ?? ""),
+  );
   const [termsOpen, setTermsOpen] = useState(false);
   // false on the server and during hydration
   const storage = useSyncExternalStore(
@@ -40,18 +43,24 @@ export function InputView() {
   const error = state.status === "error" ? state.error : null;
 
   return (
-    <main className="max-w-text mx-auto w-full flex-1 px-4 py-8 sm:px-6 sm:py-12">
-      <h1 className="font-heading text-h1 sm:text-display font-bold">
+    <main className="max-w-text rise mx-auto w-full flex-1 px-4 py-5 sm:px-6">
+      <p className="text-brand-gold-ink text-small font-semibold tracking-widest uppercase">
+        New request
+      </p>
+      <h1 className="font-heading text-h1 mt-1 font-bold">
         Turn a vague client request into a brief you can trust.
       </h1>
-      <p className="text-text-secondary mt-4">
+      <span aria-hidden className="bg-brand-yellow mt-3 block h-1 w-16" />
+      <p className="text-text-secondary mt-3">
         Every point is labelled Confirmed, Unclear or Missing, with the
         client&apos;s own words as proof.
       </p>
-      <ol className="text-text-secondary mt-6 flex flex-wrap gap-x-6 gap-y-2">
+      <ol className="text-text-secondary mt-4 flex flex-wrap gap-x-6 gap-y-2">
         {STEPS.map(({ Icon, word }, i) => (
           <li key={word} className="flex items-center gap-2">
-            <Icon aria-hidden className="size-4" />
+            <span className="bg-brand-charcoal text-brand-yellow rounded-chip inline-flex size-8 items-center justify-center">
+              <Icon aria-hidden className="size-4" />
+            </span>
             {i + 1}. {word}
           </li>
         ))}
@@ -77,7 +86,7 @@ export function InputView() {
         </div>
       )}
 
-      <div className="mt-6">
+      <div className="mt-4">
         <textarea
           aria-label="Client request"
           aria-describedby="request-hint"
@@ -92,7 +101,7 @@ export function InputView() {
           onKeyDown={(e) => {
             if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) run();
           }}
-          className="rounded-card border-border bg-surface w-full border p-4"
+          className="rounded-card border-border bg-surface focus:border-brand-yellow w-full border-2 p-4 shadow-lg"
         />
         <div className="text-small flex justify-between gap-4">
           <span id="request-hint" className="text-text-secondary">
@@ -114,7 +123,7 @@ export function InputView() {
       <div
         role="group"
         aria-label="Examples"
-        className="mt-4 flex flex-wrap gap-2"
+        className="mt-3 flex flex-wrap gap-2"
       >
         {config.examples.map((example) => (
           <button
@@ -125,14 +134,14 @@ export function InputView() {
               setText(example.text);
               setExampleId(example.id);
             }}
-            className="rounded-chip border-border bg-surface aria-pressed:bg-brand-yellow-soft aria-pressed:border-brand-yellow text-small min-h-10 border px-3"
+            className="rounded-chip border-border bg-surface aria-pressed:bg-brand-yellow-soft aria-pressed:border-brand-yellow text-small lift min-h-10 border px-3"
           >
             {example.label}
           </button>
         ))}
       </div>
 
-      <div className="mt-6">
+      <div className="mt-4">
         <Button
           variant="primary"
           disabled={!!hint}

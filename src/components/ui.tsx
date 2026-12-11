@@ -16,9 +16,9 @@ import {
   type ReactNode,
 } from "react";
 import type { Label } from "@/lib/contracts";
+import { cx } from "./cx";
 
-export const cx = (...classes: (string | false | null | undefined)[]) =>
-  classes.filter(Boolean).join(" ");
+export { cx };
 
 const VARIANT = {
   primary:

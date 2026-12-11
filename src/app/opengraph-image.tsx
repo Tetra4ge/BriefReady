@@ -14,15 +14,15 @@ export default function Image() {
         flexDirection: "column",
         justifyContent: "center",
         padding: 80,
-        background: "#2b2b2b",
+        background: "#262626",
         color: "#ffffff",
       }}
     >
       <div style={{ display: "flex", fontSize: 112, fontWeight: 700 }}>
         <span>Brief</span>
-        <span style={{ color: "#f5b700" }}>Ready</span>
+        <span style={{ color: "#ecb93e" }}>Ready</span>
       </div>
-      <div style={{ width: 160, height: 10, background: "#f5b700" }} />
+      <div style={{ width: 160, height: 10, background: "#ecb93e" }} />
       <div style={{ marginTop: 32, fontSize: 40 }}>
         A vague client request in, a brief you can trust out.
       </div>

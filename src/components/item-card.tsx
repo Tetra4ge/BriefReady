@@ -17,6 +17,13 @@ import {
   menuItem,
 } from "./ui";
 
+const STRIPE: Record<Label, string> = {
+  confirmed: "border-l-label-confirmed",
+  unclear: "border-l-label-unclear",
+  missing: "border-l-label-missing",
+  assumption: "border-l-label-assumption",
+};
+
 export function ItemCard({
   item,
   onAddAssumption,
@@ -89,8 +96,10 @@ export function ItemCard({
       onFocus={() => setHovered(item.id)}
       onBlur={() => setHovered(null)}
       className={cx(
-        "rounded-card shadow-card border-border bg-surface border p-4",
-        selected && "bg-brand-yellow-soft border-brand-yellow",
+        "rounded-card shadow-card border-border bg-surface lift rise border border-l-4 p-4",
+        STRIPE[item.label],
+        selected &&
+          "bg-brand-yellow-soft border-t-brand-yellow border-r-brand-yellow border-b-brand-yellow",
       )}
     >
       <div className="flex items-start justify-between gap-2">

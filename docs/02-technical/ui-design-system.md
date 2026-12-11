@@ -25,10 +25,11 @@ BriefReady should feel like a calm, precise working tool: dark charcoal and warm
 
 | Token | Hex | Use |
 |---|---|---|
-| `brand-charcoal` | #2B2B2B | Header, footer, primary text on light, dark panels |
+| `brand-charcoal` | #262626 | Header, footer, primary text on light, dark panels |
 | `brand-charcoal-soft` | #3A3A3A | Hover on dark surfaces |
-| `brand-yellow` | #F5B700 | Primary button, active tab underline, focus accents on dark |
+| `brand-yellow` | #ECB93E | Primary button, active tab underline, focus accents on dark |
 | `brand-yellow-soft` | #FFF4CC | Selected item background, evidence highlight |
+| `brand-gold-ink` | #8A6516 | Small uppercase eyebrow labels on white |
 | `surface` | #FFFFFF | Cards, panes |
 | `surface-muted` | #F6F6F4 | Page background, request pane |
 | `border` | #E3E3DF | Dividers, card borders |
@@ -104,7 +105,15 @@ Both fonts are loaded through the framework's font loader, which self-hosts them
   - app version;
   - link to the repository.
 
-### 2.2 Home: input state
+### 2.1b Landing page (`/`)
+
+Follows the Round 1 document: a charcoal cover with the two-line wordmark "Brief / Ready.", a short gold underline, a gold block with a dot grid and offset squares. Sections carry a small uppercase eyebrow, a Poppins heading and the gold underline; steps and features are numbered 01, 02, … in gold.
+
+In order: cover with "Analyse a request" and the guard demo link; the problem; the four steps; every feature; the guard rules; example links; who it is for; responsible design; closing call to action.
+
+The tool lives at `/analyse`. `?example={id}` fills the box without running it; `?demo=guard` runs the demo.
+
+### 2.2 Tool: input state
 
 From top to bottom, centred, 760 px wide:
 

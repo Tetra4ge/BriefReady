@@ -37,6 +37,8 @@ const PAIRS: [string, string][] = [
   ["info", "surface-muted"],
   ["text-primary", "brand-yellow"],
   ["brand-yellow", "brand-charcoal"],
+  ["brand-gold-ink", "surface"],
+  ["brand-gold-ink", "surface-muted"],
   ["#ffffff", "brand-charcoal"],
 ];
 
