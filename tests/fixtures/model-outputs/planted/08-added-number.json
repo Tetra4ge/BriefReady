@@ -1,0 +1,19 @@
+{
+  "text": "Our accounts team spends hours copying invoice details from emails into Tally. Can you automate this? We get around 200 invoices a month, mostly PDFs. It should be reliable and easy for the team to use. Let me know the cost and how long it will take.",
+  "output": {
+    "projectTypes": [],
+    "items": [
+      {
+        "slot": "integrations_data",
+        "label": "confirmed",
+        "quote": "into Tally",
+        "sentenceId": 1,
+        "summary": "Connect Tally for 3 companies",
+        "reason": "stated",
+        "vagueTerms": []
+      }
+    ],
+    "dismissedHits": [],
+    "questions": []
+  }
+}

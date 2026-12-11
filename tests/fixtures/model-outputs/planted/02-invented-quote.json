@@ -1,0 +1,19 @@
+{
+  "text": "Need a website for my business. Make it look good and professional. Want it quickly and cheap.",
+  "output": {
+    "projectTypes": [],
+    "items": [
+      {
+        "slot": "approver",
+        "label": "confirmed",
+        "quote": "my manager will approve",
+        "sentenceId": 1,
+        "summary": "Manager approves",
+        "reason": "stated",
+        "vagueTerms": []
+      }
+    ],
+    "dismissedHits": [],
+    "questions": []
+  }
+}

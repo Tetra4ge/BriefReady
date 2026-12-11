@@ -64,6 +64,7 @@ export const AppConfig = z.strictObject({
   }),
   llm: z.strictObject({
     model: z.string(),
+    thinkingLevel: z.enum(["MINIMAL", "LOW", "MEDIUM", "HIGH"]),
     timeoutMs: z.int(),
     maxOutputTokens: z.int(),
   }),
@@ -91,6 +92,7 @@ export const AppConfig = z.strictObject({
     }),
   ),
   technologies: words,
+  claimStopWords: words,
 });
 
 export type Slot = z.infer<typeof Slot>;

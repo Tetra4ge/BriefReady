@@ -450,7 +450,7 @@ This shape is also the response schema sent to the provider. Keep it flat and sm
 | Field | Type | Description |
 |---|---|---|
 | input | `minLength`, `maxLength`, `maxStandardTerms`, `maxStandardTermLength` | Request limits |
-| llm | `model`, `timeoutMs`, `maxOutputTokens` | Provider defaults |
+| llm | `model`, `thinkingLevel`, `timeoutMs`, `maxOutputTokens` | Provider defaults |
 | rateLimit | `perTenMinutes` | Default limit |
 | questions | `askFirst`, `next`, `defaultVisible` | Tier sizes |
 | tensions | `simpleScopeCount`, `largeScopeCount` | Thresholds |
@@ -458,6 +458,7 @@ This shape is also the response schema sent to the provider. Keep it flat and sm
 | features | map of `S-01` to `S-08` to boolean | Feature flags |
 | briefSections | list of `id`, `title`, `slots` | Brief layout from the rules document section 8, without the three special sections |
 | technologies | list of string | Technology names from the rules document section 4.6 |
+| claimStopWords | list of string | Capitalised words that guard rule G2 does not treat as proper names |
 
 ---
 

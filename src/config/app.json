@@ -6,7 +6,8 @@
     "maxStandardTermLength": 120
   },
   "llm": {
-    "model": "gemini-flash-latest",
+    "model": "gemini-3.6-flash",
+    "thinkingLevel": "MINIMAL",
     "timeoutMs": 25000,
     "maxOutputTokens": 4096
   },
@@ -155,5 +156,17 @@
     "Google Analytics",
     "Android",
     "iOS"
+  ],
+  "claimStopWords": [
+    "i",
+    "a",
+    "an",
+    "the",
+    "this",
+    "client",
+    "website",
+    "app",
+    "logo",
+    "brand"
   ]
 }
