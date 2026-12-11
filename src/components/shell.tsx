@@ -13,8 +13,11 @@ const NAV = [
 
 export function SiteHeader({
   newTab = false,
+  cta = false,
   children,
 }: {
+  /** Offers the way into the tool from reading pages. */
+  cta?: boolean;
   /** In the workspace, links open beside it so the work in memory is not lost. */
   newTab?: boolean;
   children?: ReactNode;
@@ -23,6 +26,7 @@ export function SiteHeader({
     <header className="bg-brand-charcoal flex min-h-14 shrink-0 flex-wrap items-center justify-between gap-x-4 px-4 sm:px-6 print:hidden">
       <Link
         href="/"
+        target={newTab ? "_blank" : undefined}
         className="font-heading text-h2 flex min-h-10 items-center font-bold text-white"
       >
         Brief<span className="text-brand-yellow">Ready</span>
@@ -40,6 +44,14 @@ export function SiteHeader({
             </Link>
           ))}
         </nav>
+        {cta && (
+          <Link
+            href="/analyse"
+            className="rounded-card bg-brand-yellow text-brand-charcoal hidden min-h-10 items-center px-4 font-semibold sm:inline-flex"
+          >
+            Analyse a request
+          </Link>
+        )}
         {children}
       </div>
     </header>

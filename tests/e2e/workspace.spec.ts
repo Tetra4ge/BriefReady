@@ -6,7 +6,7 @@ async function openSample(page: Page) {
   await page.route("**/api/analyze", (route) =>
     route.fulfill({ json: sample }),
   );
-  await page.goto("/");
+  await page.goto("/analyse");
   await page.getByRole("button", { name: "Bakery website" }).click();
   await page.getByRole("button", { name: "Analyse request" }).click();
   await expect(page.getByText("4 of 13 decisions confirmed")).toBeVisible();
@@ -16,7 +16,7 @@ const card = (page: Page, slot: string) =>
   page.getByRole("article", { name: new RegExp(`^${slot}:`) });
 
 test("input: focus, counter, hint and example chips", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/analyse");
   const box = page.getByRole("textbox", { name: "Client request" });
   const go = page.getByRole("button", { name: "Analyse request" });
   await expect(box).toBeFocused();
@@ -33,7 +33,7 @@ test("input: focus, counter, hint and example chips", async ({ page }) => {
 test("without a key the real route answers with wording rules", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/analyse");
   await page
     .getByRole("textbox", { name: "Client request" })
     .fill("Need a website quickly and cheap. Make it look professional.");
@@ -139,7 +139,7 @@ test("questions: edit, delete with undo, add and copy for WhatsApp", async ({
 test("brief and checklist: standard terms persist and edits are marked", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/analyse");
   await page.getByRole("button", { name: "Your standard terms" }).click();
   const dialog = page.getByRole("dialog");
   await dialog.getByRole("textbox", { name: "New term" }).fill("50% advance");

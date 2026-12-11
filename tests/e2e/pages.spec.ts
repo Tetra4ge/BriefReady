@@ -1,10 +1,13 @@
 import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
+// contrast is judged on the finished screen, not halfway through an entrance
+test.use({ contextOptions: { reducedMotion: "reduce" } });
+
 test("guard demo: four planted mistakes, clearly labelled", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/analyse");
   await page
     .getByRole("button", { name: "See the guard catch a fake quote" })
     .click();

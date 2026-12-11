@@ -16,7 +16,7 @@ test.use({ contextOptions: { reducedMotion: "reduce" } });
 test("no serious accessibility problem on the home page and workspace", async ({
   page,
 }) => {
-  await page.goto("/");
+  await page.goto("/analyse");
   expect(await serious(page)).toEqual([]);
 
   await page.route("**/api/analyze", (route) =>
@@ -37,7 +37,7 @@ test("the main path works from the keyboard alone", async ({ page }) => {
   await page.route("**/api/analyze", (route) =>
     route.fulfill({ json: sample }),
   );
-  await page.goto("/");
+  await page.goto("/analyse");
   await page.keyboard.type("We need a website for our bakery soon.");
   await page.keyboard.press("ControlOrMeta+Enter");
   await expect(page.getByRole("status")).toContainText("Analysis complete");

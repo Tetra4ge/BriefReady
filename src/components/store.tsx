@@ -24,7 +24,7 @@ export type Pane = "request" | "results";
 export type Tab = "review" | "questions" | "brief" | "checklist";
 type Focus = { start: number; end: number; nonce: number };
 
-function useApp() {
+function useApp(initialExample?: string) {
   const [store] = useState(createWorkspaceStore);
   const state = useStore(store);
   const [toast, setToast] = useState<Toast | null>(null);
@@ -34,7 +34,7 @@ function useApp() {
   const [pane, setPane] = useState<Pane>("results");
   const [tab, setTab] = useState<Tab>("review");
   const [cameFromResults, setCameFromResults] = useState(false);
-  const [exampleId, setExampleId] = useState<string>();
+  const [exampleId, setExampleId] = useState(initialExample);
   const running = useRef<AbortController | null>(null);
   const counter = useRef(0);
 
@@ -149,8 +149,14 @@ function useApp() {
 
 const Context = createContext<ReturnType<typeof useApp> | null>(null);
 
-export function AppProvider({ children }: { children: ReactNode }) {
-  return <Context value={useApp()}>{children}</Context>;
+export function AppProvider({
+  initialExample,
+  children,
+}: {
+  initialExample?: string;
+  children: ReactNode;
+}) {
+  return <Context value={useApp(initialExample)}>{children}</Context>;
 }
 
 export function useAppContext() {

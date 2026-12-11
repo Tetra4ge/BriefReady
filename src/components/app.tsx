@@ -1,12 +1,20 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import { config } from "@/config";
 import { InputView } from "./input-view";
 import { Footer, Header, Toaster } from "./shell";
 import { AppProvider, useAppContext } from "./store";
 import { Workspace } from "./workspace";
 
-function Screen() {
-  const { state } = useAppContext();
+function Screen({ runDemo }: { runDemo: boolean }) {
+  const { state, analyse } = useAppContext();
+  const started = useRef(false);
+  useEffect(() => {
+    if (!runDemo || started.current) return;
+    started.current = true;
+    void analyse(config.demo.text, undefined, "guard");
+  }, [runDemo, analyse]);
   const working = state.status === "analysing" || state.status === "ready";
   return (
     <>
@@ -18,10 +26,16 @@ function Screen() {
   );
 }
 
-export function App() {
+export function App({
+  initialExample,
+  runDemo = false,
+}: {
+  initialExample?: string;
+  runDemo?: boolean;
+}) {
   return (
-    <AppProvider>
-      <Screen />
+    <AppProvider initialExample={initialExample}>
+      <Screen runDemo={runDemo} />
     </AppProvider>
   );
 }
