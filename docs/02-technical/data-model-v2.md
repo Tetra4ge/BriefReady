@@ -229,6 +229,9 @@ ProcessedEvent (per consumer group; idempotency)
 - **Quote positions** (`evidence.start`, `end`) count UTF-16 code units, as the guard does in TypeScript. The quote check converts them, so text with emoji verifies correctly.
 - **Contact email** is encrypted with `pgcrypto`; the key is a Supabase Vault secret created by a migration, and only `br_encrypt` and `br_decrypt` read it.
 - **Embedding dimension** is 1,024 until Phase 15 chooses a model.
+- **Audit events and the outbox have no foreign keys,** so they outlive what they describe, including a deleted workspace.
+- **One stored file makes one source** (unique `storage_path`).
+- **Invitations** are accepted by `br_accept_invites`, which trusts the token's email. Email confirmation must stay on.
 
 ---
 
@@ -276,4 +279,4 @@ The seed creates:
 - one project with a portal round already answered;
 - one signed project with a pending change request.
 
-Seed data is clearly marked demo data and is used for local development and the public demo account.
+Seed data is clearly marked demo data and is used for local development and the public demo account. `npm run platform:seed` also creates the accounts `demo-owner@example.test` and `demo-viewer@example.test`, and refuses to run against anything but the local platform. Tensions are not seeded; the analysis agent (Phase 12) will store them.

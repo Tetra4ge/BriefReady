@@ -131,6 +131,17 @@ briefready/
 | Boundary rules apply to each package | They apply to `src/`, not tests | Tests use the shared helpers in `packages/testing`, which sit above `core` |
 | `core` lists `testing` as a development dependency | It does not | The task runner rejects the cycle; the test task lists the fixtures as inputs instead |
 
+### Deviations found while building Phase 10
+
+| Planned | Done | Reason |
+|---|---|---|
+| Migrations in `packages/db/migrations` | `packages/db/supabase/migrations` | The Supabase CLI requires it |
+| The seed lives in `packages/db` | `packages/testing/src/seed.ts` | It runs the v1 pipeline, and `db` may not import `core` |
+| Write functions receive the events to write | Each writes its own | A caller cannot forget or mislabel them |
+| A role plugin in the API | `inWorkspace` and `inProject` | The same check also opens the only transaction a use case gets |
+| Upload links expire after 10 minutes | Confirming is refused after 10 minutes; Supabase's own link lasts longer | Supabase Storage does not set the lifetime per link |
+| Events for workspace, client and project changes | Audit records only | `events-v2.md` defines no such events |
+
 ---
 
 ## 4. Package dependency rules

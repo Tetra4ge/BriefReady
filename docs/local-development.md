@@ -37,7 +37,10 @@ To work on Quick analyse only, `npm run dev:web` starts the web app without Dock
 | `npm run platform:down` | Stop, keeping data |
 | `npm run platform:reset` | Ask for confirmation, then delete all local data |
 | `npm run platform:seed` | Load the demo data |
-| `npm run test:db` | Database and API tests against the running platform |
+| `npm run test:db` | Database, API and seed tests against the running platform |
+| `npm run test:e2e:auth --workspace=@briefready/web` | Sign-in in a real browser |
+| `npm run openapi --workspace=@briefready/api` | Rewrite `apps/api/openapi.json` after changing a route |
+| `npm run types --workspace=@briefready/db` | Rewrite the database types after a migration |
 
 `BR_OBSERVABILITY=off npm run platform:up` leaves out the collector and trace viewer.
 
@@ -65,7 +68,7 @@ The capped containers total about 3.1 GB; the Supabase containers used about 0.8
 
 ## Sign-in
 
-Email magic links work out of the box: open the mail inbox and follow the link. Google sign-in is off until someone creates OAuth credentials: set `enabled` to `true` under `auth.external.google` in `packages/db/supabase/config.jsonc`, export `SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID` and `SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET`, and run `platform:down` then `platform:up`.
+Go to `/signin`. Email magic links work out of the box: open the mail inbox and follow the link in the same browser. Links return only to ports 3000, 3001 and 3100, so run the web app on one of those. Google sign-in is off until someone creates OAuth credentials: set `enabled` to `true` under `auth.external.google` in `packages/db/supabase/config.jsonc`, export `SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID` and `SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET`, and run `platform:down` then `platform:up`. Set `NEXT_PUBLIC_AUTH_GOOGLE=true` for the web app to show the button.
 
 ## Troubleshooting
 

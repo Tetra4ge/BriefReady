@@ -31,6 +31,8 @@ The v1 specs (`TRD.md`, `data-contracts.md`, `assumption-guard-spec.md`, `rules-
 
 ---
 
+**Phases 9 and 10 are built.** See the [handover](handover-after-phase-10.md).
+
 ## 2. Phase list
 
 Eight phases, numbered on from v1's 0–8. Most phases have two or three **parts**: each part keeps its own goal, deliverables, steps, acceptance criteria and exit gate, and the phase is done when all its parts are.

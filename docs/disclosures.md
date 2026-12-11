@@ -23,6 +23,14 @@ The application code, tests and much of the repository documentation were writte
 | TypeScript, Playwright | Apache-2.0 | Development and testing |
 | Vitest, Vite, ESLint, Prettier, type packages | MIT | Development and testing |
 | @axe-core/playwright | MPL-2.0 | Accessibility checks, testing only |
+| Fastify and its CORS, Helmet and Swagger plugins, fastify-type-provider-zod, openapi-types | MIT | HTTP API |
+| Kysely, kysely-codegen, node-postgres | MIT | Database access |
+| jose, @supabase/ssr, supabase-js, Supabase CLI | MIT | Sign-in and local platform |
+| ioredis, KafkaJS, Temporal client | MIT | Rate limits and health checks |
+| OpenTelemetry API | Apache-2.0 | Tracing |
+| tsx, Turborepo | MIT | Running and building |
+
+The local platform runs Supabase (Postgres, Auth, Storage), Redpanda, Debezium, Temporal, Redis, the OpenTelemetry collector and Jaeger as containers, each under its own licence. Redpanda uses the Business Source Licence.
 
 ## Fonts
 
