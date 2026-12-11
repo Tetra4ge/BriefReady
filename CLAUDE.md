@@ -11,3 +11,5 @@
 - The plan is in `docs/03-phases/`, built one phase at a time. Start from `docs/README.md`.
 - The specs in `docs/02-technical/` are binding. To change a data shape, edit `docs/02-technical/data-contracts.md` first, then the code.
 - Write the test before the code. No unit or integration test may call the real model.
+
+@AGENTS.md

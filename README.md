@@ -13,3 +13,13 @@ BriefReady reads one pasted client request and labels every point **Confirmed**,
 | [Technical](docs/02-technical/TRD.md) | Architecture and specifications |
 | [Phases](docs/03-phases/phase-0-foundation.md) | Step-by-step build, Phase 0 to 8 |
 | [Quality](docs/04-quality/test-plan.md) | Test plan and acceptance checklist |
+
+## Run it
+
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm test
+```
+
+Needs Node 24 or later. Copy `.env.example` to `.env.local` and fill in the values.
