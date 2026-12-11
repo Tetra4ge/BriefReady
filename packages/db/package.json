@@ -9,7 +9,10 @@
   "scripts": {
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "test:db": "vitest run --config vitest.db.config.mts",
+    "types": "kysely-codegen --dialect postgres --url postgresql://postgres:postgres@127.0.0.1:54322/postgres --default-schema public --include-pattern \"public.*\" --out-file src/types.ts",
+    "seed": "tsx src/seed.ts"
   },
   "dependencies": {
     "@briefready/contracts": "*",
@@ -21,6 +24,7 @@
     "@briefready/tsconfig": "*",
     "@types/pg": "^8.23.1",
     "kysely-codegen": "^0.20.0",
-    "supabase": "^3.6.0"
+    "supabase": "^3.6.0",
+    "tsx": "^4.0.0"
   }
 }

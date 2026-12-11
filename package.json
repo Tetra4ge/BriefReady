@@ -28,7 +28,8 @@
     "platform:reset": "node infra/platform.mjs reset",
     "platform:status": "node infra/platform.mjs status",
     "platform:seed": "npm run seed --workspace=@briefready/db",
-    "dev:web": "turbo run dev --filter=@briefready/web"
+    "dev:web": "turbo run dev --filter=@briefready/web",
+    "test:db": "turbo run test:db --concurrency=1"
   },
   "devDependencies": {
     "@types/node": "24.19.5",
