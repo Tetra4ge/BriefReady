@@ -207,6 +207,19 @@ describe("owners, calls, duplicates and versions", () => {
     ).rejects.toThrow(/unique/);
   });
 
+  it("makes one source for one stored file", async () => {
+    const row = {
+      workspace_id: a.ws,
+      project_id: a.project,
+      kind: "file",
+      author: "client",
+      received_at: new Date(),
+      storage_path: `${a.ws}/${randomUUID()}`,
+    };
+    await a.insert("source", row);
+    await expect(a.insert("source", row)).rejects.toThrow(/unique/);
+  });
+
   it("only lets an item point at its own version", async () => {
     await expect(
       sql("update item set current_version_id = $1 where id = $2", [
