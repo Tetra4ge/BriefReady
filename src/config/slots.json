@@ -1,0 +1,242 @@
+[
+  {
+    "id": "project_type",
+    "name": "Project type",
+    "description": "What kind of project this is (website, app, design, software)",
+    "weight": 10,
+    "blocksQuote": true,
+    "order": 0,
+    "briefSection": "overview",
+    "checklistable": false
+  },
+  {
+    "id": "deliverables",
+    "name": "Deliverables",
+    "description": "The concrete things to be handed over",
+    "weight": 10,
+    "blocksQuote": true,
+    "order": 1,
+    "briefSection": "overview",
+    "checklistable": true
+  },
+  {
+    "id": "goal",
+    "name": "Goal",
+    "description": "Why the client wants it; the outcome it should achieve",
+    "weight": 5,
+    "blocksQuote": false,
+    "order": 2,
+    "briefSection": "overview",
+    "checklistable": false
+  },
+  {
+    "id": "features",
+    "name": "Features",
+    "description": "Functions the product must have",
+    "weight": 8,
+    "blocksQuote": true,
+    "order": 3,
+    "briefSection": "scope",
+    "checklistable": true
+  },
+  {
+    "id": "pages",
+    "name": "Pages",
+    "description": "Which pages or screens the website has",
+    "weight": 8,
+    "blocksQuote": true,
+    "order": 4,
+    "briefSection": "scope",
+    "checklistable": true
+  },
+  {
+    "id": "platforms",
+    "name": "Platforms",
+    "description": "Android, iOS, web, or several",
+    "weight": 8,
+    "blocksQuote": true,
+    "order": 5,
+    "briefSection": "scope",
+    "checklistable": true
+  },
+  {
+    "id": "formats_sizes",
+    "name": "Formats and sizes",
+    "description": "File formats, dimensions and print or digital use",
+    "weight": 7,
+    "blocksQuote": true,
+    "order": 6,
+    "briefSection": "scope",
+    "checklistable": true
+  },
+  {
+    "id": "concepts_count",
+    "name": "Number of concepts",
+    "description": "How many initial design options",
+    "weight": 5,
+    "blocksQuote": true,
+    "order": 7,
+    "briefSection": "scope",
+    "checklistable": false
+  },
+  {
+    "id": "users_roles",
+    "name": "Users and roles",
+    "description": "Who uses the system and what each role may do",
+    "weight": 7,
+    "blocksQuote": false,
+    "order": 8,
+    "briefSection": "scope",
+    "checklistable": true
+  },
+  {
+    "id": "accounts_auth",
+    "name": "Accounts and login",
+    "description": "Whether users sign in, and how",
+    "weight": 6,
+    "blocksQuote": false,
+    "order": 9,
+    "briefSection": "scope",
+    "checklistable": true
+  },
+  {
+    "id": "backend_data",
+    "name": "Data and backend",
+    "description": "What data is stored and who manages it",
+    "weight": 6,
+    "blocksQuote": false,
+    "order": 10,
+    "briefSection": "scope",
+    "checklistable": false
+  },
+  {
+    "id": "integrations_data",
+    "name": "Integrations",
+    "description": "Other systems, payment gateways or data sources to connect",
+    "weight": 7,
+    "blocksQuote": true,
+    "order": 11,
+    "briefSection": "scope",
+    "checklistable": true
+  },
+  {
+    "id": "style",
+    "name": "Look and feel",
+    "description": "Visual style, references, brand assets",
+    "weight": 4,
+    "blocksQuote": false,
+    "order": 12,
+    "briefSection": "look",
+    "checklistable": false
+  },
+  {
+    "id": "deadline",
+    "name": "Deadline",
+    "description": "A firm delivery or launch date",
+    "weight": 9,
+    "blocksQuote": true,
+    "order": 13,
+    "briefSection": "timeline",
+    "checklistable": false
+  },
+  {
+    "id": "budget",
+    "name": "Budget",
+    "description": "Amount or range the client will pay",
+    "weight": 8,
+    "blocksQuote": true,
+    "order": 14,
+    "briefSection": "budget",
+    "checklistable": false
+  },
+  {
+    "id": "content_owner",
+    "name": "Content provider",
+    "description": "Who supplies text, photos, logos and data",
+    "weight": 6,
+    "blocksQuote": false,
+    "order": 15,
+    "briefSection": "responsibilities",
+    "checklistable": false
+  },
+  {
+    "id": "approver",
+    "name": "Approver",
+    "description": "Who gives final sign-off",
+    "weight": 5,
+    "blocksQuote": false,
+    "order": 16,
+    "briefSection": "responsibilities",
+    "checklistable": false
+  },
+  {
+    "id": "acceptance",
+    "name": "Acceptance criteria",
+    "description": "How \"done\" will be judged",
+    "weight": 7,
+    "blocksQuote": false,
+    "order": 17,
+    "briefSection": "acceptance",
+    "checklistable": false
+  },
+  {
+    "id": "revisions",
+    "name": "Revision rounds",
+    "description": "How many rounds of changes are included",
+    "weight": 4,
+    "blocksQuote": false,
+    "order": 18,
+    "briefSection": "acceptance",
+    "checklistable": false
+  },
+  {
+    "id": "domain_hosting",
+    "name": "Domain and hosting",
+    "description": "Who owns and pays for domain and hosting",
+    "weight": 3,
+    "blocksQuote": false,
+    "order": 19,
+    "briefSection": "handover",
+    "checklistable": false
+  },
+  {
+    "id": "environment_hosting",
+    "name": "Environment and hosting",
+    "description": "Where the software runs (cloud, on-premise, machine)",
+    "weight": 5,
+    "blocksQuote": false,
+    "order": 20,
+    "briefSection": "handover",
+    "checklistable": false
+  },
+  {
+    "id": "store_publishing",
+    "name": "Store publishing",
+    "description": "Who publishes to the app stores and under whose account",
+    "weight": 4,
+    "blocksQuote": false,
+    "order": 21,
+    "briefSection": "handover",
+    "checklistable": false
+  },
+  {
+    "id": "usage_rights_source_files",
+    "name": "Usage rights and source files",
+    "description": "Rights transferred and whether editable source files are delivered",
+    "weight": 5,
+    "blocksQuote": false,
+    "order": 22,
+    "briefSection": "handover",
+    "checklistable": false
+  },
+  {
+    "id": "maintenance",
+    "name": "Maintenance",
+    "description": "Support and updates after launch",
+    "weight": 3,
+    "blocksQuote": false,
+    "order": 23,
+    "briefSection": "handover",
+    "checklistable": false
+  }
+]

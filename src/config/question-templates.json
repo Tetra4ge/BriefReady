@@ -1,0 +1,146 @@
+[
+  {
+    "slot": "project_type",
+    "missing": "What are we building: a website, a mobile app, design work, or software?",
+    "unclear": "You mentioned {wording}. Is this a website, a mobile app, design work, or software?",
+    "why": "Decides everything else"
+  },
+  {
+    "slot": "deliverables",
+    "missing": "What exactly should we hand over at the end, for example a live website, app files or design files?",
+    "unclear": "When you say {wording}, what exactly should we hand over?",
+    "why": "Needed to price the work"
+  },
+  {
+    "slot": "goal",
+    "missing": "What is the main thing this project should achieve for your business?",
+    "unclear": "You mentioned {wording}. What result would make this project a success for you?",
+    "why": "Shapes every design choice"
+  },
+  {
+    "slot": "features",
+    "missing": "Which features must it have on day one?",
+    "unclear": "You mentioned {wording}. Which specific features must be included?",
+    "why": "Needed to price the work"
+  },
+  {
+    "slot": "pages",
+    "missing": "Which pages do you need, for example Home, About, Services or Contact?",
+    "unclear": "You mentioned {wording}. Which pages exactly, and how many?",
+    "why": "Needed to price the work"
+  },
+  {
+    "slot": "platforms",
+    "missing": "Should it work on Android, iPhone, or both?",
+    "unclear": "You mentioned {wording}. Which platforms at launch: Android, iPhone, or both?",
+    "why": "Changes cost and time"
+  },
+  {
+    "slot": "formats_sizes",
+    "missing": "Which formats and sizes do you need, and are they for print, digital, or both?",
+    "unclear": "You mentioned {wording}. Which exact formats and sizes do you need?",
+    "why": "Needed to price the work"
+  },
+  {
+    "slot": "concepts_count",
+    "missing": "How many initial design options would you like to see?",
+    "unclear": "You mentioned {wording}. How many initial options should we present?",
+    "why": "Needed to price the work"
+  },
+  {
+    "slot": "users_roles",
+    "missing": "Who will use it, and what should each type of user be able to do?",
+    "unclear": "You mentioned {wording}. Which users or roles will use it?",
+    "why": "Defines the system's design"
+  },
+  {
+    "slot": "accounts_auth",
+    "missing": "Will users need to sign in? If so, with phone, email or Google?",
+    "unclear": "You mentioned {wording}. How should users sign in?",
+    "why": "Changes cost and security work"
+  },
+  {
+    "slot": "backend_data",
+    "missing": "What information will the app store, and who will manage it?",
+    "unclear": "You mentioned {wording}. What data needs to be stored and managed?",
+    "why": "Changes cost and hosting"
+  },
+  {
+    "slot": "integrations_data",
+    "missing": "Does it need to connect to any other systems, payment gateways or data sources?",
+    "unclear": "You mentioned {wording}. Which systems exactly, and do they offer access for integration?",
+    "why": "Can block the build"
+  },
+  {
+    "slot": "style",
+    "missing": "Do you have brand colours, a logo, or sites you like that we should follow?",
+    "unclear": "You said {wording}. Could you share two or three examples of the look you like?",
+    "why": "Avoids rework"
+  },
+  {
+    "slot": "deadline",
+    "missing": "Is there a firm date this must be live or delivered by?",
+    "unclear": "You mentioned {wording}. What exact date should we plan for?",
+    "why": "Needed to schedule the work"
+  },
+  {
+    "slot": "budget",
+    "missing": "Do you have a budget or range in mind for this?",
+    "unclear": "You mentioned {wording}. Could you share a budget range so we can plan the scope?",
+    "why": "Needed to price the work"
+  },
+  {
+    "slot": "content_owner",
+    "missing": "Who will provide the text, photos and logo?",
+    "unclear": "You mentioned {wording}. Who will provide the content, and by when?",
+    "why": "Delays usually start here"
+  },
+  {
+    "slot": "approver",
+    "missing": "Who will give final approval on the work?",
+    "unclear": "You mentioned {wording}. Who gives the final sign-off?",
+    "why": "Avoids late changes"
+  },
+  {
+    "slot": "acceptance",
+    "missing": "How will you decide the work is complete and ready?",
+    "unclear": "You said {wording}. How should we check that it meets this?",
+    "why": "Prevents disputes at handover"
+  },
+  {
+    "slot": "revisions",
+    "missing": "How many rounds of changes would you expect?",
+    "unclear": "You mentioned {wording}. How many revision rounds should be included?",
+    "why": "Needed to price the work"
+  },
+  {
+    "slot": "domain_hosting",
+    "missing": "Do you already have a domain and hosting, or should we arrange them?",
+    "unclear": "You mentioned {wording}. Who will own and pay for the domain and hosting?",
+    "why": "Affects cost and ownership"
+  },
+  {
+    "slot": "environment_hosting",
+    "missing": "Where should the software run: cloud, your own server, or a specific computer?",
+    "unclear": "You mentioned {wording}. Where exactly will it run?",
+    "why": "Affects setup and cost"
+  },
+  {
+    "slot": "store_publishing",
+    "missing": "Should we publish it on the app stores, and under whose developer account?",
+    "unclear": "You mentioned {wording}. Who will publish it on the stores, and under which account?",
+    "why": "Store review adds time"
+  },
+  {
+    "slot": "usage_rights_source_files",
+    "missing": "Do you need the editable source files and full usage rights?",
+    "unclear": "You mentioned {wording}. Which files and rights should be handed over?",
+    "why": "Affects price and handover"
+  },
+  {
+    "slot": "maintenance",
+    "missing": "Do you need support or updates after launch? If so, for how long?",
+    "unclear": "You mentioned {wording}. What support do you expect after launch?",
+    "why": "Affects ongoing cost"
+  }
+]

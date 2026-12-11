@@ -1,0 +1,55 @@
+[
+  {
+    "id": "universal",
+    "name": "Universal",
+    "slots": [
+      "deliverables",
+      "goal",
+      "features",
+      "style",
+      "deadline",
+      "budget",
+      "content_owner",
+      "approver",
+      "acceptance",
+      "revisions"
+    ]
+  },
+  {
+    "id": "website",
+    "name": "Website",
+    "slots": [
+      "pages",
+      "domain_hosting",
+      "maintenance"
+    ]
+  },
+  {
+    "id": "mobile_app",
+    "name": "Mobile app",
+    "slots": [
+      "platforms",
+      "accounts_auth",
+      "backend_data",
+      "store_publishing"
+    ]
+  },
+  {
+    "id": "design_branding",
+    "name": "Design and branding",
+    "slots": [
+      "formats_sizes",
+      "concepts_count",
+      "usage_rights_source_files"
+    ]
+  },
+  {
+    "id": "software_automation",
+    "name": "Software and automation",
+    "slots": [
+      "users_roles",
+      "integrations_data",
+      "environment_hosting"
+    ]
+  }
+]

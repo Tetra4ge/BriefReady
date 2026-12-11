@@ -1,0 +1,43 @@
+{
+  "currencies": {
+    "INR": [
+      "₹",
+      "rs",
+      "rs.",
+      "inr",
+      "rupees"
+    ],
+    "USD": [
+      "$",
+      "usd"
+    ]
+  },
+  "multipliers": {
+    "k": 1000,
+    "l": 100000,
+    "lakh": 100000,
+    "lakhs": 100000,
+    "lac": 100000,
+    "cr": 10000000,
+    "crore": 10000000
+  },
+  "budgetWords": [
+    "budget",
+    "cost",
+    "price",
+    "pay",
+    "spend",
+    "quote"
+  ],
+  "budgetWindow": 4,
+  "approximators": [
+    "around",
+    "approximately",
+    "approx",
+    "about",
+    "roughly",
+    "up to",
+    "max",
+    "maximum"
+  ]
+}

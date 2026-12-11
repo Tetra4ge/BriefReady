@@ -1,0 +1,746 @@
+[
+  {
+    "term": "modern",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "clean",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "professional",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "premium",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "elegant",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "attractive",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "eye-catching",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "sleek",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "stylish",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "trendy",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "unique",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "catchy",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "classy",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "beautiful",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "nice",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "good-looking",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "look good",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "looks good",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "fancy",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "not too fancy",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "nothing too fancy",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "minimalist",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "vibrant",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "cool",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "fresh",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "bold",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "luxurious",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "aesthetic",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "something like",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "similar to",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "like our competitor",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "inspired by",
+    "category": "style",
+    "slot": "style",
+    "severity": 1
+  },
+  {
+    "term": "asap",
+    "category": "time",
+    "slot": "deadline",
+    "severity": 2
+  },
+  {
+    "term": "as soon as possible",
+    "category": "time",
+    "slot": "deadline",
+    "severity": 2
+  },
+  {
+    "term": "urgent",
+    "category": "time",
+    "slot": "deadline",
+    "severity": 2
+  },
+  {
+    "term": "urgently",
+    "category": "time",
+    "slot": "deadline",
+    "severity": 2
+  },
+  {
+    "term": "immediately",
+    "category": "time",
+    "slot": "deadline",
+    "severity": 2
+  },
+  {
+    "term": "at the earliest",
+    "category": "time",
+    "slot": "deadline",
+    "severity": 2
+  },
+  {
+    "term": "right away",
+    "category": "time",
+    "slot": "deadline",
+    "severity": 2
+  },
+  {
+    "term": "quickly",
+    "category": "time",
+    "slot": "deadline",
+    "severity": 2
+  },
+  {
+    "term": "quick",
+    "category": "time",
+    "slot": "deadline",
+    "severity": 2
+  },
+  {
+    "term": "soon",
+    "category": "time",
+    "slot": "deadline",
+    "severity": 2
+  },
+  {
+    "term": "fast",
+    "category": "time",
+    "slot": "deadline",
+    "severity": 2
+  },
+  {
+    "term": "shortly",
+    "category": "time",
+    "slot": "deadline",
+    "severity": 2
+  },
+  {
+    "term": "in a few days",
+    "category": "time",
+    "slot": "deadline",
+    "severity": 2
+  },
+  {
+    "term": "in a couple of weeks",
+    "category": "time",
+    "slot": "deadline",
+    "severity": 2
+  },
+  {
+    "term": "whenever possible",
+    "category": "time",
+    "slot": "deadline",
+    "severity": 2
+  },
+  {
+    "term": "no rush",
+    "category": "time",
+    "slot": "deadline",
+    "severity": 2
+  },
+  {
+    "term": "flexible timeline",
+    "category": "time",
+    "slot": "deadline",
+    "severity": 2
+  },
+  {
+    "term": "cheap",
+    "category": "budget",
+    "slot": "budget",
+    "severity": 2
+  },
+  {
+    "term": "affordable",
+    "category": "budget",
+    "slot": "budget",
+    "severity": 2
+  },
+  {
+    "term": "reasonable",
+    "category": "budget",
+    "slot": "budget",
+    "severity": 2
+  },
+  {
+    "term": "low budget",
+    "category": "budget",
+    "slot": "budget",
+    "severity": 2
+  },
+  {
+    "term": "budget friendly",
+    "category": "budget",
+    "slot": "budget",
+    "severity": 2
+  },
+  {
+    "term": "budget-friendly",
+    "category": "budget",
+    "slot": "budget",
+    "severity": 2
+  },
+  {
+    "term": "flexible budget",
+    "category": "budget",
+    "slot": "budget",
+    "severity": 2
+  },
+  {
+    "term": "budget is flexible",
+    "category": "budget",
+    "slot": "budget",
+    "severity": 2
+  },
+  {
+    "term": "not too expensive",
+    "category": "budget",
+    "slot": "budget",
+    "severity": 2
+  },
+  {
+    "term": "competitive price",
+    "category": "budget",
+    "slot": "budget",
+    "severity": 2
+  },
+  {
+    "term": "nominal",
+    "category": "budget",
+    "slot": "budget",
+    "severity": 2
+  },
+  {
+    "term": "best price",
+    "category": "budget",
+    "slot": "budget",
+    "severity": 2
+  },
+  {
+    "term": "negotiable",
+    "category": "budget",
+    "slot": "budget",
+    "severity": 2
+  },
+  {
+    "term": "we will discuss price",
+    "category": "budget",
+    "slot": "budget",
+    "severity": 2
+  },
+  {
+    "term": "discuss the price",
+    "category": "budget",
+    "slot": "budget",
+    "severity": 2
+  },
+  {
+    "term": "let me know the cost",
+    "category": "budget",
+    "slot": "budget",
+    "severity": 2
+  },
+  {
+    "term": "tell me the cost",
+    "category": "budget",
+    "slot": "budget",
+    "severity": 2
+  },
+  {
+    "term": "what will it cost",
+    "category": "budget",
+    "slot": "budget",
+    "severity": 2
+  },
+  {
+    "term": "small budget",
+    "category": "budget",
+    "slot": "budget",
+    "severity": 2
+  },
+  {
+    "term": "limited budget",
+    "category": "budget",
+    "slot": "budget",
+    "severity": 2
+  },
+  {
+    "term": "etc",
+    "category": "scope",
+    "slot": "features",
+    "severity": 2
+  },
+  {
+    "term": "etc.",
+    "category": "scope",
+    "slot": "features",
+    "severity": 2
+  },
+  {
+    "term": "and so on",
+    "category": "scope",
+    "slot": "features",
+    "severity": 2
+  },
+  {
+    "term": "and more",
+    "category": "scope",
+    "slot": "features",
+    "severity": 2
+  },
+  {
+    "term": "everything",
+    "category": "scope",
+    "slot": "features",
+    "severity": 2
+  },
+  {
+    "term": "all features",
+    "category": "scope",
+    "slot": "features",
+    "severity": 2
+  },
+  {
+    "term": "all the features",
+    "category": "scope",
+    "slot": "features",
+    "severity": 2
+  },
+  {
+    "term": "full-fledged",
+    "category": "scope",
+    "slot": "features",
+    "severity": 2
+  },
+  {
+    "term": "complete solution",
+    "category": "scope",
+    "slot": "features",
+    "severity": 2
+  },
+  {
+    "term": "whatever is needed",
+    "category": "scope",
+    "slot": "features",
+    "severity": 2
+  },
+  {
+    "term": "whatever is required",
+    "category": "scope",
+    "slot": "features",
+    "severity": 2
+  },
+  {
+    "term": "standard features",
+    "category": "scope",
+    "slot": "features",
+    "severity": 2
+  },
+  {
+    "term": "normal features",
+    "category": "scope",
+    "slot": "features",
+    "severity": 2
+  },
+  {
+    "term": "basic features",
+    "category": "scope",
+    "slot": "features",
+    "severity": 2
+  },
+  {
+    "term": "the usual",
+    "category": "scope",
+    "slot": "features",
+    "severity": 2
+  },
+  {
+    "term": "simple",
+    "category": "scope",
+    "slot": "features",
+    "severity": 1
+  },
+  {
+    "term": "basic",
+    "category": "scope",
+    "slot": "features",
+    "severity": 1
+  },
+  {
+    "term": "small",
+    "category": "scope",
+    "slot": "features",
+    "severity": 1
+  },
+  {
+    "term": "minimal",
+    "category": "scope",
+    "slot": "features",
+    "severity": 1
+  },
+  {
+    "term": "just a",
+    "category": "scope",
+    "slot": "features",
+    "severity": 1
+  },
+  {
+    "term": "few",
+    "category": "scope",
+    "slot": "features",
+    "severity": 1
+  },
+  {
+    "term": "a few",
+    "category": "scope",
+    "slot": "features",
+    "severity": 1
+  },
+  {
+    "term": "some",
+    "category": "scope",
+    "slot": "features",
+    "severity": 1
+  },
+  {
+    "term": "various",
+    "category": "scope",
+    "slot": "features",
+    "severity": 1
+  },
+  {
+    "term": "multiple",
+    "category": "scope",
+    "slot": "features",
+    "severity": 1
+  },
+  {
+    "term": "many",
+    "category": "scope",
+    "slot": "features",
+    "severity": 1
+  },
+  {
+    "term": "a few pages",
+    "category": "scope",
+    "slot": "pages",
+    "severity": 2
+  },
+  {
+    "term": "some pages",
+    "category": "scope",
+    "slot": "pages",
+    "severity": 2
+  },
+  {
+    "term": "multiple pages",
+    "category": "scope",
+    "slot": "pages",
+    "severity": 2
+  },
+  {
+    "term": "few pages",
+    "category": "scope",
+    "slot": "pages",
+    "severity": 2
+  },
+  {
+    "term": "some designs",
+    "category": "scope",
+    "slot": "concepts_count",
+    "severity": 2
+  },
+  {
+    "term": "a few designs",
+    "category": "scope",
+    "slot": "concepts_count",
+    "severity": 2
+  },
+  {
+    "term": "a few options",
+    "category": "scope",
+    "slot": "concepts_count",
+    "severity": 2
+  },
+  {
+    "term": "some options",
+    "category": "scope",
+    "slot": "concepts_count",
+    "severity": 2
+  },
+  {
+    "term": "user-friendly",
+    "category": "quality",
+    "slot": "acceptance",
+    "severity": 1
+  },
+  {
+    "term": "user friendly",
+    "category": "quality",
+    "slot": "acceptance",
+    "severity": 1
+  },
+  {
+    "term": "easy to use",
+    "category": "quality",
+    "slot": "acceptance",
+    "severity": 1
+  },
+  {
+    "term": "reliable",
+    "category": "quality",
+    "slot": "acceptance",
+    "severity": 1
+  },
+  {
+    "term": "secure",
+    "category": "quality",
+    "slot": "acceptance",
+    "severity": 1
+  },
+  {
+    "term": "scalable",
+    "category": "quality",
+    "slot": "acceptance",
+    "severity": 1
+  },
+  {
+    "term": "high quality",
+    "category": "quality",
+    "slot": "acceptance",
+    "severity": 1
+  },
+  {
+    "term": "top quality",
+    "category": "quality",
+    "slot": "acceptance",
+    "severity": 1
+  },
+  {
+    "term": "seamless",
+    "category": "quality",
+    "slot": "acceptance",
+    "severity": 1
+  },
+  {
+    "term": "robust",
+    "category": "quality",
+    "slot": "acceptance",
+    "severity": 1
+  },
+  {
+    "term": "smooth",
+    "category": "quality",
+    "slot": "acceptance",
+    "severity": 1
+  },
+  {
+    "term": "perfect",
+    "category": "quality",
+    "slot": "acceptance",
+    "severity": 1
+  },
+  {
+    "term": "best",
+    "category": "quality",
+    "slot": "acceptance",
+    "severity": 1
+  },
+  {
+    "term": "fast-loading",
+    "category": "quality",
+    "slot": "acceptance",
+    "severity": 1
+  },
+  {
+    "term": "fast loading",
+    "category": "quality",
+    "slot": "acceptance",
+    "severity": 1
+  },
+  {
+    "term": "responsive",
+    "category": "quality",
+    "slot": "acceptance",
+    "severity": 1
+  },
+  {
+    "term": "mobile friendly",
+    "category": "quality",
+    "slot": "acceptance",
+    "severity": 1
+  },
+  {
+    "term": "mobile-friendly",
+    "category": "quality",
+    "slot": "acceptance",
+    "severity": 1
+  },
+  {
+    "term": "seo friendly",
+    "category": "quality",
+    "slot": "acceptance",
+    "severity": 1
+  },
+  {
+    "term": "seo-friendly",
+    "category": "quality",
+    "slot": "acceptance",
+    "severity": 1
+  },
+  {
+    "term": "world-class",
+    "category": "quality",
+    "slot": "acceptance",
+    "severity": 1
+  }
+]
