@@ -119,3 +119,35 @@ describe("consistency checker", () => {
     );
   });
 });
+
+describe("stated values are never reported as Missing", () => {
+  it("turns an uncovered amount or date into an Unclear finding", () => {
+    const r = review("Budget is 40k. Deliver by 15 January 2027.", []);
+    for (const [slot, term] of [
+      ["budget", "40k"],
+      ["deadline", "15 January 2027"],
+    ]) {
+      const found = r.items.filter((i) => i.slot === slot);
+      expect(found).toHaveLength(1);
+      expect(found[0]).toMatchObject({
+        label: "unclear",
+        origin: "rule",
+        reason: "Found by the wording rules; please check it",
+        vagueTerms: [],
+      });
+      expect(found[0]!.evidence[0]!.quote).toContain(term);
+    }
+  });
+  it("adds nothing when a finding already covers the slot", () => {
+    const r = review("Budget is 40k.", [item("budget", "40k")]);
+    expect(
+      r.items.filter((i) => i.slot === "budget").map((i) => i.label),
+    ).toEqual(["confirmed"]);
+  });
+  it("quotes only the amounts in the conflict question", () => {
+    const r = review("Budget is 40k. We could stretch to 60k.", []);
+    expect(r.tensionQuestions["tension-T4"]).toBe(
+      "You mentioned both 40k and 60k. Which one should we plan around?",
+    );
+  });
+});

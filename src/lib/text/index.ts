@@ -23,3 +23,10 @@ export function sentenceAt(sentences: Sentence[], position: number): Sentence {
   }
   return found;
 }
+
+/** The parts of a list written in prose or bullets, in the client's own words. */
+export const splitList = (quote: string) =>
+  quote
+    .split(/,|\band\b|&|\/|\n|•/i)
+    .map((part) => part.trim().replace(/[.!?]+$/, ""))
+    .filter((part) => part.length > 1);

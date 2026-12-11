@@ -1,7 +1,7 @@
 import { config } from "@/config";
 import type { Evidence, Item, RuleHit, SlotId, Tension } from "@/lib/contracts";
 import { amountsIn } from "@/lib/rules";
-import type { PreparedText } from "@/lib/text";
+import { splitList, type PreparedText } from "@/lib/text";
 import { snippet } from "./snippet";
 
 const SCOPE_SLOTS: SlotId[] = [
@@ -23,16 +23,13 @@ const CHEAP = [
 const SOON =
   /^(?:tomorrow|day after tomorrow|this week(?:end)?|next week(?:end)?|(?:in|within) (?:a|one|two|2|1) weeks?|(?:in|within) (?:[1-9]|1[0-4]) days?)$/i;
 
+const APPROXIMATOR = new RegExp(
+  `^(?:${config.amountPatterns.approximators.join("|")})\\.? `,
+  "i",
+);
+
 export const listElements = (quote: string) =>
-  quote
-    .split(/,|\band\b|&|\/|\n|•/i)
-    .map((part) =>
-      part
-        .trim()
-        .toLowerCase()
-        .replace(/[.!?]+$/, ""),
-    )
-    .filter((part) => part.length > 1);
+  splitList(quote).map((part) => part.toLowerCase());
 
 function scope(items: Item[]) {
   const elements = new Set<string>();
@@ -177,11 +174,13 @@ export function findTensions(
         v.hit.sentenceId !== first.hit.sentenceId,
     );
     if (first && other) {
+      const a = first.hit.text.replace(APPROXIMATOR, "");
+      const b = other.hit.text.replace(APPROXIMATOR, "");
       add(
         "T4",
         "Two different values",
-        `The request gives both "${first.hit.text}" and "${other.hit.text}".`,
-        `You mentioned both ${first.hit.text} and ${other.hit.text}. Which one should we plan around?`,
+        `The request gives both "${a}" and "${b}".`,
+        `You mentioned both ${a} and ${b}. Which one should we plan around?`,
         [snippet(text, first.hit), snippet(text, other.hit)],
         [slotId],
       );

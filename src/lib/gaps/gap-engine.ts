@@ -61,6 +61,30 @@ export function fillGaps(
     record(report, "G3", "added", hit.slot, summary, note);
   }
 
+  // A stated amount or date is never reported as Missing, even if the model skipped it.
+  for (const hit of hits) {
+    if (hit.isVague || guarded.dismissed.includes(hit.id)) continue;
+    extra.add(hit.slot);
+    if (items.some((i) => i.slot === hit.slot && i.evidence.length)) continue;
+
+    const evidence = snippet(text, hit);
+    const reason = "Found by the wording rules; please check it";
+    const summary = `Client wrote «${hit.text}»`;
+    const modelMissing = items.findIndex((i) => i.slot === hit.slot);
+    if (modelMissing >= 0) items.splice(modelMissing, 1);
+    items.push({
+      ...missingItem(hit.slot, "rule"),
+      id: itemId(hit.slot, evidence.span.start),
+      label: "unclear",
+      originalLabel: "unclear",
+      summary,
+      reason,
+      evidence: [evidence],
+      guard: { action: "added", rules: ["G3"], note: reason },
+    });
+    record(report, "G3", "added", hit.slot, summary, reason);
+  }
+
   const activeSlots = resolveChecklist(
     guarded.projectTypes.map((t) => t.type),
     [...extra].filter((id) => id !== "project_type"),

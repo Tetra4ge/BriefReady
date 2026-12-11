@@ -206,6 +206,8 @@ creates a new Unclear item:
 
 `addedFromRules` increases by one. If an Unclear or Confirmed item for that slot already exists, the hit is attached to it as an extra VagueTermRef instead, and any Confirmed item there is downgraded by the per-item rule.
 
+A stated amount or explicit date is covered the same way: if its slot has no item with evidence (and the hit is not dismissed), the gap engine adds an Unclear item with the reason "Found by the wording rules; please check it". A value the client wrote is never reported as Missing.
+
 ---
 
 ## 7. G4: Missing integrity
