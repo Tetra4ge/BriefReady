@@ -69,7 +69,7 @@ Both fonts are loaded through the framework's font loader, which self-hosts them
 | Spacing scale | 4, 8, 12, 16, 24, 32, 48 px |
 | Radius | 6 px (chips), 10 px (cards, inputs), 14 px (dialogs) |
 | Card shadow | Very soft, single layer; borders do most of the separation |
-| Max content width | 1,280 px on the workspace, 760 px on text pages |
+| Max content width | 1,280 px on the workspace, 760 px on text pages. Header, footer, workspace top bar and banners sit in the same 1,280 px column, so their edges line up with the content on wide screens |
 
 ### 1.4 Icons (Lucide)
 

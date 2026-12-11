@@ -4,7 +4,7 @@ import { Info, TriangleAlert } from "lucide-react";
 import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { useAppContext } from "./store";
-import { Button, Modal, cx } from "./ui";
+import { Button, Modal, column, cx } from "./ui";
 
 const NAV = [
   ["/how-it-works", "How it works"],
@@ -23,36 +23,43 @@ export function SiteHeader({
   children?: ReactNode;
 }) {
   return (
-    <header className="bg-brand-charcoal flex min-h-14 shrink-0 flex-wrap items-center justify-between gap-x-4 px-4 sm:px-6 print:hidden">
-      <Link
-        href="/"
-        target={newTab ? "_blank" : undefined}
-        className="font-heading text-h2 flex min-h-10 items-center font-bold text-white"
-      >
-        Brief<span className="text-brand-yellow">Ready</span>
-      </Link>
-      <div className="flex items-center gap-2 sm:gap-4">
-        <nav aria-label="Pages" className="flex gap-2 sm:gap-4">
-          {NAV.map(([href, label]) => (
-            <Link
-              key={href}
-              href={href!}
-              target={newTab ? "_blank" : undefined}
-              className="text-small flex min-h-10 items-center text-white underline"
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
-        {cta && (
-          <Link
-            href="/analyse"
-            className="rounded-card bg-brand-yellow text-brand-charcoal hidden min-h-10 items-center px-4 font-semibold sm:inline-flex"
-          >
-            Analyse a request
-          </Link>
+    <header className="bg-brand-charcoal shrink-0 print:hidden">
+      <div
+        className={cx(
+          column,
+          "flex min-h-14 flex-wrap items-center justify-between gap-x-4",
         )}
-        {children}
+      >
+        <Link
+          href="/"
+          target={newTab ? "_blank" : undefined}
+          className="font-heading text-h2 flex min-h-10 items-center font-bold text-white"
+        >
+          Brief<span className="text-brand-yellow">Ready</span>
+        </Link>
+        <div className="flex items-center gap-2 sm:gap-4">
+          <nav aria-label="Pages" className="flex gap-2 sm:gap-4">
+            {NAV.map(([href, label]) => (
+              <Link
+                key={href}
+                href={href!}
+                target={newTab ? "_blank" : undefined}
+                className="text-small flex min-h-10 items-center text-white underline"
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+          {cta && (
+            <Link
+              href="/analyse"
+              className="rounded-card bg-brand-yellow text-brand-charcoal hidden min-h-10 items-center px-4 font-semibold sm:inline-flex"
+            >
+              Analyse a request
+            </Link>
+          )}
+          {children}
+        </div>
       </div>
     </header>
   );
@@ -100,15 +107,22 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="bg-brand-charcoal text-small flex flex-wrap items-center gap-x-6 gap-y-1 px-4 py-4 text-white sm:px-6 print:hidden">
-      <span>
-        Your request is sent to an AI model for analysis and is not stored by
-        BriefReady.
-      </span>
-      <span>Version {process.env.NEXT_PUBLIC_APP_VERSION || "0.1.0"}</span>
-      <a className="underline" href="https://github.com/Tetra4ge/BriefReady">
-        Repository
-      </a>
+    <footer className="bg-brand-charcoal text-small text-white print:hidden">
+      <div
+        className={cx(
+          column,
+          "flex flex-wrap items-center gap-x-6 gap-y-1 py-4",
+        )}
+      >
+        <span>
+          Your request is sent to an AI model for analysis and is not stored by
+          BriefReady.
+        </span>
+        <span>Version {process.env.NEXT_PUBLIC_APP_VERSION || "0.1.0"}</span>
+        <a className="underline" href="https://github.com/Tetra4ge/BriefReady">
+          Repository
+        </a>
+      </div>
     </footer>
   );
 }
@@ -122,17 +136,23 @@ export function Banner({
 }) {
   const Icon = tone === "info" ? Info : TriangleAlert;
   return (
-    <p
+    <div
       className={cx(
-        "flex items-start gap-2 px-4 py-2 print:hidden",
+        "print:hidden",
         tone === "info"
           ? "bg-info-bg text-info"
           : "bg-label-unclear-bg text-label-unclear",
       )}
     >
-      <Icon aria-hidden className="mt-1 size-4 shrink-0" />
-      <span>{children}</span>
-    </p>
+      <p className={cx(column, "flex items-start gap-2 py-2")}>
+        <Icon
+          aria-hidden
+          data-testid="banner-icon"
+          className="mt-1 size-4 shrink-0"
+        />
+        <span>{children}</span>
+      </p>
+    </div>
   );
 }
 

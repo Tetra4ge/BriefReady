@@ -18,12 +18,12 @@ import Link from "next/link";
 import { config } from "@/config";
 import rules from "@/config/guard-rules.json";
 import { OffsetSquares, SectionTitle } from "./brand";
+import { column as wrap } from "./cx";
 import { Footer, SiteHeader } from "./shell";
 import { LabelBadge } from "./ui";
 
-const wrap = "max-w-workspace mx-auto w-full px-4 sm:px-8";
 const cta =
-  "rounded-card inline-flex min-h-12 items-center justify-center gap-2 px-6 font-semibold";
+  "rounded-card inline-flex min-h-12 items-center justify-center gap-2 px-6 font-semibold sm:whitespace-nowrap";
 
 const PROBLEMS = [
   [
@@ -191,16 +191,17 @@ export function Landing() {
     <>
       <SiteHeader cta />
       <main className="flex-1 overflow-x-clip">
-        <section className="bg-brand-charcoal relative text-white">
+        <section className="bg-brand-charcoal text-white">
           <div
-            aria-hidden
-            className="bg-brand-yellow text-brand-charcoal absolute top-0 right-0 hidden h-64 w-64 lg:block"
+            className={`${wrap} relative grid items-center gap-12 py-14 lg:grid-cols-2 lg:py-24`}
           >
-            <span className="dot-grid absolute right-8 bottom-8 h-28 w-36" />
-          </div>
-          <div
-            className={`${wrap} grid items-center gap-12 py-14 lg:grid-cols-2 lg:py-24`}
-          >
+            <div
+              aria-hidden
+              data-testid="hero-block"
+              className="bg-brand-yellow text-brand-charcoal absolute top-0 right-8 hidden h-64 w-56 lg:block"
+            >
+              <span className="dot-grid absolute top-8 right-8 h-28 w-36" />
+            </div>
             <div className="rise">
               <p className="text-brand-yellow text-small font-semibold tracking-widest uppercase">
                 Client requests, made clear
@@ -217,7 +218,7 @@ export function Landing() {
                 Turn a vague project request into a clear, editable brief,
                 without guessing.
               </p>
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Link
                   href="/analyse"
                   className={`${cta} bg-brand-yellow text-brand-charcoal lift`}
@@ -234,7 +235,7 @@ export function Landing() {
                 </Link>
               </div>
             </div>
-            <div className="text-text-primary flex justify-center lg:justify-end">
+            <div className="text-text-primary relative flex justify-center lg:justify-end lg:pr-10">
               <Preview />
             </div>
           </div>

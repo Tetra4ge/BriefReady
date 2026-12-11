@@ -146,7 +146,7 @@ export function Workspace() {
         <section
           aria-label="Client request"
           className={cx(
-            "bg-surface-muted border-border min-w-0 overflow-y-auto p-4 lg:block lg:border-r print:hidden",
+            "bg-surface-muted border-border min-w-0 overflow-y-auto p-4 sm:px-8 lg:block lg:border-r print:hidden",
             pane !== "request" && "hidden",
           )}
         >
@@ -178,7 +178,7 @@ export function Workspace() {
                   </Tabs.Trigger>
                 ))}
               </Tabs.List>
-              <div className="p-4 print:p-0">
+              <div className="p-4 sm:pr-8 print:p-0">
                 <Tabs.Content value="review">
                   <ReviewTab />
                 </Tabs.Content>

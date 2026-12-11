@@ -16,9 +16,9 @@ import {
   type ReactNode,
 } from "react";
 import type { Label } from "@/lib/contracts";
-import { cx } from "./cx";
+import { column, cx } from "./cx";
 
-export { cx };
+export { column, cx };
 
 const VARIANT = {
   primary:
