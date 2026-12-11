@@ -154,3 +154,20 @@ The build is done when every item in [`04-quality/acceptance-checklist.md`](04-q
 | Readiness | Confirmed slots divided by active slots, shown as "4 of 13 decisions confirmed" |
 | Standard terms | The user's own default terms (for example revision rounds), saved only in their browser |
 | Rules-only mode | The degraded mode that runs without the AI provider |
+
+---
+
+## 8. BriefReady v2 (Phases 9–16)
+
+v1 (Phases 0–8) is the stateless Quick analyse tool. v2 turns it into an event-driven, multi-agent platform: projects with multi-source evidence, a real backend, a client portal, a live discovery-call coach, signed briefs with a scope sentinel, and project memory. Start with the [v2 phase plan](03-phases/README-v2.md).
+
+| Document | What it covers |
+|---|---|
+| [v2 phase plan](03-phases/README-v2.md) | Phases 9–16, schedule, cut order, the three Round 3 improvements, rules of the v2 build |
+| [Architecture v2](02-technical/ARCHITECTURE-v2.md) | Services, technology map, agents, real-time call design, security, deployment |
+| [Decisions v2](02-technical/decisions-v2.md) | Architecture decision records (why TypeScript core, Redpanda, Debezium, Temporal, Supabase) |
+| [Codebase structure v2](02-technical/codebase-structure-v2.md) | Target monorepo tree and the file-by-file migration map from today's code |
+| [Data model v2](02-technical/data-model-v2.md) | Postgres schema, row-level security, state machines, seed |
+| [Events v2](02-technical/events-v2.md) | Event envelope, topics, catalogue, producer and consumer rules |
+| [Multi-source guard](02-technical/guard-multisource-spec.md) | G1, G2, G7 extended; G8–G10; reconciler rules R1–R6 |
+
