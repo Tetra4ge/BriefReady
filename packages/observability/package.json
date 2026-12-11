@@ -11,7 +11,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@opentelemetry/api": "^1.10.0"
+  },
   "devDependencies": {
     "@briefready/eslint-config": "*",
     "@briefready/tsconfig": "*"
