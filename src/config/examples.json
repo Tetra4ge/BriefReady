@@ -1,0 +1,44 @@
+[
+  {
+    "id": "ex-bakery",
+    "label": "Bakery website",
+    "text": "Hi, I run a small bakery in Coimbatore and need a website. Something modern and clean, nothing too fancy. It should have our menu, photos of our cakes, and a way for people to place cake orders. Can you get it done before Christmas? Budget is around 25k. My nephew will send the photos.",
+    "recordedOutputId": "ex-bakery"
+  },
+  {
+    "id": "ex-gym-app",
+    "label": "Gym app",
+    "text": "We want an app for our gym members. They should be able to book classes, see their membership status and get reminders. Android first, iPhone maybe later. Need it ASAP as we are opening our second branch soon. Something like the big fitness apps but simpler. Budget is flexible.",
+    "recordedOutputId": "ex-gym-app"
+  },
+  {
+    "id": "ex-branding",
+    "label": "Skincare branding",
+    "text": "I am launching an organic skincare brand called Verdant Leaf and need a logo and basic branding. It should feel premium but earthy. I need the logo, business cards and five Instagram post templates. Please show me 3 logo concepts first. Deadline is 15 January 2027 and I will approve everything myself.",
+    "recordedOutputId": "ex-branding"
+  },
+  {
+    "id": "ex-invoices",
+    "label": "Invoice automation",
+    "text": "Our accounts team spends hours copying invoice details from emails into Tally. Can you automate this? We get around 200 invoices a month, mostly PDFs. It should be reliable and easy for the team to use. Let me know the cost and how long it will take.",
+    "recordedOutputId": "ex-invoices"
+  },
+  {
+    "id": "ex-vague",
+    "label": "Very vague request",
+    "text": "Need a website for my business. Make it look good and professional. Want it quickly and cheap.",
+    "recordedOutputId": "ex-vague"
+  },
+  {
+    "id": "ex-architect",
+    "label": "Architecture firm",
+    "text": "We need a simple website for our architecture firm with 8 pages, a project gallery, a blog, a client login, a careers section with job applications and an enquiry form. We also want our logo refreshed. Launch by 03/04. Budget is 40k. We could stretch to 60k if the design is really good. Final sign-off will be by our principal architect, Meera.",
+    "recordedOutputId": "ex-architect"
+  },
+  {
+    "id": "ex-restaurant",
+    "label": "Restaurant ordering",
+    "text": "Hello, we have 3 restaurant outlets and want online ordering on our own website instead of paying aggregator commission. It should connect with our Petpooja billing system and send WhatsApp updates to customers. Payments by UPI and card. Our manager will update the menu. Please start by next week, we will discuss the price.",
+    "recordedOutputId": "ex-restaurant"
+  }
+]

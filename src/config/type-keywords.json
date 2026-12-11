@@ -1,0 +1,84 @@
+[
+  {
+    "type": "website",
+    "keywords": [
+      "website",
+      "web site",
+      "site",
+      "landing page",
+      "web page",
+      "webpage",
+      "homepage",
+      "home page",
+      "portfolio site",
+      "blog",
+      "e-commerce site",
+      "online store",
+      "domain",
+      "wordpress",
+      "shopify",
+      "wix",
+      "webflow"
+    ]
+  },
+  {
+    "type": "mobile_app",
+    "keywords": [
+      "app",
+      "mobile app",
+      "android",
+      "ios",
+      "iphone",
+      "play store",
+      "app store",
+      "application for phones",
+      "apk"
+    ]
+  },
+  {
+    "type": "design_branding",
+    "keywords": [
+      "logo",
+      "branding",
+      "brand identity",
+      "visiting card",
+      "business card",
+      "brochure",
+      "flyer",
+      "poster",
+      "packaging",
+      "label design",
+      "social media post",
+      "instagram post",
+      "banner",
+      "letterhead",
+      "style guide",
+      "mockup"
+    ]
+  },
+  {
+    "type": "software_automation",
+    "keywords": [
+      "automate",
+      "automation",
+      "software",
+      "system",
+      "dashboard",
+      "crm",
+      "erp",
+      "integration",
+      "integrate",
+      "api",
+      "script",
+      "bot",
+      "chatbot",
+      "workflow",
+      "excel",
+      "spreadsheet",
+      "tally",
+      "report generation",
+      "database",
+      "portal"
+    ]
+  }
+]
