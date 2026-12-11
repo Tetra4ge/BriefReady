@@ -71,7 +71,7 @@ export const AppConfig = z.strictObject({
   }),
   llm: z.strictObject({
     model: z.string(),
-    thinkingLevel: z.enum(["MINIMAL", "LOW", "MEDIUM", "HIGH"]),
+    reasoningEffort: z.enum(["low", "medium", "high"]),
     timeoutMs: z.int(),
     maxOutputTokens: z.int(),
   }),

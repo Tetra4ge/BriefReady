@@ -2,25 +2,27 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { it } from "vitest";
 import { config } from "@/config";
-import { createGeminiProvider } from "@/lib/llm/gemini";
+import { createGroqProvider } from "@/lib/llm/groq";
 import { parseModelOutput } from "@/lib/llm/parse";
 import { buildPrompt } from "@/lib/llm/prompt";
 import { resolveChecklist } from "@/lib/checklists";
 import { runRules } from "@/lib/rules";
 import { prepareText } from "@/lib/text";
 
-it("records a reply for every example", { timeout: 300_000 }, async () => {
+it("records a reply for every example", { timeout: 600_000 }, async () => {
   try {
     process.loadEnvFile(".env.local");
   } catch {
     // the variables may already be set
   }
-  const provider = createGeminiProvider(process.env);
-  if (!provider) throw new Error("Set GEMINI_API_KEY in .env.local first");
+  const provider = createGroqProvider(process.env);
+  if (!provider) throw new Error("Set GROQ_API_KEY in .env.local first");
 
   mkdirSync("src/config/recorded", { recursive: true });
   const ids: string[] = [];
-  for (const example of config.examples) {
+  for (const [i, example] of config.examples.entries()) {
+    // the free tier allows about 8,000 tokens a minute
+    if (i) await new Promise((done) => setTimeout(done, 45_000));
     const text = prepareText(example.text);
     const { ruleHits, typeHints } = runRules(text);
     const prompt = buildPrompt(

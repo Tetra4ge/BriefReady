@@ -17,7 +17,7 @@ import {
   type Metric,
   type SlotId,
 } from "@/lib/contracts";
-import { createGeminiProvider } from "@/lib/llm/gemini";
+import { createGroqProvider } from "@/lib/llm/groq";
 import { parseModelOutput } from "@/lib/llm/parse";
 import { buildPrompt } from "@/lib/llm/prompt";
 import { ProviderError, type LlmProvider } from "@/lib/llm/provider";
@@ -35,11 +35,11 @@ const pause = (ms: number) => new Promise((done) => setTimeout(done, ms));
 
 /** One real call per request, prompt version and model. */
 async function reply(provider: LlmProvider | null, id: string, input: string) {
-  const model = process.env["GEMINI_MODEL"] || config.app.llm.model;
+  const model = process.env["GROQ_MODEL"] || config.app.llm.model;
   const path = `eval/cache/${id}.${config.app.promptVersion}.${model}.json`;
   if (existsSync(path)) return json(path) as { raw: string; ms: number };
   if (!provider)
-    throw new Error(`No cached reply for ${id}. Set GEMINI_API_KEY.`);
+    throw new Error(`No cached reply for ${id}. Set GROQ_API_KEY.`);
 
   const text = prepareText(input);
   const { ruleHits, typeHints } = runRules(text);
@@ -49,7 +49,7 @@ async function reply(provider: LlmProvider | null, id: string, input: string) {
     resolveChecklist(typeHints.map((t) => t.type)),
   );
   for (let attempt = 1; ; attempt++) {
-    await pause(Number(process.env["EVAL_DELAY_MS"]) || 7000);
+    await pause(Number(process.env["EVAL_DELAY_MS"]) || 45_000);
     try {
       const started = Date.now();
       const raw = await provider.generate(prompt, AbortSignal.timeout(30_000));
@@ -96,7 +96,7 @@ function review(fields: { mode: string; request: string; value: string }[]) {
   return verdicts;
 }
 
-it("runs the evaluation", { timeout: 1_800_000 }, async () => {
+it("runs the evaluation", { timeout: 3_600_000 }, async () => {
   try {
     process.loadEnvFile(".env.local");
   } catch {
@@ -108,7 +108,7 @@ it("runs the evaluation", { timeout: 1_800_000 }, async () => {
         .parse(json(manifestPath))
         .filter((e) => e.split === split)
     : [];
-  const provider = createGeminiProvider(process.env);
+  const provider = createGroqProvider(process.env);
 
   const missing = { full: [], llm_only: [], rules_only: [] } as Record<
     string,
@@ -392,7 +392,7 @@ it("runs the evaluation", { timeout: 1_800_000 }, async () => {
     appVersion: process.env["NEXT_PUBLIC_APP_VERSION"] || "0.1.0",
     promptVersion: config.app.promptVersion,
     model: entries.length
-      ? process.env["GEMINI_MODEL"] || config.app.llm.model
+      ? process.env["GROQ_MODEL"] || config.app.llm.model
       : "none",
     split,
     requestCount: entries.length,

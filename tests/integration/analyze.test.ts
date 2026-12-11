@@ -217,7 +217,7 @@ describe("prompt", () => {
 
 describe("GET /api/health", () => {
   it("IN-13 reports versions and whether a key is set, without calling anything", async () => {
-    const response = handleHealth({ GEMINI_API_KEY: "secret-value" });
+    const response = handleHealth({ GROQ_API_KEY: "secret-value" });
     const body = await response.json();
     expect(body).toMatchObject({
       status: "ok",

@@ -6,8 +6,8 @@
     "maxStandardTermLength": 120
   },
   "llm": {
-    "model": "gemini-3.6-flash",
-    "thinkingLevel": "MINIMAL",
+    "model": "openai/gpt-oss-120b",
+    "reasoningEffort": "low",
     "timeoutMs": 25000,
     "maxOutputTokens": 4096
   },

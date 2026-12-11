@@ -9,8 +9,8 @@ export function handleHealth(
       status: "ok",
       appVersion: env["NEXT_PUBLIC_APP_VERSION"] || "0.1.0",
       promptVersion: config.app.promptVersion,
-      model: env["GEMINI_MODEL"] || config.app.llm.model,
-      keyConfigured: Boolean(env["GEMINI_API_KEY"]),
+      model: env["GROQ_MODEL"] || config.app.llm.model,
+      keyConfigured: Boolean(env["GROQ_API_KEY"]),
     },
     { headers: { "Cache-Control": "no-store" } },
   );

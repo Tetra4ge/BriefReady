@@ -24,8 +24,8 @@ jobs:
       - run: npm run build
       - name: Fail if the API key variable name reached the client bundle
         run: |
-          if grep -r "GEMINI_API_KEY" .next/static; then
-            echo "GEMINI_API_KEY found in client files"; exit 1
+          if grep -r "GROQ_API_KEY" .next/static; then
+            echo "GROQ_API_KEY found in client files"; exit 1
           fi
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e

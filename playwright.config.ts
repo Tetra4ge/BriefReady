@@ -16,6 +16,6 @@ export default defineConfig({
         url: `http://localhost:${port}`,
         timeout: 240_000,
         // no key: the real route answers with wording rules only
-        env: { GEMINI_API_KEY: "" },
+        env: { GROQ_API_KEY: "" },
       },
 });

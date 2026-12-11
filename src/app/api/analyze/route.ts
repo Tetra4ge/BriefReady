@@ -1,6 +1,6 @@
 import { config } from "@/config";
 import { recorded } from "@/config/recorded";
-import { createGeminiProvider } from "@/lib/llm/gemini";
+import { createGroqProvider } from "@/lib/llm/groq";
 import { handleAnalyze } from "@/lib/server/analyze";
 import { createRateLimiter } from "@/lib/server/rate-limit";
 
@@ -15,7 +15,7 @@ const limiter = createRateLimiter(
 
 export function POST(request: Request) {
   return handleAnalyze(request, {
-    provider: createGeminiProvider(process.env),
+    provider: createGroqProvider(process.env),
     env: process.env,
     recorded,
     limiter,

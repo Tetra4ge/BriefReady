@@ -40,7 +40,13 @@ const schema = (() => {
   const strict = ModelOutput.extend({
     projectTypes: z.array(ModelType.extend({ type: ProjectType })),
   });
-  const json: Record<string, unknown> = z.toJSONSchema(strict);
+  const json: Record<string, unknown> = z.toJSONSchema(strict, {
+    // strict mode rejects keywords it does not know, such as integer bounds
+    override: ({ jsonSchema }) => {
+      delete jsonSchema.minimum;
+      delete jsonSchema.maximum;
+    },
+  });
   delete json["$schema"];
   return json;
 })();
