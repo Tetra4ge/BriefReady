@@ -12,7 +12,8 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
-    "@briefready/contracts": "*"
+    "@briefready/contracts": "*",
+    "jose": "^6.3.1"
   },
   "devDependencies": {
     "@briefready/eslint-config": "*",
