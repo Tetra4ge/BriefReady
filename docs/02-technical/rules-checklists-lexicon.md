@@ -204,10 +204,10 @@ The model's question is used when it passes the checks in TRD section 4.7. Other
 | Slot | When Missing | When Unclear | Why |
 |---|---|---|---|
 | project_type | What are we building: a website, a mobile app, design work, or software? | You mentioned {wording}. Is this a website, a mobile app, design work, or software? | Decides everything else |
-| deliverables | What exactly should we hand over at the end? For example, a live website, app files, or design files. | When you say {wording}, what exactly should we hand over? | Needed to price the work |
+| deliverables | What exactly should we hand over at the end, for example a live website, app files or design files? | When you say {wording}, what exactly should we hand over? | Needed to price the work |
 | goal | What is the main thing this project should achieve for your business? | You mentioned {wording}. What result would make this project a success for you? | Shapes every design choice |
 | features | Which features must it have on day one? | You mentioned {wording}. Which specific features must be included? | Needed to price the work |
-| pages | Which pages do you need? For example Home, About, Services, Contact. | You mentioned {wording}. Which pages exactly, and how many? | Needed to price the work |
+| pages | Which pages do you need, for example Home, About, Services or Contact? | You mentioned {wording}. Which pages exactly, and how many? | Needed to price the work |
 | platforms | Should it work on Android, iPhone, or both? | You mentioned {wording}. Which platforms at launch: Android, iPhone, or both? | Changes cost and time |
 | formats_sizes | Which formats and sizes do you need, and are they for print, digital, or both? | You mentioned {wording}. Which exact formats and sizes do you need? | Needed to price the work |
 | concepts_count | How many initial design options would you like to see? | You mentioned {wording}. How many initial options should we present? | Needed to price the work |

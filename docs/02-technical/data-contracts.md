@@ -157,7 +157,7 @@ Conventions:
 
 ## 5. Model output (what the LLM must return)
 
-This shape is also the response schema sent to the provider. Keep it flat and small.
+This shape is also the response schema sent to the provider. Keep it flat and small. The runtime parser does not enforce the length limits, the slot ids or the project types below; these are handled as described in the prompt specification section 4.
 
 ### 5.1 ModelOutput
 
@@ -417,6 +417,47 @@ This shape is also the response schema sent to the provider. Keep it flat and sm
 | label | string | Chip label |
 | text | string | Request text |
 | recordedOutputId | string | Fixture id of the recorded model output used as fallback |
+
+### 9.6 TypeKeywords (type-keywords.json)
+
+| Field | Type | Description |
+|---|---|---|
+| type | ProjectType | Type |
+| keywords | list of string | Lower-case words and phrases |
+
+### 9.7 DatePatterns (date-patterns.json)
+
+| Field | Type | Description |
+|---|---|---|
+| months | list of string | Month names and short forms |
+| weekdays | list of string | Weekday names |
+| relativePhrases | list of string | Fixed relative phrases; "in N days" and "within N weeks" are matched by the detector |
+| partialQualifiers | list of string | Words that make a month approximate ("mid", "early") |
+| festivals | list of string | Festival and season names |
+
+### 9.8 AmountPatterns (amount-patterns.json)
+
+| Field | Type | Description |
+|---|---|---|
+| currencies | map of currency code to list of string | Markers per currency |
+| multipliers | map of suffix to number | Size suffixes ("k", "lakh") |
+| budgetWords | list of string | Words that make a nearby bare number an amount |
+| budgetWindow | integer | Distance in words for a bare number |
+| approximators | list of string | Words that turn one amount into a range |
+
+### 9.9 AppConfig (app.json)
+
+| Field | Type | Description |
+|---|---|---|
+| input | `minLength`, `maxLength`, `maxStandardTerms`, `maxStandardTermLength` | Request limits |
+| llm | `model`, `timeoutMs`, `maxOutputTokens` | Provider defaults |
+| rateLimit | `perTenMinutes` | Default limit |
+| questions | `askFirst`, `next`, `defaultVisible` | Tier sizes |
+| tensions | `simpleScopeCount`, `largeScopeCount` | Thresholds |
+| promptVersion | string | Prompt version |
+| features | map of `S-01` to `S-08` to boolean | Feature flags |
+| briefSections | list of `id`, `title`, `slots` | Brief layout from the rules document section 8, without the three special sections |
+| technologies | list of string | Technology names from the rules document section 4.6 |
 
 ---
 
