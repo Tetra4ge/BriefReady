@@ -98,7 +98,7 @@ function review(fields: { mode: string; request: string; value: string }[]) {
 
 it("runs the evaluation", { timeout: 3_600_000 }, async () => {
   try {
-    process.loadEnvFile("apps/web/.env.local");
+    process.loadEnvFile("frontend/web/.env.local");
   } catch {
     // the variables may already be set
   }

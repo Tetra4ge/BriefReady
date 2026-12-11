@@ -18,7 +18,7 @@ The Supabase CLI is installed by `npm install`. Temporal, Redpanda, Debezium, Re
 
 ```bash
 npm install
-cp apps/web/.env.example apps/web/.env.local   # add GROQ_API_KEY for AI results
+cp frontend/web/.env.example frontend/web/.env.local   # add GROQ_API_KEY for AI results
 npm run platform:up                            # the first run downloads several GB of images
 npm run platform:seed                          # demo data
 npm run dev                                    # platform, then the web app and the API
@@ -39,7 +39,7 @@ To work on Quick analyse only, `npm run dev:web` starts the web app without Dock
 | `npm run platform:seed` | Load the demo data |
 | `npm run test:db` | Database, API and seed tests against the running platform |
 | `npm run test:e2e:auth --workspace=@briefready/web` | Sign-in in a real browser |
-| `npm run openapi --workspace=@briefready/api` | Rewrite `apps/api/openapi.json` after changing a route |
+| `npm run openapi --workspace=@briefready/api` | Rewrite `backend/api/openapi.json` after changing a route |
 | `npm run types --workspace=@briefready/db` | Rewrite the database types after a migration |
 
 `BR_OBSERVABILITY=off npm run platform:up` leaves out the collector and trace viewer.
@@ -64,11 +64,11 @@ The capped containers total about 3.1 GB; the Supabase containers used about 0.8
 
 ## Secrets
 
-`platform:up` creates random database passwords in `infra/compose/.env` and writes `apps/api/.env.local` and `apps/web/.env.development.local`. All three are ignored by git. Never commit them.
+`platform:up` creates random database passwords in `infra/compose/.env` and writes `backend/api/.env.local` and `frontend/web/.env.development.local`. All three are ignored by git. Never commit them.
 
 ## Sign-in
 
-Go to `/signin`. Email magic links work out of the box: open the mail inbox and follow the link in the same browser. Links return only to ports 3000, 3001 and 3100, so run the web app on one of those. Google sign-in is off until someone creates OAuth credentials: set `enabled` to `true` under `auth.external.google` in `packages/db/supabase/config.jsonc`, export `SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID` and `SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET`, and run `platform:down` then `platform:up`. Set `NEXT_PUBLIC_AUTH_GOOGLE=true` for the web app to show the button.
+Go to `/signin`. Email magic links work out of the box: open the mail inbox and follow the link in the same browser. Links return only to ports 3000, 3001 and 3100, so run the web app on one of those. Google sign-in is off until someone creates OAuth credentials: set `enabled` to `true` under `auth.external.google` in `backend/db/supabase/config.jsonc`, export `SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID` and `SUPABASE_AUTH_EXTERNAL_GOOGLE_SECRET`, and run `platform:down` then `platform:up`. Set `NEXT_PUBLIC_AUTH_GOOGLE=true` for the web app to show the button.
 
 ## Troubleshooting
 

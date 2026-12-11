@@ -2,7 +2,7 @@
 
 # BriefReady v2 — Event Catalogue and Messaging Rules
 
-Binding specification for `packages/events`, the Redpanda topics and every producer and consumer.
+Binding specification for `backend/events`, the Redpanda topics and every producer and consumer.
 
 ---
 

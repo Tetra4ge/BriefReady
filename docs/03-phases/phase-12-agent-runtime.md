@@ -27,7 +27,7 @@ Build the system's "brain" while keeping v1's principle: **the model proposes, c
 
 ## 2. Deliverables
 
-1. **`packages/llm`, the LLM gateway:**
+1. **`backend/llm`, the LLM gateway:**
    - The provider interface from v1 (`generate(prompt, signal)`), extended with usage reporting (input and output tokens) and a stable error kind.
    - Providers:
      - **Groq** (moved from v1);
@@ -61,16 +61,16 @@ Build the system's "brain" while keeping v1's principle: **the model proposes, c
 
      Quotes are still verified against original segments, so redaction cannot break the guard. A quote that contains a placeholder is mapped back to the original text before G1 runs.
    - **Accounting:** per call, record provider, model, workload, tokens, duration and outcome, and a cost estimate from a price table in configuration. The table is labelled with the date its prices were checked.
-2. **`packages/agents`, graphs and prompts:**
+2. **`backend/agents`, graphs and prompts:**
    - analysis graph (this phase);
    - the scaffolds for live coach, wrap-up, scope sentinel, proposal and follow-up (filled in Phases 13–15);
    - **prompts** as versioned text files per workload, each with a prompt version string, written to the same evidence-first rules as v1's `llm-prompt-spec.md`.
-3. **`packages/core` additions:**
+3. **`shared/core` additions:**
    - the **multi-source guard** (G1, G2 and G7 extended; G8, G9, G10);
    - the **reconciler** rules R1–R6;
    - **project-level gap and tension functions** working over all of a project's items;
    - all pure, and tested with the cases in `guard-multisource-spec.md` section 8.
-4. **`apps/workers`:**
+4. **`backend/workers`:**
    - Temporal worker process(es) with task queues `analysis`, `notify` and `maintenance`;
    - the **analysis-starter workflow**: debounced per project; collects `source.ingested` signals for 3 seconds, then runs one analysis activity for all new sources, then repeats if more arrived;
    - the **analysis activity**: runs the analysis graph and persists its result in one transaction;
@@ -142,7 +142,7 @@ Build the system's "brain" while keeping v1's principle: **the model proposes, c
 4. Each prompt has a version string recorded on every agent step.
 
 ### Step 4. Graph and activity (12:00–20:00)
-1. Build the analysis graph with typed state matching the table in section 3. Code nodes call `packages/core` functions; LLM nodes call the gateway.
+1. Build the analysis graph with typed state matching the table in section 3. Code nodes call `shared/core` functions; LLM nodes call the gateway.
 2. Checkpointing: the activity itself is the unit of retry. Configure LangGraph checkpointing in memory per run, because a failed activity reruns from the start of the graph. Persist happens only at the end, so reruns are safe. Record this decision.
 3. The activity loads context, runs the graph and persists results in one transaction with outbox events. It is idempotent per (project, set of source ids): rerunning with the same sources produces no duplicate versions (compare fingerprints before writing).
 4. The analysis-starter workflow with debounce and signal-with-start; a workflow test using Temporal's time-skipping test environment (check its current API).

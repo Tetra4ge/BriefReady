@@ -2,7 +2,7 @@
 
 # BriefReady v2 — API
 
-The binding description of `apps/api` (Phase 10). Request and response shapes are the Zod schemas in `packages/contracts/src/v2/api.ts`; change this document first, then the schemas. The generated OpenAPI file is `apps/api/openapi.json`.
+The binding description of `backend/api` (Phase 10). Request and response shapes are the Zod schemas in `shared/contracts/src/v2/api.ts`; change this document first, then the schemas. The generated OpenAPI file is `backend/api/openapi.json`.
 
 ## Rules for every route
 

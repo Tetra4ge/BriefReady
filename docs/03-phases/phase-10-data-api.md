@@ -45,11 +45,11 @@ Create the complete v2 schema with:
 
 After this phase, every table in `data-model-v2.md` exists and is protected, and every rule the document says is "enforced in the database" is enforced and tested.
 
-### 2. Tooling decisions (record them in `packages/db/README.md`)
+### 2. Tooling decisions (record them in `backend/db/README.md`)
 
 | Concern | Choice | Notes |
 |---|---|---|
-| Migration format | SQL migration files in `packages/db/migrations`, applied by the Supabase CLI locally and by CI in the cloud | One ordered folder; never edit an applied migration, add a new one |
+| Migration format | SQL migration files in `backend/db/migrations`, applied by the Supabase CLI locally and by CI in the cloud | One ordered folder; never edit an applied migration, add a new one |
 | Typed queries | A TypeScript query builder or ORM with good Postgres support (for example Drizzle or Kysely) whose types are **generated from the database** after migrations | Generated types are committed and checked for staleness in CI |
 | Encryption of contact fields | The column-encryption mechanism your host supports (for example Supabase Vault or the pgcrypto extension) | Verify availability; document the key management |
 | Vectors | pgvector; the index type chosen per pgvector's current guidance for the expected row count | The dimension depends on the embedding model chosen in Phase 15; create the table now with the dimension as a migration parameter, and change it with a migration if needed |
@@ -75,10 +75,10 @@ After this phase, every table in `data-model-v2.md` exists and is protected, and
    - item `current_version_id` points to a version of the same item;
    - call status cannot be `live` without consent.
 3. Row-level security policies for the member roles, the portal role and the internal role (section 3 of the data model).
-4. A query layer in `packages/db`:
+4. A query layer in `backend/db`:
    - one module per aggregate (workspace, project, source, item, question, approval, portal, brief, call, agent run, audit, embedding);
    - functions take a transaction handle, so services can compose them inside one transaction;
-   - an outbox writer function that validates the event payload with `packages/contracts` before inserting.
+   - an outbox writer function that validates the event payload with `shared/contracts` before inserting.
 5. Seed data as described in `data-model-v2.md` section 5, loaded by `platform:seed`.
 6. Database tests (run against the local platform in CI using containers): constraints, triggers, policies and seed.
 7. `docs/02-technical/data-model-v2.md` updated with anything that changed during implementation.
@@ -86,7 +86,7 @@ After this phase, every table in `data-model-v2.md` exists and is protected, and
 ### 4. Detailed steps
 
 #### Step 1. Contracts first (16:00–17:00)
-1. In `packages/contracts/src/v2`, define the enum value lists and the row-shaped schemas for every table, matching `data-model-v2.md`. These are the application-level shapes the API returns, not the generated database types.
+1. In `shared/contracts/src/v2`, define the enum value lists and the row-shaped schemas for every table, matching `data-model-v2.md`. These are the application-level shapes the API returns, not the generated database types.
 2. Define the outbox envelope and each event payload schema from `events-v2.md`.
 3. Export JSON Schema for the event payloads and the extractor messages (used in Phase 11).
 
@@ -134,7 +134,7 @@ Then write the trigger. Key cases:
 3. **Portal policies.** The portal role can read questions and insert answers only through a security-definer function that takes the token, hashes it, checks expiry and revocation, and returns or accepts only that link's data. The portal role has no direct table access.
 4. **Internal role:** bypasses row-level security for workers and the relay; used only with server-side credentials.
 5. **Identity passing.**
-   - Document exactly how `apps/api` passes the user identity to the database per request, following the host's documented pattern.
+   - Document exactly how `backend/api` passes the user identity to the database per request, following the host's documented pattern.
    - The request handler sets it at the start of each transaction.
    - A test proves that a missing identity sees zero rows.
 6. **Policy tests**, one per table: member of workspace A cannot read B; viewer cannot write; editor cannot change settings; portal token for project X cannot read project Y; expired token reads nothing.
@@ -190,7 +190,7 @@ Then write the trigger. Key cases:
 
 ### 1. Goal
 
-Build `apps/api`, the HTTP entry point for every signed-in action. Each request:
+Build `backend/api`, the HTTP entry point for every signed-in action. Each request:
 - authenticates the user;
 - authorises against workspace roles;
 - validates input with the shared contracts;
@@ -201,7 +201,7 @@ The API is documented by a generated OpenAPI description.
 
 ### 2. Deliverables
 
-1. `apps/api` on Fastify (TypeScript), with plugins for:
+1. `backend/api` on Fastify (TypeScript), with plugins for:
    - request context (request id, trace context, user identity, workspace);
    - authentication;
    - role authorisation;
@@ -213,11 +213,11 @@ The API is documented by a generated OpenAPI description.
    - OpenAPI generation from the shared schemas.
 
    Check how the current Fastify version integrates Zod schemas, and use the documented integration.
-2. `packages/auth`:
+2. `backend/auth`:
    - verification of access tokens issued by Supabase Auth (check whether the project uses asymmetric signing keys and fetch the public keys accordingly);
    - role checks;
-   - helpers used by `apps/api`, `apps/realtime` and the web app's server code.
-3. Sign-in in `apps/web`: email magic link and Google sign-in through Supabase Auth, using the framework-specific server helpers (check Supabase's current guide for this framework version).
+   - helpers used by `backend/api`, `backend/realtime` and the web app's server code.
+3. Sign-in in `frontend/web`: email magic link and Google sign-in through Supabase Auth, using the framework-specific server helpers (check Supabase's current guide for this framework version).
 4. **Application services**, one per use case:
 
    | Group | Services |
@@ -264,7 +264,7 @@ The API is documented by a generated OpenAPI description.
 5. Health routes. Readiness fails if the database or the event producer is unreachable.
 
 #### Step 2. Authentication and authorisation (21:00–00:00)
-1. `packages/auth` verifies the bearer token:
+1. `backend/auth` verifies the bearer token:
    - signature (public keys fetched and cached with a refresh on unknown key id);
    - expiry;
    - audience;

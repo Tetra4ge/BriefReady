@@ -66,7 +66,7 @@ Turn the brief into an **agreement**:
 4. **Signed-brief export:**
    - print or save as PDF (reusing v1's print stylesheet);
    - plus a "signature block" listing the signer's name, the time, the version number and the content hash.
-5. **Scope sentinel graph** (`packages/agents`), triggered for every ingested source on a project with a signed version:
+5. **Scope sentinel graph** (`backend/agents`), triggered for every ingested source on a project with a signed version:
 
    | Node | Kind | Does |
    |---|---|---|

@@ -270,7 +270,7 @@ Run every v2 service in the cloud, with:
 
 | Component | Host | Notes |
 |---|---|---|
-| Web app | Vercel | Existing v1 project; the root moves to `apps/web` (set the project's root directory) |
+| Web app | Vercel | Existing v1 project; the root moves to `frontend/web` (set the project's root directory) |
 | API, realtime gateway, workers, polling relay, extractor | A container host (for example Railway, Render or Fly.io) | One image per app, built by CI; realtime needs WebSocket support and sticky routing if more than one instance |
 | Postgres, Auth, Storage | Supabase project per environment | Enable pgvector; confirm logical replication for Debezium, else use the polling relay in that environment |
 | Redpanda | Redpanda Cloud Serverless, or a Redpanda container on the container host for staging | Check trial credits last through 18 Dec; topic creation through the same definitions as local |
