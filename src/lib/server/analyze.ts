@@ -92,7 +92,9 @@ export async function handleAnalyze(
     const input = validate(body);
     if (typeof input === "string") return fail(400, input);
 
-    const allowed = options.limiter?.(clientKey(request.headers));
+    const allowed = input.demo
+      ? undefined
+      : options.limiter?.(clientKey(request.headers));
     if (allowed && !allowed.ok) {
       const response = fail(429, "RATE_LIMITED", {
         retryAfterSeconds: allowed.retryAfterSeconds,

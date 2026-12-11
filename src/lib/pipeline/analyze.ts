@@ -29,6 +29,7 @@ export type AnalyzeInput = {
   text: string;
   standardTerms?: string[];
   exampleId?: string;
+  demo?: "guard";
 };
 
 export type AnalyzeOptions = {
@@ -115,7 +116,8 @@ export async function analyze(
   const now = options.now ?? (() => performance.now());
   const started = now();
 
-  const text = prepareText(input.text);
+  const { demo } = config;
+  const text = prepareText(input.demo ? demo.text : input.text);
   const { ruleHits, typeHints } = runRules(text);
   const rulesDone = now();
 
@@ -126,7 +128,11 @@ export async function analyze(
     reason: "provider_unavailable",
   };
   let mode: Mode = "full";
-  if (options.forceRulesOnly) {
+  if (input.demo) {
+    // a fixed reply with planted mistakes; no model is called
+    proposal = { ...proposal, output: demo.output, reason: undefined };
+    mode = "demo";
+  } else if (options.forceRulesOnly) {
     proposal = { ...proposal, reason: "forced" };
   } else if (options.provider) {
     const prompt = buildPrompt(
@@ -198,7 +204,12 @@ export async function analyze(
     readiness: readiness(review.items, review.activeSlots),
     guardReport: review.report,
     standardTerms,
-    warnings: mostlyNonLatin(text.original) ? ["non_english"] : [],
+    warnings: [
+      ...(mostlyNonLatin(text.original) ? ["non_english"] : []),
+      ...(mode === "demo" && demo.source === "hand_written"
+        ? ["demo_hand_written"]
+        : []),
+    ],
     meta: {
       mode,
       ...(proposal.reason && { degradedReason: proposal.reason }),
