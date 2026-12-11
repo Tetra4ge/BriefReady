@@ -49,7 +49,7 @@ From that point, Phases 1–4 can work in parallel without blocking each other.
 
    Check the current create-command options in the Next.js docs; they change between versions.
 2. Turn on TypeScript strict mode, plus the options that forbid unused locals and unchecked index access.
-3. Install the libraries from TRD section 2: Zod, Zustand, the Radix packages listed, the Lucide icon package, the Google Gen AI SDK, Vitest and its config helpers, Playwright, and Prettier. Pin exact versions.
+3. Install the libraries from TRD section 2: Zod, Zustand, the Radix packages listed, the Lucide icon package, Vitest and its config helpers, Playwright, and Prettier. Pin exact versions.
 4. Add npm scripts: develop, build, start, lint, type-check, test, test in watch mode, end-to-end test, and evaluate (a placeholder until Phase 7).
 5. Create the folder tree from TRD section 3. Put a one-line README in each empty folder stating its purpose.
 6. Set up the Tailwind theme with the colour, font, spacing and radius tokens from [`ui-design-system.md`](../02-technical/ui-design-system.md) section 1.

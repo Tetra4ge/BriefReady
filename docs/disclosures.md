@@ -4,7 +4,7 @@
 
 ## AI in the product
 
-The app is built to call Google Gemini (default model `gemini-3.6-flash`) to propose findings. Code then checks every proposal. No run against the live model has been made yet. The guard demo uses a reply written by hand, and the screen says so.
+The app is built to call the open-weight model `openai/gpt-oss-120b`, served by Groq, to propose findings. Code then checks every proposal. No run against the live model has been made yet. The guard demo uses a reply written by hand, and the screen says so.
 
 ## AI assistance in building it
 
@@ -15,7 +15,6 @@ The application code, tests and much of the repository documentation were writte
 | Library | Licence | Use |
 |---|---|---|
 | Next.js, React, React DOM | MIT | App framework and screens |
-| @google/genai | Apache-2.0 | Gemini client |
 | Radix UI (dialog, dropdown menu, tabs, toggle group, tooltip) | MIT | Accessible controls |
 | Zod | MIT | Data validation |
 | Zustand | MIT | Client state |

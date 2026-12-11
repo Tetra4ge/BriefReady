@@ -34,7 +34,7 @@ Without an AI key the app still runs, using wording rules only, and says so on s
 
 More in [architecture](docs/architecture.md) and [Assumption Guard](docs/assumption-guard.md).
 
-**Built with:** Next.js, React, TypeScript, Tailwind CSS, Radix UI, Zod, Zustand, Google Gemini.
+**Built with:** Next.js, React, TypeScript, Tailwind CSS, Radix UI, Zod, Zustand, Groq (`openai/gpt-oss-120b`).
 
 ## Run it locally
 
@@ -42,7 +42,7 @@ Needs Node 24 or later.
 
 ```bash
 npm install
-cp .env.example .env.local   # add GEMINI_API_KEY for AI results
+cp .env.example .env.local   # add GROQ_API_KEY for AI results
 npm run dev                  # http://localhost:3000
 ```
 

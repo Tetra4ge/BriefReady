@@ -41,7 +41,7 @@ As of 11 December 2026. "Done" means built and covered by automated tests on a l
 
 ## Still to do before submitting
 
-1. Add a Gemini key, run `npm run record`, and check all seven examples with the live model.
+1. Add a Groq key, run `npm run record`, and check all seven examples with the live model.
 2. Collect and label the evaluation set ([guide](../eval/labelling-guide.md)), then run `npm run eval`.
 3. Deploy, then run the [acceptance checklist](04-quality/acceptance-checklist.md) on production.
 4. Make the repository public.

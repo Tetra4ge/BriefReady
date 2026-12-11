@@ -22,7 +22,7 @@ This slice is the spine that every later phase plugs into. It must already respe
 2. LLM layer (`lib/llm`):
    - prompt builder;
    - provider adapter interface;
-   - Gemini provider;
+   - Groq provider;
    - recorded-output provider;
    - response parser with one retry.
 3. Pipeline orchestrator (`lib/pipeline`) in its first form: normalise → index → (rules if available) → prompt → model → parse → quote check (Phase 2's matcher) → minimal gap fill → result.
@@ -54,13 +54,13 @@ This slice is the spine that every later phase plugs into. It must already respe
 ### Step 2. LLM layer
 1. Write the system instruction and user-content assembly exactly as in [`llm-prompt-spec.md`](../02-technical/llm-prompt-spec.md) section 2, including the one few-shot example. Store the prompt version in `app.json`.
 2. Define the adapter interface: one operation that takes the prompt parts and a response schema and returns raw text, or a typed error (timeout, rate-limited, unavailable, blocked, unknown).
-3. Implement the Gemini provider:
+3. Implement the Groq provider:
    - read the key and model from environment variables;
    - set temperature 0, JSON response type, the response schema and the output cap;
    - abort after the timeout;
    - map provider errors to the typed errors.
 
-   **Check the current SDK method and option names in Google's documentation before writing this file. Do not copy names from memory or from this document.**
+   **Check the current endpoint and option names in Groq's documentation before writing this file. Do not copy names from memory or from this document.**
 4. Derive the provider response schema from the ModelOutput schema. If the provider rejects a schema feature, simplify the provider schema (for example, drop length limits) and keep the full check in the local validation step.
 5. Implement the recorded-output provider. It reads a stored ModelOutput by fixture id and returns it as if from the model.
 6. Implement the response parser: JSON parse, then schema validation. On failure, return the first validation message for the retry prompt.
