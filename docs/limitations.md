@@ -34,3 +34,10 @@ What BriefReady does not do well, what has not been checked, and how to operate 
 
 - **Turn the AI off:** set `FORCE_RULES_ONLY=true` in the hosting provider's environment variables and redeploy. The provider is then never called.
 - **Change the limit:** set `RATE_LIMIT_PER_10_MIN`.
+
+## Not built yet (Round 3)
+
+- Client reply merge: paste the client's answer and move items from Missing to Confirmed, with quotes from the reply.
+- More project types (marketing, consulting) and non-English input.
+- Shareable read-only links.
+- Only one AI provider is supported.
