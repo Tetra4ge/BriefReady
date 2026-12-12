@@ -8,7 +8,15 @@ type ProjectScope = Scope & { projectId: string };
 const select = (tx: Tx, workspaceId: string) =>
   tx
     .selectFrom("approval")
-    .select(["id", "projectId", "kind", "status", "payload", "createdAt"])
+    .select([
+      "id",
+      "projectId",
+      "kind",
+      "status",
+      "payload",
+      "workflowId",
+      "createdAt",
+    ])
     .$narrowType<{ payload: Record<string, unknown> }>()
     .where("workspaceId", "=", workspaceId);
 
@@ -27,10 +35,16 @@ export async function request(
   scope: ProjectScope,
   kind: ApprovalKind,
   payload: Record<string, unknown>,
+  workflowId?: string | null,
 ) {
   const { id } = await tx
     .insertInto("approval")
-    .values({ ...scope, kind, payload: JSON.stringify(payload) })
+    .values({
+      ...scope,
+      kind,
+      payload: JSON.stringify(payload),
+      ...(workflowId ? { workflowId } : {}),
+    })
     .returning("id")
     .executeTakeFirstOrThrow();
   await audit(tx, cause, scope, "request", "approval", id);
@@ -60,14 +74,24 @@ export async function decide(
   workspaceId: string,
   id: string,
   decision: "approved" | "rejected",
+  editedPayload?: Record<string, unknown>,
 ) {
+  const updateValues: {
+    status: "approved" | "rejected";
+    decidedBy: string;
+    decidedAt: Date;
+    payload?: string;
+  } = {
+    status: decision,
+    decidedBy: cause.actor.id,
+    decidedAt: new Date(),
+  };
+  if (decision === "approved" && editedPayload) {
+    updateValues.payload = JSON.stringify(editedPayload);
+  }
   const row = await tx
     .updateTable("approval")
-    .set({
-      status: decision,
-      decidedBy: cause.actor.id,
-      decidedAt: new Date(),
-    })
+    .set(updateValues)
     .where("id", "=", id)
     .where("workspaceId", "=", workspaceId)
     .where("status", "=", "pending")

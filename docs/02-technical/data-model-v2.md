@@ -146,6 +146,7 @@ ProcessedEvent (per consumer group; idempotency)
 | | kind | enum: portal_link, recap_email, follow_up, change_request, proposal, brief_send | |
 | | payload | json | the draft as the user will see it |
 | | status | enum: pending, approved, rejected, expired | |
+| | workflow_id | text, nullable | Temporal workflow signalled by `approval.decided` |
 | | decided_by, decided_at | | |
 | portal_link | project_id | uuid | |
 | | token_hash | text | unique; the plain token is shown once and never stored |

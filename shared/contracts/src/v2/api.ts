@@ -134,6 +134,7 @@ export const QuestionSet = z.strictObject({
 });
 export const DecideApproval = z.strictObject({
   decision: z.enum(["approved", "rejected"]),
+  payload: z.record(z.string(), z.unknown()).optional(),
 });
 export const QuickImport = z.strictObject({
   clientName: name,
@@ -260,6 +261,7 @@ export const Approval = z.object({
   kind: ApprovalKind,
   status: ApprovalStatus,
   payload: z.record(z.string(), z.unknown()),
+  workflowId: z.string().nullable().optional(),
   createdAt: time,
 });
 export const AgentStep = z.object({

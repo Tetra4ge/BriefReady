@@ -122,8 +122,14 @@ export const decideApproval = (
     const id = r.params["approvalId"]!;
     found(await approvals.get(tx, ws, id));
     return (
-      (await approvals.decide(tx, r.cause, ws, id, body.decision)) ??
-      fail("CONFLICT", "This approval was already decided.")
+      (await approvals.decide(
+        tx,
+        r.cause,
+        ws,
+        id,
+        body.decision,
+        body.payload,
+      )) ?? fail("CONFLICT", "This approval was already decided.")
     );
   });
 

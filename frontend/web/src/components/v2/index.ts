@@ -1,4 +1,5 @@
 export { AddSourcePanel } from "./add-source-panel";
+export { ApprovalsInbox } from "./approvals-inbox";
 export { ItemHistoryDrawer } from "./item-history-drawer";
 export { LiveAnnouncer, LiveToast, changedCardClass } from "./live-feedback";
 export { ProjectWorkspace, type WorkspaceTabId } from "./project-workspace";
