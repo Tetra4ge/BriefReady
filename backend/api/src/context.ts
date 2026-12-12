@@ -12,13 +12,25 @@ import {
 import { fail, found } from "./errors";
 import type { Storage } from "./storage";
 
-export type Services = { db: Db; storage: Storage };
+export type EventPublisher = (
+  topic: string,
+  key: string,
+  value: string,
+  headers?: Record<string, string>,
+) => Promise<void>;
+
+export type Services = {
+  db: Db;
+  storage: Storage;
+  publishEvent?: EventPublisher;
+};
 
 /** What a use case gets for one request. */
 export type Request = Services & {
   user: AuthUser;
   cause: Cause;
   params: Record<string, string>;
+  query: Record<string, string | undefined>;
 };
 
 /**

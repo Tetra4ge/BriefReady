@@ -2,6 +2,7 @@ import * as api from "@briefready/contracts/v2";
 import { z } from "zod";
 import { TEXT_BODY_LIMIT } from "./config";
 import type { Request } from "./context";
+import * as deadLetters from "./services/dead-letters";
 import * as projects from "./services/projects";
 import * as review from "./services/review";
 import * as sources from "./services/sources";
@@ -10,6 +11,7 @@ import * as workspaces from "./services/workspaces";
 export type Route = {
   method: "GET" | "POST" | "PATCH" | "DELETE";
   url: string;
+  query?: z.ZodType;
   body?: z.ZodType;
   response?: z.ZodType;
   status?: 200 | 201 | 204;
@@ -286,5 +288,25 @@ export const ROUTES: Route[] = [
     url: `${P}/runs`,
     response: list(api.AgentRun),
     handler: review.listRuns,
+  },
+  {
+    method: "GET",
+    url: `${W}/dead-letters`,
+    query: deadLetters.DeadLetterQuery,
+    response: list(api.DeadLetter),
+    handler: deadLetters.listDeadLetters,
+  },
+  {
+    method: "POST",
+    url: `${W}/dead-letters/:deadLetterId/replay`,
+    response: api.DeadLetter,
+    handler: deadLetters.replayDeadLetter,
+  },
+  {
+    method: "POST",
+    url: `${W}/dead-letters/:deadLetterId/discard`,
+    body: api.DiscardDeadLetter,
+    response: api.DeadLetter,
+    handler: deadLetters.discardDeadLetter,
   },
 ];

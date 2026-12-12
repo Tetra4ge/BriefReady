@@ -200,6 +200,7 @@ export async function buildApp(deps: AppDeps) {
         ...(names.length && {
           params: z.object(Object.fromEntries(names.map((n) => [n, z.uuid()]))),
         }),
+        ...(route.query && { querystring: route.query }),
         ...(route.body && { body: route.body }),
         ...(route.response && {
           response: { [route.status ?? 200]: route.response },
@@ -210,8 +211,10 @@ export async function buildApp(deps: AppDeps) {
         const context: Request = {
           db: deps.db,
           storage: deps.storage,
+          publishEvent: deps.publishEvent,
           user: request.user!,
           params: (request.params ?? {}) as Record<string, string>,
+          query: (request.query ?? {}) as Record<string, string | undefined>,
           cause: {
             actor: { kind: "user", id: request.user!.userId },
             traceParent: request.trace.traceParent,

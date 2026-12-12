@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Page, Section } from "@/components/marketing/page";
 import { buttonClass } from "@/components/ui/cx";
@@ -54,11 +55,16 @@ export default async function App() {
           We could not reach the BriefReady service. Try again in a moment.
         </p>
       )}
-      <form action="/auth/signout" method="post">
-        <button type="submit" className={buttonClass()}>
-          Sign out
-        </button>
-      </form>
+      <div className="flex items-center gap-4">
+        <Link href="/app/dead-letters" className="text-sm underline">
+          Dead letters
+        </Link>
+        <form action="/auth/signout" method="post">
+          <button type="submit" className={buttonClass()}>
+            Sign out
+          </button>
+        </form>
+      </div>
     </Page>
   );
 }
