@@ -38,7 +38,7 @@ More in [architecture](docs/architecture.md) and [Assumption Guard](docs/assumpt
 
 ## Run it locally
 
-Needs **Node 24 or later** (and **Docker Desktop** with ~8 GB RAM for the full v2 platform).
+Needs **Node 24 or later**, **Docker Desktop** (~8 GB RAM) for the full v2 platform, and **`uv`** (Python 3.11+) for the Python extractor.
 
 ### 1. Install and configure Groq
 
@@ -64,6 +64,28 @@ npm run platform:seed        # Loads demo data (sign in at /signin as demo-owner
 npm run test:db              # Runs database, RLS, API, and event backbone tests against the platform
 npm run dev                  # Starts platform + web (http://localhost:3000), API (http://localhost:4000/docs), and workers
 ```
+
+To run the Python file/audio extractor alongside the platform:
+
+```bash
+cd backend/extractor
+uv sync --dev
+cp .env.example .env.local   # set SUPABASE_SECRET_KEY (and GROQ_API_KEY for audio)
+npm run dev --workspace=@briefready/extractor
+```
+
+## Tools & infrastructure (how each piece is used)
+
+| Tool / Service | Where it runs | Purpose in BriefReady |
+|---|---|---|
+| **Redpanda (Kafka API)** | Docker (`localhost:19092`, Console `:18080`) | Event bus (`br.sources`, `br.analysis`, `br.client`, `br.calls`, `br.briefs`, `br.system`, plus `*.dlq`). Carries event IDs/metadata keyed by `project_id` (never raw client text) so projects stay ordered and failures isolate to DLQs. |
+| **Debezium / Polling Relay** | Docker (`:18085`) / `backend/events` | Streams committed rows from `public.outbox` in Postgres WAL to Redpanda so no event is lost or emitted on a rolled-back transaction. |
+| **Supabase (Postgres, Auth, Storage, Mailpit)** | Docker (`127.0.0.1:54321–54324`) | Tenant-isolated database with Row-Level Security (`br_member`, `br_internal`, `br_portal`), magic-link auth, uploaded file storage, and local email inbox. |
+| **Redis** | Docker (`localhost:16379`) | Rate limiting and short-lived caching for `backend/api`. |
+| **Temporal** | Docker (`localhost:17233`, UI `:18233`) | Durable workflow orchestration for multi-step agent runs, debounced analysis, and client follow-up loops (Phases 12–13). |
+| **OpenTelemetry + Jaeger** | Docker (`:14318`, UI `:16686`) | Distributed trace context (`trace_parent`) propagated from HTTP requests through the outbox and Kafka consumers. |
+| **Groq (`openai/gpt-oss-120b` & Whisper)** | `backend/llm`, `backend/extractor` | Strict JSON Schema proposal generation (`openai/gpt-oss-120b`) and batch audio transcription (`whisper-large-v3-turbo`). |
+| **TypeScript Segmenter & Python Extractor** | `shared/core/src/segmenter`, `backend/extractor` | Python extracts text + structure hints (PDF, DOCX, EML, WhatsApp exports, OCR, audio); TypeScript segments & runs rules deterministically (ADR-008). |
 
 | Command | What it does |
 |---|---|
@@ -92,7 +114,7 @@ backend/
   workers         event consumers and relay runner
   llm             model providers
   observability   tracing helpers
-  extractor       Python text extraction (Phase 11 Part 2)
+  extractor       Python text extraction (PDF, DOCX, EML, WhatsApp, OCR, audio)
   realtime        live updates (Phase 13)
   agents          AI agents (Phase 12)
 
