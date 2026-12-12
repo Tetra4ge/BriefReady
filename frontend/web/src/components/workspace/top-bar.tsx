@@ -5,6 +5,7 @@ import { ShieldCheck } from "lucide-react";
 import { useState } from "react";
 import { TYPE_NAMES } from "@briefready/core/compose/brief";
 import { GuardDialog } from "./dialogs";
+import { SaveAsProjectButton } from "@/components/analyse/save-as-project";
 import { useAppContext } from "@/components/analyse/store";
 import { Button, column, cx } from "@/components/ui/ui";
 
@@ -67,6 +68,13 @@ export function TopBar() {
           Guard: {report.quotesChecked} checked
           {changes.length > 0 && ` · ${changes.join(" · ")}`}
         </Button>
+
+        {state.result.meta.mode !== "demo" && (
+          <SaveAsProjectButton
+            requestText={state.result.originalText}
+            defaultTitle={view.brief.title.replace(/^Project brief:\s*/i, "")}
+          />
+        )}
 
         <div className="flex flex-wrap gap-2">
           {state.result.projectTypes.map(({ type }) => (
