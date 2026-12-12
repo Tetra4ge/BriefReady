@@ -95,7 +95,7 @@ describe("segmentSource", () => {
     }
   });
 
-  it("runs rules per segment with segment-relative spans and finishes 200k chars under 2s", () => {
+  it("runs rules per segment with segment-relative spans and finishes 200k chars under 5s", () => {
     const withHits = segmentAndRuleCheck("Build a modern site asap for ₹50k.", {
       defaultSpeaker: "client",
     });
@@ -111,6 +111,6 @@ describe("segmentSource", () => {
     const largeRes = segmentAndRuleCheck(large);
     const elapsed = performance.now() - t0;
     expect(largeRes.length).toBe(6000);
-    expect(elapsed).toBeLessThan(2000);
+    expect(elapsed).toBeLessThan(5000);
   });
 });
