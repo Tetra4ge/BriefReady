@@ -285,3 +285,28 @@ export const QuickImportResult = z.object({
   projectId: id,
   sourceId: id,
 });
+
+export const DeadLetterStatus = z.enum(["open", "replayed", "discarded"]);
+export const DeadLetter = z.object({
+  id,
+  workspaceId: id,
+  projectId: id.nullable(),
+  eventId: id,
+  eventType: z.string(),
+  topic: z.string(),
+  consumerGroup: z.string(),
+  partitionKey: z.string(),
+  envelope: z.record(z.string(), z.unknown()),
+  errorCode: z.string(),
+  errorMessage: z.string().nullable(),
+  attempts: z.int(),
+  firstFailedAt: time,
+  status: DeadLetterStatus,
+  resolutionReason: z.string().nullable(),
+  resolvedAt: time.nullable(),
+  resolvedBy: id.nullable(),
+  createdAt: time,
+});
+export const DiscardDeadLetter = z.strictObject({
+  reason: z.string().trim().min(1).max(500),
+});
