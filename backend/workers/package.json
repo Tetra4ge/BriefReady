@@ -9,11 +9,19 @@
   "scripts": {
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "dev": "tsx watch --env-file=.env.local src/index.ts",
+    "start": "tsx --env-file=.env.local src/index.ts"
   },
-  "dependencies": {},
+  "dependencies": {
+    "@briefready/contracts": "*",
+    "@briefready/db": "*",
+    "@briefready/events": "*",
+    "@briefready/observability": "*"
+  },
   "devDependencies": {
     "@briefready/eslint-config": "*",
-    "@briefready/tsconfig": "*"
+    "@briefready/tsconfig": "*",
+    "tsx": "^4.23.15"
   }
 }

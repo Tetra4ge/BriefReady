@@ -9,10 +9,15 @@
   "scripts": {
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "test:db": "vitest run --config vitest.db.config.mts"
   },
   "dependencies": {
-    "@briefready/contracts": "*"
+    "@briefready/contracts": "*",
+    "@briefready/db": "*",
+    "@briefready/observability": "*",
+    "kafkajs": "^2.2.4",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@briefready/eslint-config": "*",
