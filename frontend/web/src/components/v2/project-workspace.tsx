@@ -12,12 +12,20 @@ import * as Tabs from "@radix-ui/react-tabs";
 import { ShieldCheck } from "lucide-react";
 import { useMemo, useState } from "react";
 import type { z } from "zod";
-import { LabelBadge, cx } from "@/components/ui/ui";
-import { adaptV2ProjectView } from "@/state/v2/adapter";
+import { BriefTab } from "@/components/brief/brief-tab";
+import { ChecklistTab } from "@/components/checklist/checklist-tab";
+import { QuestionsTab } from "@/components/questions/questions-tab";
+import { ReviewTab } from "@/components/review/review-tab";
+import { cx } from "@/components/ui/ui";
+import {
+  adaptV2ProjectView,
+  adaptV2ToAnalysisResult,
+} from "@/state/v2/adapter";
 import { AddSourcePanel } from "./add-source-panel";
-import { LiveAnnouncer, LiveToast, changedCardClass } from "./live-feedback";
+import { LiveAnnouncer, LiveToast } from "./live-feedback";
 import { SourcesTab } from "./sources-tab";
 import { TimelineTab } from "./timeline-tab";
+import { V1AdapterProvider } from "./v1-adapter-provider";
 
 type ProjectDto = z.infer<typeof Project>;
 type ItemDto = z.infer<typeof Item>;
@@ -77,11 +85,24 @@ export function ProjectWorkspace({
     () => adaptV2ProjectView({ project, items, questions }),
     [project, items, questions],
   );
+  const analysisResult = useMemo(
+    () => adaptV2ToAnalysisResult({ project, items, questions }),
+    [project, items, questions],
+  );
 
-  const handleJumpToEvidence = (sourceId: string, segmentId: string) => {
-    setSelectedSourceId(sourceId);
-    setActiveSegmentId(segmentId);
-    onSelectSource(sourceId);
+  const handleJumpToEvidence = (span: { start: number; end: number }) => {
+    for (const evList of view.evidenceByItemId.values()) {
+      const match = evList.find(
+        (ev) => ev.start === span.start && ev.end === span.end,
+      );
+      if (match) {
+        setSelectedSourceId(match.sourceId);
+        setActiveSegmentId(match.segmentId);
+        onSelectSource(match.sourceId);
+        setTab("sources");
+        return;
+      }
+    }
     setTab("sources");
   };
 
@@ -140,126 +161,43 @@ export function ProjectWorkspace({
           ))}
         </Tabs.List>
 
-        <Tabs.Content value="review" className="space-y-3">
-          {view.items.length === 0 ? (
-            <p className="text-small text-text-secondary rounded-card border-border border p-4">
-              No findings yet. Add a source to start analysis.
-            </p>
-          ) : (
-            view.items.map((item) => {
-              const rawItem = items.find((i) => i.id === item.id);
-              const evidenceLinks = view.evidenceByItemId.get(item.id) ?? [];
-              return (
-                <article
-                  key={item.id}
-                  className={cx(
-                    "rounded-card border-border bg-surface shadow-card border p-4",
-                    changedCardClass(changedItemIds.has(item.id)),
-                  )}
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <LabelBadge label={item.label} />
-                      <span className="font-semibold">{item.slotName}</span>
-                    </div>
-                    {rawItem && (
-                      <button
-                        type="button"
-                        onClick={() => onOpenHistory(rawItem)}
-                        className="text-small text-text-secondary hover:underline"
-                      >
-                        History (v{rawItem.current.number})
-                      </button>
+        <V1AdapterProvider
+          result={analysisResult}
+          onJumpToEvidence={handleJumpToEvidence}
+        >
+          <Tabs.Content value="review" className="space-y-3">
+            <ReviewTab />
+            {items.length > 0 && (
+              <div className="flex flex-wrap gap-2 pt-2">
+                {items.map((rawItem) => (
+                  <button
+                    key={rawItem.id}
+                    type="button"
+                    onClick={() => onOpenHistory(rawItem)}
+                    className={cx(
+                      "rounded-chip border-border bg-surface text-small border px-2.5 py-1 hover:bg-surface-muted",
+                      changedItemIds.has(rawItem.id) && "border-brand-yellow",
                     )}
-                  </div>
-                  <p className="mt-2 font-medium">{item.summary}</p>
-                  <p className="text-small text-text-secondary mt-1">
-                    {item.reason}
-                  </p>
-                  {evidenceLinks.length > 0 && (
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      {evidenceLinks.map((ev, idx) => (
-                        <button
-                          key={`${ev.segmentId}-${idx}`}
-                          type="button"
-                          onClick={() =>
-                            handleJumpToEvidence(ev.sourceId, ev.segmentId)
-                          }
-                          className="rounded-chip bg-brand-yellow-soft text-small px-2 py-0.5 text-left hover:underline"
-                        >
-                          &ldquo;{ev.quote}&rdquo;
-                        </button>
-                      ))}
-                    </div>
-                  )}
-                </article>
-              );
-            })
-          )}
-        </Tabs.Content>
-
-        <Tabs.Content value="questions" className="space-y-2">
-          {view.questions.length === 0 ? (
-            <p className="text-small text-text-secondary rounded-card border-border border p-4">
-              No open questions.
-            </p>
-          ) : (
-            <ol className="space-y-2">
-              {view.questions.map((q, index) => (
-                <li
-                  key={q.id}
-                  className="rounded-card border-border bg-surface border p-3"
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-medium">
-                      {index + 1}. {q.text}
-                    </span>
-                    <span className="rounded-chip bg-surface-muted text-small shrink-0 px-2 py-0.5 capitalize">
-                      {q.tier.replaceAll("_", " ")}
-                    </span>
-                  </div>
-                  <p className="text-small text-text-secondary mt-1">{q.why}</p>
-                </li>
-              ))}
-            </ol>
-          )}
-        </Tabs.Content>
-
-        <Tabs.Content value="brief" className="space-y-2">
-          {view.items
-            .filter((item) => item.label === "confirmed")
-            .map((item) => (
-              <div
-                key={item.id}
-                className="rounded-card border-border bg-surface border p-3"
-              >
-                <p className="text-small text-text-secondary font-medium">
-                  {item.slotName}
-                </p>
-                <p className="mt-1">{item.summary}</p>
+                  >
+                    History: {rawItem.slot} (v{rawItem.current.number})
+                  </button>
+                ))}
               </div>
-            ))}
-          {view.items.every((item) => item.label !== "confirmed") && (
-            <p className="text-small text-text-secondary rounded-card border-border border p-4">
-              Nothing is confirmed yet. All brief fields read &ldquo;To be
-              confirmed&rdquo;.
-            </p>
-          )}
-        </Tabs.Content>
+            )}
+          </Tabs.Content>
 
-        <Tabs.Content value="checklist" className="space-y-2">
-          {view.items
-            .filter((item) => item.label === "confirmed")
-            .map((item) => (
-              <div
-                key={item.id}
-                className="rounded-card border-border bg-surface flex items-center gap-2 border p-3"
-              >
-                <span aria-hidden>✓</span>
-                <span>{item.summary}</span>
-              </div>
-            ))}
-        </Tabs.Content>
+          <Tabs.Content value="questions">
+            <QuestionsTab />
+          </Tabs.Content>
+
+          <Tabs.Content value="brief">
+            <BriefTab />
+          </Tabs.Content>
+
+          <Tabs.Content value="checklist">
+            <ChecklistTab />
+          </Tabs.Content>
+        </V1AdapterProvider>
 
         <Tabs.Content value="sources" className="space-y-4">
           <AddSourcePanel

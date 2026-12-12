@@ -147,7 +147,7 @@ function useApp(initialExample?: string) {
   };
 }
 
-const Context = createContext<ReturnType<typeof useApp> | null>(null);
+export const AppContext = createContext<ReturnType<typeof useApp> | null>(null);
 
 export function AppProvider({
   initialExample,
@@ -156,11 +156,11 @@ export function AppProvider({
   initialExample?: string;
   children: ReactNode;
 }) {
-  return <Context value={useApp(initialExample)}>{children}</Context>;
+  return <AppContext value={useApp(initialExample)}>{children}</AppContext>;
 }
 
 export function useAppContext() {
-  const app = useContext(Context);
+  const app = useContext(AppContext);
   if (!app) throw new Error("AppProvider is missing");
   return app;
 }

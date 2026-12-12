@@ -1,4 +1,5 @@
 import type {
+  AnalysisResult,
   Item as V1Item,
   Label,
   Question as V1Question,
@@ -11,6 +12,7 @@ import type {
   Question as V2Question,
 } from "@briefready/contracts/v2";
 import { slotById } from "@briefready/core/checklists";
+import { composeBrief, composeChecklist } from "@briefready/core/compose";
 import type { z } from "zod";
 
 export type V2ItemDto = z.infer<typeof V2Item>;
@@ -131,6 +133,7 @@ export function summarizeRunChange(
 }
 
 /** Shapes v2 API data for reuse with v1 Review, Questions, Brief, and Checklist tabs. */
+/** Shapes v2 API data for reuse with v1 Review, Questions, Brief, and Checklist tabs. */
 export function adaptV2ProjectView(input: {
   project: V2ProjectDto;
   items: V2ItemDto[];
@@ -156,5 +159,85 @@ export function adaptV2ProjectView(input: {
         })),
       ]),
     ),
+  };
+}
+
+/**
+ * Builds a complete v1 AnalysisResult from v2 API DTOs so the existing v1
+ * ReviewTab, QuestionsTab, BriefTab, and ChecklistTab can be reused unchanged.
+ */
+export function adaptV2ToAnalysisResult(input: {
+  project: V2ProjectDto;
+  items: V2ItemDto[];
+  questions: V2QuestionDto[];
+  standardTerms?: string[];
+}): AnalysisResult {
+  const adapted = adaptV2ProjectView(input);
+  const activeSlots = input.project.activeSlots as SlotId[];
+  const projectTypes = input.project.projectTypes.map((type) => ({
+    type,
+    evidence: [],
+    source: "model" as const,
+  }));
+  const standardTerms = input.standardTerms ?? [];
+  const assumptions = input.items
+    .filter((item) => !item.hidden && item.isAssumption)
+    .map((item) => ({
+      slot: item.slot as SlotId,
+      text: item.current.summary,
+    }));
+
+  const brief = composeBrief({
+    items: adapted.items,
+    activeSlots,
+    projectTypes,
+    standardTerms,
+    assumptions,
+  });
+  const checklist = composeChecklist(adapted.items);
+
+  return {
+    requestId: input.project.id,
+    originalText: "",
+    sentences: [],
+    projectTypes,
+    activeSlots,
+    items: adapted.items,
+    ruleHits: [],
+    tensions: [],
+    questions: adapted.questions,
+    brief,
+    checklist,
+    readiness: adapted.readiness,
+    guardReport: {
+      quotesChecked: 0,
+      exact: 0,
+      repaired: 0,
+      downgraded: 0,
+      removed: 0,
+      addedMissing: 0,
+      addedFromRules: 0,
+      dismissedHits: 0,
+      entries: [],
+    },
+    standardTerms,
+    warnings: [],
+    meta: {
+      mode: "full",
+      model: "",
+      promptVersion: "v2",
+      appVersion: "2.0.0",
+      timings: {
+        rules: 0,
+        llm: 0,
+        parse: 0,
+        guard: 0,
+        gaps: 0,
+        questions: 0,
+        compose: 0,
+        total: 0,
+      },
+      retried: false,
+    },
   };
 }
