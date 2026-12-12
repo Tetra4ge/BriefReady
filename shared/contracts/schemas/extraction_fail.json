@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "reasonCode": {
+      "type": "string",
+      "enum": [
+        "UNSUPPORTED_FILE",
+        "EMPTY_TEXT",
+        "TOO_LONG",
+        "OCR_FAILED",
+        "TRANSCRIPTION_FAILED",
+        "PROVIDER_UNAVAILABLE",
+        "DUPLICATE_OF"
+      ]
+    },
+    "message": {
+      "type": "string",
+      "maxLength": 500
+    }
+  },
+  "required": [
+    "reasonCode"
+  ],
+  "additionalProperties": false
+}
