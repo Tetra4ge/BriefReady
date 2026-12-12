@@ -22,10 +22,7 @@ export async function beginExtraction(r: Request) {
   return row;
 }
 
-export async function completeExtraction(
-  r: Request,
-  body: ExtractionComplete,
-) {
+export async function completeExtraction(r: Request, body: ExtractionComplete) {
   const sourceId = r.params["sourceId"]!;
   return found(
     await withInternal(r.db, (tx) =>

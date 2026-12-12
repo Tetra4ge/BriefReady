@@ -206,7 +206,10 @@ export function DeadLetterConsole({
       </div>
 
       {message && (
-        <p role="status" className="rounded border bg-stone-50 px-3 py-2 text-sm">
+        <p
+          role="status"
+          className="rounded border bg-stone-50 px-3 py-2 text-sm"
+        >
           {message}
         </p>
       )}

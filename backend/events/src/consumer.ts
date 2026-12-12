@@ -1,4 +1,8 @@
-import type { EventEnvelope, EventPayload, EventType } from "@briefready/contracts/v2";
+import type {
+  EventEnvelope,
+  EventPayload,
+  EventType,
+} from "@briefready/contracts/v2";
 import { withInternal, type Db, type Tx } from "@briefready/db";
 import { startSpan, traceContext } from "@briefready/observability";
 import type { Kafka, Producer } from "kafkajs";

@@ -45,7 +45,10 @@ describe("event backbone (db + redpanda)", () => {
     await withInternal(db, async (tx) => {
       const ws = await tx
         .insertInto("workspace")
-        .values({ name: "Events Test WS", slug: `ev-${randomUUID().slice(0, 8)}` })
+        .values({
+          name: "Events Test WS",
+          slug: `ev-${randomUUID().slice(0, 8)}`,
+        })
         .returning("id")
         .executeTakeFirstOrThrow();
       workspaceId = ws.id;

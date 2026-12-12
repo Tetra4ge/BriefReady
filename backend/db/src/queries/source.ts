@@ -102,11 +102,7 @@ export async function create(
 }
 
 /** Marks a pending source as segmenting when routed to the TypeScript segmenter. */
-export async function markSegmenting(
-  tx: Tx,
-  projectId: string,
-  id: string,
-) {
+export async function markSegmenting(tx: Tx, projectId: string, id: string) {
   return tx
     .updateTable("source")
     .set({ status: "segmenting" })

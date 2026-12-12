@@ -30,7 +30,11 @@ function sampleEnvelope(type: EventType): EventEnvelope {
     "source.ingested": { sourceId: id, segmentCount: 3, ruleHitCount: 1 },
     "source.failed": { sourceId: id, stage: "extract", reasonCode: "CORRUPT" },
     "call.started": { callId: id },
-    "call.segment.final": { callId: id, segmentId: randomUUID(), speaker: "client" },
+    "call.segment.final": {
+      callId: id,
+      segmentId: randomUUID(),
+      speaker: "client",
+    },
     "call.ended": { callId: id, durationMs: 5000 },
     "analysis.started": { runId: id, graph: "analysis" },
     "analysis.step": {

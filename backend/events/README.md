@@ -17,8 +17,8 @@ Uses `kafkajs` (pure TypeScript/JavaScript, zero native bindings) for cross-plat
 
 ## Consumer registry
 
-| Name | Group ID | Topics | Event types | Effect |
-|---|---|---|---|---|
-| `debug` (dev only) | `debug-logger` | `br.*` | `*` | Logs event type, id, project id, trace id |
-| `source-router` | `source-router` | `br.sources` | `source.created` | Marks text sources `segmenting`; leaves files/audio for Python extractor |
-| `dead-letter-indexer` | `dead-letter-indexer` | `*.dlq` | `*` | Inserts dead-letter rows into `public.dead_letter` |
+| Name                  | Group ID              | Topics       | Event types      | Effect                                                                   |
+| --------------------- | --------------------- | ------------ | ---------------- | ------------------------------------------------------------------------ |
+| `debug` (dev only)    | `debug-logger`        | `br.*`       | `*`              | Logs event type, id, project id, trace id                                |
+| `source-router`       | `source-router`       | `br.sources` | `source.created` | Marks text sources `segmenting`; leaves files/audio for Python extractor |
+| `dead-letter-indexer` | `dead-letter-indexer` | `*.dlq`      | `*`              | Inserts dead-letter rows into `public.dead_letter`                       |

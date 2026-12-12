@@ -29,7 +29,11 @@ export function defaultPayloadFor<T extends EventType>(
       reasonCode: "UNREADABLE",
     },
     "call.started": { callId: id },
-    "call.segment.final": { callId: id, segmentId: zeroId(), speaker: "client" },
+    "call.segment.final": {
+      callId: id,
+      segmentId: zeroId(),
+      speaker: "client",
+    },
     "call.ended": { callId: id, durationMs: 12000 },
     "analysis.started": { runId: id, graph: "analysis" },
     "analysis.step": {

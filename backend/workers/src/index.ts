@@ -42,8 +42,12 @@ async function main() {
   for (const spec of CONSUMER_REGISTRY) {
     if (spec.devOnly && !isDev) continue;
     if (spec.name === "dead-letter-indexer") {
-      stoppers.push(await startDeadLetterIndexer({ kafka, db, groupId: spec.groupId }));
-      console.info(`[workers] consumer started: ${spec.name} (${spec.groupId})`);
+      stoppers.push(
+        await startDeadLetterIndexer({ kafka, db, groupId: spec.groupId }),
+      );
+      console.info(
+        `[workers] consumer started: ${spec.name} (${spec.groupId})`,
+      );
     } else if (spec.handler) {
       stoppers.push(
         await startConsumer({
@@ -55,14 +59,18 @@ async function main() {
           handler: spec.handler,
         }),
       );
-      console.info(`[workers] consumer started: ${spec.name} (${spec.groupId})`);
+      console.info(
+        `[workers] consumer started: ${spec.name} (${spec.groupId})`,
+      );
     }
   }
 
   const shutdown = async () => {
     console.info("[workers] shutting down...");
     for (const s of stoppers) {
-      await s.stop().catch((err) => console.error("[workers] stop error:", err));
+      await s
+        .stop()
+        .catch((err) => console.error("[workers] stop error:", err));
     }
     await producer.disconnect().catch(() => {});
     await db.destroy().catch(() => {});

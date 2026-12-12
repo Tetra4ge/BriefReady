@@ -198,7 +198,10 @@ export async function buildApp(deps: AppDeps) {
       given.length === expected.length &&
       timingSafeEqual(Buffer.from(given), Buffer.from(expected));
     if (!ok) fail("UNAUTHENTICATED", "Valid internal secret required.");
-    request.user = { userId: "00000000-0000-0000-0000-000000000000", email: null };
+    request.user = {
+      userId: "00000000-0000-0000-0000-000000000000",
+      email: null,
+    };
   };
 
   for (const route of ROUTES) {

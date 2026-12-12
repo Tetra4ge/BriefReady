@@ -32,15 +32,10 @@ export const replayDeadLetter = (r: Request) =>
       return fail("INTERNAL", "Event publisher is not configured.");
     }
     const envelope = row.envelope as Record<string, unknown>;
-    await publish(
-      row.topic,
-      row.partitionKey,
-      JSON.stringify(envelope),
-      {
-        id: JSON.stringify(row.eventId),
-        eventType: JSON.stringify(row.eventType),
-      },
-    );
+    await publish(row.topic, row.partitionKey, JSON.stringify(envelope), {
+      id: JSON.stringify(row.eventId),
+      eventType: JSON.stringify(row.eventType),
+    });
     return found(
       await deadLetters.markReplayed(
         tx,

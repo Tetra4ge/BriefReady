@@ -78,7 +78,8 @@ export function parseKafkaMessage(
       error: "Empty message value",
     };
   }
-  const text = typeof rawValue === "string" ? rawValue : rawValue.toString("utf8");
+  const text =
+    typeof rawValue === "string" ? rawValue : rawValue.toString("utf8");
   let parsedJson: unknown;
   try {
     parsedJson = JSON.parse(text);

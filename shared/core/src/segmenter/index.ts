@@ -109,11 +109,7 @@ export function segmentSource(
     const sentences = indexSentences(slice);
     if (sentences.length === 0) continue;
 
-    const times = distributeTimestamps(
-      sentences,
-      hint.startedMs,
-      hint.endedMs,
-    );
+    const times = distributeTimestamps(sentences, hint.startedMs, hint.endedMs);
 
     for (let i = 0; i < sentences.length; i++) {
       const s = sentences[i]!;
