@@ -9,6 +9,7 @@ export * as auditLog from "./queries/audit-log";
 export * as briefs from "./queries/brief";
 export * as calls from "./queries/call";
 export * as clients from "./queries/client";
+export * as deadLetters from "./queries/dead-letter";
 export * as embeddings from "./queries/embedding";
 export * as items from "./queries/item";
 export * as portal from "./queries/portal";

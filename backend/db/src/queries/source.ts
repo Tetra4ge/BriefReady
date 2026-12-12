@@ -95,6 +95,22 @@ export async function create(
   return (await get(tx, scope.projectId, id))!;
 }
 
+/** Marks a pending source as segmenting when routed to the TypeScript segmenter. */
+export async function markSegmenting(
+  tx: Tx,
+  projectId: string,
+  id: string,
+) {
+  return tx
+    .updateTable("source")
+    .set({ status: "segmenting" })
+    .where("id", "=", id)
+    .where("projectId", "=", projectId)
+    .where("status", "=", "pending")
+    .returning("id")
+    .executeTakeFirst();
+}
+
 /** Queues a failed source again. Returns nothing unless it had failed. */
 export async function retry(
   tx: Tx,
