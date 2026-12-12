@@ -12,7 +12,7 @@ import {
   validatorCompiler,
 } from "fastify-type-provider-zod";
 import type { Redis } from "ioredis";
-import { RealtimeTicketRecord } from "@briefready/contracts/v2";
+import { QuestionSet, RealtimeTicketRecord } from "@briefready/contracts/v2";
 import { randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { BODY_LIMIT, type Limits } from "./config";
@@ -20,6 +20,7 @@ import { inWorkspace, type Request, type Services } from "./context";
 import { AppError, fail, STATUS } from "./errors";
 import { rateLimiter } from "./rate-limit";
 import { ROUTES } from "./routes";
+import * as portalService from "./services/portal";
 
 export type AppDeps = Services & {
   redis: Redis;
@@ -287,6 +288,129 @@ export async function buildApp(deps: AppDeps) {
       );
       reply.status(201);
       return { ticket, expiresInSeconds: ttlSeconds };
+    },
+  );
+
+  const portalTokenLimit = { max: 30, windowSeconds: 600 };
+  const webOrigin = deps.webOrigins[0] ?? "http://localhost:3000";
+
+  const makeContext = (request: FastifyRequest): Request => ({
+    db: deps.db,
+    storage: deps.storage,
+    publishEvent: deps.publishEvent,
+    user: request.user!,
+    params: (request.params ?? {}) as Record<string, string>,
+    query: (request.query ?? {}) as Record<string, string | undefined>,
+    cause: {
+      actor: { kind: "user", id: request.user!.userId },
+      traceParent: request.trace.traceParent,
+    },
+  });
+
+  app.post(
+    "/v1/workspaces/:workspaceId/projects/:projectId/portal-links",
+    {
+      schema: {
+        security: [{ bearer: [] }],
+        params: z.object({ workspaceId: z.uuid(), projectId: z.uuid() }),
+        body: QuestionSet,
+      },
+      onRequest: [perIp, authenticate],
+    },
+    async (request, reply) => {
+      const result = await portalService.createPortalLink(
+        makeContext(request),
+        request.body,
+        webOrigin,
+      );
+      reply.status(201);
+      return result;
+    },
+  );
+
+  app.post(
+    "/v1/workspaces/:workspaceId/projects/:projectId/portal-links/:linkId/revoke",
+    {
+      schema: {
+        security: [{ bearer: [] }],
+        params: z.object({
+          workspaceId: z.uuid(),
+          projectId: z.uuid(),
+          linkId: z.uuid(),
+        }),
+      },
+      onRequest: [perIp, authenticate],
+    },
+    async (request) => portalService.revokePortalLink(makeContext(request)),
+  );
+
+  app.post(
+    "/v1/workspaces/:workspaceId/projects/:projectId/portal-links/:linkId/regenerate",
+    {
+      schema: {
+        security: [{ bearer: [] }],
+        params: z.object({
+          workspaceId: z.uuid(),
+          projectId: z.uuid(),
+          linkId: z.uuid(),
+        }),
+      },
+      onRequest: [perIp, authenticate],
+    },
+    async (request, reply) => {
+      const result = await portalService.regeneratePortalLink(
+        makeContext(request),
+        webOrigin,
+      );
+      reply.status(201);
+      return result;
+    },
+  );
+
+  app.get(
+    "/v1/portal/:token",
+    {
+      schema: {
+        hide: true,
+        params: z.object({ token: z.string().min(16).max(128) }),
+      },
+      onRequest: [perIp],
+    },
+    async (request) => {
+      const { token } = request.params;
+      await limit(`portal:${token}`, portalTokenLimit);
+      return portalService.getPublicPortal(deps.db, token);
+    },
+  );
+
+  app.post(
+    "/v1/portal/:token/submit",
+    {
+      schema: {
+        hide: true,
+        params: z.object({ token: z.string().min(16).max(128) }),
+        body: z.strictObject({
+          answers: z
+            .array(
+              z.strictObject({
+                questionId: z.uuid(),
+                text: z.string().max(2000),
+              }),
+            )
+            .min(1)
+            .max(50),
+        }),
+      },
+      onRequest: [perIp],
+    },
+    async (request) => {
+      const { token } = request.params;
+      await limit(`portal:${token}`, portalTokenLimit);
+      return portalService.submitPublicPortal(
+        deps.db,
+        token,
+        request.body.answers,
+      );
     },
   );
 
