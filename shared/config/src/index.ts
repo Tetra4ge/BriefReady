@@ -18,6 +18,7 @@ import datePatterns from "./date-patterns.json";
 import demo from "./demo.json";
 import examples from "./examples.json";
 import lexicon from "./lexicon.json";
+import multisourceGuard from "./multisource-guard.json";
 import questionTemplates from "./question-templates.json";
 import slots from "./slots.json";
 import typeKeywords from "./type-keywords.json";
@@ -35,8 +36,21 @@ export function parseConfig<T>(
   throw new Error(`Invalid config ${file}\n${problems.join("\n")}`);
 }
 
+const MultisourceGuard = z.object({
+  assentWindowMs: z.number().positive(),
+  assentLexicon: z.array(z.string().min(1)),
+  hedgeWords: z.array(z.string().min(1)),
+  confidence: z.object({ high: z.number(), low: z.number() }),
+  changeWording: z.array(z.string().min(1)),
+});
+
 /** Validated once, when first imported. */
 export const config = {
+  multisourceGuard: parseConfig(
+    "multisource-guard.json",
+    MultisourceGuard,
+    multisourceGuard,
+  ),
   slots: parseConfig("slots.json", z.array(Slot), slots),
   checklists: parseConfig("checklists.json", z.array(Checklist), checklists),
   typeKeywords: parseConfig(

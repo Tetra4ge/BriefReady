@@ -111,12 +111,12 @@ backend/
   db              database schema, security rules and queries
   auth            sign-in token checks
   events          event codec, polling relay, idempotent consumer framework, registry
-  workers         event consumers and relay runner
-  llm             model providers
+  workers         Temporal worker (analysis queue) and Redpanda event consumers
+  llm             LLM gateway (routing, circuit breaker, redaction, accounting)
   observability   tracing helpers
   extractor       Python text extraction (PDF, DOCX, EML, WhatsApp, OCR, audio)
   realtime        live updates (Phase 13)
-  agents          AI agents (Phase 12)
+  agents          analysis graph, versioned prompts, and Phase 13–15 scaffolds
 
 shared/           used by both sides
   contracts       every data shape, defined once

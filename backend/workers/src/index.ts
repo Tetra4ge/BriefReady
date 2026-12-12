@@ -7,10 +7,21 @@ import {
   startDeadLetterIndexer,
   startPollingRelay,
 } from "@briefready/events";
+import {
+  createFallbackGroqProvider,
+  createGroqProvider,
+  createLlmGateway,
+} from "@briefready/llm";
+import { Client, Connection } from "@temporalio/client";
+import { NativeConnection, Worker } from "@temporalio/worker";
+import { fileURLToPath } from "node:url";
+import { createAnalyzeActivity } from "./activities/analyze";
+import { createAnalysisStarterConsumer } from "./consumers/analysis-starter";
 
 async function main() {
   const databaseUrl = process.env.DATABASE_URL;
   const brokersRaw = process.env.KAFKA_BROKERS ?? "localhost:19092";
+  const temporalAddress = process.env.TEMPORAL_ADDRESS ?? "localhost:17233";
   if (!databaseUrl) {
     throw new Error("DATABASE_URL is required for @briefready/workers");
   }
@@ -23,6 +34,11 @@ async function main() {
   const kafka = createKafka({ brokers, clientId: "briefready-workers" });
   const producer = kafka.producer();
   await producer.connect();
+
+  const gateway = createLlmGateway({
+    primary: createGroqProvider(process.env),
+    fallback: createFallbackGroqProvider(process.env),
+  });
 
   const stoppers: { stop: () => Promise<void> }[] = [];
 
@@ -37,6 +53,32 @@ async function main() {
     );
     console.info("[workers] polling relay started");
   }
+
+  // Temporal Worker + Client (analysis queue)
+  const nativeConn = await NativeConnection.connect({
+    address: temporalAddress,
+  });
+  const clientConn = await Connection.connect({ address: temporalAddress });
+  const temporalClient = new Client({ connection: clientConn });
+
+  const worker = await Worker.create({
+    connection: nativeConn,
+    taskQueue: "analysis",
+    workflowsPath: fileURLToPath(
+      new URL("./workflows/analysis-starter.ts", import.meta.url),
+    ),
+    activities: createAnalyzeActivity({ db, gateway }),
+  });
+  const workerRun = worker.run();
+  stoppers.push({
+    async stop() {
+      worker.shutdown();
+      await workerRun;
+      await nativeConn.close();
+      await clientConn.close();
+    },
+  });
+  console.info("[workers] temporal worker started on queue: analysis");
 
   const isDev = process.env.NODE_ENV !== "production";
   for (const spec of CONSUMER_REGISTRY) {
@@ -64,6 +106,19 @@ async function main() {
       );
     }
   }
+
+  // Phase 12 analysis-starter consumer on source.ingested
+  stoppers.push(
+    await startConsumer({
+      kafka,
+      producer,
+      db,
+      groupId: "analysis-starter",
+      topics: ["br.sources"],
+      handler: createAnalysisStarterConsumer(temporalClient),
+    }),
+  );
+  console.info("[workers] consumer started: analysis-starter");
 
   const shutdown = async () => {
     console.info("[workers] shutting down...");

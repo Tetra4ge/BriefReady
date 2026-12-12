@@ -7,6 +7,7 @@
     "./checklists": "./src/checklists/index.ts",
     "./compose": "./src/compose/index.ts",
     "./export": "./src/export/index.ts",
+    "./guard-v2": "./src/guard-v2/index.ts",
     "./questions": "./src/questions/index.ts",
     "./rules": "./src/rules/index.ts",
     "./segmenter": "./src/segmenter/index.ts",
