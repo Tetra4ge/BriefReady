@@ -42,12 +42,21 @@ describe("analysis activity (db)", () => {
     await withInternal(db, async (tx) => {
       const ws = await tx
         .insertInto("workspace")
-        .values({ name: "Workers Test WS", slug: `wk-${randomUUID().slice(0, 8)}` })
+        .values({
+          name: "Workers Test WS",
+          slug: `wk-${randomUUID().slice(0, 8)}`,
+        })
         .returning("id")
         .executeTakeFirstOrThrow();
       workspaceId = ws.id;
-      await tx.insertInto("workspaceSettings").values({ workspaceId }).execute();
-      await tx.insertInto("member").values({ workspaceId, userId, role: "owner" }).execute();
+      await tx
+        .insertInto("workspaceSettings")
+        .values({ workspaceId })
+        .execute();
+      await tx
+        .insertInto("member")
+        .values({ workspaceId, userId, role: "owner" })
+        .execute();
       const client = await clients.create(
         tx,
         { actor: { kind: "user", id: userId } },
@@ -143,7 +152,11 @@ describe("analysis activity (db)", () => {
     expect(runs).toHaveLength(1);
     expect(runs[0]!.status).toBe("succeeded");
     expect(runs[0]!.steps.length).toBeGreaterThanOrEqual(8);
-    expect(projItems.some((i) => i.slot === "deadline" && i.current.label === "confirmed")).toBe(true);
+    expect(
+      projItems.some(
+        (i) => i.slot === "deadline" && i.current.label === "confirmed",
+      ),
+    ).toBe(true);
     expect(projQuestions.length).toBeGreaterThan(0);
     expect(projBriefs).toHaveLength(1);
   });

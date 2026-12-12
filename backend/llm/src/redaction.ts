@@ -1,5 +1,6 @@
 const EMAIL_RE = /[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g;
-const PHONE_RE = /(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{3,5}\)?[\s.-]?)?\d{3,5}[\s.-]?\d{4,5}/g;
+const PHONE_RE =
+  /(?:\+?\d{1,3}[\s.-]?)?(?:\(?\d{3,5}\)?[\s.-]?)?\d{3,5}[\s.-]?\d{4,5}/g;
 
 export type RedactionSession = {
   redact: (text: string) => string;
@@ -15,7 +16,9 @@ function escapeRegExp(s: string): string {
  * Replaces emails, phone numbers, and an optional client display name with
  * consistent placeholders within one call, and restores them in outputs/quotes.
  */
-export function createRedactionSession(clientName?: string | null): RedactionSession {
+export function createRedactionSession(
+  clientName?: string | null,
+): RedactionSession {
   const forward = new Map<string, string>();
   const reverse = new Map<string, string>();
   let emailCount = 0;

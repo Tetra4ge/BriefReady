@@ -78,7 +78,10 @@ function isAssentMatch(text: string): "assent" | "hedged" | "none" {
   const { assentLexicon, hedgeWords } = config.multisourceGuard;
   const hasHedge = hedgeWords.some((h) => norm.includes(h));
   const hasAssent = assentLexicon.some((a) =>
-    new RegExp(`(?:^|\\b)${a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:\\b|$)`, "i").test(norm),
+    new RegExp(
+      `(?:^|\\b)${a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:\\b|$)`,
+      "i",
+    ).test(norm),
   );
   if (hasAssent && hasHedge) return "hedged";
   if (hasAssent) return "assent";
@@ -171,7 +174,10 @@ export function guardSourceFindings(
     }
 
     // G1: Locate up to 3 quotes in the SAME source only
-    const locatedItems: { segment: GuardSegment; evidence: VerifiedEvidence }[] = [];
+    const locatedItems: {
+      segment: GuardSegment;
+      evidence: VerifiedEvidence;
+    }[] = [];
     let g1Failed = false;
     for (const q of prop.quotes.slice(0, 3)) {
       counts.quotesChecked++;
@@ -270,7 +276,9 @@ export function guardSourceFindings(
           action: "removed",
           slot: prop.slot,
           quote: locatedItems[0]!.evidence.quote,
-          note: isAudio ? "Said by you, not the client" : "Not the client's words",
+          note: isAudio
+            ? "Said by you, not the client"
+            : "Not the client's words",
         });
         continue;
       }

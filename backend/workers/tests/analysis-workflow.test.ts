@@ -30,9 +30,8 @@ vi.mock("@temporalio/workflow", () => ({
 
 describe("analysisStarterWorkflow", () => {
   it("debounces multiple sourceIngested signals into one batched activity call", async () => {
-    const { analysisStarterWorkflow } = await import(
-      "../src/workflows/analysis-starter"
-    );
+    const { analysisStarterWorkflow } =
+      await import("../src/workflows/analysis-starter");
 
     await analysisStarterWorkflow({
       workspaceId: "ws-1",

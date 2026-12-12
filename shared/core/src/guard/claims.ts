@@ -90,7 +90,11 @@ function numbersIn(text: string) {
         const nextVal = NUMBER_WORDS[nextWord]!;
         if (raw >= 20 && raw < 100 && nextVal > 0 && nextVal < 10) {
           const combined = raw + nextVal;
-          out.push({ token: `${token.trim()} ${nextWord}`, raw: combined, value: combined });
+          out.push({
+            token: `${token.trim()} ${nextWord}`,
+            raw: combined,
+            value: combined,
+          });
           i++;
           // Check for trailing scale like "twenty five thousand"
           if (i + 1 < matches.length) {

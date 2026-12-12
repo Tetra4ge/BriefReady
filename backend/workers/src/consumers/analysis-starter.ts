@@ -10,7 +10,9 @@ import {
  * Consumes `source.ingested` and signals/starts the debounced
  * `analysis-<projectId>` Temporal workflow.
  */
-export function createAnalysisStarterConsumer(temporalClient: Client): EventHandler {
+export function createAnalysisStarterConsumer(
+  temporalClient: Client,
+): EventHandler {
   return async (_tx, { envelope, eventType, payload }) => {
     if (eventType !== "source.ingested") return;
     if (!envelope.project_id) return;

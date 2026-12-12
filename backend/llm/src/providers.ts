@@ -1,11 +1,13 @@
 import { ProviderError, type Prompt } from "@briefready/contracts";
 import { createGroqProvider } from "./groq";
-import type { GatewayProvider, GatewayProviderResult, TokenUsage } from "./types";
+import type {
+  GatewayProvider,
+  GatewayProviderResult,
+  TokenUsage,
+} from "./types";
 
 export type ScriptedReply =
-  | string
-  | { text: string; usage?: TokenUsage }
-  | Error;
+  string | { text: string; usage?: TokenUsage } | Error;
 
 /** Deterministic provider for tests: returns a given sequence of replies. */
 export function createScriptedProvider(

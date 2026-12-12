@@ -138,7 +138,10 @@ export async function runAnalysisGraph(
     node: string,
     startedAt: number,
     summary: string,
-    extra: { promptVersion?: string; guardActions?: Record<string, number> } = {},
+    extra: {
+      promptVersion?: string;
+      guardActions?: Record<string, number>;
+    } = {},
   ) => {
     position++;
     steps.push({
@@ -339,7 +342,11 @@ export async function runAnalysisGraph(
       { promptVersion: PROMPT_VERSIONS.reconcile_classify },
     );
   } else {
-    recordStep("reconcile_classify", tRecClassify, "No overlapping Confirmed slots");
+    recordStep(
+      "reconcile_classify",
+      tRecClassify,
+      "No overlapping Confirmed slots",
+    );
   }
 
   // 7. Reconciler (code R1–R6)
@@ -360,7 +367,10 @@ export async function runAnalysisGraph(
   const tGaps = Date.now();
   const resultingBySlot = new Map<SlotId, { label: string; summary: string }>();
   for (const item of input.existingItems) {
-    resultingBySlot.set(item.slot, { label: item.label, summary: item.summary });
+    resultingBySlot.set(item.slot, {
+      label: item.label,
+      summary: item.summary,
+    });
   }
   for (const tr of reconciled.transitions) {
     resultingBySlot.set(tr.slot, { label: tr.newLabel, summary: tr.summary });
@@ -453,7 +463,9 @@ export async function runAnalysisGraph(
     `Brief readiness: ${confirmedCount}/${activeSlots.length} (${readinessPercent}%)`,
   );
 
-  const modelCalls = accounting.filter((r) => r.outcome !== "unavailable").length;
+  const modelCalls = accounting.filter(
+    (r) => r.outcome !== "unavailable",
+  ).length;
   const inputTokens = accounting.reduce((s, r) => s + r.inputTokens, 0);
   const outputTokens = accounting.reduce((s, r) => s + r.outputTokens, 0);
   const costEstimateUsd = accounting.reduce((s, r) => s + r.costEstimateUsd, 0);

@@ -55,7 +55,9 @@ async function main() {
   }
 
   // Temporal Worker + Client (analysis queue)
-  const nativeConn = await NativeConnection.connect({ address: temporalAddress });
+  const nativeConn = await NativeConnection.connect({
+    address: temporalAddress,
+  });
   const clientConn = await Connection.connect({ address: temporalAddress });
   const temporalClient = new Client({ connection: clientConn });
 
@@ -85,7 +87,9 @@ async function main() {
       stoppers.push(
         await startDeadLetterIndexer({ kafka, db, groupId: spec.groupId }),
       );
-      console.info(`[workers] consumer started: ${spec.name} (${spec.groupId})`);
+      console.info(
+        `[workers] consumer started: ${spec.name} (${spec.groupId})`,
+      );
     } else if (spec.handler) {
       stoppers.push(
         await startConsumer({
@@ -97,7 +101,9 @@ async function main() {
           handler: spec.handler,
         }),
       );
-      console.info(`[workers] consumer started: ${spec.name} (${spec.groupId})`);
+      console.info(
+        `[workers] consumer started: ${spec.name} (${spec.groupId})`,
+      );
     }
   }
 
@@ -117,7 +123,9 @@ async function main() {
   const shutdown = async () => {
     console.info("[workers] shutting down...");
     for (const s of stoppers) {
-      await s.stop().catch((err) => console.error("[workers] stop error:", err));
+      await s
+        .stop()
+        .catch((err) => console.error("[workers] stop error:", err));
     }
     await producer.disconnect().catch(() => {});
     await db.destroy().catch(() => {});

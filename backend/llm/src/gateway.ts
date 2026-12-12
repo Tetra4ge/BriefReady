@@ -115,9 +115,7 @@ export function createLlmGateway(options: {
     const records: AccountingRecord[] = [];
 
     const session =
-      input.redact !== false
-        ? createRedactionSession(input.clientName)
-        : null;
+      input.redact !== false ? createRedactionSession(input.clientName) : null;
     const prompt: Prompt = session
       ? {
           ...input.prompt,

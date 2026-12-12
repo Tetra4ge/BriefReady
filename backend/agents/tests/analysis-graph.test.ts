@@ -171,7 +171,10 @@ describe("analysis graph", () => {
       gateway,
     );
 
-    expect(out.transitions[0]).toMatchObject({ rule: "R4", newLabel: "unclear" });
+    expect(out.transitions[0]).toMatchObject({
+      rule: "R4",
+      newLabel: "unclear",
+    });
     expect(out.tensions).toHaveLength(1);
     expect(out.tensions[0]!.code).toBe("T4");
   });

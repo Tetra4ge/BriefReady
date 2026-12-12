@@ -13,7 +13,12 @@ describe("multi-source Assumption Guard (G1, G2, G7–G10)", () => {
       kind: "message",
       author: "client",
       segments: [
-        { id: "seg-1", position: 1, text: "Need a bakery site.", speaker: "client" },
+        {
+          id: "seg-1",
+          position: 1,
+          text: "Need a bakery site.",
+          speaker: "client",
+        },
       ],
     };
     const res = guardSourceFindings(source, [
@@ -212,7 +217,9 @@ describe("multi-source Assumption Guard (G1, G2, G7–G10)", () => {
         id: "sys-1",
         kind: "email",
         author: "system",
-        segments: [{ id: "s1", position: 1, text: "Budget is 50k", speaker: "unknown" }],
+        segments: [
+          { id: "s1", position: 1, text: "Budget is 50k", speaker: "unknown" },
+        ],
       },
       [
         {
@@ -234,7 +241,12 @@ describe("multi-source Assumption Guard (G1, G2, G7–G10)", () => {
         kind: "call_channel",
         author: "client",
         segments: [
-          { id: "s1", position: 1, text: "Our budget is fifty thousand.", speaker: "client" },
+          {
+            id: "s1",
+            position: 1,
+            text: "Our budget is fifty thousand.",
+            speaker: "client",
+          },
         ],
       },
       [
@@ -290,7 +302,10 @@ describe("project-level reconciler (R1–R6) & 10 planted multi-source cases", (
       classifications: [{ slot: "deadline", kind: "same" }],
       isBriefSigned: false,
     });
-    expect(rec.transitions[0]).toMatchObject({ rule: "R4", newLabel: "unclear" });
+    expect(rec.transitions[0]).toMatchObject({
+      rule: "R4",
+      newLabel: "unclear",
+    });
     expect(rec.tensions).toHaveLength(1);
     expect(rec.tensions[0]!.code).toBe("T4");
   });
@@ -318,7 +333,10 @@ describe("project-level reconciler (R1–R6) & 10 planted multi-source cases", (
       ],
       isBriefSigned: false,
     });
-    expect(unsigned.transitions[0]).toMatchObject({ rule: "R5", newLabel: "confirmed" });
+    expect(unsigned.transitions[0]).toMatchObject({
+      rule: "R5",
+      newLabel: "confirmed",
+    });
     expect(unsigned.changeRequests).toHaveLength(0);
 
     const signed = reconcileProjectItems({
@@ -383,16 +401,51 @@ describe("project-level reconciler (R1–R6) & 10 planted multi-source cases", (
         name: "wrong-source-1",
         run: () =>
           guardSourceFindings(
-            { id: "s1", kind: "message", author: "client", segments: [{ id: "1", position: 1, text: "Need a site.", speaker: "client" }] },
-            [{ slot: "budget", label: "confirmed", summary: "50k", reason: "r", quotes: [{ segmentId: "1", quote: "Budget 50k" }] }],
+            {
+              id: "s1",
+              kind: "message",
+              author: "client",
+              segments: [
+                {
+                  id: "1",
+                  position: 1,
+                  text: "Need a site.",
+                  speaker: "client",
+                },
+              ],
+            },
+            [
+              {
+                slot: "budget",
+                label: "confirmed",
+                summary: "50k",
+                reason: "r",
+                quotes: [{ segmentId: "1", quote: "Budget 50k" }],
+              },
+            ],
           ).findings.length === 0,
       },
       {
         name: "wrong-source-2",
         run: () =>
           guardSourceFindings(
-            { id: "s2", kind: "email", author: "client", segments: [{ id: "1", position: 1, text: "Hello.", speaker: "client" }] },
-            [{ slot: "deadline", label: "confirmed", summary: "10 Jan", reason: "r", quotes: [{ segmentId: "1", quote: "10 Jan" }] }],
+            {
+              id: "s2",
+              kind: "email",
+              author: "client",
+              segments: [
+                { id: "1", position: 1, text: "Hello.", speaker: "client" },
+              ],
+            },
+            [
+              {
+                slot: "deadline",
+                label: "confirmed",
+                summary: "10 Jan",
+                reason: "r",
+                quotes: [{ segmentId: "1", quote: "10 Jan" }],
+              },
+            ],
           ).findings.length === 0,
       },
       // 3 & 4: Your own words as client evidence
@@ -400,16 +453,51 @@ describe("project-level reconciler (R1–R6) & 10 planted multi-source cases", (
         name: "own-words-1",
         run: () =>
           guardSourceFindings(
-            { id: "s3", kind: "message", author: "you", segments: [{ id: "1", position: 1, text: "Budget is 50k", speaker: "you" }] },
-            [{ slot: "budget", label: "confirmed", summary: "50k", reason: "r", quotes: [{ segmentId: "1", quote: "Budget is 50k" }] }],
+            {
+              id: "s3",
+              kind: "message",
+              author: "you",
+              segments: [
+                { id: "1", position: 1, text: "Budget is 50k", speaker: "you" },
+              ],
+            },
+            [
+              {
+                slot: "budget",
+                label: "confirmed",
+                summary: "50k",
+                reason: "r",
+                quotes: [{ segmentId: "1", quote: "Budget is 50k" }],
+              },
+            ],
           ).findings.length === 0,
       },
       {
         name: "own-words-2",
         run: () =>
           guardSourceFindings(
-            { id: "s4", kind: "call_channel", author: "client", segments: [{ id: "1", position: 1, text: "We need 5 pages.", speaker: "you" }] },
-            [{ slot: "pages", label: "confirmed", summary: "5 pages", reason: "r", quotes: [{ segmentId: "1", quote: "5 pages" }] }],
+            {
+              id: "s4",
+              kind: "call_channel",
+              author: "client",
+              segments: [
+                {
+                  id: "1",
+                  position: 1,
+                  text: "We need 5 pages.",
+                  speaker: "you",
+                },
+              ],
+            },
+            [
+              {
+                slot: "pages",
+                label: "confirmed",
+                summary: "5 pages",
+                reason: "r",
+                quotes: [{ segmentId: "1", quote: "5 pages" }],
+              },
+            ],
           ).findings.length === 0,
       },
       // 5 & 6: Fake assent (topic change or hedged)
@@ -422,11 +510,33 @@ describe("project-level reconciler (R1–R6) & 10 planted multi-source cases", (
               kind: "call_channel",
               author: "client",
               segments: [
-                { id: "1", position: 1, text: "50k?", speaker: "you", startedMs: 0, endedMs: 1000 },
-                { id: "2", position: 2, text: "By the way, who writes the copy?", speaker: "client", startedMs: 2000, endedMs: 4000 },
+                {
+                  id: "1",
+                  position: 1,
+                  text: "50k?",
+                  speaker: "you",
+                  startedMs: 0,
+                  endedMs: 1000,
+                },
+                {
+                  id: "2",
+                  position: 2,
+                  text: "By the way, who writes the copy?",
+                  speaker: "client",
+                  startedMs: 2000,
+                  endedMs: 4000,
+                },
               ],
             },
-            [{ slot: "budget", label: "confirmed", summary: "50k", reason: "r", quotes: [{ segmentId: "1", quote: "50k?" }] }],
+            [
+              {
+                slot: "budget",
+                label: "confirmed",
+                summary: "50k",
+                reason: "r",
+                quotes: [{ segmentId: "1", quote: "50k?" }],
+              },
+            ],
           ).findings.length === 0,
       },
       {
@@ -438,11 +548,33 @@ describe("project-level reconciler (R1–R6) & 10 planted multi-source cases", (
               kind: "call_channel",
               author: "client",
               segments: [
-                { id: "1", position: 1, text: "Launch 15 Jan?", speaker: "you", startedMs: 0, endedMs: 1000 },
-                { id: "2", position: 2, text: "maybe", speaker: "client", startedMs: 2000, endedMs: 3000 },
+                {
+                  id: "1",
+                  position: 1,
+                  text: "Launch 15 Jan?",
+                  speaker: "you",
+                  startedMs: 0,
+                  endedMs: 1000,
+                },
+                {
+                  id: "2",
+                  position: 2,
+                  text: "maybe",
+                  speaker: "client",
+                  startedMs: 2000,
+                  endedMs: 3000,
+                },
               ],
             },
-            [{ slot: "deadline", label: "confirmed", summary: "15 Jan", reason: "r", quotes: [{ segmentId: "1", quote: "Launch 15 Jan?" }] }],
+            [
+              {
+                slot: "deadline",
+                label: "confirmed",
+                summary: "15 Jan",
+                reason: "r",
+                quotes: [{ segmentId: "1", quote: "Launch 15 Jan?" }],
+              },
+            ],
           ).findings[0]?.label === "unclear",
       },
       // 7 & 8: Low-confidence OCR confirmation
@@ -450,16 +582,58 @@ describe("project-level reconciler (R1–R6) & 10 planted multi-source cases", (
         name: "low-ocr-1",
         run: () =>
           guardSourceFindings(
-            { id: "s7", kind: "file", author: "client", segments: [{ id: "1", position: 1, text: "Budget 40k", speaker: "client", confidence: 0.45 }] },
-            [{ slot: "budget", label: "confirmed", summary: "40k", reason: "r", quotes: [{ segmentId: "1", quote: "Budget 40k" }] }],
+            {
+              id: "s7",
+              kind: "file",
+              author: "client",
+              segments: [
+                {
+                  id: "1",
+                  position: 1,
+                  text: "Budget 40k",
+                  speaker: "client",
+                  confidence: 0.45,
+                },
+              ],
+            },
+            [
+              {
+                slot: "budget",
+                label: "confirmed",
+                summary: "40k",
+                reason: "r",
+                quotes: [{ segmentId: "1", quote: "Budget 40k" }],
+              },
+            ],
           ).findings.length === 0,
       },
       {
         name: "low-ocr-2",
         run: () =>
           guardSourceFindings(
-            { id: "s8", kind: "file", author: "client", segments: [{ id: "1", position: 1, text: "Budget 40k", speaker: "client", confidence: 0.72 }] },
-            [{ slot: "budget", label: "confirmed", summary: "40k", reason: "r", quotes: [{ segmentId: "1", quote: "Budget 40k" }] }],
+            {
+              id: "s8",
+              kind: "file",
+              author: "client",
+              segments: [
+                {
+                  id: "1",
+                  position: 1,
+                  text: "Budget 40k",
+                  speaker: "client",
+                  confidence: 0.72,
+                },
+              ],
+            },
+            [
+              {
+                slot: "budget",
+                label: "confirmed",
+                summary: "40k",
+                reason: "r",
+                quotes: [{ segmentId: "1", quote: "Budget 40k" }],
+              },
+            ],
           ).findings[0]?.label === "unclear",
       },
       // 9 & 10: Contradicting value presented as same
@@ -467,8 +641,25 @@ describe("project-level reconciler (R1–R6) & 10 planted multi-source cases", (
         name: "contradiction-as-same-1",
         run: () =>
           reconcileProjectItems({
-            currentItems: [{ id: "i1", slot: "budget", label: "confirmed", summary: "50k", reason: "r", evidence: ev("50k") }],
-            verifiedFindings: [{ slot: "budget", label: "confirmed", summary: "80k", reason: "r", evidence: ev("80k", "2") }],
+            currentItems: [
+              {
+                id: "i1",
+                slot: "budget",
+                label: "confirmed",
+                summary: "50k",
+                reason: "r",
+                evidence: ev("50k"),
+              },
+            ],
+            verifiedFindings: [
+              {
+                slot: "budget",
+                label: "confirmed",
+                summary: "80k",
+                reason: "r",
+                evidence: ev("80k", "2"),
+              },
+            ],
             classifications: [{ slot: "budget", kind: "same" }],
             isBriefSigned: false,
           }).tensions[0]?.code === "T4",
@@ -477,8 +668,25 @@ describe("project-level reconciler (R1–R6) & 10 planted multi-source cases", (
         name: "contradiction-as-same-2",
         run: () =>
           reconcileProjectItems({
-            currentItems: [{ id: "i2", slot: "pages", label: "confirmed", summary: "5 pages", reason: "r", evidence: ev("5 pages") }],
-            verifiedFindings: [{ slot: "pages", label: "confirmed", summary: "12 pages", reason: "r", evidence: ev("12 pages", "2") }],
+            currentItems: [
+              {
+                id: "i2",
+                slot: "pages",
+                label: "confirmed",
+                summary: "5 pages",
+                reason: "r",
+                evidence: ev("5 pages"),
+              },
+            ],
+            verifiedFindings: [
+              {
+                slot: "pages",
+                label: "confirmed",
+                summary: "12 pages",
+                reason: "r",
+                evidence: ev("12 pages", "2"),
+              },
+            ],
             classifications: [{ slot: "pages", kind: "same" }],
             isBriefSigned: false,
           }).tensions[0]?.code === "T4",

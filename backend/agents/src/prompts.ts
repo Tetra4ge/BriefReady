@@ -1,5 +1,8 @@
 import type { Prompt, SlotId } from "@briefready/contracts";
-import type { ExistingProjectItem, GuardSourceContext } from "@briefready/core/guard-v2";
+import type {
+  ExistingProjectItem,
+  GuardSourceContext,
+} from "@briefready/core/guard-v2";
 
 export const PROMPT_VERSIONS = {
   intake_router: "intake-2026-12-12.1",

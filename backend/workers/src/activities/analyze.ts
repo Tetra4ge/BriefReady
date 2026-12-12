@@ -45,7 +45,9 @@ async function loadAnalysisContext(
       "clientId",
       "activeSlots",
       "signedBriefVersion",
-      sql<z.infer<typeof ProjectType>[]>`project_types::text[]`.as("projectTypes"),
+      sql<z.infer<typeof ProjectType>[]>`project_types::text[]`.as(
+        "projectTypes",
+      ),
     ])
     .where("id", "=", input.projectId)
     .executeTakeFirst();
@@ -108,18 +110,16 @@ async function loadAnalysisContext(
     label: i.current.label,
     summary: i.current.summary,
     reason: i.current.reason,
-    evidence: i.current.evidence.map(
-      (e): VerifiedEvidence => ({
-        segmentId: e.segmentId,
-        quote: e.quote,
-        startInSegment: e.start,
-        endInSegment: e.end,
-        matchMethod: e.matchMethod,
-        role: e.role,
-        speaker: "client",
-        confidence: null,
-      }),
-    ),
+    evidence: i.current.evidence.map((e): VerifiedEvidence => ({
+      segmentId: e.segmentId,
+      quote: e.quote,
+      startInSegment: e.start,
+      endInSegment: e.end,
+      matchMethod: e.matchMethod,
+      role: e.role,
+      speaker: "client",
+      confidence: null,
+    })),
   }));
 
   const dbQuestions = await questions.list(tx, input.projectId);
@@ -220,7 +220,10 @@ async function persistAnalysisResult(
 
   // Missing slots
   for (const slotId of output.missingSlots) {
-    if (!existingBySlot.has(slotId) && !output.transitions.some((t) => t.slot === slotId)) {
+    if (
+      !existingBySlot.has(slotId) &&
+      !output.transitions.some((t) => t.slot === slotId)
+    ) {
       await items.add(tx, cause, scope, {
         slot: slotId,
         label: "missing",
