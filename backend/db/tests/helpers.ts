@@ -227,6 +227,18 @@ export async function fixture() {
     duration_ms: 1,
     summary: "s",
   });
+  await insert("dead_letter", {
+    ...w,
+    project_id: project,
+    event_id: randomUUID(),
+    event_type: "source.created",
+    topic: "br.sources",
+    consumer_group: "source-router",
+    partition_key: project,
+    envelope: JSON.stringify({}),
+    error_code: "TEST_ERR",
+    attempts: 3,
+  });
   await insert("audit_event", {
     ...p,
     actor_kind: "user",
