@@ -9,6 +9,7 @@
     "./export": "./src/export/index.ts",
     "./questions": "./src/questions/index.ts",
     "./rules": "./src/rules/index.ts",
+    "./segmenter": "./src/segmenter/index.ts",
     "./text": "./src/text/index.ts",
     "./*": "./src/*.ts"
   },
