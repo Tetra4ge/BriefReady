@@ -18,6 +18,7 @@ The application code, tests and much of the repository documentation were writte
 | Radix UI (dialog, dropdown menu, tabs, toggle group, tooltip) | MIT | Accessible controls |
 | Zod | MIT | Data validation |
 | Zustand | MIT | Client state |
+| TanStack Query | MIT | Server-state caching and optimistic mutations (v2 web app) |
 | Lucide | ISC | Icons |
 | Tailwind CSS | MIT | Styling |
 | TypeScript, Playwright | Apache-2.0 | Development and testing |
