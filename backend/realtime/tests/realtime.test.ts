@@ -1,7 +1,9 @@
 import { describe, expect, it, vi } from "vitest";
+import { WebSocket } from "ws";
 import {
   consumeTicket,
   createPubSub,
+  createRealtimeGateway,
   eventToDiff,
   getMissedDiffs,
   handleRealtimeEvent,
@@ -306,5 +308,202 @@ describe("pubsub fan-out across instances", () => {
 
     await pubsubA.close();
     await pubsubB.close();
+  });
+});
+
+function waitForMessage(ws: WebSocket): Promise<Record<string, unknown>> {
+  return new Promise((resolve, reject) => {
+    const onMessage = (data: Buffer | ArrayBuffer | Buffer[]) => {
+      cleanup();
+      const text = Buffer.isBuffer(data)
+        ? data.toString("utf8")
+        : Array.isArray(data)
+          ? Buffer.concat(data).toString("utf8")
+          : Buffer.from(data).toString("utf8");
+      resolve(JSON.parse(text) as Record<string, unknown>);
+    };
+    const onError = (err: Error) => {
+      cleanup();
+      reject(err);
+    };
+    const cleanup = () => {
+      ws.off("message", onMessage);
+      ws.off("error", onError);
+    };
+    ws.on("message", onMessage);
+    ws.on("error", onError);
+  });
+}
+
+function getPort(server: import("node:http").Server): number {
+  const addr = server.address();
+  if (!addr || typeof addr === "string") {
+    throw new Error("Expected TCP address");
+  }
+  return addr.port;
+}
+
+describe("WebSocket gateway integration", () => {
+  it("delivers diffs from instance B to a WebSocket client on instance A", async () => {
+    const broker = createMemoryBroker();
+    const ticketStore = createMemoryTicketStore();
+    const versionStore = createMemoryVersionStore();
+
+    const gatewayA = createRealtimeGateway({
+      ticketStore,
+      versionStore,
+      pubClient: broker.createClient(),
+      subClient: broker.createClient(),
+      checkMembership: async () => true,
+      heartbeatIntervalMs: 60_000,
+    });
+    const gatewayB = createRealtimeGateway({
+      ticketStore,
+      versionStore,
+      pubClient: broker.createClient(),
+      subClient: broker.createClient(),
+      checkMembership: async () => true,
+      heartbeatIntervalMs: 60_000,
+    });
+
+    await gatewayA.listen(0, "127.0.0.1");
+    await gatewayB.listen(0, "127.0.0.1");
+
+    try {
+      const { ticket } = await issueTicket(ticketStore, {
+        userId: USER_ID,
+        workspaceId: WORKSPACE_ID,
+      });
+
+      const ws = new WebSocket(
+        `ws://127.0.0.1:${getPort(gatewayA.server)}?ticket=${ticket}`,
+      );
+      await new Promise<void>((resolve, reject) => {
+        ws.once("open", () => resolve());
+        ws.once("error", reject);
+      });
+
+      const subscribedPromise = waitForMessage(ws);
+      ws.send(JSON.stringify({ type: "subscribe", projectId: PROJECT_ID }));
+      const subscribed = await subscribedPromise;
+      expect(subscribed).toMatchObject({
+        type: "subscribed",
+        projectId: PROJECT_ID,
+        latestVersion: 0,
+      });
+
+      const diffPromise = waitForMessage(ws);
+      const rawEnvelope = JSON.stringify({
+        event_id: EVENT_ID,
+        event_type: "source.ingested",
+        schema_version: 1,
+        project_id: PROJECT_ID,
+        workspace_id: WORKSPACE_ID,
+        occurred_at: "2026-12-12T12:00:00.000Z",
+        actor: { kind: "system", id: "segmenter" },
+        trace_parent: "00-00000000000000000000000000000000-0000000000000001-01",
+        payload: { sourceId: SOURCE_ID, segmentCount: 3, ruleHitCount: 1 },
+      });
+      await handleRealtimeEvent(rawEnvelope, undefined, {
+        versionStore,
+        publishDiff: gatewayB.publishDiff,
+      });
+
+      const message = await diffPromise;
+      expect(message).toMatchObject({
+        type: "diff",
+        diff: {
+          projectId: PROJECT_ID,
+          kind: "source",
+          eventType: "source.ingested",
+          eventVersion: 1,
+        },
+      });
+
+      ws.close();
+    } finally {
+      await gatewayA.close();
+      await gatewayB.close();
+    }
+  });
+
+  it("rejects unauthorised project subscriptions with FORBIDDEN", async () => {
+    const broker = createMemoryBroker();
+    const ticketStore = createMemoryTicketStore();
+    const versionStore = createMemoryVersionStore();
+
+    const gateway = createRealtimeGateway({
+      ticketStore,
+      versionStore,
+      pubClient: broker.createClient(),
+      subClient: broker.createClient(),
+      checkMembership: async () => false,
+      heartbeatIntervalMs: 60_000,
+    });
+
+    await gateway.listen(0, "127.0.0.1");
+    try {
+      const { ticket } = await issueTicket(ticketStore, { userId: USER_ID });
+      const ws = new WebSocket(
+        `ws://127.0.0.1:${getPort(gateway.server)}?ticket=${ticket}`,
+      );
+      await new Promise<void>((resolve, reject) => {
+        ws.once("open", () => resolve());
+        ws.once("error", reject);
+      });
+
+      const errPromise = waitForMessage(ws);
+      ws.send(JSON.stringify({ type: "subscribe", projectId: PROJECT_ID }));
+      const errMsg = await errPromise;
+      expect(errMsg).toMatchObject({
+        type: "error",
+        code: "FORBIDDEN",
+        projectId: PROJECT_ID,
+      });
+
+      ws.close();
+    } finally {
+      await gateway.close();
+    }
+  });
+
+  it("rejects reusing the same WebSocket ticket on upgrade", async () => {
+    const broker = createMemoryBroker();
+    const ticketStore = createMemoryTicketStore();
+    const versionStore = createMemoryVersionStore();
+
+    const gateway = createRealtimeGateway({
+      ticketStore,
+      versionStore,
+      pubClient: broker.createClient(),
+      subClient: broker.createClient(),
+      checkMembership: async () => true,
+      heartbeatIntervalMs: 60_000,
+    });
+
+    await gateway.listen(0, "127.0.0.1");
+    try {
+      const { ticket } = await issueTicket(ticketStore, { userId: USER_ID });
+      const url = `ws://127.0.0.1:${getPort(gateway.server)}?ticket=${ticket}`;
+
+      const ws1 = new WebSocket(url);
+      await new Promise<void>((resolve, reject) => {
+        ws1.once("open", () => resolve());
+        ws1.once("error", reject);
+      });
+
+      const ws2 = new WebSocket(url);
+      const status = await new Promise<number>((resolve, reject) => {
+        ws2.once("unexpected-response", (_req, res) => {
+          resolve(res.statusCode ?? 0);
+        });
+        ws2.once("open", () => reject(new Error("Expected 401 rejection")));
+      });
+      expect(status).toBe(401);
+
+      ws1.close();
+    } finally {
+      await gateway.close();
+    }
   });
 });

@@ -27,6 +27,7 @@ The application code, tests and much of the repository documentation were writte
 | Kysely, kysely-codegen, node-postgres | MIT | Database access |
 | jose, @supabase/ssr, supabase-js, Supabase CLI | MIT | Sign-in and local platform |
 | ioredis, KafkaJS, Temporal SDK (`client`, `worker`, `workflow`, `activity`) | MIT | Rate limits, event bus, and durable workflows |
+| ws | MIT | Realtime WebSocket gateway (`backend/realtime`) |
 | OpenTelemetry API | Apache-2.0 | Tracing |
 | Python extractor (`pydantic`, `pypdf`, `python-docx`, `Pillow`, `httpx`, `kafka-python-ng`) | MIT / BSD / Apache-2.0 | File and audio extraction |
 | tsx, Turborepo | MIT | Running and building |
