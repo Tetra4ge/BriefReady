@@ -21,6 +21,7 @@ function run(command, args, { cwd = root, quiet = false, input } = {}) {
     input,
     encoding: "utf8",
     stdio: quiet || input ? "pipe" : "inherit",
+    shell: process.platform === "win32" && command.endsWith(".cmd"),
   });
   if (result.status !== 0)
     throw new Error(
@@ -29,8 +30,9 @@ function run(command, args, { cwd = root, quiet = false, input } = {}) {
   return result.stdout;
 }
 
+const supabaseBin = `${root}node_modules/.bin/supabase${process.platform === "win32" ? ".cmd" : ""}`;
 const supabase = (args, options) =>
-  run(`${root}node_modules/.bin/supabase`, args, { cwd: dbDir, ...options });
+  run(supabaseBin, args, { cwd: dbDir, ...options });
 
 const compose = (args, options) =>
   run(
@@ -117,6 +119,18 @@ function writeEnvFiles(env) {
         "TEMPORAL_ADDRESS=localhost:17233",
         "OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:14318",
         "WEB_ORIGINS=http://localhost:3000,http://localhost:3001",
+      ].join("\n") +
+      "\n",
+  );
+  writeFileSync(
+    `${root}backend/workers/.env.local`,
+    header +
+      [
+        `DATABASE_URL=postgresql://br_internal:${env.INTERNAL_DB_PASSWORD}@127.0.0.1:54322/postgres`,
+        "KAFKA_BROKERS=localhost:19092",
+        "TEMPORAL_ADDRESS=localhost:17233",
+        "OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:14318",
+        "EVENT_RELAY=debezium",
       ].join("\n") +
       "\n",
   );
