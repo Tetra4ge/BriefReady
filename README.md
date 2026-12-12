@@ -38,41 +38,63 @@ More in [architecture](docs/architecture.md) and [Assumption Guard](docs/assumpt
 
 ## Run it locally
 
-Needs Node 24 or later.
+Needs **Node 24 or later** (and **Docker Desktop** with ~8 GB RAM for the full v2 platform).
+
+### 1. Install and configure Groq
 
 ```bash
 npm install
 cp frontend/web/.env.example frontend/web/.env.local   # add GROQ_API_KEY for AI results
-npm run dev                  # http://localhost:3000
+```
+
+`GROQ_MODEL` is optional: leave it blank to use the default `openai/gpt-oss-120b` from `shared/config/src/app.json`, or set another Groq model that supports Strict JSON Schema structured outputs.
+
+### 2. Run Quick analyse only (v1, no Docker)
+
+```bash
+npm test                     # Unit and integration tests (no model calls)
+npm run dev:web              # Next.js at http://localhost:3000
+```
+
+### 3. Run the full v2 platform (Docker required)
+
+```bash
+npm run platform:up          # Starts Postgres, Supabase Auth/Storage, Redpanda, Debezium, Temporal, Redis, OTEL/Jaeger
+npm run platform:seed        # Loads demo data (sign in at /signin as demo-owner@example.test; link arrives at http://127.0.0.1:54324)
+npm run test:db              # Runs database, RLS, API, and event backbone tests against the platform
+npm run dev                  # Starts platform + web (http://localhost:3000), API (http://localhost:4000/docs), and workers
 ```
 
 | Command | What it does |
 |---|---|
 | `npm test` | Unit and integration tests in every package (no model calls) |
+| `npm run test:db` | Database, RLS, API, and event tests against the running local platform |
+| `npm run platform:status` / `down` / `reset` | Inspect, stop, or wipe the local Docker platform |
 | `npm run test:e2e` | Browser and accessibility tests (first: `npx playwright install chromium`) |
 | `npm run lint`, `npm run typecheck`, `npm run format:check` | Code checks |
 | `npm run record` | Records real AI answers for the examples (needs a key) |
 | `npm run eval` | Runs the evaluation and writes `eval/results/` |
 | `npm run schemas` | Exports JSON Schema and regenerates the Python models (needs `uv` once there are schemas) |
 
-Every command runs from the repository root through Turborepo.
+Every command runs from the repository root through Turborepo. More details in [local development](docs/local-development.md).
 
 ## Project structure
 
 ```
 frontend/
-  web             Next.js: landing, trust, how it works, Quick analyse, sign-in
+  web             Next.js: landing, trust, how it works, Quick analyse, sign-in, dead-letter admin
 
 backend/
   api             HTTP API for projects (v2)
   db              database schema, security rules and queries
   auth            sign-in token checks
+  events          event codec, polling relay, idempotent consumer framework, registry
+  workers         event consumers and relay runner
   llm             model providers
   observability   tracing helpers
-  extractor       Python text extraction (empty)
-  workers         workflows and consumers (empty)
-  realtime        live updates (empty)
-  events, agents  event handling and AI agents (empty)
+  extractor       Python text extraction (Phase 11 Part 2)
+  realtime        live updates (Phase 13)
+  agents          AI agents (Phase 12)
 
 shared/           used by both sides
   contracts       every data shape, defined once
