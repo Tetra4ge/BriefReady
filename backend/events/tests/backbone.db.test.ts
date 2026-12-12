@@ -123,9 +123,10 @@ describe("event backbone (db + redpanda)", () => {
     expect(dlqPublished).toHaveLength(0);
 
     const afterFirst = await withInternal(db, (tx) =>
-      sources.get(tx, projectId, src.id),
+      sources.detail(tx, projectId, src.id),
     );
-    expect(afterFirst?.status).toBe("segmenting");
+    expect(afterFirst?.status).toBe("ingested");
+    expect(afterFirst?.segments.length).toBeGreaterThanOrEqual(1);
 
     // Duplicate delivery with the same groupId must be skipped
     const groupId = `test-dup-${randomUUID()}`;
@@ -261,7 +262,6 @@ describe("event backbone (db + redpanda)", () => {
   });
 
   it("polling relay publishes matching Kafka message format to Redpanda", async () => {
-    const relayed: OutgoingKafkaMessage[] = [];
     // Flush any existing unpublished outbox rows
     while ((await runRelayBatch(db, async () => {})) > 0) {}
 

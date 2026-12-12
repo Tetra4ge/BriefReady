@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@briefready/contracts": "*",
+    "@briefready/core": "*",
     "@briefready/db": "*",
     "@briefready/observability": "*",
     "kafkajs": "^2.2.4",

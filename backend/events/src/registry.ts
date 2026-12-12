@@ -2,6 +2,7 @@ import type { EventType } from "@briefready/contracts/v2";
 import { BASE_TOPICS, DLQ_TOPICS } from "./envelope";
 import type { EventHandler } from "./consumer";
 import { debugHandler } from "./consumers/debug";
+import { sourceSegmenterHandler } from "./consumers/segmenter";
 import { sourceRouterHandler } from "./consumers/source-router";
 
 export type ConsumerSpec = {
@@ -33,8 +34,17 @@ export const CONSUMER_REGISTRY: readonly ConsumerSpec[] = [
     topics: ["br.sources"],
     eventTypes: ["source.created"],
     effect:
-      "Marks text sources (message, portal_answer, email) as segmenting; leaves file and voice_note for the Python extractor.",
+      "Segments text sources (message, portal_answer) directly and emits source.ingested; leaves file, voice_note, and email for the Python extractor.",
     handler: sourceRouterHandler,
+  },
+  {
+    name: "source-segmenter",
+    groupId: "source-segmenter",
+    topics: ["br.sources"],
+    eventTypes: ["source.extracted"],
+    effect:
+      "Segments extracted sources (file, voice_note, email) using structure hints and emits source.ingested.",
+    handler: sourceSegmenterHandler,
   },
   {
     name: "dead-letter-indexer",

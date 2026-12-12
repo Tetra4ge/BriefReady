@@ -148,8 +148,13 @@ describe("event envelope and codec", () => {
     expect(() => assertPollingRelayAllowed("polling")).not.toThrow();
   });
 
-  it("registers source-router, dead-letter-indexer, and debug consumers", () => {
+  it("registers source-router, source-segmenter, dead-letter-indexer, and debug consumers", () => {
     const names = CONSUMER_REGISTRY.map((c) => c.name);
-    expect(names).toEqual(["debug", "source-router", "dead-letter-indexer"]);
+    expect(names).toEqual([
+      "debug",
+      "source-router",
+      "source-segmenter",
+      "dead-letter-indexer",
+    ]);
   });
 });

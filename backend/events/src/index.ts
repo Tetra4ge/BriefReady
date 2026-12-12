@@ -11,6 +11,10 @@ export {
   startDeadLetterIndexer,
 } from "./consumers/dead-letter-indexer";
 export { debugHandler } from "./consumers/debug";
+export {
+  segmentSourceById,
+  sourceSegmenterHandler,
+} from "./consumers/segmenter";
 export { sourceRouterHandler } from "./consumers/source-router";
 export {
   BASE_TOPICS,
