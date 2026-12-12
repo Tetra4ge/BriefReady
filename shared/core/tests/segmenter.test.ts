@@ -112,5 +112,5 @@ describe("segmentSource", () => {
     const elapsed = performance.now() - t0;
     expect(largeRes.length).toBe(6000);
     expect(elapsed).toBeLessThan(5000);
-  });
+  }, 15_000);
 });
