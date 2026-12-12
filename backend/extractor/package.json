@@ -2,5 +2,10 @@
   "name": "@briefready/extractor",
   "version": "0.0.0",
   "private": true,
-  "scripts": {}
+  "scripts": {
+    "lint": "uv run ruff check .",
+    "test": "uv run pytest",
+    "dev": "uv run python -m extractor.consumer",
+    "start": "uv run python -m extractor.consumer"
+  }
 }
