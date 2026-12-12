@@ -22,6 +22,7 @@ export type RealtimeClientOptions = {
   debounceMs?: number;
   maxReconnectDelayMs?: number;
   onRefetchAll?: (projectId: string) => void;
+  onForbidden?: (projectId: string | undefined, message: string) => void;
 };
 
 const isSourceStatus = (value: unknown): value is SourceStatus =>
@@ -303,6 +304,15 @@ export function createRealtimeClient(options: RealtimeClientOptions) {
         lastVersions.set(msg.projectId, msg.latestVersion);
         handler.handleRefetchAll(msg.projectId);
         options.onRefetchAll?.(msg.projectId);
+        return;
+      }
+
+      if (msg.type === "error" && msg.code === "FORBIDDEN") {
+        if (msg.projectId) {
+          subscribedProjects.delete(msg.projectId);
+          lastVersions.delete(msg.projectId);
+        }
+        options.onForbidden?.(msg.projectId, msg.message);
       }
     });
 
