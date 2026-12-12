@@ -208,10 +208,41 @@ export function guardSourceFindings(
     }
     if (g1Failed || locatedItems.length === 0) continue;
 
+    // G7: Reject any finding resting on a `system` segment (e.g., portal question line).
+    if (locatedItems.some((l) => l.segment.speaker === "system")) {
+      recordAction({
+        rule: "G7",
+        action: "removed",
+        slot: prop.slot,
+        quote:
+          locatedItems.find((l) => l.segment.speaker === "system")?.evidence
+            .quote ?? locatedItems[0]!.evidence.quote,
+        note: "Not the client's words",
+      });
+      continue;
+    }
+
     let label: "confirmed" | "unclear" = prop.label;
     let reason = prop.reason;
     let agreedOnCall = false;
     const isAudio = AUDIO_KINDS.has(source.kind);
+
+    // Portal "not sure yet" answers must remain Unclear.
+    if (
+      source.kind === "portal_answer" &&
+      label === "confirmed" &&
+      locatedItems.some((l) => /\bnot\s+sure\s+yet\b/i.test(l.evidence.quote))
+    ) {
+      label = "unclear";
+      reason = "Client not sure yet";
+      recordAction({
+        rule: "G3",
+        action: "downgraded",
+        slot: prop.slot,
+        quote: locatedItems[0]!.evidence.quote,
+        note: reason,
+      });
+    }
 
     // G7 (non-audio `you` message) & G8/G9 (speaker check & assent on call)
     const hasYouOnly =
@@ -331,18 +362,47 @@ export function guardSourceFindings(
     }
 
     // G2: Claim support against combined normalised text of cited segments
+    // G9 (portal): if an unsupported token only appears in the preceding system question,
+    // treat it as assent to the freelancer's wording rather than a Confirmed client fact.
     const combinedSupport = locatedItems.map((l) => l.segment.text).join(" ");
     const unsupported = unsupportedClaim(prop.summary, combinedSupport);
     if (unsupported && label === "confirmed") {
-      label = "unclear";
-      reason = `Adds detail the client didn't state (${unsupported})`;
-      recordAction({
-        rule: "G2",
-        action: "downgraded",
-        slot: prop.slot,
-        quote: locatedItems[0]!.evidence.quote,
-        note: reason,
-      });
+      const firstSegIdx = source.segments.findIndex(
+        (s) => s.id === locatedItems[0]!.segment.id,
+      );
+      const prevQuestion =
+        source.kind === "portal_answer" && firstSegIdx > 0
+          ? source.segments
+              .slice(0, firstSegIdx)
+              .reverse()
+              .find((s) => s.speaker === "system")
+          : undefined;
+      const inQuestionOnly =
+        prevQuestion !== undefined &&
+        unsupportedClaim(prop.summary, `${combinedSupport} ${prevQuestion.text}`) ===
+          null;
+
+      if (inQuestionOnly) {
+        label = "unclear";
+        reason = "Client agreed to your wording; confirm the details";
+        recordAction({
+          rule: "G9",
+          action: "downgraded",
+          slot: prop.slot,
+          quote: locatedItems[0]!.evidence.quote,
+          note: reason,
+        });
+      } else {
+        label = "unclear";
+        reason = `Adds detail the client didn't state (${unsupported})`;
+        recordAction({
+          rule: "G2",
+          action: "downgraded",
+          slot: prop.slot,
+          quote: locatedItems[0]!.evidence.quote,
+          note: reason,
+        });
+      }
     }
 
     // G3: Vague terms / ambiguous dates
