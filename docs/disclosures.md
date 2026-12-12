@@ -4,7 +4,7 @@
 
 ## AI in the product
 
-The app is built to call the open-weight model `openai/gpt-oss-120b`, served by Groq, to propose findings. Code then checks every proposal. No run against the live model has been made yet. The guard demo uses a reply written by hand, and the screen says so.
+The app is built to call the open-weight model `openai/gpt-oss-120b` (with `openai/gpt-oss-20b` as fallback) for structured JSON proposals, and `whisper-large-v3-turbo` for batch audio transcription, all served by Groq. Code then checks every proposal via the Assumption Guard. Groq price-table estimates in `backend/llm/src/routing.ts` were checked on `2026-12-12`. The guard demo uses a reply written by hand, and the screen says so.
 
 ## AI assistance in building it
 
@@ -26,8 +26,9 @@ The application code, tests and much of the repository documentation were writte
 | Fastify and its CORS, Helmet and Swagger plugins, fastify-type-provider-zod, openapi-types | MIT | HTTP API |
 | Kysely, kysely-codegen, node-postgres | MIT | Database access |
 | jose, @supabase/ssr, supabase-js, Supabase CLI | MIT | Sign-in and local platform |
-| ioredis, KafkaJS, Temporal client | MIT | Rate limits and health checks |
+| ioredis, KafkaJS, Temporal SDK (`client`, `worker`, `workflow`, `activity`) | MIT | Rate limits, event bus, and durable workflows |
 | OpenTelemetry API | Apache-2.0 | Tracing |
+| Python extractor (`pydantic`, `pypdf`, `python-docx`, `Pillow`, `httpx`, `kafka-python-ng`) | MIT / BSD / Apache-2.0 | File and audio extraction |
 | tsx, Turborepo | MIT | Running and building |
 
 The local platform runs Supabase (Postgres, Auth, Storage), Redpanda, Debezium, Temporal, Redis, the OpenTelemetry collector and Jaeger as containers, each under its own licence. Redpanda uses the Business Source Licence.
