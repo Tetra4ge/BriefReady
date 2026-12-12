@@ -35,6 +35,7 @@ const TABLES: Record<string, ("owner" | "editor")[]> = {
   past_project: ["owner", "editor"],
   agent_run: [],
   agent_step: [],
+  dead_letter: ["owner", "editor"],
 };
 /** Owners alone see pending invitations. */
 const OWNER_ONLY_READ = ["workspace_invite"];

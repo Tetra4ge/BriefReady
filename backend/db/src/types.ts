@@ -205,6 +205,27 @@ export interface Client {
   workspaceId: string;
 }
 
+export interface DeadLetter {
+  attempts: number;
+  consumerGroup: string;
+  createdAt: Generated<Timestamp>;
+  envelope: Json;
+  errorCode: string;
+  errorMessage: string | null;
+  eventId: string;
+  eventType: string;
+  firstFailedAt: Generated<Timestamp>;
+  id: Generated<string>;
+  partitionKey: string;
+  projectId: string | null;
+  resolutionReason: string | null;
+  resolvedAt: Timestamp | null;
+  resolvedBy: string | null;
+  status: Generated<string>;
+  topic: string;
+  workspaceId: string;
+}
+
 export interface Embedding {
   createdAt: Generated<Timestamp>;
   entityId: string;
@@ -471,6 +492,7 @@ export interface DB {
   call: Call;
   changeRequest: ChangeRequest;
   client: Client;
+  deadLetter: DeadLetter;
   embedding: Embedding;
   evidence: Evidence;
   item: Item;

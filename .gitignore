@@ -58,3 +58,9 @@ playwright-report/
 
 # local platform secrets
 infra/compose/.env
+
+# python extractor
+__pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/

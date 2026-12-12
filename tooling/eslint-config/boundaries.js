@@ -17,7 +17,7 @@ export const allowed = {
   config: ["contracts"],
   core: ["contracts", "config"],
   db: ["contracts"],
-  events: ["contracts", "db", "observability"],
+  events: ["contracts", "core", "db", "observability"],
   llm: ["contracts", "config", "observability"],
   agents: ["contracts", "config", "core", "llm"],
   auth: ["contracts"],

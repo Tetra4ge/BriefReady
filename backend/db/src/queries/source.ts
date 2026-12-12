@@ -1,7 +1,13 @@
-import type { SourceAuthor, SourceKind } from "@briefready/contracts/v2";
+import type {
+  ExtractionComplete,
+  ExtractionReasonCode,
+  SourceAuthor,
+  SourceKind,
+} from "@briefready/contracts/v2";
 import type { Insertable } from "kysely";
+import { createHash } from "node:crypto";
 import type { Tx } from "../client";
-import type { RuleHit, Segment } from "../types";
+import type { Json, RuleHit, Segment } from "../types";
 import { audit, emit, type Cause, type Scope } from "./record";
 
 type ProjectScope = Scope & { projectId: string };
@@ -95,6 +101,18 @@ export async function create(
   return (await get(tx, scope.projectId, id))!;
 }
 
+/** Marks a pending source as segmenting when routed to the TypeScript segmenter. */
+export async function markSegmenting(tx: Tx, projectId: string, id: string) {
+  return tx
+    .updateTable("source")
+    .set({ status: "segmenting" })
+    .where("id", "=", id)
+    .where("projectId", "=", projectId)
+    .where("status", "=", "pending")
+    .returning("id")
+    .executeTakeFirst();
+}
+
 /** Queues a failed source again. Returns nothing unless it had failed. */
 export async function retry(
   tx: Tx,
@@ -185,4 +203,152 @@ export async function saveSegments(
     ruleHitCount,
   });
   return saved;
+}
+
+/**
+ * Atomically transitions a pending source to extracting (br_internal only).
+ * Returns undefined if the source was already claimed or does not exist.
+ */
+export async function beginExtraction(tx: Tx, sourceId: string) {
+  return tx
+    .updateTable("source")
+    .set({ status: "extracting", updatedAt: new Date() })
+    .where("id", "=", sourceId)
+    .where("status", "=", "pending")
+    .returning([
+      "id",
+      "workspaceId",
+      "projectId",
+      "kind",
+      "author",
+      "fileName",
+      "mimeType",
+      "storagePath",
+      "extractionMeta",
+    ])
+    .executeTakeFirst();
+}
+
+/**
+ * Stores extracted plain text and structure hints, checks for duplicates, and
+ * emits `source.extracted` (or `source.failed` on duplicate).
+ */
+export async function completeExtraction(
+  tx: Tx,
+  cause: Cause,
+  sourceId: string,
+  input: ExtractionComplete,
+) {
+  const row = await tx
+    .selectFrom("source")
+    .select(["id", "workspaceId", "projectId"])
+    .where("id", "=", sourceId)
+    .executeTakeFirst();
+  if (!row) return undefined;
+
+  const scope = { workspaceId: row.workspaceId, projectId: row.projectId };
+  const contentHash = createHash("sha256")
+    .update(input.plainText)
+    .digest("hex");
+
+  const earlier = await tx
+    .selectFrom("source")
+    .select(["id"])
+    .where("projectId", "=", row.projectId)
+    .where("contentHash", "=", contentHash)
+    .where("id", "!=", sourceId)
+    .executeTakeFirst();
+
+  if (earlier) {
+    const reason = `DUPLICATE_OF:${earlier.id}`;
+    await tx
+      .updateTable("source")
+      .set({
+        status: "failed",
+        failureReason: reason,
+        updatedAt: new Date(),
+      })
+      .where("id", "=", sourceId)
+      .execute();
+    await audit(tx, cause, scope, "fail", "source", sourceId, {
+      after: { reason },
+    });
+    await emit(tx, cause, scope, "source.failed", {
+      sourceId,
+      stage: "extract",
+      reasonCode: "DUPLICATE_OF",
+    });
+    return { status: "failed" as const, reason };
+  }
+
+  const meta = {
+    ...input.meta,
+    hints: input.hints,
+    pageCount: input.pageCount,
+    language: input.language,
+    confidence: input.confidence,
+  };
+
+  await tx
+    .updateTable("source")
+    .set({
+      plainText: input.plainText,
+      contentHash,
+      extractionMeta: meta as Json,
+      status: "segmenting",
+      failureReason: null,
+      updatedAt: new Date(),
+    })
+    .where("id", "=", sourceId)
+    .execute();
+
+  await audit(tx, cause, scope, "extract", "source", sourceId);
+  await emit(tx, cause, scope, "source.extracted", {
+    sourceId,
+    pageCount: input.pageCount,
+    language: input.language,
+    confidence: input.confidence,
+  });
+
+  return { status: "segmenting" as const };
+}
+
+/** Marks a source as failed during extraction and emits `source.failed`. */
+export async function failExtraction(
+  tx: Tx,
+  cause: Cause,
+  sourceId: string,
+  reasonCode: ExtractionReasonCode,
+  message?: string,
+) {
+  const row = await tx
+    .selectFrom("source")
+    .select(["id", "workspaceId", "projectId"])
+    .where("id", "=", sourceId)
+    .executeTakeFirst();
+  if (!row) return undefined;
+
+  const scope = { workspaceId: row.workspaceId, projectId: row.projectId };
+  const reason = message ? `${reasonCode}: ${message}` : reasonCode;
+
+  await tx
+    .updateTable("source")
+    .set({
+      status: "failed",
+      failureReason: reason,
+      updatedAt: new Date(),
+    })
+    .where("id", "=", sourceId)
+    .execute();
+
+  await audit(tx, cause, scope, "fail", "source", sourceId, {
+    after: { reason },
+  });
+  await emit(tx, cause, scope, "source.failed", {
+    sourceId,
+    stage: "extract",
+    reasonCode,
+  });
+
+  return { status: "failed" as const, reason };
 }

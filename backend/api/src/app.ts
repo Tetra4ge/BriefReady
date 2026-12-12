@@ -12,7 +12,7 @@ import {
   validatorCompiler,
 } from "fastify-type-provider-zod";
 import type { Redis } from "ioredis";
-import { randomUUID } from "node:crypto";
+import { randomUUID, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { BODY_LIMIT, type Limits } from "./config";
 import { inWorkspace, type Request, type Services } from "./context";
@@ -32,6 +32,8 @@ export type AppDeps = Services & {
   trustProxy?: boolean;
   /** Serve the OpenAPI page at /docs (development only). */
   docs?: boolean;
+  /** Shared secret for internal service-to-service routes. */
+  internalSecret?: string;
 };
 
 declare module "fastify" {
@@ -188,6 +190,19 @@ export async function buildApp(deps: AppDeps) {
     request.user = user;
     await limit(`user:${user!.userId}`, deps.limits.user);
   };
+  const authenticateInternal = async (request: FastifyRequest) => {
+    const expected = deps.internalSecret ?? "";
+    const given = String(request.headers["x-internal-secret"] ?? "");
+    const ok =
+      expected.length > 0 &&
+      given.length === expected.length &&
+      timingSafeEqual(Buffer.from(given), Buffer.from(expected));
+    if (!ok) fail("UNAUTHENTICATED", "Valid internal secret required.");
+    request.user = {
+      userId: "00000000-0000-0000-0000-000000000000",
+      email: null,
+    };
+  };
 
   for (const route of ROUTES) {
     const names = [...route.url.matchAll(/:(\w+)/g)].map((m) => m[1]!);
@@ -196,22 +211,27 @@ export async function buildApp(deps: AppDeps) {
       url: route.url,
       bodyLimit: route.bodyLimit ?? BODY_LIMIT,
       schema: {
-        security: [{ bearer: [] }],
+        ...(route.internal ? { hide: true } : { security: [{ bearer: [] }] }),
         ...(names.length && {
           params: z.object(Object.fromEntries(names.map((n) => [n, z.uuid()]))),
         }),
+        ...(route.query && { querystring: route.query }),
         ...(route.body && { body: route.body }),
         ...(route.response && {
           response: { [route.status ?? 200]: route.response },
         }),
       },
-      onRequest: [perIp, authenticate],
+      onRequest: route.internal
+        ? [authenticateInternal]
+        : [perIp, authenticate],
       handler: async (request, reply) => {
         const context: Request = {
           db: deps.db,
           storage: deps.storage,
+          publishEvent: deps.publishEvent,
           user: request.user!,
           params: (request.params ?? {}) as Record<string, string>,
+          query: (request.query ?? {}) as Record<string, string | undefined>,
           cause: {
             actor: { kind: "user", id: request.user!.userId },
             traceParent: request.trace.traceParent,

@@ -38,41 +38,85 @@ More in [architecture](docs/architecture.md) and [Assumption Guard](docs/assumpt
 
 ## Run it locally
 
-Needs Node 24 or later.
+Needs **Node 24 or later**, **Docker Desktop** (~8 GB RAM) for the full v2 platform, and **`uv`** (Python 3.11+) for the Python extractor.
+
+### 1. Install and configure Groq
 
 ```bash
 npm install
 cp frontend/web/.env.example frontend/web/.env.local   # add GROQ_API_KEY for AI results
-npm run dev                  # http://localhost:3000
 ```
+
+`GROQ_MODEL` is optional: leave it blank to use the default `openai/gpt-oss-120b` from `shared/config/src/app.json`, or set another Groq model that supports Strict JSON Schema structured outputs.
+
+### 2. Run Quick analyse only (v1, no Docker)
+
+```bash
+npm test                     # Unit and integration tests (no model calls)
+npm run dev:web              # Next.js at http://localhost:3000
+```
+
+### 3. Run the full v2 platform (Docker required)
+
+```bash
+npm run platform:up          # Starts Postgres, Supabase Auth/Storage, Redpanda, Debezium, Temporal, Redis, OTEL/Jaeger
+npm run platform:seed        # Loads demo data (sign in at /signin as demo-owner@example.test; link arrives at http://127.0.0.1:54324)
+npm run test:db              # Runs database, RLS, API, and event backbone tests against the platform
+npm run dev                  # Starts platform + web (http://localhost:3000), API (http://localhost:4000/docs), and workers
+```
+
+To run the Python file/audio extractor alongside the platform:
+
+```bash
+cd backend/extractor
+uv sync --dev
+cp .env.example .env.local   # set SUPABASE_SECRET_KEY (and GROQ_API_KEY for audio)
+npm run dev --workspace=@briefready/extractor
+```
+
+## Tools & infrastructure (how each piece is used)
+
+| Tool / Service | Where it runs | Purpose in BriefReady |
+|---|---|---|
+| **Redpanda (Kafka API)** | Docker (`localhost:19092`, Console `:18080`) | Event bus (`br.sources`, `br.analysis`, `br.client`, `br.calls`, `br.briefs`, `br.system`, plus `*.dlq`). Carries event IDs/metadata keyed by `project_id` (never raw client text) so projects stay ordered and failures isolate to DLQs. |
+| **Debezium / Polling Relay** | Docker (`:18085`) / `backend/events` | Streams committed rows from `public.outbox` in Postgres WAL to Redpanda so no event is lost or emitted on a rolled-back transaction. |
+| **Supabase (Postgres, Auth, Storage, Mailpit)** | Docker (`127.0.0.1:54321–54324`) | Tenant-isolated database with Row-Level Security (`br_member`, `br_internal`, `br_portal`), magic-link auth, uploaded file storage, and local email inbox. |
+| **Redis** | Docker (`localhost:16379`) | Rate limiting and short-lived caching for `backend/api`. |
+| **Temporal** | Docker (`localhost:17233`, UI `:18233`) | Durable workflow orchestration for multi-step agent runs, debounced analysis, and client follow-up loops (Phases 12–13). |
+| **OpenTelemetry + Jaeger** | Docker (`:14318`, UI `:16686`) | Distributed trace context (`trace_parent`) propagated from HTTP requests through the outbox and Kafka consumers. |
+| **Groq (`openai/gpt-oss-120b` & Whisper)** | `backend/llm`, `backend/extractor` | Strict JSON Schema proposal generation (`openai/gpt-oss-120b`) and batch audio transcription (`whisper-large-v3-turbo`). |
+| **TypeScript Segmenter & Python Extractor** | `shared/core/src/segmenter`, `backend/extractor` | Python extracts text + structure hints (PDF, DOCX, EML, WhatsApp exports, OCR, audio); TypeScript segments & runs rules deterministically (ADR-008). |
 
 | Command | What it does |
 |---|---|
 | `npm test` | Unit and integration tests in every package (no model calls) |
+| `npm run test:db` | Database, RLS, API, and event tests against the running local platform |
+| `npm run platform:status` / `down` / `reset` | Inspect, stop, or wipe the local Docker platform |
 | `npm run test:e2e` | Browser and accessibility tests (first: `npx playwright install chromium`) |
 | `npm run lint`, `npm run typecheck`, `npm run format:check` | Code checks |
 | `npm run record` | Records real AI answers for the examples (needs a key) |
 | `npm run eval` | Runs the evaluation and writes `eval/results/` |
 | `npm run schemas` | Exports JSON Schema and regenerates the Python models (needs `uv` once there are schemas) |
 
-Every command runs from the repository root through Turborepo.
+Every command runs from the repository root through Turborepo. More details in [local development](docs/local-development.md).
 
 ## Project structure
 
 ```
 frontend/
-  web             Next.js: landing, trust, how it works, Quick analyse, sign-in
+  web             Next.js: landing, trust, how it works, Quick analyse, sign-in, dead-letter admin
 
 backend/
   api             HTTP API for projects (v2)
   db              database schema, security rules and queries
   auth            sign-in token checks
+  events          event codec, polling relay, idempotent consumer framework, registry
+  workers         event consumers and relay runner
   llm             model providers
   observability   tracing helpers
-  extractor       Python text extraction (empty)
-  workers         workflows and consumers (empty)
-  realtime        live updates (empty)
-  events, agents  event handling and AI agents (empty)
+  extractor       Python text extraction (PDF, DOCX, EML, WhatsApp, OCR, audio)
+  realtime        live updates (Phase 13)
+  agents          AI agents (Phase 12)
 
 shared/           used by both sides
   contracts       every data shape, defined once
