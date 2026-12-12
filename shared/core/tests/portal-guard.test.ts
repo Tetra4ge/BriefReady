@@ -94,4 +94,48 @@ describe("portal answer guard rules", () => {
     expect(result.findings[0]?.label).toBe("unclear");
     expect(result.findings[0]?.reason).toBe("Client not sure yet");
   });
+
+  it("downgrades assent-only portal answers referencing question wording via G9", () => {
+    const assentSource: GuardSourceContext = {
+      id: "source-portal-2",
+      kind: "portal_answer",
+      author: "client",
+      receivedAt: "2026-12-12T12:05:00.000Z",
+      segments: [
+        {
+          id: "seg-qp",
+          text: "Question: Should we build 4 pages?",
+          speaker: "system",
+          confidence: 1,
+        },
+        {
+          id: "seg-ap",
+          text: "Answer: Yes to the pages you listed",
+          speaker: "client",
+          confidence: 1,
+        },
+      ],
+    };
+
+    const result = guardSourceFindings(assentSource, [
+      {
+        slot: "pages",
+        label: "confirmed",
+        summary: "4 pages",
+        reason: "Client agreed",
+        quotes: [{ segmentId: "seg-ap", quote: "Yes to the pages you listed" }],
+      },
+    ]);
+
+    expect(result.findings).toHaveLength(1);
+    expect(result.findings[0]?.label).toBe("unclear");
+    expect(result.findings[0]?.reason).toBe(
+      "Client agreed to your wording; confirm the details",
+    );
+    expect(result.actions).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({ rule: "G9", action: "downgraded" }),
+      ]),
+    );
+  });
 });

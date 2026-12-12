@@ -362,18 +362,47 @@ export function guardSourceFindings(
     }
 
     // G2: Claim support against combined normalised text of cited segments
+    // G9 (portal): if an unsupported token only appears in the preceding system question,
+    // treat it as assent to the freelancer's wording rather than a Confirmed client fact.
     const combinedSupport = locatedItems.map((l) => l.segment.text).join(" ");
     const unsupported = unsupportedClaim(prop.summary, combinedSupport);
     if (unsupported && label === "confirmed") {
-      label = "unclear";
-      reason = `Adds detail the client didn't state (${unsupported})`;
-      recordAction({
-        rule: "G2",
-        action: "downgraded",
-        slot: prop.slot,
-        quote: locatedItems[0]!.evidence.quote,
-        note: reason,
-      });
+      const firstSegIdx = source.segments.findIndex(
+        (s) => s.id === locatedItems[0]!.segment.id,
+      );
+      const prevQuestion =
+        source.kind === "portal_answer" && firstSegIdx > 0
+          ? source.segments
+              .slice(0, firstSegIdx)
+              .reverse()
+              .find((s) => s.speaker === "system")
+          : undefined;
+      const inQuestionOnly =
+        prevQuestion !== undefined &&
+        unsupportedClaim(prop.summary, `${combinedSupport} ${prevQuestion.text}`) ===
+          null;
+
+      if (inQuestionOnly) {
+        label = "unclear";
+        reason = "Client agreed to your wording; confirm the details";
+        recordAction({
+          rule: "G9",
+          action: "downgraded",
+          slot: prop.slot,
+          quote: locatedItems[0]!.evidence.quote,
+          note: reason,
+        });
+      } else {
+        label = "unclear";
+        reason = `Adds detail the client didn't state (${unsupported})`;
+        recordAction({
+          rule: "G2",
+          action: "downgraded",
+          slot: prop.slot,
+          quote: locatedItems[0]!.evidence.quote,
+          note: reason,
+        });
+      }
     }
 
     // G3: Vague terms / ambiguous dates
