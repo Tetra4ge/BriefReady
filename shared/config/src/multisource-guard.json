@@ -1,0 +1,45 @@
+{
+  "assentWindowMs": 15000,
+  "assentLexicon": [
+    "yes",
+    "yeah",
+    "yep",
+    "sure",
+    "correct",
+    "right",
+    "exactly",
+    "that works",
+    "sounds good",
+    "okay",
+    "ok",
+    "fine",
+    "done",
+    "agreed",
+    "perfect",
+    "go ahead"
+  ],
+  "hedgeWords": [
+    "maybe",
+    "roughly",
+    "around",
+    "probably",
+    "i think",
+    "let me check",
+    "not sure",
+    "depends"
+  ],
+  "confidence": {
+    "high": 0.85,
+    "low": 0.6
+  },
+  "changeWording": [
+    "instead",
+    "actually",
+    "change it to",
+    "move it to",
+    "let's make it",
+    "switch to",
+    "update to",
+    "rather than"
+  ]
+}
