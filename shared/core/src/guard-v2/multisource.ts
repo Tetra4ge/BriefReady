@@ -208,10 +208,41 @@ export function guardSourceFindings(
     }
     if (g1Failed || locatedItems.length === 0) continue;
 
+    // G7: Reject any finding resting on a `system` segment (e.g., portal question line).
+    if (locatedItems.some((l) => l.segment.speaker === "system")) {
+      recordAction({
+        rule: "G7",
+        action: "removed",
+        slot: prop.slot,
+        quote:
+          locatedItems.find((l) => l.segment.speaker === "system")?.evidence
+            .quote ?? locatedItems[0]!.evidence.quote,
+        note: "Not the client's words",
+      });
+      continue;
+    }
+
     let label: "confirmed" | "unclear" = prop.label;
     let reason = prop.reason;
     let agreedOnCall = false;
     const isAudio = AUDIO_KINDS.has(source.kind);
+
+    // Portal "not sure yet" answers must remain Unclear.
+    if (
+      source.kind === "portal_answer" &&
+      label === "confirmed" &&
+      locatedItems.some((l) => /\bnot\s+sure\s+yet\b/i.test(l.evidence.quote))
+    ) {
+      label = "unclear";
+      reason = "Client not sure yet";
+      recordAction({
+        rule: "G3",
+        action: "downgraded",
+        slot: prop.slot,
+        quote: locatedItems[0]!.evidence.quote,
+        note: reason,
+      });
+    }
 
     // G7 (non-audio `you` message) & G8/G9 (speaker check & assent on call)
     const hasYouOnly =

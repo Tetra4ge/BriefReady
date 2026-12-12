@@ -79,26 +79,30 @@ declare
   a_line text;
   new_source_id uuid;
   answered integer := 0;
+  answered_ids uuid[] := array[]::uuid[];
+  rec record;
 begin
   link := public.br_portal_link_for(token);
   if link.id is null then
     raise exception 'this link is not valid' using errcode = 'insufficient_privilege';
   end if;
 
-  for entry in select * from jsonb_array_elements(answers) loop
-    q_id := (entry->>'questionId')::uuid;
-    a_text := left(trim(coalesce(entry->>'text', '')), 2000);
-    if a_text = '' then
-      continue;
-    end if;
-
-    select q.text into q_text
-    from public.question q
-    where q.id = q_id and q.project_id = link.project_id and q.id = any (link.question_ids);
-
-    if q_text is null then
-      raise exception 'that question is not part of this link' using errcode = 'insufficient_privilege';
-    end if;
+  for rec in
+    select
+      q.id as question_id,
+      q.text as question_text,
+      left(trim(coalesce(e.value->>'text', '')), 2000) as answer_text
+    from jsonb_array_elements(answers) as e(value)
+    join public.question q
+      on q.id = (e.value->>'questionId')::uuid
+      and q.project_id = link.project_id
+      and q.id = any (link.question_ids)
+    where trim(coalesce(e.value->>'text', '')) <> ''
+    order by q."position", q.created_at
+  loop
+    q_id := rec.question_id;
+    q_text := rec.question_text;
+    a_text := rec.answer_text;
 
     insert into public.portal_answer (workspace_id, portal_link_id, question_id, answer_text)
     values (link.workspace_id, link.id, q_id, a_text)
@@ -124,6 +128,7 @@ begin
 
     plain_lines := array_append(plain_lines, q_line);
     plain_lines := array_append(plain_lines, a_line);
+    answered_ids := array_append(answered_ids, q_id);
     answered := answered + 1;
   end loop;
 
@@ -145,6 +150,10 @@ begin
     now()
   )
   returning id into new_source_id;
+
+  update public.question
+  set status = 'answered', answered_by_source_id = new_source_id
+  where id = any (answered_ids) and project_id = link.project_id;
 
   update public.portal_link set submitted_at = now() where id = link.id;
 
