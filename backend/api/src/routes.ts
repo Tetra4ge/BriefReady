@@ -3,6 +3,7 @@ import { z } from "zod";
 import { TEXT_BODY_LIMIT } from "./config";
 import type { Request } from "./context";
 import * as deadLetters from "./services/dead-letters";
+import * as internalExtraction from "./services/internal-extraction";
 import * as projects from "./services/projects";
 import * as review from "./services/review";
 import * as sources from "./services/sources";
@@ -11,6 +12,7 @@ import * as workspaces from "./services/workspaces";
 export type Route = {
   method: "GET" | "POST" | "PATCH" | "DELETE";
   url: string;
+  internal?: boolean;
   query?: z.ZodType;
   body?: z.ZodType;
   response?: z.ZodType;
@@ -308,5 +310,25 @@ export const ROUTES: Route[] = [
     body: api.DiscardDeadLetter,
     response: api.DeadLetter,
     handler: deadLetters.discardDeadLetter,
+  },
+  {
+    method: "POST",
+    url: "/v1/internal/sources/:sourceId/begin-extraction",
+    internal: true,
+    handler: internalExtraction.beginExtraction,
+  },
+  {
+    method: "POST",
+    url: "/v1/internal/sources/:sourceId/complete-extraction",
+    internal: true,
+    body: api.ExtractionComplete,
+    handler: internalExtraction.completeExtraction,
+  },
+  {
+    method: "POST",
+    url: "/v1/internal/sources/:sourceId/fail-extraction",
+    internal: true,
+    body: api.ExtractionFail,
+    handler: internalExtraction.failExtraction,
   },
 ];

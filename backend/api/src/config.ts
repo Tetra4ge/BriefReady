@@ -31,5 +31,6 @@ export function readEnv(env: NodeJS.ProcessEnv = process.env) {
     host: env["HOST"] ?? "127.0.0.1",
     trustProxy: env["TRUST_PROXY"] === "true",
     docs: env["NODE_ENV"] !== "production",
+    internalSecret: env["INTERNAL_API_SECRET"] ?? "dev-internal-secret",
   };
 }

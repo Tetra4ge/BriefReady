@@ -34,6 +34,7 @@ const app = await buildApp({
   limits: DEFAULT_LIMITS,
   trustProxy: env.trustProxy,
   docs: env.docs,
+  internalSecret: env.internalSecret,
 });
 redis.on("error", () => app.log.warn("redis is unreachable"));
 
