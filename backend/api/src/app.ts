@@ -12,7 +12,8 @@ import {
   validatorCompiler,
 } from "fastify-type-provider-zod";
 import type { Redis } from "ioredis";
-import { randomUUID, timingSafeEqual } from "node:crypto";
+import { RealtimeTicketRecord } from "@briefready/contracts/v2";
+import { randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { BODY_LIMIT, type Limits } from "./config";
 import { inWorkspace, type Request, type Services } from "./context";
@@ -252,6 +253,42 @@ export async function buildApp(deps: AppDeps) {
       },
     });
   }
+
+  app.post(
+    "/v1/realtime/ticket",
+    {
+      schema: {
+        security: [{ bearer: [] }],
+        body: z.strictObject({ workspaceId: z.uuid().optional() }).optional(),
+        response: {
+          201: z.strictObject({
+            ticket: z.string(),
+            expiresInSeconds: z.int().positive(),
+          }),
+        },
+      },
+      onRequest: [perIp, authenticate],
+    },
+    async (request, reply) => {
+      const ttlSeconds = 60;
+      const ticket = randomBytes(32).toString("base64url");
+      const record = RealtimeTicketRecord.parse({
+        userId: request.user!.userId,
+        ...(request.body?.workspaceId
+          ? { workspaceId: request.body.workspaceId }
+          : {}),
+        issuedAt: new Date().toISOString(),
+      });
+      await deps.redis.set(
+        `rt:ticket:${ticket}`,
+        JSON.stringify(record),
+        "EX",
+        ttlSeconds,
+      );
+      reply.status(201);
+      return { ticket, expiresInSeconds: ttlSeconds };
+    },
+  );
 
   app.get("/health/live", { schema: { hide: true } }, async () => ({
     status: "ok",
