@@ -27,12 +27,33 @@ function runs() {
     .map((f) => EvaluationResult.parse(read(`eval/results/${f}`)));
 }
 
+type V2Metric = {
+  id: string;
+  name: string;
+  improvement: string;
+  status: "measured" | "not_measured";
+  value?: number;
+  baselineValue?: number;
+  baselineName?: string;
+  datasetSize?: number;
+  method: string;
+  note?: string;
+};
+type V2Result = {
+  runAt: string;
+  split: string;
+  model: string;
+  note: string;
+  metrics: V2Metric[];
+};
+
 const day = (iso: string) =>
   new Date(iso).toLocaleDateString("en-GB", { dateStyle: "long" });
 
 export default function Trust() {
   const raw = read("eval/results/latest.json");
   const latest = raw ? EvaluationResult.parse(raw) : null;
+  const v2 = read("eval/results-v2/latest.json") as V2Result | null;
   const manifest = ManifestEntry.array().parse(
     read("eval/dataset/manifest.json") ?? [],
   );
@@ -79,6 +100,46 @@ export default function Trust() {
             </li>
           ))}
         </ul>
+      </Section>
+
+      <Section title="Version 2 measurements">
+        {v2 ? (
+          <>
+            <p>
+              Run on {day(v2.runAt)} on the {v2.split} split. Model: {v2.model}.{" "}
+              {v2.note}
+            </p>
+            <ul className="grid gap-3 sm:grid-cols-2">
+              {v2.metrics.map((m) => (
+                <li
+                  key={m.id}
+                  className="rounded-card border-border bg-surface border p-4"
+                >
+                  <h3 className="text-h3 font-semibold">
+                    {m.id} · {m.name}
+                  </h3>
+                  <p className="font-heading text-h2 font-semibold">
+                    {m.status === "measured" && m.value !== undefined
+                      ? `${m.value}%`
+                      : "Not measured yet"}
+                  </p>
+                  {m.baselineValue !== undefined && (
+                    <p className="text-small">
+                      Baseline ({m.baselineName}): {m.baselineValue}%
+                    </p>
+                  )}
+                  <p className="text-small text-text-secondary">
+                    Improvement: {m.improvement}.
+                    {m.datasetSize !== undefined && ` ${m.datasetSize} cases.`}{" "}
+                    {m.method} {m.note}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <p>Not measured yet.</p>
+        )}
       </Section>
 
       <Section title="All runs">

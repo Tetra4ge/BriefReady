@@ -1,0 +1,272 @@
+{
+  "name": "memory-search",
+  "split": "dev",
+  "source": "written_hard_case",
+  "labellers": [
+    "assistant (single labeller, not independently reviewed)"
+  ],
+  "segments": [
+    {
+      "id": "s1",
+      "thread": "bakery",
+      "text": "We need a website for the bakery with online ordering."
+    },
+    {
+      "id": "s2",
+      "thread": "bakery",
+      "text": "Payments by UPI and card please."
+    },
+    {
+      "id": "s3",
+      "thread": "bakery",
+      "text": "Our till system is Petpooja and orders should reach it."
+    },
+    {
+      "id": "s4",
+      "thread": "bakery",
+      "text": "Launch before Diwali if possible."
+    },
+    {
+      "id": "s5",
+      "thread": "bakery",
+      "text": "The budget is around 45000 rupees."
+    },
+    {
+      "id": "s6",
+      "thread": "bakery",
+      "text": "Photos of the cakes will be sent by Friday."
+    },
+    {
+      "id": "s7",
+      "thread": "gym",
+      "text": "We want a mobile app where members can book classes."
+    },
+    {
+      "id": "s8",
+      "thread": "gym",
+      "text": "Members pay a monthly subscription through the app."
+    },
+    {
+      "id": "s9",
+      "thread": "gym",
+      "text": "Trainers need a calendar view of their sessions."
+    },
+    {
+      "id": "s10",
+      "thread": "gym",
+      "text": "It must work on Android and iPhone."
+    },
+    {
+      "id": "s11",
+      "thread": "gym",
+      "text": "Push reminders one hour before each class."
+    },
+    {
+      "id": "s12",
+      "thread": "gym",
+      "text": "Deadline is the end of March."
+    },
+    {
+      "id": "s13",
+      "thread": "law-firm",
+      "text": "A simple five page website for our law firm."
+    },
+    {
+      "id": "s14",
+      "thread": "law-firm",
+      "text": "We need a contact form that emails the partners."
+    },
+    {
+      "id": "s15",
+      "thread": "law-firm",
+      "text": "No blog for now, maybe later."
+    },
+    {
+      "id": "s16",
+      "thread": "law-firm",
+      "text": "The brand colours are navy and gold."
+    },
+    {
+      "id": "s17",
+      "thread": "law-firm",
+      "text": "Please include our office address with a map."
+    },
+    {
+      "id": "s18",
+      "thread": "law-firm",
+      "text": "Everything must be reviewed by our compliance officer."
+    },
+    {
+      "id": "s19",
+      "thread": "studio",
+      "text": "We need a new logo with two colour versions."
+    },
+    {
+      "id": "s20",
+      "thread": "studio",
+      "text": "Also a one page style guide with fonts."
+    },
+    {
+      "id": "s21",
+      "thread": "studio",
+      "text": "Social media banners in three sizes."
+    },
+    {
+      "id": "s22",
+      "thread": "studio",
+      "text": "The style should feel warm and playful."
+    },
+    {
+      "id": "s23",
+      "thread": "studio",
+      "text": "We have three concepts to choose from at most."
+    },
+    {
+      "id": "s24",
+      "thread": "studio",
+      "text": "Final files in PDF and SVG."
+    }
+  ],
+  "queries": [
+    {
+      "q": "payment",
+      "thread": "bakery",
+      "gold": [
+        "s2"
+      ]
+    },
+    {
+      "q": "Petpooja",
+      "thread": "bakery",
+      "gold": [
+        "s3"
+      ]
+    },
+    {
+      "q": "how will customers pay",
+      "thread": "bakery",
+      "gold": [
+        "s2"
+      ]
+    },
+    {
+      "q": "when do they want it live",
+      "thread": "bakery",
+      "gold": [
+        "s4"
+      ]
+    },
+    {
+      "q": "budget",
+      "thread": "bakery",
+      "gold": [
+        "s5"
+      ]
+    },
+    {
+      "q": "cake photos",
+      "thread": "bakery",
+      "gold": [
+        "s6"
+      ]
+    },
+    {
+      "q": "book classes",
+      "thread": "gym",
+      "gold": [
+        "s7"
+      ]
+    },
+    {
+      "q": "subscription",
+      "thread": "gym",
+      "gold": [
+        "s8"
+      ]
+    },
+    {
+      "q": "Android",
+      "thread": "gym",
+      "gold": [
+        "s10"
+      ]
+    },
+    {
+      "q": "reminders",
+      "thread": "gym",
+      "gold": [
+        "s11"
+      ]
+    },
+    {
+      "q": "when is it due",
+      "thread": "gym",
+      "gold": [
+        "s12"
+      ]
+    },
+    {
+      "q": "contact form",
+      "thread": "law-firm",
+      "gold": [
+        "s14"
+      ]
+    },
+    {
+      "q": "blog",
+      "thread": "law-firm",
+      "gold": [
+        "s15"
+      ]
+    },
+    {
+      "q": "colours",
+      "thread": "law-firm",
+      "gold": [
+        "s16"
+      ]
+    },
+    {
+      "q": "map",
+      "thread": "law-firm",
+      "gold": [
+        "s17"
+      ]
+    },
+    {
+      "q": "logo",
+      "thread": "studio",
+      "gold": [
+        "s19"
+      ]
+    },
+    {
+      "q": "style guide",
+      "thread": "studio",
+      "gold": [
+        "s20"
+      ]
+    },
+    {
+      "q": "banner sizes",
+      "thread": "studio",
+      "gold": [
+        "s21"
+      ]
+    },
+    {
+      "q": "playful",
+      "thread": "studio",
+      "gold": [
+        "s22"
+      ]
+    },
+    {
+      "q": "file formats",
+      "thread": "studio",
+      "gold": [
+        "s24"
+      ]
+    }
+  ]
+}

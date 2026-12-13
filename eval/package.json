@@ -6,9 +6,11 @@
   "scripts": {
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "v2": "tsx runner/run-v2.ts"
   },
   "dependencies": {
+    "@briefready/agents": "*",
     "@briefready/config": "*",
     "@briefready/contracts": "*",
     "@briefready/core": "*",
@@ -17,6 +19,7 @@
   },
   "devDependencies": {
     "@briefready/eslint-config": "*",
-    "@briefready/tsconfig": "*"
+    "@briefready/tsconfig": "*",
+    "tsx": "^4.23.15"
   }
 }
