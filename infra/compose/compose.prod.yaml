@@ -1,0 +1,189 @@
+# Production stack for one 4 GiB virtual machine (see docs/deployment-azure.md).
+# Run from the repository root:
+#   docker compose --env-file .env.production -f infra/compose/compose.prod.yaml up -d --build
+# The database, auth and file storage are in a Supabase project, not here.
+# Only Caddy publishes ports; everything else is reachable inside the network.
+name: briefready
+
+x-backend: &backend
+  restart: unless-stopped
+  image: briefready-backend
+  build:
+    context: ../..
+    dockerfile: infra/docker/node.Dockerfile
+
+services:
+  redpanda:
+    image: redpandadata/redpanda:v26.2.8
+    container_name: br-redpanda
+    restart: unless-stopped
+    command:
+      - redpanda
+      - start
+      - --mode=dev-container
+      - --smp=1
+      - --memory=512M
+      - --reserve-memory=0M
+      - --overprovisioned
+      - --kafka-addr=internal://0.0.0.0:9092
+      - --advertise-kafka-addr=internal://redpanda:9092
+      - --rpc-addr=redpanda:33145
+      - --advertise-rpc-addr=redpanda:33145
+    volumes: [redpanda-data:/var/lib/redpanda/data]
+    mem_limit: 800m
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health | grep -qE 'Healthy:.+true'"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  redis:
+    image: redis:8.6.10-alpine
+    restart: unless-stopped
+    command:
+      - redis-server
+      - --save
+      - ""
+      - --appendonly
+      - "no"
+      - --maxmemory
+      - 80mb
+      - --maxmemory-policy
+      - volatile-lru
+    mem_limit: 128m
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 20
+
+  temporal:
+    image: temporalio/temporal:1.10.2
+    container_name: br-temporal
+    restart: unless-stopped
+    user: root
+    command:
+      [
+        "server",
+        "start-dev",
+        "--headless",
+        "--ip",
+        "0.0.0.0",
+        "--db-filename",
+        "/data/temporal.db",
+      ]
+    volumes: [temporal-data:/data]
+    mem_limit: 512m
+    healthcheck:
+      test: ["CMD", "temporal", "operator", "cluster", "health"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  api:
+    <<: *backend
+    working_dir: /app/backend/api
+    command: ["/app/node_modules/.bin/tsx", "src/server.ts"]
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "4000"
+      TRUST_PROXY: "true"
+      EVENT_RELAY: polling
+      APP_VERSION: ${APP_VERSION:-}
+      DATABASE_URL: ${DATABASE_URL:?set DATABASE_URL in .env.production}
+      SUPABASE_URL: ${SUPABASE_URL:?set SUPABASE_URL in .env.production}
+      SUPABASE_SECRET_KEY: ${SUPABASE_SECRET_KEY:?set SUPABASE_SECRET_KEY in .env.production}
+      WEB_ORIGINS: ${WEB_ORIGINS:?set WEB_ORIGINS in .env.production}
+      INTERNAL_API_SECRET: ${INTERNAL_API_SECRET:?set INTERNAL_API_SECRET in .env.production}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-}
+      GROQ_FALLBACK_MODEL: ${GROQ_FALLBACK_MODEL:-}
+      KAFKA_BROKERS: redpanda:9092
+      TEMPORAL_ADDRESS: temporal:7233
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      redpanda: { condition: service_healthy }
+      temporal: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    mem_limit: 384m
+
+  realtime:
+    <<: *backend
+    working_dir: /app/backend/realtime
+    command: ["/app/node_modules/.bin/tsx", "src/server.ts"]
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: "4100"
+      EVENT_RELAY: polling
+      DATABASE_URL: ${DATABASE_URL:?set DATABASE_URL in .env.production}
+      WEB_ORIGINS: ${WEB_ORIGINS:?set WEB_ORIGINS in .env.production}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-}
+      GROQ_FALLBACK_MODEL: ${GROQ_FALLBACK_MODEL:-}
+      DEEPGRAM_API_KEY: ${DEEPGRAM_API_KEY:-}
+      ASSEMBLYAI_API_KEY: ${ASSEMBLYAI_API_KEY:-}
+      KAFKA_BROKERS: redpanda:9092
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      redpanda: { condition: service_healthy }
+      redis: { condition: service_healthy }
+    mem_limit: 256m
+
+  workers:
+    <<: *backend
+    working_dir: /app/backend/workers
+    command: ["/app/node_modules/.bin/tsx", "src/index.ts"]
+    environment:
+      NODE_ENV: production
+      EVENT_RELAY: polling
+      DATABASE_URL: ${DATABASE_URL:?set DATABASE_URL in .env.production}
+      INTERNAL_DATABASE_URL: ${INTERNAL_DATABASE_URL:-}
+      SUPABASE_URL: ${SUPABASE_URL:?set SUPABASE_URL in .env.production}
+      SUPABASE_SECRET_KEY: ${SUPABASE_SECRET_KEY:?set SUPABASE_SECRET_KEY in .env.production}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+      GROQ_MODEL: ${GROQ_MODEL:-}
+      GROQ_FALLBACK_MODEL: ${GROQ_FALLBACK_MODEL:-}
+      KAFKA_BROKERS: redpanda:9092
+      TEMPORAL_ADDRESS: temporal:7233
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      redpanda: { condition: service_healthy }
+      temporal: { condition: service_healthy }
+    mem_limit: 512m
+
+  extractor:
+    restart: unless-stopped
+    build:
+      context: ../../backend/extractor
+      dockerfile: ../../infra/docker/extractor.Dockerfile
+    environment:
+      KAFKA_BROKERS: redpanda:9092
+      INTERNAL_API_URL: http://api:4000
+      INTERNAL_API_SECRET: ${INTERNAL_API_SECRET:?set INTERNAL_API_SECRET in .env.production}
+      SUPABASE_URL: ${SUPABASE_URL:?set SUPABASE_URL in .env.production}
+      SUPABASE_SECRET_KEY: ${SUPABASE_SECRET_KEY:?set SUPABASE_SECRET_KEY in .env.production}
+      GROQ_API_KEY: ${GROQ_API_KEY:-}
+    depends_on:
+      redpanda: { condition: service_healthy }
+    mem_limit: 384m
+
+  caddy:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:?set SITE_ADDRESS in .env.production}
+    volumes:
+      - ../caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on: [api, realtime]
+    mem_limit: 96m
+
+volumes:
+  redpanda-data:
+  temporal-data:
+  caddy-data:
+  caddy-config:
