@@ -1,13 +1,18 @@
 import type {
   AddAssumption,
   ApiV2ErrorCode,
+  Call,
+  CallDetail,
+  CallStarted,
   EditQuestion,
+  EndCallResult,
   HideItem,
   Item,
   OverrideItem,
   Question,
   QuickImport,
   QuickImportResult,
+  StartCall,
 } from "@briefready/contracts/v2";
 import type { z } from "zod";
 
@@ -181,6 +186,32 @@ export function createApiV2Client(options: ApiClientOptions) {
       request<z.infer<typeof QuickImportResult>>(
         `/v1/workspaces/${workspaceId}/quick-import`,
         { method: "POST", body },
+      ),
+
+    listCalls: (workspaceId: string, projectId: string) =>
+      request<z.infer<typeof Call>[]>(
+        `${projectPath(workspaceId, projectId)}/calls`,
+      ),
+
+    getCall: (workspaceId: string, projectId: string, callId: string) =>
+      request<z.infer<typeof CallDetail>>(
+        `${projectPath(workspaceId, projectId)}/calls/${callId}`,
+      ),
+
+    startCall: (
+      workspaceId: string,
+      projectId: string,
+      body: z.infer<typeof StartCall>,
+    ) =>
+      request<z.infer<typeof CallStarted>>(
+        `${projectPath(workspaceId, projectId)}/calls`,
+        { method: "POST", body },
+      ),
+
+    endCall: (workspaceId: string, projectId: string, callId: string) =>
+      request<z.infer<typeof EndCallResult>>(
+        `${projectPath(workspaceId, projectId)}/calls/${callId}/end`,
+        { method: "POST" },
       ),
   };
 }
