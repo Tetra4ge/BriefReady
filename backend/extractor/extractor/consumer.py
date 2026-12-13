@@ -127,12 +127,19 @@ def handle_source_created(
         return False
 
 
-def main() -> None:
-    brokers = [
-        b.strip()
-        for b in os.environ.get("KAFKA_BROKERS", "localhost:19092").split(",")
-        if b.strip()
+def broker_list(raw: str) -> list[str]:
+    """Split the broker list; pin "localhost" to IPv4 (kafka-python-ng fails on ::1)."""
+    brokers = [b.strip() for b in raw.split(",") if b.strip()]
+    if not brokers:
+        brokers = ["localhost:19092"]
+    return [
+        "127.0.0.1" + b[len("localhost") :] if b.startswith("localhost") else b
+        for b in brokers
     ]
+
+
+def main() -> None:
+    brokers = broker_list(os.environ.get("KAFKA_BROKERS", "localhost:19092"))
     api_url = os.environ.get("INTERNAL_API_URL", "http://127.0.0.1:4000")
     api_secret = os.environ.get("INTERNAL_API_SECRET", "dev-internal-secret")
     supabase_url = os.environ.get("SUPABASE_URL", "http://127.0.0.1:54321")
