@@ -138,7 +138,22 @@ def broker_list(raw: str) -> list[str]:
     ]
 
 
+def pin_localhost_to_ipv4() -> None:
+    """The broker advertises localhost:19092; kafka-python-ng breaks when it resolves to ::1."""
+    import socket
+
+    original = socket.getaddrinfo
+
+    def getaddrinfo(host: Any, *args: Any, **kwargs: Any) -> Any:
+        if host == "localhost":
+            host = "127.0.0.1"
+        return original(host, *args, **kwargs)
+
+    socket.getaddrinfo = getaddrinfo  # type: ignore[assignment]
+
+
 def main() -> None:
+    pin_localhost_to_ipv4()
     brokers = broker_list(os.environ.get("KAFKA_BROKERS", "localhost:19092"))
     api_url = os.environ.get("INTERNAL_API_URL", "http://127.0.0.1:4000")
     api_secret = os.environ.get("INTERNAL_API_SECRET", "dev-internal-secret")
