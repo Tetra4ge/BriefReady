@@ -12,7 +12,11 @@ import {
   validatorCompiler,
 } from "fastify-type-provider-zod";
 import type { Redis } from "ioredis";
-import { QuestionSet, RealtimeTicketRecord } from "@briefready/contracts/v2";
+import {
+  type CallTicketRecord,
+  QuestionSet,
+  RealtimeTicketRecord,
+} from "@briefready/contracts/v2";
 import { randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
 import { z } from "zod";
 import { BODY_LIMIT, type Limits } from "./config";
@@ -206,6 +210,18 @@ export async function buildApp(deps: AppDeps) {
     };
   };
 
+  const issueCallTicket = async (record: CallTicketRecord) => {
+    const ttlSeconds = 120;
+    const ticket = randomBytes(32).toString("base64url");
+    await deps.redis.set(
+      `rt:call-ticket:${ticket}`,
+      JSON.stringify(record),
+      "EX",
+      ttlSeconds,
+    );
+    return { ticket, expiresInSeconds: ttlSeconds };
+  };
+
   for (const route of ROUTES) {
     const names = [...route.url.matchAll(/:(\w+)/g)].map((m) => m[1]!);
     app.route({
@@ -231,6 +247,7 @@ export async function buildApp(deps: AppDeps) {
           db: deps.db,
           storage: deps.storage,
           publishEvent: deps.publishEvent,
+          issueCallTicket,
           user: request.user!,
           params: (request.params ?? {}) as Record<string, string>,
           query: (request.query ?? {}) as Record<string, string | undefined>,
