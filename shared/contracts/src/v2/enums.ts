@@ -84,6 +84,7 @@ export type MemberRole = z.infer<typeof MemberRole>;
 export type ProjectStatus = z.infer<typeof ProjectStatus>;
 export type SourceKind = z.infer<typeof SourceKind>;
 export type SourceAuthor = z.infer<typeof SourceAuthor>;
+export type SourceStatus = z.infer<typeof SourceStatus>;
 export type Speaker = z.infer<typeof Speaker>;
 export type ApprovalKind = z.infer<typeof ApprovalKind>;
 export type ActorKind = z.infer<typeof ActorKind>;

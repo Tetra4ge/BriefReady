@@ -35,13 +35,14 @@ function buildEditedPayload(
   if (typeof original.body === "string") {
     return { ...original, body: editedText };
   }
-  if (Array.isArray(original.questions)) {
+  const originalQuestions: unknown = original.questions;
+  if (Array.isArray(originalQuestions)) {
     const lines = editedText
       .split("\n")
       .map((line) => line.replace(/^\d+\.\s*/, "").trim())
       .filter(Boolean);
     const updated = lines.map((text, idx) => {
-      const prev = original.questions?.[idx];
+      const prev: unknown = originalQuestions[idx];
       if (prev && typeof prev === "object") {
         return { ...(prev as Record<string, unknown>), text };
       }

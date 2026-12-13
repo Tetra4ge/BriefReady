@@ -89,7 +89,7 @@ export function CallScreen({
   const wsRef = useRef<WebSocket | null>(null);
   const reconnectBufferRef = useRef<string[]>([]);
   const seqRef = useRef(0);
-  const startMsRef = useRef(Date.now());
+  const startMsRef = useRef(0); // set when the call screen mounts
   const prevConfirmedRef = useRef<Set<string>>(new Set());
   const localChunksRef = useRef<Blob[]>([]);
   const recorderRef = useRef<MediaRecorder | null>(null);
@@ -109,6 +109,7 @@ export function CallScreen({
   }, []);
 
   useEffect(() => {
+    startMsRef.current = Date.now();
     const timer = setInterval(() => {
       setElapsedSec(Math.floor((Date.now() - startMsRef.current) / 1000));
     }, 1000);

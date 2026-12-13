@@ -16,8 +16,7 @@ const STATUS_STYLE: Record<SourceStatus, string> = {
   pending: "bg-surface-muted text-text-secondary",
   extracting: "bg-info-bg text-info",
   segmenting: "bg-info-bg text-info",
-  analysing: "bg-label-unclear-bg text-label-unclear",
-  done: "bg-label-confirmed-bg text-label-confirmed",
+  ingested: "bg-label-confirmed-bg text-label-confirmed",
   failed: "bg-label-missing-bg text-label-missing",
 };
 
@@ -25,8 +24,7 @@ const STATUS_LABEL: Record<SourceStatus, string> = {
   pending: "Pending",
   extracting: "Extracting",
   segmenting: "Segmenting",
-  analysing: "Analysing",
-  done: "Done",
+  ingested: "Ingested",
   failed: "Failed",
 };
 
