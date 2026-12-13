@@ -34,29 +34,30 @@ describe("scripted call replay fixtures", () => {
         segments,
       };
 
-      const proposals: ProposedFinding[] = fixture.proposedFindings.map((p) => ({
-        slot: p.slot,
-        label: p.label,
-        summary: p.summary,
-        reason: p.reason,
-        quotes: [
-          {
-            segmentId: segments[p.turnIndex]!.id,
-            quote: p.quote,
-          },
-        ],
-      }));
+      const proposals: ProposedFinding[] = fixture.proposedFindings.map(
+        (p) => ({
+          slot: p.slot,
+          label: p.label,
+          summary: p.summary,
+          reason: p.reason,
+          quotes: [
+            {
+              segmentId: segments[p.turnIndex]!.id,
+              quote: p.quote,
+            },
+          ],
+        }),
+      );
 
       const guarded = guardSourceFindings(src, proposals);
       const actualBySlot = new Map<string, string>();
       for (const f of guarded.findings) {
-        actualBySlot.set(
-          f.slot,
-          f.agreedOnCall ? "agreed_on_call" : f.label,
-        );
+        actualBySlot.set(f.slot, f.agreedOnCall ? "agreed_on_call" : f.label);
       }
 
-      for (const [slot, expectedState] of Object.entries(fixture.expectedRadar)) {
+      for (const [slot, expectedState] of Object.entries(
+        fixture.expectedRadar,
+      )) {
         expect(actualBySlot.get(slot) ?? "missing").toBe(expectedState);
       }
 

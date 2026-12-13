@@ -10,9 +10,10 @@ export const MAX_FOLLOW_UPS = 2;
 
 export const portalSubmittedSignal = defineSignal("portalSubmitted");
 export const stopClientLoopSignal = defineSignal("stopClientLoop");
-export const approvalDecidedSignal = defineSignal<
-  [{ approvalId: string; decision: "approved" | "rejected" }]
->("approvalDecided");
+export const approvalDecidedSignal =
+  defineSignal<[{ approvalId: string; decision: "approved" | "rejected" }]>(
+    "approvalDecided",
+  );
 
 export type ClientLoopInput = {
   workspaceId: string;
@@ -54,9 +55,10 @@ const activities = proxyActivities<ClientLoopActivities>({
  * - Sends only when approved; if rejected, waits again without sending.
  * - Sends at most 2 follow-ups, then stops and notifies the freelancer.
  */
-export async function clientLoopWorkflow(
-  input: ClientLoopInput,
-): Promise<{ followUpsSent: number; outcome: "answered" | "stopped" | "max_follow_ups" | "no_open_questions" }> {
+export async function clientLoopWorkflow(input: ClientLoopInput): Promise<{
+  followUpsSent: number;
+  outcome: "answered" | "stopped" | "max_follow_ups" | "no_open_questions";
+}> {
   let answered = false;
   let stopped = false;
   const decisions = new Map<string, "approved" | "rejected">();
@@ -75,10 +77,7 @@ export async function clientLoopWorkflow(
   let followUpsSent = 0;
 
   while (followUpsSent < MAX_FOLLOW_UPS) {
-    const interrupted = await condition(
-      () => answered || stopped,
-      followUpMs,
-    );
+    const interrupted = await condition(() => answered || stopped, followUpMs);
     if (interrupted) {
       return {
         followUpsSent,
@@ -99,9 +98,7 @@ export async function clientLoopWorkflow(
       attempt: followUpsSent + 1,
     });
 
-    await condition(
-      () => answered || stopped || decisions.has(approvalId),
-    );
+    await condition(() => answered || stopped || decisions.has(approvalId));
     if (answered || stopped) {
       return {
         followUpsSent,

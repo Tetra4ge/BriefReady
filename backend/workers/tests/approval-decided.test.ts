@@ -49,7 +49,10 @@ describe("createApprovalDecidedConsumer", () => {
         },
         eventType: "approval.decided",
         payload: { approvalId: APPROVAL_ID, decision: "approved" },
-        topic: "br.client",
+      },
+      {
+        traceId: "trace-1",
+        traceParent: "00-00000000000000000000000000000000-0000000000000001-01",
       },
     );
 
@@ -66,23 +69,29 @@ describe("createApprovalDecidedConsumer", () => {
       workflow: { getHandle },
     } as unknown as Pick<Client, "workflow">);
 
-    await handler(mockTx({ id: APPROVAL_ID, workflowId: null }), {
-      envelope: {
-        event_id: APPROVAL_ID,
-        event_type: "approval.decided",
-        schema_version: 1,
-        project_id: PROJECT_ID,
-        workspace_id: WORKSPACE_ID,
-        occurred_at: "2026-12-12T12:00:00.000Z",
-        actor: { kind: "user", id: WORKSPACE_ID },
-        trace_parent:
-          "00-00000000000000000000000000000000-0000000000000001-01",
-        payload: {},
+    await handler(
+      mockTx({ id: APPROVAL_ID, workflowId: null }),
+      {
+        envelope: {
+          event_id: APPROVAL_ID,
+          event_type: "approval.decided",
+          schema_version: 1,
+          project_id: PROJECT_ID,
+          workspace_id: WORKSPACE_ID,
+          occurred_at: "2026-12-12T12:00:00.000Z",
+          actor: { kind: "user", id: WORKSPACE_ID },
+          trace_parent:
+            "00-00000000000000000000000000000000-0000000000000001-01",
+          payload: {},
+        },
+        eventType: "approval.decided",
+        payload: { approvalId: APPROVAL_ID, decision: "rejected" },
       },
-      eventType: "approval.decided",
-      payload: { approvalId: APPROVAL_ID, decision: "rejected" },
-      topic: "br.client",
-    });
+      {
+        traceId: "trace-1",
+        traceParent: "00-00000000000000000000000000000000-0000000000000001-01",
+      },
+    );
 
     expect(getHandle).not.toHaveBeenCalled();
   });

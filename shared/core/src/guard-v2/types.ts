@@ -14,11 +14,14 @@ export type SpeakerVal = z.infer<typeof Speaker>;
 export type MatchMethodVal = z.infer<typeof MatchMethod>;
 export type EvidenceRoleVal = z.infer<typeof EvidenceRole>;
 
+/** Portal question text is a "system" segment: it is never stored or cited as evidence. */
+export type GuardSpeaker = SpeakerVal | "system";
+
 export type GuardSegment = {
   id: string;
   position: number;
   text: string;
-  speaker: SpeakerVal;
+  speaker: GuardSpeaker;
   startedMs?: number | null;
   endedMs?: number | null;
   confidence?: number | null;

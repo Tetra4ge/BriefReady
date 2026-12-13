@@ -197,7 +197,9 @@ export function createCallWrapUpActivities(deps: {
           },
         );
 
-        const openQuestions = (await questions.list(tx, input.projectId)).filter(
+        const openQuestions = (
+          await questions.list(tx, input.projectId)
+        ).filter(
           (q) =>
             q.tier === "ask_first" &&
             (q.status === "draft" ||

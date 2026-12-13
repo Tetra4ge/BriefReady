@@ -30,7 +30,9 @@ vi.mock("@temporalio/workflow", () => ({
 describe("call wrap-up", () => {
   it("computes p50 and p95 latency percentiles accurately", () => {
     expect(computePercentiles([])).toEqual({ p50: null, p95: null });
-    expect(computePercentiles([100, 500, 200, 900, 1200, 300, 400, 600, 700, 2500])).toEqual({
+    expect(
+      computePercentiles([100, 500, 200, 900, 1200, 300, 400, 600, 700, 2500]),
+    ).toEqual({
       p50: 500,
       p95: 2500,
     });
@@ -55,7 +57,8 @@ describe("call wrap-up", () => {
   });
 
   it("executes wrap-up workflow steps in sequence", async () => {
-    const { callWrapUpWorkflow } = await import("../src/workflows/call-wrap-up");
+    const { callWrapUpWorkflow } =
+      await import("../src/workflows/call-wrap-up");
     const res = await callWrapUpWorkflow({
       workspaceId: "ws-1",
       projectId: "proj-1",

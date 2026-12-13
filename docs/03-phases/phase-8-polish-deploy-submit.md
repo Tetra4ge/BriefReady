@@ -2,15 +2,16 @@
 
 # Phase 8 — Polish, Deploy and Submit
 
-| At a glance | |
-|---|---|
-| **Milestones** | Repository docs complete → **Gate D code freeze** (tag `round-2`) → submission done |
-| **Depends on** | All phases |
+| At a glance    |                                                                                                                                                                      |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Milestones** | Repository docs complete → **Gate D code freeze** (tag `round-2`) → submission done                                                                                  |
+| **Depends on** | All phases                                                                                                                                                           |
 | **Specs used** | README sections 1, 5, 6; [`04-quality/acceptance-checklist.md`](../04-quality/acceptance-checklist.md); [`ui-design-system.md`](../02-technical/ui-design-system.md) |
 
 ## 1. Goal
 
 Hand in a product that looks finished, works on the first try for a judge, and is easy to verify:
+
 - a polished live app;
 - a clean public repository with clear documentation;
 - an updated project PDF;
@@ -35,6 +36,7 @@ Hand in a product that looks finished, works on the first try for a judge, and i
 ## 3. Detailed steps
 
 ### Step 1. Polish walk-through
+
 1. Walk through the app on a laptop and a phone with all seven examples, the guard demo and one fresh request typed from scratch.
 2. Fix, in order of visibility:
    - broken or unclear text;
@@ -52,6 +54,7 @@ Hand in a product that looks finished, works on the first try for a judge, and i
 5. Add the favicon and the social preview image (wordmark on charcoal with a yellow accent).
 
 ### Step 2. Repository documentation
+
 1. **`README.md` in the repository**, in this order:
    - name and one-line description;
    - live link and Trust page link;
@@ -76,6 +79,7 @@ Hand in a product that looks finished, works on the first try for a judge, and i
    - a clear statement of where AI assistance was used in writing code and documents.
 
    Follow the hackathon's rule on disclosing significant AI assistance. Check the exact wording in the rules on Unstop and the WhatsApp group.
+
 4. **`docs/limitations.md`:**
    - English-focused;
    - single LLM provider;
@@ -86,10 +90,13 @@ Hand in a product that looks finished, works on the first try for a judge, and i
    - the operations note for `FORCE_RULES_ONLY`.
 
    Then the Round 3 roadmap: client reply merge (Missing to Confirmed with reply quotes) and completion of the three named improvements.
+
 5. Update `docs/evaluation.md` with the final results (Phase 7).
 
 ### Step 3. Updated project PDF
+
 Update the Round 1 PDF (same charcoal and yellow design) into a Round 2 progress document. Confirm the exact required contents in the WhatsApp group. In the meantime, use this outline:
+
 1. **Cover:** product name, team name, round, date, live link and repository link.
 2. **What we built:** a one-paragraph summary and the core workflow, with screenshots.
 3. **Plan versus built:** a table listing every Must and Should feature from the Round 1 plan and its status (done, partial, cut), with a one-line note. Be exact; the rubric gives 20 points for progress against the plan.
@@ -103,6 +110,7 @@ Update the Round 1 PDF (same charcoal and yellow design) into a Round 2 progress
 Export to PDF. Check that every link in the PDF opens and every number matches the Trust page.
 
 ### Step 4. Release candidate and Gate D
+
 1. Merge the last fixes. After that, only a fix for a broken smoke-check item is allowed.
 2. Run the full test suite and the end-to-end tests against the production deploy.
 3. Run the smoke checklist (section 5) on production, on a laptop and a phone.
@@ -110,6 +118,7 @@ Export to PDF. Check that every link in the PDF opens and every number matches t
 5. Tag the final commit `round-2` and push the tag. Create a GitHub release named "Round 2 submission" with a short changelog.
 
 ### Step 5. Smoke checklist (production)
+
 Run this after every production deploy from Gate C onwards, and in full at Gate D:
 
 1. The home page loads. Fonts and colours are correct, and there are no console errors.
@@ -126,6 +135,7 @@ Run this after every production deploy from Gate C onwards, and in full at Gate 
 12. Rules-only check on the preview deploy (with `FORCE_RULES_ONLY`): banner shows and the result is complete.
 
 ### Step 6. Submit
+
 1. Re-read the Round 2 requirements on the Unstop page and the WhatsApp group.
 2. Upload the updated PDF and enter the live link and repository link.
 3. Open both links in a private browser window to confirm public access. The repository must be public, and the app must not require a login.

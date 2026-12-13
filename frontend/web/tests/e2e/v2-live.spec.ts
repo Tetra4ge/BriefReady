@@ -94,7 +94,9 @@ test.describe("live multi-source project workflow", () => {
 
     // Open Timeline tab and verify agent run appears
     await page.getByRole("tab", { name: /^Timeline/ }).click();
-    await expect(page.getByRole("list", { name: "Agent timeline" })).toBeVisible();
+    await expect(
+      page.getByRole("list", { name: "Agent timeline" }),
+    ).toBeVisible();
   });
 
   test("propagates an override between two browsers within 2 seconds", async ({

@@ -28,7 +28,10 @@ export function ProjectsDashboard({
 }: {
   projects: DashboardProject[];
   onOpenProject: (projectId: string) => void;
-  onCreateProject: (input: { title: string; clientName: string }) => Promise<void> | void;
+  onCreateProject: (input: {
+    title: string;
+    clientName: string;
+  }) => Promise<void> | void;
 }) {
   const [filter, setFilter] = useState<ProjectStatus | "all">("all");
   const [createOpen, setCreateOpen] = useState(false);
@@ -41,7 +44,10 @@ export function ProjectsDashboard({
   const handleCreate = async (e: FormEvent) => {
     e.preventDefault();
     if (!title.trim() || !clientName.trim()) return;
-    await onCreateProject({ title: title.trim(), clientName: clientName.trim() });
+    await onCreateProject({
+      title: title.trim(),
+      clientName: clientName.trim(),
+    });
     setTitle("");
     setClientName("");
     setCreateOpen(false);

@@ -16,6 +16,7 @@
 </details>
 
 Run this list on the **production** deploy before tagging `round-2` (Gate D).
+
 - Every item must be ticked or explicitly marked "cut", with the reason written in `docs/limitations.md`.
 - Must items cannot be cut.
 

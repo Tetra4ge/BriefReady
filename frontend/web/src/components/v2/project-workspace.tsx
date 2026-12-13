@@ -29,12 +29,7 @@ type SourceDetailDto = z.infer<typeof SourceDetail>;
 type AgentRunDto = z.infer<typeof AgentRun>;
 
 export type WorkspaceTabId =
-  | "review"
-  | "questions"
-  | "brief"
-  | "checklist"
-  | "sources"
-  | "timeline";
+  "review" | "questions" | "brief" | "checklist" | "sources" | "timeline";
 
 export function ProjectWorkspace({
   project,
@@ -94,10 +89,12 @@ export function ProjectWorkspace({
 
       <header className="rounded-card border-border bg-surface flex flex-wrap items-center justify-between gap-3 border p-4">
         <div>
-          <h1 className="font-heading text-h2 font-semibold">{project.title}</h1>
+          <h1 className="font-heading text-h2 font-semibold">
+            {project.title}
+          </h1>
           <p className="text-small text-text-secondary capitalize">
-            {project.status.replaceAll("_", " ")} · {view.readiness.confirmed} of{" "}
-            {view.readiness.total} decisions confirmed
+            {project.status.replaceAll("_", " ")} · {view.readiness.confirmed}{" "}
+            of {view.readiness.total} decisions confirmed
           </p>
         </div>
 
@@ -274,10 +271,7 @@ export function ProjectWorkspace({
         </Tabs.Content>
 
         <Tabs.Content value="sources" className="space-y-4">
-          <AddSourcePanel
-            onAddMessage={onAddMessage}
-            recentSources={sources}
-          />
+          <AddSourcePanel onAddMessage={onAddMessage} recentSources={sources} />
           <SourcesTab
             sources={sources}
             selectedSourceId={selectedSourceId}

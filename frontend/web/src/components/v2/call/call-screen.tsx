@@ -89,7 +89,7 @@ export function CallScreen({
   const wsRef = useRef<WebSocket | null>(null);
   const reconnectBufferRef = useRef<string[]>([]);
   const seqRef = useRef(0);
-  const startMsRef = useRef(Date.now());
+  const startMsRef = useRef(0); // set when the call screen mounts
   const prevConfirmedRef = useRef<Set<string>>(new Set());
   const localChunksRef = useRef<Blob[]>([]);
   const recorderRef = useRef<MediaRecorder | null>(null);
@@ -109,6 +109,7 @@ export function CallScreen({
   }, []);
 
   useEffect(() => {
+    startMsRef.current = Date.now();
     const timer = setInterval(() => {
       setElapsedSec(Math.floor((Date.now() - startMsRef.current) / 1000));
     }, 1000);
@@ -226,7 +227,9 @@ export function CallScreen({
       await ctx.audioWorklet.addModule("/pcm-worklet.js");
       const source = ctx.createMediaStreamSource(stream);
       const node = new AudioWorkletNode(ctx, "pcm-16k-processor");
-      node.port.onmessage = (e: MessageEvent<{ pcm: ArrayBuffer; rms: number }>) => {
+      node.port.onmessage = (
+        e: MessageEvent<{ pcm: ArrayBuffer; rms: number }>,
+      ) => {
         if (cancelled) return;
         const level = Math.min(100, Math.round(e.data.rms * 300));
         if (channel === "you") setYouLevel(level);
@@ -247,7 +250,8 @@ export function CallScreen({
     }
 
     async function startCapture() {
-      const hasMedia = typeof navigator !== "undefined" && navigator.mediaDevices;
+      const hasMedia =
+        typeof navigator !== "undefined" && navigator.mediaDevices;
       if (!hasMedia) {
         setTabSupported(false);
         setBanner("Browser audio capture is unavailable in this environment.");
@@ -441,7 +445,8 @@ export function CallScreen({
           <div className="flex items-center gap-2">
             <MonitorSpeaker aria-hidden className="size-4" />
             <span className="text-sm font-medium">
-              Client (Meeting tab{!tabSupported || micOnlyMode ? " unavailable" : ""})
+              Client (Meeting tab
+              {!tabSupported || micOnlyMode ? " unavailable" : ""})
             </span>
           </div>
           <div className="flex flex-1 items-center gap-2">

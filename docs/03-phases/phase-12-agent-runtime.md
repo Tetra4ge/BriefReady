@@ -4,17 +4,18 @@
 
 > **Before you start:** read the [handover](handover-after-phase-10.md). It gives the folder layout, how to add code, and what Phases 9 and 10 built differently. No phase tags exist, so do not wait for one.
 
-| | |
-|---|---|
-| **Branch** | `phase-12-agent-runtime` |
-| **Window** | Sat 12 Dec 06:00 → Sun 13 Dec 00:00 IST |
-| **Depends on** | Phase 11 (events and segments); the gateway work can start at once |
-| **Unblocks** | Phases 13, 14 and 15 |
-| **Specs** | `ARCHITECTURE-v2.md` section 6; `guard-multisource-spec.md` (primary for the guard and reconciler); `decisions-v2.md` ADR-005, ADR-010; v1 `llm-prompt-spec.md` |
+|                |                                                                                                                                                                 |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Branch**     | `phase-12-agent-runtime`                                                                                                                                        |
+| **Window**     | Sat 12 Dec 06:00 → Sun 13 Dec 00:00 IST                                                                                                                         |
+| **Depends on** | Phase 11 (events and segments); the gateway work can start at once                                                                                              |
+| **Unblocks**   | Phases 13, 14 and 15                                                                                                                                            |
+| **Specs**      | `ARCHITECTURE-v2.md` section 6; `guard-multisource-spec.md` (primary for the guard and reconciler); `decisions-v2.md` ADR-005, ADR-010; v1 `llm-prompt-spec.md` |
 
 ## 1. Goal
 
 Build the system's "brain" while keeping v1's principle: **the model proposes, code decides.**
+
 - An **LLM gateway** serves every workload with routing, validation, fallbacks and cost tracking.
 - **Temporal workers** run durable workflows.
 - The **analysis graph** (LangGraph.js) runs whenever sources are ingested. It:
@@ -38,19 +39,20 @@ Build the system's "brain" while keeping v1's principle: **the model proposes, c
      - a **scripted provider** for tests, which returns a given sequence of replies.
    - Workload routing table (configuration):
 
-     | Workload | Tier | Default timeout |
-     |---|---|---|
-     | `extract` | standard | 25 s |
-     | `reconcile_classify` | strong | 20 s |
-     | `plan_questions` | standard | 15 s |
-     | `live_extract` | fast | 4 s |
-     | `coach_phrase` | fast | 2 s |
-     | `asked_detect` | fast | 2 s |
-     | `wrap_up` | standard | 30 s |
-     | `scope_classify` | strong | 20 s |
-     | `proposal` | standard | 40 s |
+     | Workload             | Tier     | Default timeout |
+     | -------------------- | -------- | --------------- |
+     | `extract`            | standard | 25 s            |
+     | `reconcile_classify` | strong   | 20 s            |
+     | `plan_questions`     | standard | 15 s            |
+     | `live_extract`       | fast     | 4 s             |
+     | `coach_phrase`       | fast     | 2 s             |
+     | `asked_detect`       | fast     | 2 s             |
+     | `wrap_up`            | standard | 30 s            |
+     | `scope_classify`     | strong   | 20 s            |
+     | `proposal`           | standard | 40 s            |
 
      Model names come from configuration. **Verify every name and limit on build day.**
+
    - **Structured output:** schema validation with the v2 contracts, and one repair retry (as in v1).
    - **Circuit breaker** per provider and model:
      - opens after 5 failures in 60 s;
@@ -62,6 +64,7 @@ Build the system's "brain" while keeping v1's principle: **the model proposes, c
      - restore placeholders in returned summaries.
 
      Quotes are still verified against original segments, so redaction cannot break the guard. A quote that contains a placeholder is mapped back to the original text before G1 runs.
+
    - **Accounting:** per call, record provider, model, workload, tokens, duration and outcome, and a cost estimate from a price table in configuration. The table is labelled with the date its prices were checked.
 2. **`backend/agents`, graphs and prompts:**
    - analysis graph (this phase);
@@ -88,25 +91,26 @@ Build the system's "brain" while keeping v1's principle: **the model proposes, c
 
 ## 3. Analysis graph specification
 
-| Order | Node | Kind | Input | Output | Notes |
-|---|---|---|---|---|---|
-| 1 | Load context | code | project id, new source ids | segments of new sources, rule hits, current items with evidence, active slots, signed brief (if any), user-edited questions | read through activity input, not inside the graph |
-| 2 | Intake router | LLM (fast) + rules | new segments | project types (with quotes), source intent (new request, reply, change, small talk), language | types pass G1 like v1; non-English triggers the v1 warning |
-| 3 | Resolve checklist | code | types (model + keyword hints), existing active slots | active slots (union, never shrinking unless the user removes a type) | |
-| 4 | Extractor | LLM (standard) | numbered new segments with speaker labels, rule hits, open slots, current item summaries for context | proposed findings (slot, label, quotes with segment numbers, summary, reason, vague terms), dismissals, question texts | same evidence-first prompt rules as v1; must cite segment numbers, not character offsets |
-| 5 | Guard | code | proposals, segments | verified findings, guard report entries | rules in the order of `guard-multisource-spec.md` section 4 |
-| 6 | Reconcile classify | LLM (strong), optional | verified findings for slots that already have a Confirmed item | classification per finding (same, different, change, clarification) | only called when such findings exist; its output is checked by R3–R5 code |
-| 7 | Reconciler | code | verified findings, classifications, current items, signed brief | item transitions (new versions), tensions, change-request drafts (signed projects) | rules R1–R6 |
-| 8 | Gaps and tensions | code | all items after reconciliation, all rule hits, active slots | Missing items for empty slots, Unclear items for unexplained vague hits, tensions across sources | v1 gap engine and consistency checker run at project level |
-| 9 | Question planner | code + LLM (standard) | open slots, tensions, user-edited questions | ranked questions | v1 ranker; LLM writes new question text only for new or changed gaps; user-edited questions keep their text and order |
-| 10 | Composer | code | items | draft brief, checklist, readiness | v1 composers; a new draft brief version only if content changed |
-| 11 | Persist | code (activity) | all outputs | rows + outbox events (`items.changed`, `questions.replanned`, `tensions.changed`, `brief.version.created`, `analysis.completed`) | one transaction; item versions record `agent_run_id` and the cause event |
+| Order | Node               | Kind                   | Input                                                                                                | Output                                                                                                                           | Notes                                                                                                                 |
+| ----- | ------------------ | ---------------------- | ---------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| 1     | Load context       | code                   | project id, new source ids                                                                           | segments of new sources, rule hits, current items with evidence, active slots, signed brief (if any), user-edited questions      | read through activity input, not inside the graph                                                                     |
+| 2     | Intake router      | LLM (fast) + rules     | new segments                                                                                         | project types (with quotes), source intent (new request, reply, change, small talk), language                                    | types pass G1 like v1; non-English triggers the v1 warning                                                            |
+| 3     | Resolve checklist  | code                   | types (model + keyword hints), existing active slots                                                 | active slots (union, never shrinking unless the user removes a type)                                                             |                                                                                                                       |
+| 4     | Extractor          | LLM (standard)         | numbered new segments with speaker labels, rule hits, open slots, current item summaries for context | proposed findings (slot, label, quotes with segment numbers, summary, reason, vague terms), dismissals, question texts           | same evidence-first prompt rules as v1; must cite segment numbers, not character offsets                              |
+| 5     | Guard              | code                   | proposals, segments                                                                                  | verified findings, guard report entries                                                                                          | rules in the order of `guard-multisource-spec.md` section 4                                                           |
+| 6     | Reconcile classify | LLM (strong), optional | verified findings for slots that already have a Confirmed item                                       | classification per finding (same, different, change, clarification)                                                              | only called when such findings exist; its output is checked by R3–R5 code                                             |
+| 7     | Reconciler         | code                   | verified findings, classifications, current items, signed brief                                      | item transitions (new versions), tensions, change-request drafts (signed projects)                                               | rules R1–R6                                                                                                           |
+| 8     | Gaps and tensions  | code                   | all items after reconciliation, all rule hits, active slots                                          | Missing items for empty slots, Unclear items for unexplained vague hits, tensions across sources                                 | v1 gap engine and consistency checker run at project level                                                            |
+| 9     | Question planner   | code + LLM (standard)  | open slots, tensions, user-edited questions                                                          | ranked questions                                                                                                                 | v1 ranker; LLM writes new question text only for new or changed gaps; user-edited questions keep their text and order |
+| 10    | Composer           | code                   | items                                                                                                | draft brief, checklist, readiness                                                                                                | v1 composers; a new draft brief version only if content changed                                                       |
+| 11    | Persist            | code (activity)        | all outputs                                                                                          | rows + outbox events (`items.changed`, `questions.replanned`, `tensions.changed`, `brief.version.created`, `analysis.completed`) | one transaction; item versions record `agent_run_id` and the cause event                                              |
 
 **Interrupts.** The analysis graph has none; it changes only the freelancer's own workspace data. Any client-facing output goes through an approval (ADR-011).
 
 ## 4. Detailed steps
 
 ### Step 1. Gateway (06:00–11:00)
+
 1. Move the v1 provider code and tests into the package (done in Phase 9). Add usage reporting.
 2. Add the fallback provider, with structured output requested in that provider's documented way.
 3. Routing table and configuration.
@@ -118,6 +122,7 @@ Build the system's "brain" while keeping v1's principle: **the model proposes, c
 6. Accounting, with the price table and the date it was checked.
 
 ### Step 2. Guard extension and reconciler in core (06:00–14:00, in parallel)
+
 1. Write every test from `guard-multisource-spec.md` section 8 first.
 2. Implement:
    - the per-source guard wrapper around the v1 guard (segments as sentences, a source as the request);
@@ -135,6 +140,7 @@ Build the system's "brain" while keeping v1's principle: **the model proposes, c
    - a contradicting value presented as the same.
 
 ### Step 3. Prompts (10:00–13:00)
+
 1. **Extractor prompt.** Same structure as v1 (system rules, slots, rule hits, numbered text), but:
    - segments are numbered across the new sources, with source labels and speaker tags (`[S12 | Call 3 Dec | client | 12:41]`);
    - the instructions forbid citing "you" segments as client statements except when describing what the client agreed to;
@@ -144,16 +150,19 @@ Build the system's "brain" while keeping v1's principle: **the model proposes, c
 4. Each prompt has a version string recorded on every agent step.
 
 ### Step 4. Graph and activity (12:00–20:00)
+
 1. Build the analysis graph with typed state matching the table in section 3. Code nodes call `shared/core` functions; LLM nodes call the gateway.
 2. Checkpointing: the activity itself is the unit of retry. Configure LangGraph checkpointing in memory per run, because a failed activity reruns from the start of the graph. Persist happens only at the end, so reruns are safe. Record this decision.
 3. The activity loads context, runs the graph and persists results in one transaction with outbox events. It is idempotent per (project, set of source ids): rerunning with the same sources produces no duplicate versions (compare fingerprints before writing).
 4. The analysis-starter workflow with debounce and signal-with-start; a workflow test using Temporal's time-skipping test environment (check its current API).
 
 ### Step 5. Timeline and degraded mode (18:00–22:00)
+
 1. Each node reports a step summary, for example "Guard: 23 quotes checked · 2 repaired · 1 removed (said by you)".
 2. Degraded mode: simulate an open circuit and check that the run completes with code nodes only and is marked degraded.
 
 ### Step 6. End-to-end (20:00 → Sun 00:00)
+
 1. With the local platform:
    - add the seven v1 examples as messages to seven projects;
    - add a follow-up message to two of them that confirms one Unclear slot and contradicts one Confirmed slot.
@@ -167,16 +176,16 @@ Build the system's "brain" while keeping v1's principle: **the model proposes, c
 
 ## 5. Behaviour specifications
 
-| Situation | Expected |
-|---|---|
-| One message source ingested | One run; items match v1 for the same model output |
-| Five portal answers in two seconds | One run covering all five (debounce) |
-| Follow-up confirms "deadline 20 December" | Deadline Unclear → Confirmed, with new evidence; questions re-planned without the deadline question |
-| Follow-up says "launch 25 December" after 20 December was Confirmed, no change wording | Unclear + T4 tension |
-| Model cites a "you" segment for a budget | Guard removes it (G8) |
-| Provider circuit open | Fallback model used; if both open, degraded run |
-| Activity crashes after the LLM calls but before persisting | Retry reruns the graph; no duplicate versions |
-| User edited a question earlier | Re-plan keeps its text and position |
+| Situation                                                                              | Expected                                                                                            |
+| -------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| One message source ingested                                                            | One run; items match v1 for the same model output                                                   |
+| Five portal answers in two seconds                                                     | One run covering all five (debounce)                                                                |
+| Follow-up confirms "deadline 20 December"                                              | Deadline Unclear → Confirmed, with new evidence; questions re-planned without the deadline question |
+| Follow-up says "launch 25 December" after 20 December was Confirmed, no change wording | Unclear + T4 tension                                                                                |
+| Model cites a "you" segment for a budget                                               | Guard removes it (G8)                                                                               |
+| Provider circuit open                                                                  | Fallback model used; if both open, degraded run                                                     |
+| Activity crashes after the LLM calls but before persisting                             | Retry reruns the graph; no duplicate versions                                                       |
+| User edited a question earlier                                                         | Re-plan keeps its text and position                                                                 |
 
 ## 6. Acceptance criteria
 

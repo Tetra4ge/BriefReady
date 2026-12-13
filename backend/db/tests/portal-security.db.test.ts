@@ -1,16 +1,17 @@
+import { EventEnvelope, parseEventPayload } from "@briefready/contracts/v2";
 import { sql } from "kysely";
 import { afterAll, describe, expect, it } from "vitest";
 import { createDb, portal, withInternal, withPortal } from "../src";
-
-const DATABASE_URL =
-  process.env.DATABASE_URL ??
-  "postgresql://postgres:postgres@127.0.0.1:54322/postgres";
+import { apiUrl, internalUrl } from "./helpers";
 
 describe("portal security (DB)", () => {
-  const db = createDb(DATABASE_URL);
+  // the API role takes the portal role; seeding and clean-up run as the internal role
+  const db = createDb(apiUrl);
+  const internalDb = createDb(internalUrl);
 
   afterAll(async () => {
     await db.destroy();
+    await internalDb.destroy();
   });
 
   it("denies br_portal direct table access and enforces token scoping", async () => {
@@ -40,7 +41,7 @@ describe("portal security (DB)", () => {
     expect(unknown?.status).toBe("not_found");
 
     // Seed workspace, client, project, question, expired link, revoked link, and foreign question
-    const seeded = await withInternal(db, async (tx) => {
+    const seeded = await withInternal(internalDb, async (tx) => {
       const ws = await tx
         .insertInto("workspace")
         .values({ name: "Portal Sec Test", slug: `portal-sec-${Date.now()}` })
@@ -164,14 +165,22 @@ describe("portal security (DB)", () => {
         ),
       ).rejects.toThrow();
 
-      // Wrong project question cannot be answered with project A token
-      await expect(
-        withPortal(db, (tx) =>
-          portal.submit(tx, seeded.validToken, [
-            { questionId: seeded.qBId, text: "Leak attempt" },
-          ]),
-        ),
-      ).rejects.toThrow();
+      // A question outside this link is ignored: no answer, no source
+      const foreign = await withPortal(db, (tx) =>
+        portal.submit(tx, seeded.validToken, [
+          { questionId: seeded.qBId, text: "Leak attempt" },
+        ]),
+      );
+      expect(foreign.answerCount).toBe(0);
+      expect(foreign.sourceId).toBeNull();
+      const leaked = await withInternal(internalDb, (tx) =>
+        tx
+          .selectFrom("question")
+          .select("status")
+          .where("id", "=", seeded.qBId)
+          .executeTakeFirstOrThrow(),
+      );
+      expect(leaked.status).not.toBe("answered");
 
       // Valid token records opened_at and emits portal.opened exactly once
       const firstOpen = await withPortal(db, (tx) =>
@@ -180,17 +189,46 @@ describe("portal security (DB)", () => {
       expect(firstOpen?.status).toBe("active");
       await withPortal(db, (tx) => portal.open(tx, seeded.validToken));
 
-      const openedEvents = await withInternal(db, (tx) =>
+      const openedEvents = await withInternal(internalDb, (tx) =>
         tx
           .selectFrom("outbox")
-          .select("eventId")
+          .select("id")
           .where("workspaceId", "=", seeded.workspaceId)
           .where("eventType", "=", "portal.opened")
           .execute(),
       );
       expect(openedEvents).toHaveLength(1);
+
+      // opening and submitting write valid event envelopes
+      const submitted = await withPortal(db, (tx) =>
+        portal.submit(tx, seeded.validToken, [
+          { questionId: seeded.qAId, text: "20 December" },
+        ]),
+      );
+      expect(submitted.answerCount).toBe(1);
+      const written = await withInternal(internalDb, (tx) =>
+        tx
+          .selectFrom("outbox")
+          .select(["eventType", "payload", "topic"])
+          .where("workspaceId", "=", seeded.workspaceId)
+          .execute(),
+      );
+      expect(written.map((e) => e.eventType).sort()).toEqual([
+        "portal.opened",
+        "portal.submitted",
+        "source.created",
+      ]);
+      for (const row of written) {
+        const envelope = EventEnvelope.parse(row.payload);
+        expect(envelope.event_type).toBe(row.eventType);
+        expect(envelope.actor.kind).toBe("client");
+        parseEventPayload(row.eventType as never, envelope.payload);
+        expect(row.topic).toBe(
+          row.eventType.startsWith("source") ? "br.sources" : "br.client",
+        );
+      }
     } finally {
-      await withInternal(db, (tx) =>
+      await withInternal(internalDb, (tx) =>
         tx
           .deleteFrom("workspace")
           .where("id", "=", seeded.workspaceId)

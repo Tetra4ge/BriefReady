@@ -4,23 +4,23 @@
 
 > **Built.** The folders were later regrouped into `frontend/`, `backend/`, `shared/` and `tooling/`. Where this plan says `apps/`, `packages/` or `services/`, it records what was planned at the time; do not recreate those folders. See the [handover](handover-after-phase-10.md).
 
-| | |
-|---|---|
-| **Branch** | `phase-9-platform-foundation` |
-| **Window** | Fri 11 Dec, 11:00–20:00 IST |
-| **Depends on** | Gate R2-0 in progress (v1 deploy can run in parallel on `main`) |
-| **Unblocks** | Every other v2 phase |
-| **Specs** | `codebase-structure-v2.md` (primary), `decisions-v2.md` ADR-001, ADR-002, ADR-009; `ARCHITECTURE-v2.md` sections 3, 3.1, 14; `decisions-v2.md` ADR-003, ADR-004, ADR-005 |
-| **Parts** | Part 1: Monorepo Restructure; Part 2: Local Platform and Infrastructure |
+|                |                                                                                                                                                                          |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Branch**     | `phase-9-platform-foundation`                                                                                                                                            |
+| **Window**     | Fri 11 Dec, 11:00–20:00 IST                                                                                                                                              |
+| **Depends on** | Gate R2-0 in progress (v1 deploy can run in parallel on `main`)                                                                                                          |
+| **Unblocks**   | Every other v2 phase                                                                                                                                                     |
+| **Specs**      | `codebase-structure-v2.md` (primary), `decisions-v2.md` ADR-001, ADR-002, ADR-009; `ARCHITECTURE-v2.md` sections 3, 3.1, 14; `decisions-v2.md` ADR-003, ADR-004, ADR-005 |
+| **Parts**      | Part 1: Monorepo Restructure; Part 2: Local Platform and Infrastructure                                                                                                  |
 
 ## Overview
 
 Move the working v1 codebase into the monorepo layout with identical behaviour (Part 1). Then stand up the complete local platform behind one command (Part 2): Supabase, Redpanda, Debezium, Temporal, Redis, a mail catcher and tracing. Part 2 starts as soon as Part 1's workspace skeleton exists.
 
-| Part | Scope | Window |
-|---|---|---|
-| 1 | Monorepo Restructure | Fri 11 Dec, 11:00–16:00 IST |
-| 2 | Local Platform and Infrastructure | Fri 11 Dec, 13:00–20:00 IST (starts once Phase 9's skeleton exists) |
+| Part | Scope                             | Window                                                              |
+| ---- | --------------------------------- | ------------------------------------------------------------------- |
+| 1    | Monorepo Restructure              | Fri 11 Dec, 11:00–16:00 IST                                         |
+| 2    | Local Platform and Infrastructure | Fri 11 Dec, 13:00–20:00 IST (starts once Phase 9's skeleton exists) |
 
 Build each part on the phase branch, and tag `phase-9-part-N` when a part's exit gate passes.
 
@@ -40,6 +40,7 @@ Build each part on the phase branch, and tag `phase-9-part-N` when a part's exit
 ### 1. Goal
 
 Move the working v1 codebase into the monorepo layout of `codebase-structure-v2.md` **without changing any behaviour**:
+
 - every existing unit, integration, snapshot and end-to-end test passes;
 - `/analyse` works exactly as before;
 - the evaluation runner produces the same results file.
@@ -63,10 +64,12 @@ From the end of this phase, new apps and packages can be added without touching 
 ### 4. Target state
 
 The tree in `codebase-structure-v2.md` section 2, populated with:
+
 - `frontend/web`;
 - `shared/contracts`, `shared/config`, `shared/core`, `backend/llm`, `tooling/testing`, `tooling/tsconfig`, `tooling/eslint-config`.
 
 Empty but scaffolded packages (README, build and test tasks wired, an empty public entry point):
+
 - `backend/api`, `backend/realtime`, `backend/workers`;
 - `backend/extractor`;
 - `backend/db`, `backend/events`, `backend/agents`, `backend/auth`, `backend/observability`.
@@ -89,6 +92,7 @@ Empty but scaffolded packages (README, build and test tasks wired, an empty publ
 ### 6. Detailed steps
 
 #### Step 1. Prepare (11:00–11:20)
+
 1. Create the branch from the latest `main`, which includes the v1 deploy fixes from Gate R2-0 if they have merged.
 2. Run the full v1 check suite once and save the outputs as the **baseline**:
    - lint, format check, type-check;
@@ -98,9 +102,11 @@ Empty but scaffolded packages (README, build and test tasks wired, an empty publ
    - evaluation.
 
    Record the test counts, the snapshot names and the evaluation results file hash in the pull request description.
+
 3. List every path alias used in the code (the `@/` alias) and every relative import that crosses top-level folders. This list drives the rewiring.
 
 #### Step 2. Create the workspace skeleton (11:20–12:00)
+
 1. Create the `apps`, `packages`, `services` and `infra` folders, and a minimal package manifest for each package in the target tree.
    - Package names use the `@briefready/` scope.
    - Each manifest is private, with no publishing.
@@ -111,6 +117,7 @@ Empty but scaffolded packages (README, build and test tasks wired, an empty publ
 #### Step 3. Move the pure code into packages (12:00–13:30)
 
 Move in dependency order, running the moved tests after each step:
+
 1. `src/lib/contracts` → `shared/contracts/src/v1`.
    - Export everything from the package entry point under the same names, so callers only change their import path.
 2. `src/config` → `shared/config`, including `recorded/`, `demo.json` and `guard-rules.json`.
@@ -127,6 +134,7 @@ Move in dependency order, running the moved tests after each step:
 6. Unit tests move beside their package, for example the guard tests into `shared/core/tests`. Snapshot folders move with their test files.
 
 #### Step 4. Move the web app (13:30–14:30)
+
 1. Move `src/app`, `src/components`, `src/state`, `public` and the web-specific configuration into `frontend/web`:
    - framework config;
    - the `next-env` declaration;
@@ -139,6 +147,7 @@ Move in dependency order, running the moved tests after each step:
 6. The framework may need to be told to transpile workspace packages that ship TypeScript source. Check the current option for that in the framework docs.
 
 #### Step 5. Evaluation, scripts and CI (14:30–15:30)
+
 1. Point the evaluation runner and its config at `@briefready/core`.
 2. Recreate the npm scripts at the root as task-runner commands with the same names (`dev`, `build`, `test`, `test:e2e`, `lint`, `typecheck`, `format`, `format:check`, `eval`, `record`), so the README stays familiar.
 3. Rewrite CI as two workflows:
@@ -148,6 +157,7 @@ Move in dependency order, running the moved tests after each step:
 5. Add the JSON Schema export and the "generated files up to date" check (empty for now).
 
 #### Step 6. Verify and merge (15:30–16:00)
+
 1. Run every baseline check again and compare:
    - **Tests:** identical counts.
    - **Snapshots:** identical content; no snapshot may be re-recorded in this phase.
@@ -159,14 +169,14 @@ Move in dependency order, running the moved tests after each step:
 
 ### 7. Behaviour specifications
 
-| Check | Expected |
-|---|---|
-| `/`, `/analyse`, `/trust`, `/how-it-works`, `/api/analyze`, `/api/health` | Same URLs, same responses |
-| Unit and integration test count | Equal to the baseline |
-| Planted-fixture test | 20 of 20 as before |
-| `npm run dev` at the root | Starts the web app on the same port |
-| A package imports an app | Lint error |
-| `core` imports the framework | Lint error |
+| Check                                                                     | Expected                            |
+| ------------------------------------------------------------------------- | ----------------------------------- |
+| `/`, `/analyse`, `/trust`, `/how-it-works`, `/api/analyze`, `/api/health` | Same URLs, same responses           |
+| Unit and integration test count                                           | Equal to the baseline               |
+| Planted-fixture test                                                      | 20 of 20 as before                  |
+| `npm run dev` at the root                                                 | Starts the web app on the same port |
+| A package imports an app                                                  | Lint error                          |
+| `core` imports the framework                                              | Lint error                          |
 
 ### 8. Edge cases
 
@@ -193,7 +203,6 @@ Move in dependency order, running the moved tests after each step:
 
 `phase-9-part-1` tagged on `main`, all baseline checks identical, and the v1 production deploy rebuilt from the new layout and still live.
 
-
 ---
 
 ## Part 2 — Local Platform and Infrastructure
@@ -204,17 +213,17 @@ One command starts the whole v2 platform on a developer laptop, with health chec
 
 ### 2. Components to run locally
 
-| Component | Purpose | Notes to verify on build day |
-|---|---|---|
-| Supabase local stack | Postgres (with pgvector available), Auth, Storage, Studio | Check the Supabase CLI's current start command, the ports it uses, whether pgvector is enabled by default, and how to set the write-ahead log level to `logical` for Debezium |
-| Redpanda (single node) | Event bus (Kafka API) | Developer mode settings for a single node; memory limit suitable for a laptop |
-| Redpanda Console | Inspect topics, messages and consumer groups | Optional but strongly recommended for debugging |
-| Debezium Server | Outbox change data capture into Redpanda | Uses the Postgres connector with the outbox router; needs a replication slot and a publication |
-| Temporal (development server) | Durable workflows and timers, with its web UI | The Temporal CLI's development server is the simplest option; check whether to run it as a container or a local binary |
-| Redis | Realtime fan-out, rate limits, presence, cache | |
-| Mail catcher (for example Mailpit) | Captures outgoing emails locally, with a web inbox | No real email leaves a laptop |
-| OpenTelemetry collector + a local trace viewer | Traces from every service | An all-in-one local observability image (for example Grafana's LGTM image) or Jaeger; choose one |
-| Python extractor runtime | For Phase 11 | Runs as a container built from `backend/extractor`, or natively with its dependency manager |
+| Component                                      | Purpose                                                   | Notes to verify on build day                                                                                                                                                  |
+| ---------------------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Supabase local stack                           | Postgres (with pgvector available), Auth, Storage, Studio | Check the Supabase CLI's current start command, the ports it uses, whether pgvector is enabled by default, and how to set the write-ahead log level to `logical` for Debezium |
+| Redpanda (single node)                         | Event bus (Kafka API)                                     | Developer mode settings for a single node; memory limit suitable for a laptop                                                                                                 |
+| Redpanda Console                               | Inspect topics, messages and consumer groups              | Optional but strongly recommended for debugging                                                                                                                               |
+| Debezium Server                                | Outbox change data capture into Redpanda                  | Uses the Postgres connector with the outbox router; needs a replication slot and a publication                                                                                |
+| Temporal (development server)                  | Durable workflows and timers, with its web UI             | The Temporal CLI's development server is the simplest option; check whether to run it as a container or a local binary                                                        |
+| Redis                                          | Realtime fan-out, rate limits, presence, cache            |                                                                                                                                                                               |
+| Mail catcher (for example Mailpit)             | Captures outgoing emails locally, with a web inbox        | No real email leaves a laptop                                                                                                                                                 |
+| OpenTelemetry collector + a local trace viewer | Traces from every service                                 | An all-in-one local observability image (for example Grafana's LGTM image) or Jaeger; choose one                                                                              |
+| Python extractor runtime                       | For Phase 11                                              | Runs as a container built from `backend/extractor`, or natively with its dependency manager                                                                                   |
 
 ### 3. Deliverables
 
@@ -227,14 +236,15 @@ One command starts the whole v2 platform on a developer laptop, with health chec
 5. `infra/otel/`: collector configuration that receives OTLP and exports to the local viewer.
 6. Root commands, run through the task runner:
 
-   | Command | What it does |
-   |---|---|
-   | `platform:up` | Start everything and wait for health |
-   | `platform:down` | Stop, keeping volumes |
-   | `platform:reset` | Stop and delete volumes, after a confirmation prompt |
-   | `platform:status` | Health table |
-   | `platform:seed` | Phase 10 seed |
-   | `dev` | Platform up, then all apps in watch mode |
+   | Command           | What it does                                         |
+   | ----------------- | ---------------------------------------------------- |
+   | `platform:up`     | Start everything and wait for health                 |
+   | `platform:down`   | Stop, keeping volumes                                |
+   | `platform:reset`  | Stop and delete volumes, after a confirmation prompt |
+   | `platform:status` | Health table                                         |
+   | `platform:seed`   | Phase 10 seed                                        |
+   | `dev`             | Platform up, then all apps in watch mode             |
+
 7. `.env.example` files per app listing every new variable (URLs and ports for Postgres, Redpanda brokers, Temporal address, Redis, mail, collector, storage, auth keys), with descriptions and no values. Keep them in `apps/*` and `services/*`.
 8. `docs/local-development.md`:
    - prerequisites (Docker or a compatible runtime, Node 24, Python version, Supabase CLI, Temporal CLI if used);
@@ -245,6 +255,7 @@ One command starts the whole v2 platform on a developer laptop, with health chec
 ### 4. Detailed steps
 
 #### Step 1. Supabase local stack (13:00–14:30)
+
 1. Initialise the Supabase project folder inside `backend/db` (or at the root if the CLI requires it; record which), so migrations live with the schema package.
 2. Start the stack and record the ports and the keys it prints (local, anonymous and service keys) in `apps/*/.env.local`. **Never commit them.**
 3. Enable the `vector` extension through the first migration (Phase 10). Here, only confirm it is available.
@@ -253,9 +264,11 @@ One command starts the whole v2 platform on a developer laptop, with health chec
    - enough replication slots and senders for Debezium.
 
    Find how the Supabase local stack exposes Postgres configuration. If it cannot be changed, record that, and plan the polling relay as the local default (`events-v2.md` section 7).
+
 5. Create a dedicated database role for Debezium with replication rights, limited to the outbox table publication.
 
 #### Step 2. Event bus (14:00–15:30)
+
 1. Add Redpanda in developer mode with one broker and a memory cap, plus Redpanda Console.
 2. Write the topic creation step from `events-v2.md` section 2 and run it after the broker is healthy. Rerunning it must not fail when topics already exist.
 3. Verify:
@@ -263,12 +276,14 @@ One command starts the whole v2 platform on a developer laptop, with health chec
    - delete it, or let retention handle it.
 
 #### Step 3. Debezium (15:30–17:00)
+
 1. Add the Debezium Server container with:
    - the Postgres source connector;
    - the outbox event router (routing by event type to topic family, message key = project id, message id header = event id);
    - the Kafka-compatible sink pointed at Redpanda.
 
    Check the current Debezium Server configuration keys for the Kafka sink and the outbox router in Debezium's docs.
+
 2. It depends on the outbox table, which Phase 10 creates. Until then, create a temporary outbox table in a scratch migration, test the path, then drop it.
 3. Verify the end-to-end path:
    - insert an outbox row;
@@ -277,12 +292,14 @@ One command starts the whole v2 platform on a developer laptop, with health chec
 4. Write down replication-slot monitoring: how to see slot lag in Studio or with a query (described, not scripted here), and what to do if the slot falls behind.
 
 #### Step 4. Temporal, Redis, mail, tracing (16:30–18:30)
+
 1. Add the Temporal development server, and create the namespace and search attributes. Open the Temporal UI to confirm.
 2. Add Redis with persistence off (local only).
 3. Add the mail catcher and confirm its inbox opens.
 4. Add the collector and local trace viewer. Send a test trace from a throwaway script and confirm it is visible. Delete the script afterwards; it is not committed.
 
 #### Step 5. Commands, health and docs (18:30–20:00)
+
 1. `platform:up` starts the compose services and the Supabase stack, waits on each health check, creates topics if missing, applies migrations once Phase 10 adds them, and prints a table of service names, URLs and status.
 2. `platform:status` prints the same table without starting anything.
 3. Write `docs/local-development.md`.
@@ -290,13 +307,13 @@ One command starts the whole v2 platform on a developer laptop, with health chec
 
 ### 5. Behaviour specifications
 
-| Situation | Expected |
-|---|---|
-| `platform:up` on a clean machine | All services healthy; table printed |
-| `platform:up` twice | Second run is a no-op with the same table |
-| Redpanda fails health | Command exits non-zero, naming the failed service and its log command |
-| Laptop with 8 GB memory | Platform runs; total memory caps documented |
-| `platform:reset` | Asks for confirmation, then deletes volumes |
+| Situation                        | Expected                                                              |
+| -------------------------------- | --------------------------------------------------------------------- |
+| `platform:up` on a clean machine | All services healthy; table printed                                   |
+| `platform:up` twice              | Second run is a no-op with the same table                             |
+| Redpanda fails health            | Command exits non-zero, naming the failed service and its log command |
+| Laptop with 8 GB memory          | Platform runs; total memory caps documented                           |
+| `platform:reset`                 | Asks for confirmation, then deletes volumes                           |
 
 ### 6. Acceptance criteria
 
@@ -317,4 +334,3 @@ One command starts the whole v2 platform on a developer laptop, with health chec
 ### 8. Exit gate
 
 `phase-9-part-2` tagged: one-command platform up, Debezium path proven, documentation verified on a clean machine.
-

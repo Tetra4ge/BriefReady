@@ -46,7 +46,9 @@ test.describe("client portal loop end-to-end", () => {
       await signInWithMagicLink(freelancerPage);
 
       // 1. Create project from ex-bakery request
-      await freelancerPage.getByRole("button", { name: /new project/i }).click();
+      await freelancerPage
+        .getByRole("button", { name: /new project/i })
+        .click();
       await freelancerPage
         .getByLabel("Project title")
         .fill("Coimbatore Bakery Website");
@@ -56,9 +58,7 @@ test.describe("client portal loop end-to-end", () => {
         .click();
 
       await freelancerPage.getByRole("tab", { name: /^Sources/ }).click();
-      await freelancerPage
-        .getByLabel("Paste a message")
-        .fill(EX_BAKERY_TEXT);
+      await freelancerPage.getByLabel("Paste a message").fill(EX_BAKERY_TEXT);
       await freelancerPage.getByRole("button", { name: "Add message" }).click();
       await expect(freelancerPage.getByText("Done").first()).toBeVisible({
         timeout: 30_000,
@@ -136,11 +136,11 @@ test.describe("client portal loop end-to-end", () => {
 
     // The test workspace configures a shortened follow_up_hours delay.
     // Once elapsed with unanswered Ask-first questions, the draft lands in Approvals inbox.
-    await expect(
-      page.getByRole("heading", { name: /approvals/i }),
-    ).toBeVisible({ timeout: 30_000 });
-    await expect(
-      page.getByText(/draft(s)? waiting/i).first(),
-    ).toBeVisible({ timeout: 30_000 });
+    await expect(page.getByRole("heading", { name: /approvals/i })).toBeVisible(
+      { timeout: 30_000 },
+    );
+    await expect(page.getByText(/draft(s)? waiting/i).first()).toBeVisible({
+      timeout: 30_000,
+    });
   });
 });

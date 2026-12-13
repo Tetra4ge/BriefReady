@@ -200,7 +200,10 @@ export async function appendSegment(
 
   await tx
     .updateTable("source")
-    .set({ plainText: `${existingText}${separator}${input.text}`, updatedAt: new Date() })
+    .set({
+      plainText: `${existingText}${separator}${input.text}`,
+      updatedAt: new Date(),
+    })
     .where("id", "=", input.sourceId)
     .execute();
 

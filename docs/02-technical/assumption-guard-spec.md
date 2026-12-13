@@ -27,21 +27,21 @@ The Assumption Guard is the heart of BriefReady and named improvement 1. It is p
 
 ## 1. Inputs and outputs
 
-| Input | Description |
-|---|---|
-| ModelOutput | Parsed and schema-valid model response (empty in rules-only mode) |
-| NormalisedText | Original text, normalised copy and index map |
-| SentenceIndex | Numbered sentences with positions |
-| RuleHits | From the rules engine |
-| ActiveChecklist | Active slot ids |
-| Slot registry | From `slots.json` |
+| Input           | Description                                                       |
+| --------------- | ----------------------------------------------------------------- |
+| ModelOutput     | Parsed and schema-valid model response (empty in rules-only mode) |
+| NormalisedText  | Original text, normalised copy and index map                      |
+| SentenceIndex   | Numbered sentences with positions                                 |
+| RuleHits        | From the rules engine                                             |
+| ActiveChecklist | Active slot ids                                                   |
+| Slot registry   | From `slots.json`                                                 |
 
-| Output | Description |
-|---|---|
-| Guarded items | Items with evidence spans, final labels, guard info |
-| Guarded project types | Types with verified evidence |
-| Dismissed rule hits | Rule hits accepted as not vague in context |
-| GuardReport | Counts and entries |
+| Output                | Description                                         |
+| --------------------- | --------------------------------------------------- |
+| Guarded items         | Items with evidence spans, final labels, guard info |
+| Guarded project types | Types with verified evidence                        |
+| Dismissed rule hits   | Rule hits accepted as not vague in context          |
+| GuardReport           | Counts and entries                                  |
 
 The gap engine (rule G5) and the rule-hit coverage part of G3 run immediately after the guard, in `lib/gaps`. Both report into the same GuardReport.
 
@@ -74,6 +74,7 @@ Project types from the model go through G7 and G1 too. A type whose quote fails 
 **Purpose:** evidence must come from the client's own text, and every item must refer to a real decision.
 
 Checks:
+
 1. The item's `slot` must exist in the slot registry **and** be in the active checklist. If it is in the registry but not active (for example a mobile-app slot when the type is website), the item is kept only if its label is Confirmed or Unclear and its quote passes G1. In that case the slot is added to the active checklist (the client mentioned it, so it matters). Otherwise the item is removed.
 2. A slot id not in the registry: the item is removed.
 3. In Round 2, evidence can only come from the request. Standard terms and user assumptions are never passed to the guard as text to quote from, so they can never become evidence.
@@ -124,14 +125,14 @@ Applies only to items still labelled Confirmed after G1.
 
 Extract these tokens from the item's `summary`:
 
-| Token type | Detection |
-|---|---|
-| Numbers | Digit sequences (with optional decimal or comma) and number words zero to twenty, "dozen", "hundred", "thousand", "lakh", "crore" |
-| Dates | Anything the date detector recognises in the summary |
-| Amounts | Anything the amount detector recognises in the summary |
-| Links and emails | URLs, domains (word.tld) and email addresses |
-| Proper names | Words starting with a capital letter that are not at the start of the summary, not in the common-word stop list (I, A, The, This, Client, Website, App, Logo, Brand and the slot names), and longer than one letter |
-| Technology names | Any word in the technology list in [`rules-checklists-lexicon.md`](rules-checklists-lexicon.md) section 4.6 (for example WordPress, React, Shopify, Flutter, Firebase) |
+| Token type       | Detection                                                                                                                                                                                                           |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Numbers          | Digit sequences (with optional decimal or comma) and number words zero to twenty, "dozen", "hundred", "thousand", "lakh", "crore"                                                                                   |
+| Dates            | Anything the date detector recognises in the summary                                                                                                                                                                |
+| Amounts          | Anything the amount detector recognises in the summary                                                                                                                                                              |
+| Links and emails | URLs, domains (word.tld) and email addresses                                                                                                                                                                        |
+| Proper names     | Words starting with a capital letter that are not at the start of the summary, not in the common-word stop list (I, A, The, This, Client, Website, App, Logo, Brand and the slot names), and longer than one letter |
+| Technology names | Any word in the technology list in [`rules-checklists-lexicon.md`](rules-checklists-lexicon.md) section 4.6 (for example WordPress, React, Shopify, Flutter, Firebase)                                              |
 
 ### 5.2 Support test
 
@@ -148,13 +149,13 @@ For each token, check whether its normalised form appears in the normalised text
 
 ### 5.4 Examples
 
-| Quote | Model summary | Result |
-|---|---|---|
-| "need 5 pages" | "Five pages" | Passed: 5 equals five |
-| "a modern website" | "A React website" | Downgraded: React is not in the sentence |
-| "budget around 50k" | "Budget ₹50,000" | Passed: same value |
-| "launch before Diwali" | "Launch by 20 October" | Downgraded: the date is not in the sentence |
-| "like Swiggy" | "Food ordering app like Swiggy" | Passed: Swiggy is in the sentence |
+| Quote                  | Model summary                   | Result                                      |
+| ---------------------- | ------------------------------- | ------------------------------------------- |
+| "need 5 pages"         | "Five pages"                    | Passed: 5 equals five                       |
+| "a modern website"     | "A React website"               | Downgraded: React is not in the sentence    |
+| "budget around 50k"    | "Budget ₹50,000"                | Passed: same value                          |
+| "launch before Diwali" | "Launch by 20 October"          | Downgraded: the date is not in the sentence |
+| "like Swiggy"          | "Food ordering app like Swiggy" | Passed: Swiggy is in the sentence           |
 
 ---
 
@@ -170,6 +171,7 @@ Collect the vague signals inside the item's evidence spans:
 - terms the model listed in the item's `vagueTerms`, located within the evidence span by exact or normalised search.
 
 If any such signal exists, downgrade to Unclear:
+
 - reason: "«term» needs a concrete answer";
 - action `downgraded`, rule G3;
 - link the terms as VagueTermRefs.
@@ -177,15 +179,18 @@ If any such signal exists, downgrade to Unclear:
 Example: "Build a modern website" with slot `deliverables`. The rule hit "modern" maps to `style`, not `deliverables`, so the deliverable stays Confirmed. A separate Style item is created by the coverage step if the model has not already produced one.
 
 Special cases for the `deadline` slot:
+
 - relative, partial, festival or ambiguous-numeric dates always trigger a downgrade;
 - explicit dates with a year, or a day and month where the day is over 12, do not.
 
 Special cases for the `budget` slot:
+
 - amount kinds `vague` trigger a downgrade; `explicit` and `range` do not.
 
 ### 6.2 Dismissals
 
 The model may dismiss a rule hit, saying it is not vague in context (for example "simple" in "a simple contact form with name, email and message"). A dismissal is accepted only if:
+
 - the rule hit's severity is 1; severity-2 hits can never be dismissed;
 - the dismissal gives a non-empty reason.
 
@@ -194,10 +199,12 @@ Accepted dismissals are recorded as `dismissed` entries in the guard report, and
 ### 6.3 Coverage of rule hits (runs in the gap engine)
 
 After all items are processed, every vague rule hit that:
+
 - is not inside any item's evidence span for the same slot, **and**
 - is not accepted as dismissed
 
 creates a new Unclear item:
+
 - slot = the hit's slot;
 - evidence = the hit's sentence trimmed to at most 120 characters around the hit, located exactly;
 - summary from the template "Client wrote «term»";
@@ -215,6 +222,7 @@ A stated amount or explicit date is covered the same way: if its slot has no ite
 **Purpose:** Missing means "the client did not mention it", so Missing items cannot carry evidence and cannot contradict evidence.
 
 For each model item labelled Missing:
+
 1. The quote must be empty. If the model gave a quote, run G1 on it:
    - if the quote is found, relabel the item Unclear (the client did mention it), action `repaired`, note "Client did mention this";
    - if it is not found, clear the quote and keep the item Missing.
@@ -228,6 +236,7 @@ Missing items proposed by the model are optional. The gap engine guarantees cove
 ## 8. G5: Coverage completion (gap engine)
 
 For every slot in the active checklist with no remaining item, add a Missing item:
+
 - summary from the slot's description;
 - reason "Not mentioned in the request";
 - origin `checklist`, action `added`, rule G5.
@@ -276,52 +285,52 @@ After G1–G4, several items may share a slot. Apply these rules in order:
 - Rows are grouped by action: Removed, Downgraded, Repaired, Added, Dismissed.
 - **Plain-language notes** (complete list):
 
-| Rule and action | Note |
-|---|---|
-| G1 removed | "Quote not found in the request" |
-| G1 removed (length) | "Quote too short" / "Quote too long" |
-| G1 removed (span) | "Quote spans unrelated text" |
-| G1 repaired | "Quote matched after fixing spacing or punctuation" |
-| G2 downgraded | "Adds detail the client didn't state: «token»" |
-| G3 downgraded | "«term» needs a concrete answer" |
-| G3 added | "Vague wording found by the rules: «term»" |
-| G3 dismissed | "«term» judged specific in context: «reason»" |
-| G4 repaired | "Client did mention this" |
-| G4 removed | "Already covered by evidence" |
-| G5 added | "Not mentioned in the request" |
-| G7 removed | "Unknown decision type" / "Not a decision in this project type" |
+| Rule and action     | Note                                                            |
+| ------------------- | --------------------------------------------------------------- |
+| G1 removed          | "Quote not found in the request"                                |
+| G1 removed (length) | "Quote too short" / "Quote too long"                            |
+| G1 removed (span)   | "Quote spans unrelated text"                                    |
+| G1 repaired         | "Quote matched after fixing spacing or punctuation"             |
+| G2 downgraded       | "Adds detail the client didn't state: «token»"                  |
+| G3 downgraded       | "«term» needs a concrete answer"                                |
+| G3 added            | "Vague wording found by the rules: «term»"                      |
+| G3 dismissed        | "«term» judged specific in context: «reason»"                   |
+| G4 repaired         | "Client did mention this"                                       |
+| G4 removed          | "Already covered by evidence"                                   |
+| G5 added            | "Not mentioned in the request"                                  |
+| G7 removed          | "Unknown decision type" / "Not a decision in this project type" |
 
 ---
 
 ## 13. Required tests (minimum)
 
-| Test | Expectation |
-|---|---|
-| Exact quote in the cited sentence | `passed`, span correct |
-| Exact quote in a different sentence | `passed`, span at the correct occurrence |
-| Quote with curly apostrophes versus straight ones in the text | `repaired`, quote replaced with the original text |
-| Quote with extra spaces and different case | `repaired` |
-| Quote with trailing full stop and quotation marks | `repaired` through the trimmed match |
-| Invented quote | `removed` |
-| Quote appearing twice | Occurrence nearest the cited sentence chosen |
-| Quote over 200 characters | `removed` |
-| Summary adds a technology name | `downgraded` by G2 |
-| Summary uses "five" for "5" | `passed` |
-| Summary converts "50k" to "₹50,000" | `passed` |
-| Deadline quote with "ASAP" | `downgraded` by G3 |
-| Deadline quote "by 15 January 2027" | `passed` |
-| Deadline quote "by 03/04" | `downgraded` by G3 |
-| Deliverable quote containing "modern" | stays Confirmed; a Style Unclear item exists after coverage |
-| Severity-2 hit dismissed by the model | dismissal rejected; Unclear item added |
-| Severity-1 hit dismissed with a reason | dismissal accepted and reported |
-| Missing item with a findable quote | relabelled Unclear |
-| Missing item while the slot has evidence | removed |
-| Active slot with no items | Missing item added |
-| Unknown slot id | removed by G7 |
-| Inactive slot with a valid quote | kept, and the slot added to the active list |
-| Same input twice | identical output (determinism) |
-| Rules-only mode (empty model output) | only G3-added Unclear items and G5-added Missing items |
-| Planted-fabrication fixture | the fake quote is removed and the invented detail downgraded |
+| Test                                                          | Expectation                                                  |
+| ------------------------------------------------------------- | ------------------------------------------------------------ |
+| Exact quote in the cited sentence                             | `passed`, span correct                                       |
+| Exact quote in a different sentence                           | `passed`, span at the correct occurrence                     |
+| Quote with curly apostrophes versus straight ones in the text | `repaired`, quote replaced with the original text            |
+| Quote with extra spaces and different case                    | `repaired`                                                   |
+| Quote with trailing full stop and quotation marks             | `repaired` through the trimmed match                         |
+| Invented quote                                                | `removed`                                                    |
+| Quote appearing twice                                         | Occurrence nearest the cited sentence chosen                 |
+| Quote over 200 characters                                     | `removed`                                                    |
+| Summary adds a technology name                                | `downgraded` by G2                                           |
+| Summary uses "five" for "5"                                   | `passed`                                                     |
+| Summary converts "50k" to "₹50,000"                           | `passed`                                                     |
+| Deadline quote with "ASAP"                                    | `downgraded` by G3                                           |
+| Deadline quote "by 15 January 2027"                           | `passed`                                                     |
+| Deadline quote "by 03/04"                                     | `downgraded` by G3                                           |
+| Deliverable quote containing "modern"                         | stays Confirmed; a Style Unclear item exists after coverage  |
+| Severity-2 hit dismissed by the model                         | dismissal rejected; Unclear item added                       |
+| Severity-1 hit dismissed with a reason                        | dismissal accepted and reported                              |
+| Missing item with a findable quote                            | relabelled Unclear                                           |
+| Missing item while the slot has evidence                      | removed                                                      |
+| Active slot with no items                                     | Missing item added                                           |
+| Unknown slot id                                               | removed by G7                                                |
+| Inactive slot with a valid quote                              | kept, and the slot added to the active list                  |
+| Same input twice                                              | identical output (determinism)                               |
+| Rules-only mode (empty model output)                          | only G3-added Unclear items and G5-added Missing items       |
+| Planted-fabrication fixture                                   | the fake quote is removed and the invented detail downgraded |
 
 ---
 

@@ -63,7 +63,7 @@ export function TimelineTab({ runs }: { runs: AgentRunDto[] }) {
                     "rounded-chip text-small px-2 py-0.5 font-medium capitalize",
                     degraded
                       ? "bg-label-missing-bg text-label-missing"
-                      : run.status === "completed"
+                      : run.status === "succeeded"
                         ? "bg-label-confirmed-bg text-label-confirmed"
                         : "bg-info-bg text-info",
                   )}

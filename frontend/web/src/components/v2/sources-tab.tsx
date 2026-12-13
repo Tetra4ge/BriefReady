@@ -1,6 +1,10 @@
 "use client";
 
-import type { Source, SourceDetail, SourceStatus } from "@briefready/contracts/v2";
+import type {
+  Source,
+  SourceDetail,
+  SourceStatus,
+} from "@briefready/contracts/v2";
 import type { z } from "zod";
 import { cx } from "@/components/ui/ui";
 import { SourceViewer, type HighlightRange } from "./source-viewer";
@@ -12,8 +16,7 @@ const STATUS_STYLE: Record<SourceStatus, string> = {
   pending: "bg-surface-muted text-text-secondary",
   extracting: "bg-info-bg text-info",
   segmenting: "bg-info-bg text-info",
-  analysing: "bg-label-unclear-bg text-label-unclear",
-  done: "bg-label-confirmed-bg text-label-confirmed",
+  ingested: "bg-label-confirmed-bg text-label-confirmed",
   failed: "bg-label-missing-bg text-label-missing",
 };
 
@@ -21,8 +24,7 @@ const STATUS_LABEL: Record<SourceStatus, string> = {
   pending: "Pending",
   extracting: "Extracting",
   segmenting: "Segmenting",
-  analysing: "Analysing",
-  done: "Done",
+  ingested: "Ingested",
   failed: "Failed",
 };
 

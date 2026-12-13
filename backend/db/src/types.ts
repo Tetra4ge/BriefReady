@@ -132,6 +132,7 @@ export interface Approval {
   projectId: string;
   status: Generated<ApprovalStatus>;
   updatedAt: Generated<Timestamp>;
+  workflowId: string | null;
   workspaceId: string;
 }
 

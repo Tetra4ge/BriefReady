@@ -2,15 +2,16 @@
 
 # Phase 3 — Gap Detection (named improvement 2)
 
-| At a glance | |
-|---|---|
-| **Milestones** | Rules engine wired into the pipeline → checklist resolver and gap engine → consistency checker and shared browser bundle |
-| **Depends on** | Phase 0 (contracts, config), Phase 1 text layer |
+| At a glance    |                                                                                                                                                                                                                  |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Milestones** | Rules engine wired into the pipeline → checklist resolver and gap engine → consistency checker and shared browser bundle                                                                                         |
+| **Depends on** | Phase 0 (contracts, config), Phase 1 text layer                                                                                                                                                                  |
 | **Specs used** | TRD sections 4.2, 4.3, 4.6; [`rules-checklists-lexicon.md`](../02-technical/rules-checklists-lexicon.md) sections 1–6; [`assumption-guard-spec.md`](../02-technical/assumption-guard-spec.md) sections 6.3 and 8 |
 
 ## 1. Goal
 
 Make sure every vague word and every unsettled decision is found, and that this does not depend on the model alone:
+
 - the rules engine finds vague wording, dates and amounts with exact positions;
 - the checklists say which decisions the project needs;
 - the gap engine guarantees that every one of them ends with an item;
@@ -26,6 +27,7 @@ Make sure every vague word and every unsettled decision is found, and that this 
    - rules runner.
 
    All of them are pure and run in both the browser and the server.
+
 2. `lib/checklists`: slot registry access and the checklist resolver (union of types; the `project_type` meta slot when no type is found; extra slots activated by G7).
 3. `lib/gaps/gap-engine`: G3 coverage (unexplained vague rule hits become Unclear items, or are attached to an existing item) and G5 coverage completion (Missing items for every empty active slot).
 4. `lib/gaps/consistency`: tension rules T1–T4.
@@ -35,6 +37,7 @@ Make sure every vague word and every unsettled decision is found, and that this 
 ## 3. Detailed steps
 
 ### Step 1. Lexicon matcher
+
 1. Load the lexicon from config. Sort terms by length, longest first, so phrases win over single words ("not too fancy" before "fancy").
 2. Search the normalised text for whole-word matches. Map each match back to an original span.
 3. When matches overlap, keep the longest. When two have the same length, keep the earlier one.
@@ -46,6 +49,7 @@ Make sure every vague word and every unsettled decision is found, and that this 
    - "Simple" at the start of a sentence still matches (case-insensitive).
 
 ### Step 2. Date detector
+
 1. Implement each pattern family in [`rules-checklists-lexicon.md`](../02-technical/rules-checklists-lexicon.md) section 5.1: explicit, ambiguous numeric, partial, relative, festival.
 2. Classification rules:
    - a numeric date with both parts 12 or less is ambiguous, unless the year comes first (year-month-day);
@@ -59,6 +63,7 @@ Make sure every vague word and every unsettled decision is found, and that this 
    - phone numbers and invoice numbers with slashes, where either part is over 31, are not dates.
 
 ### Step 3. Amount detector
+
 1. Implement currency markers, size suffixes and bare numbers near budget words (within four words of budget, cost, price, pay, spend, quote).
 2. Ranges: dash, en dash, "to", "between … and …". Approximate words make the amount kind `range`.
 3. Vague budget phrases come from the lexicon. When a vague phrase and an explicit amount are in the same sentence, only the amount is a budget hit; the phrase is dropped as covered.
@@ -69,12 +74,14 @@ Make sure every vague word and every unsettled decision is found, and that this 
    - "5k followers" is not an amount, because it lacks a budget word. Accept that "5k" near "budget" is.
 
 ### Step 4. Project-type detector and runner
+
 1. Keyword scoring from `type-keywords.json`, with the "web app" and weak "site" rules.
 2. The rules runner calls every detector and returns rule hits sorted by position, plus the type hints.
 3. Wire the runner into the orchestrator before the prompt step, and add the "Rule hits" block to the prompt (each hit with id, kind, text, sentence and slot).
 4. Performance test: 6,000 characters in under 20 ms (with a generous CI margin).
 
 ### Step 5. Checklist resolver
+
 1. The resolver takes model types that passed G1 (otherwise the type hints) and the extra slots activated by G7.
 2. It produces the union of the universal checklist and each type's slots, ordered by slot order.
 3. With no type at all, it produces the universal checklist plus `project_type`.
@@ -86,6 +93,7 @@ Make sure every vague word and every unsettled decision is found, and that this 
    - website plus an extra `platforms` slot from G7 gives 14.
 
 ### Step 6. Gap engine
+
 1. **G3 coverage.** For each vague rule hit that is not accepted as dismissed:
    - if an item with the same slot has evidence overlapping the hit, attach the hit as a VagueTermRef. If that item is Confirmed, apply the G3 downgrade (reuse Phase 2's per-item rule);
    - else, if any item exists for the same slot, attach the hit to the first such item with an extra evidence entry. That entry is the hit's sentence, trimmed to 120 characters around the hit and located exactly. If the item is Confirmed, downgrade it;
@@ -98,6 +106,7 @@ Make sure every vague word and every unsettled decision is found, and that this 
    - the same input gives the same output.
 
 ### Step 7. Consistency checker
+
 1. Compute the scope count as defined in [`rules-checklists-lexicon.md`](../02-technical/rules-checklists-lexicon.md) section 6. Split list text in evidence on commas, "and", ampersands, slashes and bullet lines. Count distinct elements, case-insensitive. Use an explicit page count when present.
 2. Implement T1–T4 with thresholds from `app.json`.
 3. Each tension has exactly two evidence spans. For T1–T3, the spans are the vague phrase's sentence and the longest list item. For T4, they are the two values.
@@ -107,20 +116,21 @@ Make sure every vague word and every unsettled decision is found, and that this 
    - `ex-gym-app` does not fire T2 (scope count under 5).
 
 ### Step 8. Browser bundle
+
 1. Make sure `lib/text`, `lib/rules`, `lib/checklists` and the config import cleanly in a client component. They must not import server-only modules.
 2. Expose one function for Phase 6's instant rule preview: given text, return the rule hits and the sentence index.
 
 ## 4. Behaviour specifications
 
-| Request fragment | Hits |
-|---|---|
-| "Something modern and clean, nothing too fancy." | style: "modern" (1), "clean" (1), "nothing too fancy" (1, longest phrase wins over "fancy") |
-| "Can you get it done before Christmas?" | date festival → deadline, severity 2 |
-| "Budget is around 25k." | amount range, value 25,000 INR (currency assumed only for comparison; record "unspecified currency, Indian context" in `limitations.md`) |
-| "Launch by 03/04." | date ambiguous numeric → deadline, severity 2 |
-| "Deadline is 15 January 2027" | date explicit, severity 1, not vague |
-| "Need it ASAP" | time term → deadline, severity 2 |
-| "a blog, a client login, a careers section … and an enquiry form" | no hit (list text is handled by scope count, not the lexicon) |
+| Request fragment                                                  | Hits                                                                                                                                     |
+| ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| "Something modern and clean, nothing too fancy."                  | style: "modern" (1), "clean" (1), "nothing too fancy" (1, longest phrase wins over "fancy")                                              |
+| "Can you get it done before Christmas?"                           | date festival → deadline, severity 2                                                                                                     |
+| "Budget is around 25k."                                           | amount range, value 25,000 INR (currency assumed only for comparison; record "unspecified currency, Indian context" in `limitations.md`) |
+| "Launch by 03/04."                                                | date ambiguous numeric → deadline, severity 2                                                                                            |
+| "Deadline is 15 January 2027"                                     | date explicit, severity 1, not vague                                                                                                     |
+| "Need it ASAP"                                                    | time term → deadline, severity 2                                                                                                         |
+| "a blog, a client login, a careers section … and an enquiry form" | no hit (list text is handled by scope count, not the lexicon)                                                                            |
 
 ## 5. Acceptance criteria
 

@@ -6,28 +6,31 @@ const portalSource: GuardSourceContext = {
   id: "source-portal-1",
   kind: "portal_answer",
   author: "client",
-  receivedAt: "2026-12-12T12:00:00.000Z",
   segments: [
     {
       id: "seg-q1",
+      position: 0,
       text: "Question: Should we launch by 20 December 2026?",
       speaker: "system",
       confidence: 1,
     },
     {
       id: "seg-a1",
+      position: 1,
       text: "Answer: 20 December 2026",
       speaker: "client",
       confidence: 1,
     },
     {
       id: "seg-q2",
+      position: 2,
       text: "Question: How many revision rounds?",
       speaker: "system",
       confidence: 1,
     },
     {
       id: "seg-a2",
+      position: 3,
       text: "Answer: not sure yet",
       speaker: "client",
       confidence: 1,
@@ -100,16 +103,17 @@ describe("portal answer guard rules", () => {
       id: "source-portal-2",
       kind: "portal_answer",
       author: "client",
-      receivedAt: "2026-12-12T12:05:00.000Z",
       segments: [
         {
           id: "seg-qp",
+          position: 0,
           text: "Question: Should we build 4 pages?",
           speaker: "system",
           confidence: 1,
         },
         {
           id: "seg-ap",
+          position: 1,
           text: "Answer: Yes to the pages you listed",
           speaker: "client",
           confidence: 1,

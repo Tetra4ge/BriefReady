@@ -17,10 +17,7 @@ import {
 import type { Redis } from "ioredis";
 import { callLatencyKey, type CallPersistence } from "./call-session";
 
-export function createDbCallPersistence(
-  db: Db,
-  redis: Redis,
-): CallPersistence {
+export function createDbCallPersistence(db: Db, redis: Redis): CallPersistence {
   const cause: Cause = { actor: { kind: "agent", id: "live-coach" } };
 
   return {
@@ -45,18 +42,16 @@ export function createDbCallPersistence(
           label: i.current.label,
           summary: i.current.summary,
           reason: i.current.reason,
-          evidence: i.current.evidence.map(
-            (e): VerifiedEvidence => ({
-              segmentId: e.segmentId,
-              quote: e.quote,
-              startInSegment: e.start,
-              endInSegment: e.end,
-              matchMethod: e.matchMethod,
-              role: e.role,
-              speaker: "client",
-              confidence: null,
-            }),
-          ),
+          evidence: i.current.evidence.map((e): VerifiedEvidence => ({
+            segmentId: e.segmentId,
+            quote: e.quote,
+            startInSegment: e.start,
+            endInSegment: e.end,
+            matchMethod: e.matchMethod,
+            role: e.role,
+            speaker: "client",
+            confidence: null,
+          })),
         }));
 
         const dbQuestions = await questions.list(tx, projectId);
@@ -157,18 +152,16 @@ export function createDbCallPersistence(
           label: i.current.label,
           summary: i.current.summary,
           reason: i.current.reason,
-          evidence: i.current.evidence.map(
-            (e): VerifiedEvidence => ({
-              segmentId: e.segmentId,
-              quote: e.quote,
-              startInSegment: e.start,
-              endInSegment: e.end,
-              matchMethod: e.matchMethod,
-              role: e.role,
-              speaker: "client",
-              confidence: null,
-            }),
-          ),
+          evidence: i.current.evidence.map((e): VerifiedEvidence => ({
+            segmentId: e.segmentId,
+            quote: e.quote,
+            startInSegment: e.start,
+            endInSegment: e.end,
+            matchMethod: e.matchMethod,
+            role: e.role,
+            speaker: "client",
+            confidence: null,
+          })),
         }));
       });
     },

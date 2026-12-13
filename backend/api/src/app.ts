@@ -10,6 +10,7 @@ import {
   jsonSchemaTransform,
   serializerCompiler,
   validatorCompiler,
+  type ZodTypeProvider,
 } from "fastify-type-provider-zod";
 import type { Redis } from "ioredis";
 import {
@@ -103,6 +104,8 @@ export async function buildApp(deps: AppDeps) {
   });
   app.setValidatorCompiler(validatorCompiler);
   app.setSerializerCompiler(serializerCompiler);
+  // routes declared below get their body, params and reply types from their Zod schemas
+  const route = app.withTypeProvider<ZodTypeProvider>();
   const limit = rateLimiter(deps.redis, deps.rateKeyPrefix ?? "br:rate:");
 
   app.decorateRequest("trace", null as never);
@@ -272,7 +275,7 @@ export async function buildApp(deps: AppDeps) {
     });
   }
 
-  app.post(
+  route.post(
     "/v1/realtime/ticket",
     {
       schema: {
@@ -324,7 +327,7 @@ export async function buildApp(deps: AppDeps) {
     },
   });
 
-  app.post(
+  route.post(
     "/v1/workspaces/:workspaceId/projects/:projectId/portal-links",
     {
       schema: {
@@ -345,7 +348,7 @@ export async function buildApp(deps: AppDeps) {
     },
   );
 
-  app.post(
+  route.post(
     "/v1/workspaces/:workspaceId/projects/:projectId/portal-links/:linkId/revoke",
     {
       schema: {
@@ -361,7 +364,7 @@ export async function buildApp(deps: AppDeps) {
     async (request) => portalService.revokePortalLink(makeContext(request)),
   );
 
-  app.post(
+  route.post(
     "/v1/workspaces/:workspaceId/projects/:projectId/portal-links/:linkId/regenerate",
     {
       schema: {
@@ -384,7 +387,7 @@ export async function buildApp(deps: AppDeps) {
     },
   );
 
-  app.get(
+  route.get(
     "/v1/portal/:token",
     {
       schema: {
@@ -400,7 +403,7 @@ export async function buildApp(deps: AppDeps) {
     },
   );
 
-  app.post(
+  route.post(
     "/v1/portal/:token/submit",
     {
       schema: {

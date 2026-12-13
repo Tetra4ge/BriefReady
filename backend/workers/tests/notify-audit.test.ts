@@ -8,14 +8,20 @@ describe("notification approval audit guarantee", () => {
       ["appr-pending", "pending"],
       ["appr-rejected", "rejected"],
     ]);
-    const auditLog: Array<{ approvalId?: string; template: string; to: string }> =
-      [];
+    const auditLog: Array<{
+      approvalId?: string;
+      template: string;
+      to: string;
+    }> = [];
 
     const send = vi.fn().mockResolvedValue({ messageId: "msg-1" });
     const notify = createNotifyActivity(
       { name: "mock-mail", send },
       async (entry) => {
-        if (!entry.approvalId || approvals.get(entry.approvalId) !== "approved") {
+        if (
+          !entry.approvalId ||
+          approvals.get(entry.approvalId) !== "approved"
+        ) {
           throw new Error("Attempted to send notification without approval");
         }
         auditLog.push({

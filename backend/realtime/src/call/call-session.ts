@@ -191,9 +191,7 @@ export function createCallSession(
     return ctxCache;
   }
 
-  async function processFinalTranscript(
-    ev: SttTranscriptEvent,
-  ): Promise<void> {
+  async function processFinalTranscript(ev: SttTranscriptEvent): Promise<void> {
     const ctx = await ensureContext();
     const speaker: Speaker = speakerUnknownByChannel[ev.channel]
       ? "unknown"

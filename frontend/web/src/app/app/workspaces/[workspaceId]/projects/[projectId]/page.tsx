@@ -104,25 +104,22 @@ export default function ProjectDetailPage() {
     enabled: Boolean(historyItem) && !forbiddenMessage,
   });
 
-  useEffect(() => {
-    const err =
-      projectQuery.error ??
-      itemsQuery.error ??
-      questionsQuery.error ??
-      sourcesQuery.error ??
-      runsQuery.error;
-    if (err instanceof ApiV2ClientError && err.code === "FORBIDDEN") {
-      setForbiddenMessage(
-        "You no longer have access to this project. It has been closed.",
-      );
-    }
-  }, [
-    projectQuery.error,
-    itemsQuery.error,
-    questionsQuery.error,
-    sourcesQuery.error,
-    runsQuery.error,
-  ]);
+  // Derived during render, so no effect is needed to copy the error into state.
+  const accessError =
+    projectQuery.error ??
+    itemsQuery.error ??
+    questionsQuery.error ??
+    sourcesQuery.error ??
+    runsQuery.error;
+  if (
+    !forbiddenMessage &&
+    accessError instanceof ApiV2ClientError &&
+    accessError.code === "FORBIDDEN"
+  ) {
+    setForbiddenMessage(
+      "You no longer have access to this project. It has been closed.",
+    );
+  }
 
   useEffect(() => {
     const wsUrl = process.env.NEXT_PUBLIC_REALTIME_URL;

@@ -188,7 +188,9 @@ const STOPWORDS = new Set([
   "need",
 ]);
 
-export function createInitialLiveCoachState(nowMs = Date.now()): LiveCoachState {
+export function createInitialLiveCoachState(
+  nowMs = Date.now(),
+): LiveCoachState {
   return {
     lastExtractedAtMs: nowMs,
     clientSegmentsSinceLastExtract: 0,
@@ -378,7 +380,9 @@ function selectNextCoachQuestion(
     .filter(
       (q) =>
         q.id !== excludeQuestionId &&
-        (q.status === "draft" || q.status === "approved" || q.status === "sent"),
+        (q.status === "draft" ||
+          q.status === "approved" ||
+          q.status === "sent"),
     )
     .filter((q) => {
       const last = lastSuggestedAtByQuestionId[q.id];
@@ -600,12 +604,12 @@ export async function runLiveCoachStep(
 
   // 5. Coach (select next open question not suggested in last 60 s)
   const resolvedSlots = new Set(
-    radarTiles.filter((t) => t.state === "confirmed" || t.state === "agreed_on_call").map((t) => t.slot),
+    radarTiles
+      .filter((t) => t.state === "confirmed" || t.state === "agreed_on_call")
+      .map((t) => t.slot),
   );
   const remainingQuestions = input.questions.filter(
-    (q) =>
-      q.id !== askedQuestionId &&
-      (!q.slot || !resolvedSlots.has(q.slot)),
+    (q) => q.id !== askedQuestionId && (!q.slot || !resolvedSlots.has(q.slot)),
   );
 
   let suggestion = nextState.activeSuggestion;

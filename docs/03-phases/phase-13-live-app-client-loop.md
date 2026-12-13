@@ -4,23 +4,23 @@
 
 > **Before you start:** read the [handover](handover-after-phase-10.md). It gives the folder layout, how to add code, and what Phases 9 and 10 built differently. No phase tags exist, so do not wait for one.
 
-| | |
-|---|---|
-| **Branch** | `phase-13-live-app-client-loop` |
-| **Window** | Sat 12 Dec 08:00 → Sun 13 Dec 04:00 IST |
-| **Depends on** | Phase 10 (API, sign-in), Phase 11 (events), Phase 12 (analysis; start the UI against seed data) |
-| **Unblocks** | Phases 14 and 15 |
-| **Specs** | `ARCHITECTURE-v2.md` section 13; v1 `ui-design-system.md`; `events-v2.md` section 3; `ARCHITECTURE-v2.md` section 6.4; `data-model-v2.md` sections 2.5 and 3; `decisions-v2.md` ADR-011; `guard-multisource-spec.md` (portal answers are client sources) |
-| **Parts** | Part 1: Realtime Gateway and Web App v2; Part 2: Client Portal Loop, Approvals and Notifications |
+|                |                                                                                                                                                                                                                                                          |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Branch**     | `phase-13-live-app-client-loop`                                                                                                                                                                                                                          |
+| **Window**     | Sat 12 Dec 08:00 → Sun 13 Dec 04:00 IST                                                                                                                                                                                                                  |
+| **Depends on** | Phase 10 (API, sign-in), Phase 11 (events), Phase 12 (analysis; start the UI against seed data)                                                                                                                                                          |
+| **Unblocks**   | Phases 14 and 15                                                                                                                                                                                                                                         |
+| **Specs**      | `ARCHITECTURE-v2.md` section 13; v1 `ui-design-system.md`; `events-v2.md` section 3; `ARCHITECTURE-v2.md` section 6.4; `data-model-v2.md` sections 2.5 and 3; `decisions-v2.md` ADR-011; `guard-multisource-spec.md` (portal answers are client sources) |
+| **Parts**      | Part 1: Realtime Gateway and Web App v2; Part 2: Client Portal Loop, Approvals and Notifications                                                                                                                                                         |
 
 ## Overview
 
 Part 1 gives BriefReady a real application that updates live: a projects dashboard, a project workspace with Sources and Timeline tabs, item history, and Quick analyse kept and bridged. Part 2 closes the loop with the client: approvals, secure portal links, answers as guard-verified client sources, notifications and approved follow-ups. Part 2's portal pages start once Part 1's shell and data layer exist.
 
-| Part | Scope | Window |
-|---|---|---|
-| 1 | Realtime Gateway and Web App v2 | Sat 12 Dec 08:00 → Sun 13 Dec 03:00 IST |
-| 2 | Client Portal Loop, Approvals and Notifications | Sat 12 Dec 14:00 → Sun 13 Dec 04:00 IST |
+| Part | Scope                                           | Window                                  |
+| ---- | ----------------------------------------------- | --------------------------------------- |
+| 1    | Realtime Gateway and Web App v2                 | Sat 12 Dec 08:00 → Sun 13 Dec 03:00 IST |
+| 2    | Client Portal Loop, Approvals and Notifications | Sat 12 Dec 14:00 → Sun 13 Dec 04:00 IST |
 
 Build each part on the phase branch, and tag `phase-13-part-N` when a part's exit gate passes.
 
@@ -39,6 +39,7 @@ Build each part on the phase branch, and tag `phase-13-part-N` when a part's exi
 ### 1. Goal
 
 Give BriefReady a real application:
+
 - a projects dashboard;
 - a project workspace that updates **live**, without reloads, as sources are ingested and agents run;
 - a Sources tab showing each source with its evidence;
@@ -62,6 +63,7 @@ Give BriefReady a real application:
    - a hint: "refetch" or a small inline payload for tiny changes (status changes, run steps).
 
    Client text is never pushed; the browser refetches through the API, which applies row-level security.
+
 3. **Web data layer:**
    - a server-state library (for example TanStack Query; check its current version and the framework integration);
    - a realtime client that invalidates or patches the cache from diff messages;
@@ -91,6 +93,7 @@ Give BriefReady a real application:
 ### 3. Detailed steps
 
 #### Step 1. Gateway (08:00–14:00)
+
 1. A WebSocket server in `backend/realtime` (choose a maintained Node WebSocket library and record it).
 2. **Ticket flow:**
    - the API issues a ticket (random, 60 seconds, single use, stored in Redis with the user id);
@@ -106,11 +109,13 @@ Give BriefReady a real application:
    - the ticket is single use.
 
 #### Step 2. Data layer (09:00–13:00)
+
 1. Query keys per entity (projects, project, sources, source segments, items, questions, brief, runs, approvals).
 2. The realtime client maps diff entity kinds to query invalidations. Tiny diffs (run step added, source status) patch the cache directly.
 3. Optimistic updates for label override, question edit and reorder, assumption add and hide; on `CONFLICT`, roll back and show a toast: "Someone else changed this; showing the latest."
 
 #### Step 3. Screens (11:00 → Sun 01:00)
+
 1. **Reuse v1 components.** The item card, review tab, questions tab, brief tab and checklist tab get their data from the query layer instead of the v1 store. Do this through an adapter that shapes API data into the props the components already take, so the components barely change.
 2. The **request viewer** becomes the **source viewer**: the same highlighting logic, applied per segment and per source, with speaker tags and timestamps.
 3. **Dashboard, add source panel, Sources tab, Timeline tab, item history drawer, settings:** follow the v1 design tokens and accessibility rules (keyboard paths, focus, live region announcements such as "Analysis complete: 3 items changed").
@@ -120,10 +125,12 @@ Give BriefReady a real application:
    - a toast summarises the change: "2 items confirmed from the client's reply".
 
 #### Step 4. Quick analyse bridge (22:00–00:00)
+
 1. "Save as project" on the v1 result screen: if not signed in, sign in, then return.
 2. Calls the API, then navigates to the new project, where the analysis runs again with full provenance. Show a note explaining why the result may differ slightly: a newer model run, with every quote linked to a source.
 
 #### Step 5. Tests (00:00–03:00)
+
 1. **End-to-end:**
    - sign in (test user from the seed);
    - create a project;
@@ -140,14 +147,14 @@ Give BriefReady a real application:
 
 ### 4. Behaviour specifications
 
-| Situation | Expected |
-|---|---|
-| Source added | Appears instantly as Pending; status advances live |
-| Analysis completes | Cards update without reload; toast summary; screen-reader announcement |
-| Gateway restarts | Clients reconnect, resume or refetch; no stale data remains |
-| User loses membership while connected | Next subscribe or refetch fails; the project closes with a message |
-| Two users override the same item | The second gets `CONFLICT`, a rollback and a toast |
-| Not signed in, visits `/analyse` | v1 tool works as before |
+| Situation                             | Expected                                                               |
+| ------------------------------------- | ---------------------------------------------------------------------- |
+| Source added                          | Appears instantly as Pending; status advances live                     |
+| Analysis completes                    | Cards update without reload; toast summary; screen-reader announcement |
+| Gateway restarts                      | Clients reconnect, resume or refetch; no stale data remains            |
+| User loses membership while connected | Next subscribe or refetch fails; the project closes with a message     |
+| Two users override the same item      | The second gets `CONFLICT`, a rollback and a toast                     |
+| Not signed in, visits `/analyse`      | v1 tool works as before                                                |
 
 ### 5. Acceptance criteria
 
@@ -167,7 +174,6 @@ Give BriefReady a real application:
 
 `phase-13-part-1` tagged: a signed-in user works on a live-updating project with multiple sources, a visible agent timeline and item histories, while Quick analyse is unchanged.
 
-
 ---
 
 ## Part 2 — Client Portal Loop, Approvals and Notifications
@@ -175,6 +181,7 @@ Give BriefReady a real application:
 ### 1. Goal
 
 Close the loop that a chatbot cannot:
+
 1. The freelancer approves the questions.
 2. BriefReady creates a secure **portal link**.
 3. The client answers in a clean page with no sign-in.
@@ -203,6 +210,7 @@ Close the loop that a chatbot cannot:
    - submit.
 
    After submitting, a thank-you screen offers "add more" until the link expires. The page is mobile-first and accessible, with no tracking scripts.
+
 4. **Portal submit service:** a security-definer database function, called through the API's public portal routes with the portal rate limit. It:
    - validates the token;
    - stores answers;
@@ -234,6 +242,7 @@ Close the loop that a chatbot cannot:
 ### 3. Detailed steps
 
 #### Step 1. Approvals (14:00–17:00)
+
 1. API services: list pending, approve (with optional edited payload), reject. Each writes `approval.decided`.
 2. A consumer for `approval.decided` signals the workflow identified on the approval (store the workflow id on the approval row; add the column with a migration and update the data model doc).
 3. **UI:**
@@ -244,6 +253,7 @@ Close the loop that a chatbot cannot:
    - after approval, "Sent" or "Ready to copy".
 
 #### Step 2. Portal link and pages (16:00–22:00)
+
 1. **Create link service:**
    - generate the token;
    - store the hash;
@@ -254,6 +264,7 @@ Close the loop that a chatbot cannot:
    - submit (token, answers).
 
    Both go through the security-definer functions. Rate limit: 30 requests per 10 minutes per token, plus a per-IP limit.
+
 3. **Portal page:**
    - server-rendered;
    - no client-side analytics;
@@ -262,6 +273,7 @@ Close the loop that a chatbot cannot:
 4. **Opening the page** records `opened_at` once and writes `portal.opened`, which shows in the project as "Client opened your questions".
 
 #### Step 3. Answers as sources (20:00 → Sun 00:00)
+
 1. The submit function creates the Source and its plain text from answered questions only, in question order, with hints marking each question line as `system` and each answer as `client`.
 2. **Segmenter:** answer segments get speaker `client`. Question segments get `system` and are excluded from evidence by G7, so the guard can never quote the freelancer's own question as the client's answer.
 3. **Analysis:**
@@ -271,6 +283,7 @@ Close the loop that a chatbot cannot:
 4. **Questions** answered this way get status `answered` and link to the answering source.
 
 #### Step 4. Notifier and client loop (21:00 → Sun 03:00)
+
 1. Notifier activity with provider adapter and templates; mail catcher locally.
 2. Client loop workflow as specified in deliverable 6, with tests in Temporal's time-skipping test environment:
    - an answer before the timer: no follow-up;
@@ -283,6 +296,7 @@ Close the loop that a chatbot cannot:
    - otherwise a fixed template is used.
 
 #### Step 5. End-to-end (02:00–04:00)
+
 1. **Full loop with the local platform:**
    - project from `ex-bakery`;
    - approve questions;
@@ -296,16 +310,16 @@ Close the loop that a chatbot cannot:
 
 ### 4. Behaviour specifications
 
-| Situation | Expected |
-|---|---|
-| Approve questions | Approval → portal link created; full URL shown once |
-| Client opens link | "Client opened your questions" appears live |
-| Client answers "20 December" | Deadline Confirmed with portal evidence; question answered |
-| Client answers "not sure yet" | Stays Unclear, reason "Client not sure yet" |
-| Expired or revoked link | Friendly error page; nothing readable |
-| Token for project A guessed against project B data | Impossible; functions scope by token hash |
-| No answer within the follow-up delay | Follow-up draft in the approvals inbox; nothing sent automatically |
-| Email provider missing | Approvals show copy buttons instead of send |
+| Situation                                          | Expected                                                           |
+| -------------------------------------------------- | ------------------------------------------------------------------ |
+| Approve questions                                  | Approval → portal link created; full URL shown once                |
+| Client opens link                                  | "Client opened your questions" appears live                        |
+| Client answers "20 December"                       | Deadline Confirmed with portal evidence; question answered         |
+| Client answers "not sure yet"                      | Stays Unclear, reason "Client not sure yet"                        |
+| Expired or revoked link                            | Friendly error page; nothing readable                              |
+| Token for project A guessed against project B data | Impossible; functions scope by token hash                          |
+| No answer within the follow-up delay               | Follow-up draft in the approvals inbox; nothing sent automatically |
+| Email provider missing                             | Approvals show copy buttons instead of send                        |
 
 ### 5. Acceptance criteria
 
@@ -324,4 +338,3 @@ Close the loop that a chatbot cannot:
 ### 7. Exit gate
 
 `phase-13-part-2` tagged: approved questions reach the client through a secure portal. The answers come back as verified client evidence and update the project live. Follow-ups wait for approval.
-

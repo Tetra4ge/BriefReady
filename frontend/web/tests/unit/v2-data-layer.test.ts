@@ -96,9 +96,9 @@ describe("patchCacheFromDiff", () => {
 
     const patched = patchCacheFromDiff(queryClient, WORKSPACE_ID, diff);
     expect(patched).toBe(true);
-    expect(queryClient.getQueryData<z.infer<typeof Source>[]>(key)?.[0]?.status).toBe(
-      "segmenting",
-    );
+    expect(
+      queryClient.getQueryData<z.infer<typeof Source>[]>(key)?.[0]?.status,
+    ).toBe("segmenting");
   });
 
   it("appends analysis.step directly onto the matching run", () => {

@@ -7,11 +7,18 @@ import type {
   GuardSegment,
   GuardSourceContext,
   GuardSourceResult,
+  GuardSpeaker,
   GuardV2Action,
   ProposedFinding,
+  SpeakerVal,
   VerifiedEvidence,
   VerifiedFinding,
 } from "./types";
+
+/** System segments are never evidence, so they never reach a stored speaker. */
+function evidenceSpeaker(speaker: GuardSpeaker): SpeakerVal {
+  return speaker === "system" ? "unknown" : speaker;
+}
 
 const AUDIO_KINDS = new Set(["call_channel", "voice_note"]);
 
@@ -45,7 +52,7 @@ function locateInSource(
           endInSegment: exactIdx + quote.length,
           matchMethod: "exact",
           role: "statement",
-          speaker: seg.speaker,
+          speaker: evidenceSpeaker(seg.speaker),
           confidence: seg.confidence ?? null,
         },
       };
@@ -64,7 +71,7 @@ function locateInSource(
           endInSegment: located.evidence.span.end,
           matchMethod: located.evidence.repaired ? "normalised" : "exact",
           role: "statement",
-          speaker: seg.speaker,
+          speaker: evidenceSpeaker(seg.speaker),
           confidence: seg.confidence ?? null,
         },
       };
@@ -272,7 +279,7 @@ export function guardSourceFindings(
               endInSegment: assent.segment.text.length,
               matchMethod: "exact",
               role: "assent",
-              speaker: assent.segment.speaker,
+              speaker: evidenceSpeaker(assent.segment.speaker),
               confidence: assent.segment.confidence ?? null,
             },
           });
@@ -379,8 +386,10 @@ export function guardSourceFindings(
           : undefined;
       const inQuestionOnly =
         prevQuestion !== undefined &&
-        unsupportedClaim(prop.summary, `${combinedSupport} ${prevQuestion.text}`) ===
-          null;
+        !unsupportedClaim(
+          prop.summary,
+          `${combinedSupport} ${prevQuestion.text}`,
+        );
 
       if (inQuestionOnly) {
         label = "unclear";

@@ -23,18 +23,18 @@ The model has one job: read the request and **propose** findings with exact quot
 
 ## 1. Provider settings
 
-| Setting | Value | Notes |
-|---|---|---|
-| Provider | Groq API, OpenAI-compatible chat completions, called with `fetch` | Server side only; no SDK |
-| Model | `openai/gpt-oss-120b`, or the `GROQ_MODEL` environment variable | A production model with strict structured output; record the exact name in `docs/disclosures.md` |
-| Temperature | 0 | Most repeatable output |
-| Response format | `json_schema` with `strict: true` | |
-| Response schema | Derived from the ModelOutput schema in [`data-contracts.md`](data-contracts.md) section 5 | Strict mode needs every property required and no extra properties; number bounds are removed |
-| Maximum output tokens | 4,096 (in `app.json`) | Includes reasoning tokens |
-| Reasoning | `reasoning_effort: low`, reasoning not returned | Raise only if evaluation quality drops |
-| Timeout | 25 s (`LLM_TIMEOUT_MS`) | Abort the call; the pipeline falls back |
-| Retries | One retry, only on invalid JSON or schema failure | Timeouts and provider errors go straight to rules-only mode, so the user never waits twice |
-| Rate limits | 429 and 413 map to `provider_rate_limited` | A filtered reply maps to `provider_blocked` |
+| Setting               | Value                                                                                     | Notes                                                                                            |
+| --------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Provider              | Groq API, OpenAI-compatible chat completions, called with `fetch`                         | Server side only; no SDK                                                                         |
+| Model                 | `openai/gpt-oss-120b`, or the `GROQ_MODEL` environment variable                           | A production model with strict structured output; record the exact name in `docs/disclosures.md` |
+| Temperature           | 0                                                                                         | Most repeatable output                                                                           |
+| Response format       | `json_schema` with `strict: true`                                                         |                                                                                                  |
+| Response schema       | Derived from the ModelOutput schema in [`data-contracts.md`](data-contracts.md) section 5 | Strict mode needs every property required and no extra properties; number bounds are removed     |
+| Maximum output tokens | 4,096 (in `app.json`)                                                                     | Includes reasoning tokens                                                                        |
+| Reasoning             | `reasoning_effort: low`, reasoning not returned                                           | Raise only if evaluation quality drops                                                           |
+| Timeout               | 25 s (`LLM_TIMEOUT_MS`)                                                                   | Abort the call; the pipeline falls back                                                          |
+| Retries               | One retry, only on invalid JSON or schema failure                                         | Timeouts and provider errors go straight to rules-only mode, so the user never waits twice       |
+| Rate limits           | 429 and 413 map to `provider_rate_limited`                                                | A filtered reply maps to `provider_blocked`                                                      |
 
 Approximate size per call: a 6,000-character request gives about 14,000 characters of prompt and schema, roughly 3,500 input tokens; a short request is about half that. This is an estimate, not a measurement; record real token counts during evaluation.
 
@@ -68,12 +68,12 @@ Write the system instruction as short numbered rules, in this order. The wording
 
 The user content has four labelled blocks, in this order:
 
-| Block | Content |
-|---|---|
-| Allowed project types | The four type ids with a one-line description each |
-| Slots | For every slot in the candidate checklist (and, below a separator, every other slot in the registry, so the model can report an unexpected mention): id, name and the decision description from `slots.json` |
-| Rule hits | One line per rule hit: id, kind, the exact text, sentence number, mapped slot. Write "none" if empty |
-| Client request | Every sentence on its own line, prefixed by its number in square brackets, between clear start and end markers ("CLIENT REQUEST START" and "CLIENT REQUEST END") |
+| Block                 | Content                                                                                                                                                                                                      |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Allowed project types | The four type ids with a one-line description each                                                                                                                                                           |
+| Slots                 | For every slot in the candidate checklist (and, below a separator, every other slot in the registry, so the model can report an unexpected mention): id, name and the decision description from `slots.json` |
+| Rule hits             | One line per rule hit: id, kind, the exact text, sentence number, mapped slot. Write "none" if empty                                                                                                         |
+| Client request        | Every sentence on its own line, prefixed by its number in square brackets, between clear start and end markers ("CLIENT REQUEST START" and "CLIENT REQUEST END")                                             |
 
 Numbering sentences lets the model cite a location cheaply and lets G1 search the cited sentence first. The quote must still be copied from the sentence text, never including the number prefix.
 
@@ -82,6 +82,7 @@ The original text is sent exactly as indexed. Do not send the normalised copy.
 ### 2.3 Few-shot example
 
 Include **one** short worked example in the system instruction: a three-sentence request and the expected JSON. It must show:
+
 - a confirmed item;
 - an unclear item caused by "ASAP";
 - a missing budget item with an empty quote;
@@ -104,16 +105,16 @@ Do not include the previous invalid reply, to save tokens. If the retry also fai
 
 ## 4. Handling model output
 
-| Situation | Handling |
-|---|---|
-| Valid JSON, valid schema | Pass to the guard |
-| Unknown slot id | Kept by the parser; removed by G7 |
-| Quote longer than 200 characters | Kept by the parser; removed by G1 |
-| Summary longer than 140 characters | Cut at the last whole word before 140 characters and marked with an ellipsis; G2 still checks it |
-| Duplicate items | Merged by the guard's duplicate rules |
-| Questions over 160 characters or without a question mark | Ignored; the template is used |
-| Empty items list | Allowed; the gap engine and rule hits still produce a full result |
-| Project type outside the list | Dropped; keyword hints are used |
+| Situation                                                | Handling                                                                                         |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Valid JSON, valid schema                                 | Pass to the guard                                                                                |
+| Unknown slot id                                          | Kept by the parser; removed by G7                                                                |
+| Quote longer than 200 characters                         | Kept by the parser; removed by G1                                                                |
+| Summary longer than 140 characters                       | Cut at the last whole word before 140 characters and marked with an ellipsis; G2 still checks it |
+| Duplicate items                                          | Merged by the guard's duplicate rules                                                            |
+| Questions over 160 characters or without a question mark | Ignored; the template is used                                                                    |
+| Empty items list                                         | Allowed; the gap engine and rule hits still produce a full result                                |
+| Project type outside the list                            | Dropped; keyword hints are used                                                                  |
 
 ---
 

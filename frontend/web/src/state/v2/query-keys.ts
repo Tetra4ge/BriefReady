@@ -11,17 +11,33 @@ export const queryKeys = {
 
   projects: (workspaceId: string, status?: ProjectStatus) =>
     status
-      ? ([...queryKeys.all, "workspaces", workspaceId, "projects", { status }] as const)
+      ? ([
+          ...queryKeys.all,
+          "workspaces",
+          workspaceId,
+          "projects",
+          { status },
+        ] as const)
       : ([...queryKeys.all, "workspaces", workspaceId, "projects"] as const),
 
   project: (workspaceId: string, projectId: string) =>
-    [...queryKeys.all, "workspaces", workspaceId, "projects", projectId] as const,
+    [
+      ...queryKeys.all,
+      "workspaces",
+      workspaceId,
+      "projects",
+      projectId,
+    ] as const,
 
   sources: (workspaceId: string, projectId: string) =>
     [...queryKeys.project(workspaceId, projectId), "sources"] as const,
 
   sourceSegments: (workspaceId: string, projectId: string, sourceId: string) =>
-    [...queryKeys.sources(workspaceId, projectId), sourceId, "segments"] as const,
+    [
+      ...queryKeys.sources(workspaceId, projectId),
+      sourceId,
+      "segments",
+    ] as const,
 
   items: (workspaceId: string, projectId: string) =>
     [...queryKeys.project(workspaceId, projectId), "items"] as const,

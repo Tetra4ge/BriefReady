@@ -24,7 +24,10 @@ export type ScriptedCallFixture = {
   activeSlots: SlotId[];
   turns: ScriptedTurn[];
   proposedFindings: ScriptedProposedFinding[];
-  expectedRadar: Record<string, "missing" | "unclear" | "confirmed" | "agreed_on_call">;
+  expectedRadar: Record<
+    string,
+    "missing" | "unclear" | "confirmed" | "agreed_on_call"
+  >;
 };
 
 export function loadScriptedCalls(): ScriptedCallFixture[] {
@@ -62,6 +65,8 @@ export function computeLatencyStats(samplesMs: number[]): {
   const sorted = [...samplesMs].sort((a, b) => a - b);
   if (sorted.length === 0) return { p50Ms: 0, p95Ms: 0 };
   const at = (p: number) =>
-    sorted[Math.min(sorted.length - 1, Math.max(0, Math.ceil(sorted.length * p) - 1))]!;
+    sorted[
+      Math.min(sorted.length - 1, Math.max(0, Math.ceil(sorted.length * p) - 1))
+    ]!;
   return { p50Ms: Math.round(at(0.5)), p95Ms: Math.round(at(0.95)) };
 }

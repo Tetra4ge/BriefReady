@@ -6,9 +6,9 @@
 
 **Only one metric has been measured.** The runner is ready, but the evaluation set has no requests or human labels yet, so every metric that needs them shows "Not measured yet" on the Trust page.
 
-| Metric | Result | Date |
-|---|---|---|
-| Planted fakes caught (20 fixtures) | 100% | 11 December 2026 |
+| Metric                             | Result | Date             |
+| ---------------------------------- | ------ | ---------------- |
+| Planted fakes caught (20 fixtures) | 100%   | 11 December 2026 |
 
 Read that figure with care: the fixtures were written alongside the guard, so it shows the guard does what it was designed to do. It does not show how often a real model fabricates, or what slips past.
 
@@ -31,9 +31,9 @@ Target: at least 30 requests (10 dev, 20 or more held-out), each either collecte
 
 11 December 2026, Apple M5 laptop, Node, median of five runs on the longest allowed request (6,000 characters), without the AI call:
 
-| Step | Time |
-|---|---|
-| Browser-side wording preview | 1.3 ms |
+| Step                                    | Time   |
+| --------------------------------------- | ------ |
+| Browser-side wording preview            | 1.3 ms |
 | Rules, guard, gaps, questions and brief | 2.6 ms |
 
 Analysis time with the live model and page load on a deployment are not measured yet.

@@ -29,8 +29,7 @@ const isSourceStatus = (value: unknown): value is SourceStatus =>
   value === "pending" ||
   value === "extracting" ||
   value === "segmenting" ||
-  value === "analysing" ||
-  value === "done" ||
+  value === "ingested" ||
   value === "failed";
 
 /**
@@ -103,8 +102,9 @@ export function patchCacheFromDiff(
         return {
           ...run,
           status:
-            diff.patch?.status === "completed"
-              ? "completed"
+            diff.patch?.status === "completed" ||
+            diff.patch?.status === "succeeded"
+              ? "succeeded"
               : diff.patch?.status === "failed"
                 ? "failed"
                 : "running",
@@ -237,10 +237,7 @@ export function createRealtimeClient(options: RealtimeClientOptions) {
 
   function scheduleReconnect(): void {
     if (closed || reconnectTimer) return;
-    const delay = Math.min(
-      500 * 2 ** reconnectAttempt,
-      maxReconnectDelayMs,
-    );
+    const delay = Math.min(500 * 2 ** reconnectAttempt, maxReconnectDelayMs);
     reconnectAttempt++;
     reconnectTimer = setTimeout(() => {
       reconnectTimer = null;

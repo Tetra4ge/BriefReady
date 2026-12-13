@@ -4,23 +4,23 @@
 
 > **Before you start:** read the [handover](handover-after-phase-10.md). It gives the folder layout, how to add code, and what Phases 9 and 10 built differently. No phase tags exist, so do not wait for one.
 
-| | |
-|---|---|
-| **Branch** | `phase-15-agreements-memory` |
-| **Window** | Mon 14 Dec → Thu 17 Dec 12:00 IST |
-| **Depends on** | Phase 12 (reconciler, gateway), Phase 13 (portal, approvals, notifier) |
-| **Unblocks** | Phase 16 |
-| **Specs** | `ARCHITECTURE-v2.md` sections 6.5 and 7.1; `data-model-v2.md` sections 2.6 and 4; `guard-multisource-spec.md` R5; `ARCHITECTURE-v2.md` sections 6.6 and 9; `data-model-v2.md` section 2.8 |
-| **Parts** | Part 1: Signed Brief Versions and the Scope Sentinel (Round 3 improvement 2); Part 2: Project Memory and Honest Proposals (Round 3 improvement 3) |
+|                |                                                                                                                                                                                           |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Branch**     | `phase-15-agreements-memory`                                                                                                                                                              |
+| **Window**     | Mon 14 Dec → Thu 17 Dec 12:00 IST                                                                                                                                                         |
+| **Depends on** | Phase 12 (reconciler, gateway), Phase 13 (portal, approvals, notifier)                                                                                                                    |
+| **Unblocks**   | Phase 16                                                                                                                                                                                  |
+| **Specs**      | `ARCHITECTURE-v2.md` sections 6.5 and 7.1; `data-model-v2.md` sections 2.6 and 4; `guard-multisource-spec.md` R5; `ARCHITECTURE-v2.md` sections 6.6 and 9; `data-model-v2.md` section 2.8 |
+| **Parts**      | Part 1: Signed Brief Versions and the Scope Sentinel (Round 3 improvement 2); Part 2: Project Memory and Honest Proposals (Round 3 improvement 3)                                         |
 
 ## Overview
 
 Part 1 (improvement 2) turns the brief into an agreement: client signature in the portal, immutable signed versions, version diffs, and a scope sentinel that turns later changes into evidence-backed change requests. Part 2 (improvement 3) gives each workspace a memory that answers only with the client's real words, plus a proposal drafter whose estimates come only from the freelancer's own past projects. The two parts can run in parallel.
 
-| Part | Scope | Window |
-|---|---|---|
-| 1 | Signed Brief Versions and the Scope Sentinel (Round 3 improvement 2) | Mon 14 Dec → Wed 16 Dec 20:00 IST |
-| 2 | Project Memory and Honest Proposals (Round 3 improvement 3) | Tue 15 Dec → Thu 17 Dec 12:00 IST |
+| Part | Scope                                                                | Window                            |
+| ---- | -------------------------------------------------------------------- | --------------------------------- |
+| 1    | Signed Brief Versions and the Scope Sentinel (Round 3 improvement 2) | Mon 14 Dec → Wed 16 Dec 20:00 IST |
+| 2    | Project Memory and Honest Proposals (Round 3 improvement 3)          | Tue 15 Dec → Thu 17 Dec 12:00 IST |
 
 Build each part on the phase branch, and tag `phase-15-part-N` when a part's exit gate passes.
 
@@ -38,6 +38,7 @@ Build each part on the phase branch, and tag `phase-15-part-N` when a part's exi
 ### 1. Goal
 
 Turn the brief into an **agreement**:
+
 1. The freelancer sends a brief version for signature through the portal.
 2. The client reviews it and signs by typing their name.
 3. The signed version becomes immutable.
@@ -65,17 +66,18 @@ Turn the brief into an **agreement**:
    On signing, the database function checks that the version is still the one linked (its content hash), sets the version to `signed`, and records the name and time. The project moves to `signed`, and `brief.signed` is written.
 
    **Legal note:** this is a record of agreement for project clarity, not a legally verified e-signature. Say so in the UI and docs.
+
 4. **Signed-brief export:**
    - print or save as PDF (reusing v1's print stylesheet);
    - plus a "signature block" listing the signer's name, the time, the version number and the content hash.
 5. **Scope sentinel graph** (`backend/agents`), triggered for every ingested source on a project with a signed version:
 
-   | Node | Kind | Does |
-   |---|---|---|
-   | Load signed snapshot | code | signed field values and checklist entries, with item version ids |
-   | Classify findings | LLM (strong) + code | for each verified finding from the new source touching a signed slot: addition, removal, change, clarification; code checks with R3–R5 (same tokens = clarification or confirmation; change wording required for "change"; new checklist elements not in the snapshot = addition; explicit negation of a signed element = removal) |
-   | Impact note | LLM (standard) + code | one or two sentences on what the change affects (for example "Adds a page; signed scope had 4 pages"), using only facts from the snapshot and the evidence; code rejects notes with numbers or dates not present in either |
-   | Raise | code | change request rows + approval of kind `change_request` (to tell the client it was noticed, optional) + `changerequest.raised` |
+   | Node                 | Kind                  | Does                                                                                                                                                                                                                                                                                                                               |
+   | -------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+   | Load signed snapshot | code                  | signed field values and checklist entries, with item version ids                                                                                                                                                                                                                                                                   |
+   | Classify findings    | LLM (strong) + code   | for each verified finding from the new source touching a signed slot: addition, removal, change, clarification; code checks with R3–R5 (same tokens = clarification or confirmation; change wording required for "change"; new checklist elements not in the snapshot = addition; explicit negation of a signed element = removal) |
+   | Impact note          | LLM (standard) + code | one or two sentences on what the change affects (for example "Adds a page; signed scope had 4 pages"), using only facts from the snapshot and the evidence; code rejects notes with numbers or dates not present in either                                                                                                         |
+   | Raise                | code                  | change request rows + approval of kind `change_request` (to tell the client it was noticed, optional) + `changerequest.raised`                                                                                                                                                                                                     |
 
 6. **Change request handling:**
    - Each change request shows the client's words (evidence), the signed value, the kind, and the impact note.
@@ -95,6 +97,7 @@ Turn the brief into an **agreement**:
 ### 3. Detailed steps
 
 #### Step 1. Versions and diff (Mon)
+
 1. API: list versions; get a version; diff two versions. The diff is computed in core as a pure function from two snapshots.
 2. UI:
    - a versions panel in the Brief tab;
@@ -102,17 +105,20 @@ Turn the brief into an **agreement**:
    - each change links to its item history.
 
 #### Step 2. Signature flow (Mon–Tue)
+
 1. The send-for-signature service and its approval.
 2. The sign link type on the portal, plus the signing page.
 3. The database function for signing, with the version hash check. Test: if the freelancer edits a field after sending, signing fails with "This brief changed; ask for the latest link", and a new link is needed.
 4. Notifications to the freelancer on signature (notifier).
 
 #### Step 3. Sentinel (Tue–Wed)
+
 1. The sentinel graph and its consumer (on `source.ingested` for signed projects; it runs after the analysis graph, as a second activity in the same analysis-starter workflow, so the order is deterministic).
 2. Fixtures and tests first, then the prompts.
 3. Change request UI: a list, a detail view with evidence and the signed value side by side, and actions.
 
 #### Step 4. Export and polish (Wed)
+
 1. The signed export with the signature block.
 2. Dashboard badges and filters.
 3. Run through the demo script:
@@ -125,15 +131,15 @@ Turn the brief into an **agreement**:
 
 ### 4. Behaviour specifications
 
-| Situation | Expected |
-|---|---|
-| Client signs | Version `signed`, immutable; project `signed`; freelancer notified |
-| Freelancer edits after sending | Signing fails with a clear message |
-| "Can we also add a blog?" after signing | Change request, kind addition, slot features, impact note mentions signed features |
-| "Actually make it 22 December" after signing 20 December | Change request, kind change; item stays 20 December until accepted |
-| "Just confirming, 20 December, right?" | Clarification; no change request; evidence added (R3) |
-| "We don't need the order page any more" | Change request, kind removal |
-| Accept a change | New draft version; project `ready`; the diff shows the change |
+| Situation                                                | Expected                                                                           |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Client signs                                             | Version `signed`, immutable; project `signed`; freelancer notified                 |
+| Freelancer edits after sending                           | Signing fails with a clear message                                                 |
+| "Can we also add a blog?" after signing                  | Change request, kind addition, slot features, impact note mentions signed features |
+| "Actually make it 22 December" after signing 20 December | Change request, kind change; item stays 20 December until accepted                 |
+| "Just confirming, 20 December, right?"                   | Clarification; no change request; evidence added (R3)                              |
+| "We don't need the order page any more"                  | Change request, kind removal                                                       |
+| Accept a change                                          | New draft version; project `ready`; the diff shows the change                      |
 
 ### 5. Acceptance criteria
 
@@ -152,7 +158,6 @@ Turn the brief into an **agreement**:
 
 `phase-15-part-1` tagged: briefs can be signed, signed versions are immutable, and post-signature changes reliably become evidence-backed change requests.
 
-
 ---
 
 ## Part 2 — Project Memory and Honest Proposals (Round 3 improvement 3)
@@ -160,6 +165,7 @@ Turn the brief into an **agreement**:
 ### 1. Goal
 
 Give each workspace a memory that only ever answers with **the client's real words**, and a proposal drafter whose estimates are **honest**:
+
 - **Ask your project.** Search everything the client ever said in this project, by meaning, and get quotes with their source and timestamp, never a generated answer.
 - **Similar past projects.** Find the freelancer's own completed projects most like this one.
 - **Proposal drafter.** A phased scope built only from Confirmed items. An effort estimate appears only when there are enough of the freelancer's own past projects to base it on; otherwise it says "no estimate".
@@ -182,7 +188,8 @@ Give each workspace a memory that only ever answers with **the client's real wor
    - a search box in the project;
    - results as quote cards ("Client, Call 3 Dec, 12:41") that open the source at the segment.
 
-   No LLM-written answer text appears. Optionally, an LLM may *rank* or *group* results, never rephrase them.
+   No LLM-written answer text appears. Optionally, an LLM may _rank_ or _group_ results, never rephrase them.
+
 4. **Past projects:**
    - a screen to record completed projects: title, project types, scope summary and actual effort hours (entered by the freelancer);
    - "Mark project closed" pre-fills one from a signed brief and asks for the actual hours;
@@ -218,11 +225,13 @@ Give each workspace a memory that only ever answers with **the client's real wor
 ### 3. Detailed steps
 
 #### Step 1. Embeddings (Tue)
+
 1. Choose the model and check its dimension. Migrate if it differs from Phase 10's placeholder.
 2. Embeddings activity with batching, retries and idempotency, plus a backfill command for existing projects.
 3. Index according to pgvector's current guidance for the expected size.
 
 #### Step 2. Search (Tue–Wed)
+
 1. Full-text search configuration for segment text (an English configuration; record limits for other languages).
 2. Hybrid ranking:
    - take the top 20 from vectors and the top 20 from keywords;
@@ -231,11 +240,13 @@ Give each workspace a memory that only ever answers with **the client's real wor
 3. API route and UI.
 
 #### Step 3. Past projects and estimate (Wed)
+
 1. CRUD for past projects, plus the closing flow.
 2. Similarity: embed the scope summary; filter by project type; apply the threshold.
 3. The estimate function as pure code, with exhaustive tests.
 
 #### Step 4. Proposal drafter (Wed–Thu)
+
 1. The graph with its checks, approvals and export.
 2. Demo data:
    - the seed gains five past projects for the demo workspace, clearly marked as demo data;
@@ -243,15 +254,15 @@ Give each workspace a memory that only ever answers with **the client's real wor
 
 ### 4. Behaviour specifications
 
-| Situation | Expected |
-|---|---|
-| Search "payment" in `ex-restaurant` project | Quote cards: "Payments by UPI and card" with source and position |
-| Search "Petpooja" | Exact keyword hit first |
-| Estimate with 2 similar past projects | "No estimate: fewer than 3 similar past projects" |
-| Estimate with 4 | Median and range, listing the 4 projects used |
-| Writer adds "₹60,000" not in any input | Rejected by check; regenerated once, else template used |
-| Workspace B searches | Never sees workspace A's vectors |
-| Same chat export re-uploaded with one extra line | Flagged as a likely repeat; not merged |
+| Situation                                        | Expected                                                         |
+| ------------------------------------------------ | ---------------------------------------------------------------- |
+| Search "payment" in `ex-restaurant` project      | Quote cards: "Payments by UPI and card" with source and position |
+| Search "Petpooja"                                | Exact keyword hit first                                          |
+| Estimate with 2 similar past projects            | "No estimate: fewer than 3 similar past projects"                |
+| Estimate with 4                                  | Median and range, listing the 4 projects used                    |
+| Writer adds "₹60,000" not in any input           | Rejected by check; regenerated once, else template used          |
+| Workspace B searches                             | Never sees workspace A's vectors                                 |
+| Same chat export re-uploaded with one extra line | Flagged as a likely repeat; not merged                           |
 
 ### 5. Acceptance criteria
 
@@ -269,4 +280,3 @@ Give each workspace a memory that only ever answers with **the client's real wor
 ### 7. Exit gate
 
 `phase-15-part-2` tagged: memory search, past projects, the proposal drafter with honest estimates, and near-duplicate flags all work on the demo workspace.
-

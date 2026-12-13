@@ -23,66 +23,67 @@ BriefReady should feel like a calm, precise working tool: dark charcoal and warm
 
 ### 1.1 Colour
 
-| Token | Hex | Use |
-|---|---|---|
-| `brand-charcoal` | #262626 | Header, footer, primary text on light, dark panels |
-| `brand-charcoal-soft` | #3A3A3A | Hover on dark surfaces |
-| `brand-yellow` | #ECB93E | Primary button, active tab underline, focus accents on dark |
-| `brand-yellow-soft` | #FFF4CC | Selected item background, evidence highlight |
-| `brand-gold-ink` | #8A6516 | Small uppercase eyebrow labels on white |
-| `surface` | #FFFFFF | Cards, panes |
-| `surface-muted` | #F6F6F4 | Page background, request pane |
-| `border` | #E3E3DF | Dividers, card borders |
-| `text-primary` | #1F1F1F | Body text |
-| `text-secondary` | #5C5C5C | Reasons, metadata |
-| `label-confirmed` | #15803D | Confirmed badge text and icon; background #DCFCE7 |
-| `label-unclear` | #B45309 | Unclear badge text and icon; background #FEF3C7 |
-| `label-missing` | #B91C1C | Missing badge text and icon; background #FEE2E2 |
-| `label-assumption` | #6D28D9 | Your assumption badge text and icon; background #EDE9FE |
-| `info` | #1D4ED8 | Information banners (rules-only, recorded, demo); background #DBEAFE |
-| `focus-ring` | #1D4ED8 | 2 px focus outline on light surfaces |
+| Token                 | Hex     | Use                                                                  |
+| --------------------- | ------- | -------------------------------------------------------------------- |
+| `brand-charcoal`      | #262626 | Header, footer, primary text on light, dark panels                   |
+| `brand-charcoal-soft` | #3A3A3A | Hover on dark surfaces                                               |
+| `brand-yellow`        | #ECB93E | Primary button, active tab underline, focus accents on dark          |
+| `brand-yellow-soft`   | #FFF4CC | Selected item background, evidence highlight                         |
+| `brand-gold-ink`      | #8A6516 | Small uppercase eyebrow labels on white                              |
+| `surface`             | #FFFFFF | Cards, panes                                                         |
+| `surface-muted`       | #F6F6F4 | Page background, request pane                                        |
+| `border`              | #E3E3DF | Dividers, card borders                                               |
+| `text-primary`        | #1F1F1F | Body text                                                            |
+| `text-secondary`      | #5C5C5C | Reasons, metadata                                                    |
+| `label-confirmed`     | #15803D | Confirmed badge text and icon; background #DCFCE7                    |
+| `label-unclear`       | #B45309 | Unclear badge text and icon; background #FEF3C7                      |
+| `label-missing`       | #B91C1C | Missing badge text and icon; background #FEE2E2                      |
+| `label-assumption`    | #6D28D9 | Your assumption badge text and icon; background #EDE9FE              |
+| `info`                | #1D4ED8 | Information banners (rules-only, recorded, demo); background #DBEAFE |
+| `focus-ring`          | #1D4ED8 | 2 px focus outline on light surfaces                                 |
 
 Contrast:
+
 - Every text and background pair above must reach WCAG AA (4.5:1 for normal text). Check each pair with a contrast checker in Phase 6 and adjust a shade if one fails.
 - Yellow is never used for text on white.
 - On the primary button, the text is charcoal on yellow.
 
 ### 1.2 Typography
 
-| Role | Font | Size / line height | Weight |
-|---|---|---|---|
-| Display (home headline) | Poppins | 40 / 48 (28 / 36 on mobile) | 700 |
-| H1 page title | Poppins | 28 / 36 | 600 |
-| H2 section | Poppins | 20 / 28 | 600 |
-| H3 card title | Inter | 16 / 24 | 600 |
-| Body | Inter | 15 / 24 | 400 |
-| Small (reasons, metadata) | Inter | 13 / 20 | 400 |
-| Quote | Inter | 15 / 24 | 400, with a left border and a subtle background |
-| Request text pane | Inter | 15 / 26 | 400 (generous line height so highlights read well) |
+| Role                      | Font    | Size / line height          | Weight                                             |
+| ------------------------- | ------- | --------------------------- | -------------------------------------------------- |
+| Display (home headline)   | Poppins | 40 / 48 (28 / 36 on mobile) | 700                                                |
+| H1 page title             | Poppins | 28 / 36                     | 600                                                |
+| H2 section                | Poppins | 20 / 28                     | 600                                                |
+| H3 card title             | Inter   | 16 / 24                     | 600                                                |
+| Body                      | Inter   | 15 / 24                     | 400                                                |
+| Small (reasons, metadata) | Inter   | 13 / 20                     | 400                                                |
+| Quote                     | Inter   | 15 / 24                     | 400, with a left border and a subtle background    |
+| Request text pane         | Inter   | 15 / 26                     | 400 (generous line height so highlights read well) |
 
 Both fonts are loaded through the framework's font loader, which self-hosts them at build time.
 
 ### 1.3 Spacing, radius, elevation
 
-| Token | Value |
-|---|---|
-| Spacing scale | 4, 8, 12, 16, 24, 32, 48 px |
-| Radius | 6 px (chips), 10 px (cards, inputs), 14 px (dialogs) |
-| Card shadow | Very soft, single layer; borders do most of the separation |
+| Token             | Value                                                                                                                                                                                   |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Spacing scale     | 4, 8, 12, 16, 24, 32, 48 px                                                                                                                                                             |
+| Radius            | 6 px (chips), 10 px (cards, inputs), 14 px (dialogs)                                                                                                                                    |
+| Card shadow       | Very soft, single layer; borders do most of the separation                                                                                                                              |
 | Max content width | 1,280 px on the workspace, 760 px on text pages. Header, footer, workspace top bar and banners sit in the same 1,280 px column, so their edges line up with the content on wide screens |
 
 ### 1.4 Icons (Lucide)
 
-| Meaning | Icon |
-|---|---|
-| Confirmed | circle with check |
-| Unclear | circle with question mark |
-| Missing | circle with dashed outline |
+| Meaning         | Icon                        |
+| --------------- | --------------------------- |
+| Confirmed       | circle with check           |
+| Unclear         | circle with question mark   |
+| Missing         | circle with dashed outline  |
 | Your assumption | user with pen, or lightbulb |
-| Guard | shield with check |
-| Copy | copy |
-| Tension | arrows pointing apart |
-| Print | printer |
+| Guard           | shield with check           |
+| Copy            | copy                        |
+| Tension         | arrows pointing apart       |
+| Print           | printer                     |
 
 ### 1.5 Motion
 
@@ -194,6 +195,7 @@ Keyboard: the text area has focus on load, and Ctrl/Cmd + Enter runs the analysi
 - **Add assumption** button at the bottom opens a dialog. Fields: slot (dropdown) and text. The resulting card shows a violet badge "Your assumption".
 
 **Two-way highlighting:**
+
 - Hovering or focusing a card lightly highlights its span on the left.
 - Clicking a card scrolls the left pane to the span and pulses it.
 - Clicking a highlighted span on the left scrolls the right pane to the first card using it and selects it.
@@ -277,28 +279,28 @@ The guard report opens automatically and lists the four plants, each with its ou
 
 Every interactive component must define these states:
 
-| State | Requirement |
-|---|---|
-| Default | As designed |
-| Hover | Subtle background or border change |
-| Focus | 2 px visible ring (`focus-ring`), never removed |
-| Active / selected | Yellow-soft background or yellow underline (tabs) |
-| Disabled | 50% opacity, cursor not-allowed, with a hint explaining why |
-| Loading | Skeleton blocks in the right pane; buttons show a spinner and keep their width |
-| Empty | Icon, one sentence, one action |
-| Error | Red text with icon, one sentence on what happened and one on what to do |
+| State             | Requirement                                                                    |
+| ----------------- | ------------------------------------------------------------------------------ |
+| Default           | As designed                                                                    |
+| Hover             | Subtle background or border change                                             |
+| Focus             | 2 px visible ring (`focus-ring`), never removed                                |
+| Active / selected | Yellow-soft background or yellow underline (tabs)                              |
+| Disabled          | 50% opacity, cursor not-allowed, with a hint explaining why                    |
+| Loading           | Skeleton blocks in the right pane; buttons show a spinner and keep their width |
+| Empty             | Icon, one sentence, one action                                                 |
+| Error             | Red text with icon, one sentence on what happened and one on what to do        |
 
 ---
 
 ## 4. Banners
 
-| Banner | Colour | Text |
-|---|---|---|
-| Rules-only | info blue | "The AI is unavailable right now, so this result uses wording rules only. Missing decisions are complete; some details may need your review." |
-| Recorded | info blue | "Showing a recorded AI result for this example because the AI did not respond." |
-| Demo | info blue | As in 2.11 |
-| Non-English | amber | "BriefReady works best with English requests. Results may be incomplete." |
-| Rate limited | amber | "Too many analyses in a short time. Try again in N seconds." |
+| Banner       | Colour    | Text                                                                                                                                          |
+| ------------ | --------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Rules-only   | info blue | "The AI is unavailable right now, so this result uses wording rules only. Missing decisions are complete; some details may need your review." |
+| Recorded     | info blue | "Showing a recorded AI result for this example because the AI did not respond."                                                               |
+| Demo         | info blue | As in 2.11                                                                                                                                    |
+| Non-English  | amber     | "BriefReady works best with English requests. Results may be incomplete."                                                                     |
+| Rate limited | amber     | "Too many analyses in a short time. Try again in N seconds."                                                                                  |
 
 ---
 
@@ -317,6 +319,7 @@ Every interactive component must define these states:
 ## 6. Print stylesheet (S-07)
 
 When printing from the Brief tab:
+
 - hide the header, footer, left pane, tabs and buttons;
 - print the brief title, the date, the sections and the "Not covered" list;
 - print the footer line "Prepared with BriefReady. Items marked To be confirmed are not agreed.";
@@ -327,16 +330,16 @@ When printing from the Brief tab:
 
 ## 7. Microcopy reference
 
-| Place | Text |
-|---|---|
-| Empty input hint | "Paste at least a sentence or two from the client." |
-| Too long | "That's {n} characters. The limit is 6,000. Paste the part about the project." |
-| Network error | "Couldn't reach BriefReady. Check your connection and try again." |
-| New request confirmation (if edited) | "Start over? Your edits to this brief will be lost." |
-| Copy toast | "{n} questions copied as {format}" / "Brief copied" |
-| Missing reason default | "Not mentioned in the request" |
-| Checklist empty | As in 2.9 |
-| Standard terms empty | "Add terms you use on every project, like '2 rounds of revisions included'. They're saved only in this browser." |
+| Place                                | Text                                                                                                             |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
+| Empty input hint                     | "Paste at least a sentence or two from the client."                                                              |
+| Too long                             | "That's {n} characters. The limit is 6,000. Paste the part about the project."                                   |
+| Network error                        | "Couldn't reach BriefReady. Check your connection and try again."                                                |
+| New request confirmation (if edited) | "Start over? Your edits to this brief will be lost."                                                             |
+| Copy toast                           | "{n} questions copied as {format}" / "Brief copied"                                                              |
+| Missing reason default               | "Not mentioned in the request"                                                                                   |
+| Checklist empty                      | As in 2.9                                                                                                        |
+| Standard terms empty                 | "Add terms you use on every project, like '2 rounds of revisions included'. They're saved only in this browser." |
 
 ---
 

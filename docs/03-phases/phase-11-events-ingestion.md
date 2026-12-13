@@ -4,23 +4,23 @@
 
 > **Before you start:** read the [handover](handover-after-phase-10.md). It gives the folder layout, how to add code, and what Phases 9 and 10 built differently. No phase tags exist, so do not wait for one.
 
-| | |
-|---|---|
-| **Branch** | `phase-11-events-ingestion` |
-| **Window** | Fri 11 Dec 20:00 → Sat 12 Dec 20:00 IST |
-| **Depends on** | Phase 9 (Part 2: Redpanda, Debezium), Phase 10 (outbox, uploads, sources) |
-| **Unblocks** | Phase 12 |
-| **Specs** | `events-v2.md` (primary), `decisions-v2.md` ADR-004; `decisions-v2.md` ADR-001, ADR-008, ADR-009; `data-model-v2.md` section 2.3; `guard-multisource-spec.md` sections 3 (G10) and 5 |
-| **Parts** | Part 1: Event Backbone; Part 2: Ingestion: Extractor and Segmenter |
+|                |                                                                                                                                                                                      |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Branch**     | `phase-11-events-ingestion`                                                                                                                                                          |
+| **Window**     | Fri 11 Dec 20:00 → Sat 12 Dec 20:00 IST                                                                                                                                              |
+| **Depends on** | Phase 9 (Part 2: Redpanda, Debezium), Phase 10 (outbox, uploads, sources)                                                                                                            |
+| **Unblocks**   | Phase 12                                                                                                                                                                             |
+| **Specs**      | `events-v2.md` (primary), `decisions-v2.md` ADR-004; `decisions-v2.md` ADR-001, ADR-008, ADR-009; `data-model-v2.md` section 2.3; `guard-multisource-spec.md` sections 3 (G10) and 5 |
+| **Parts**      | Part 1: Event Backbone; Part 2: Ingestion: Extractor and Segmenter                                                                                                                   |
 
 ## Overview
 
 Part 1 makes events flow reliably: outbox to Redpanda through Debezium or the polling relay, idempotent consumers, retries and dead letters. Part 2 turns every kind of source into quotable segments with rule hits. The Python extractor handles files and audio; the TypeScript segmenter cuts everything.
 
-| Part | Scope | Window |
-|---|---|---|
-| 1 | Event Backbone | Fri 11 Dec 20:00 → Sat 12 Dec 08:00 IST |
-| 2 | Ingestion: Extractor and Segmenter | Sat 12 Dec 06:00–20:00 IST |
+| Part | Scope                              | Window                                  |
+| ---- | ---------------------------------- | --------------------------------------- |
+| 1    | Event Backbone                     | Fri 11 Dec 20:00 → Sat 12 Dec 08:00 IST |
+| 2    | Ingestion: Extractor and Segmenter | Sat 12 Dec 06:00–20:00 IST              |
 
 Build each part on the phase branch, and tag `phase-11-part-N` when a part's exit gate passes.
 
@@ -39,6 +39,7 @@ Build each part on the phase branch, and tag `phase-11-part-N` when a part's exi
 ### 1. Goal
 
 Make events flow reliably, so that:
+
 - every committed outbox row becomes exactly one Redpanda message on the right topic, with the right key and headers;
 - every consumer processes each event's effect once, even when the message is delivered twice;
 - failures retry, then go to a dead-letter topic that can be inspected and replayed;
@@ -76,6 +77,7 @@ Make events flow reliably, so that:
 ### 3. Detailed steps
 
 #### Step 1. Debezium on the real outbox (20:00–22:00)
+
 1. Point the connector at `public.outbox` with the publication limited to that table.
 2. Configure the outbox router:
    - event type column → routing (the family prefix before the first dot maps to the topic, for example `source.ingested` → `br.sources`);
@@ -85,14 +87,17 @@ Make events flow reliably, so that:
    - the remaining envelope fields → headers.
 
    Check the router's current option names.
+
 3. **Envelope reconstruction.** Consumers need the full envelope. Either:
    - Debezium places the full envelope in the value, or
    - the consumer rebuilds it from headers plus payload.
 
    Pick one, document it, and make the polling relay produce exactly the same thing.
+
 4. Verify every topic family with a real outbox insert per family.
 
 #### Step 2. Polling relay (21:00–23:00)
+
 1. **Loop:**
    - take an advisory lock (exit if another relay holds it);
    - read up to 100 unpublished rows in id order with row locks that skip locked rows;
@@ -104,6 +109,7 @@ Make events flow reliably, so that:
 3. **Equivalence test:** the same rows through both relays give identical topic, key, headers and value (compared after removing broker timestamps).
 
 #### Step 3. Consumer framework (22:00 → Sat 04:00)
+
 1. **Processing order for one message:**
    - parse;
    - validate envelope and payload (invalid goes straight to dead-letter with `INVALID_EVENT`, no retries);
@@ -121,12 +127,14 @@ Make events flow reliably, so that:
 6. **Metrics hooks** (wired fully in Phase 16): processed count, failures, dead-letter count, processing time, lag per partition.
 
 #### Step 4. Registry and first consumers (03:00–06:00)
+
 1. Create the registry, and register a **debug consumer** (development only) that logs event types and ids to show the flow.
 2. Register the **source router** consumer for `source.created`:
    - text-only sources (message, portal answer) go straight to the segmenter (Phase 11 provides the segmenter activity; until then, the router marks the source `segmenting` and the test asserts that);
    - file and audio sources are left for the Python extractor, which consumes `source.created` itself.
 
 #### Step 5. Dead letters and admin (05:00–08:00)
+
 1. **Dead-letter messages** carry the original envelope plus failure metadata.
 2. **A dead-letter indexer consumer** records dead letters into a small `dead_letter` table so the admin page can list them. Add this table with a migration, and update `data-model-v2.md`.
 3. **Replay** republishes the original envelope to the original topic with the same event id. **Discard** records a reason. Both are audited.
@@ -134,15 +142,15 @@ Make events flow reliably, so that:
 
 ### 4. Behaviour specifications
 
-| Situation | Expected |
-|---|---|
-| Outbox row committed | One message within about a second, correct topic and key |
-| Transaction rolled back | No message |
-| Same message delivered twice | One effect; second acknowledged and skipped |
-| Consumer throws three times | Event in dead-letter topic; offset committed; partition continues |
-| Invalid payload | Dead-lettered immediately with `INVALID_EVENT` |
-| Replay after fixing the bug | Effect happens once |
-| Both relays configured | Polling relay refuses to start |
+| Situation                     | Expected                                                              |
+| ----------------------------- | --------------------------------------------------------------------- |
+| Outbox row committed          | One message within about a second, correct topic and key              |
+| Transaction rolled back       | No message                                                            |
+| Same message delivered twice  | One effect; second acknowledged and skipped                           |
+| Consumer throws three times   | Event in dead-letter topic; offset committed; partition continues     |
+| Invalid payload               | Dead-lettered immediately with `INVALID_EVENT`                        |
+| Replay after fixing the bug   | Effect happens once                                                   |
+| Both relays configured        | Polling relay refuses to start                                        |
 | Consumer restarted mid-stream | Continues from the last committed offset, with order kept per project |
 
 ### 5. Acceptance criteria
@@ -163,7 +171,6 @@ Make events flow reliably, so that:
 
 `phase-11-part-1` tagged: an API call creates a source, and the event reaches its consumer exactly once with a visible trace. Failure handling is proven by test.
 
-
 ---
 
 ## Part 2 — Ingestion: Extractor and Segmenter
@@ -171,6 +178,7 @@ Make events flow reliably, so that:
 ### 1. Goal
 
 Turn every kind of source into **segments** that the guard can quote from exactly:
+
 - **Text sources** (messages, portal answers) are segmented directly by the TypeScript segmenter.
 - **Files and audio** first pass through the **Python extractor**. It produces plain text plus structure hints (pages, message boundaries, speakers, timestamps, confidence). The same TypeScript segmenter then cuts that text into segments.
 
@@ -178,16 +186,16 @@ Rule hits are computed per segment. The result is announced with `source.ingeste
 
 ### 2. Supported inputs (Round 2 set, then Round 3 additions)
 
-| Input | Round | Extraction | Structure hints produced |
-|---|---|---|---|
-| Plain message text | 2 | none (already text) | none |
-| PDF with a text layer | 2 | Python PDF text extraction (choose a maintained library, for example pdfplumber or pypdf; check licence) | page breaks |
-| DOCX | 2 | Python DOCX reader | paragraph and list boundaries |
-| Email file (EML) | 2 | Python standard email parsing; body text only, quoted replies stripped where detectable | headers become channel metadata, not segments |
-| WhatsApp chat export (text) | 2 | Python line parser for the export's date, time, sender and message format (check both the Android and iOS export formats) | one hint per message: sender, timestamp. The user maps which sender is the client at upload time |
-| Screenshot (PNG, JPEG) | 2 (cut first if late) | OCR (for example Tesseract through a Python wrapper, or a hosted OCR; check accuracy on WhatsApp screenshots) | line confidence |
-| Scanned PDF (no text layer) | 3 | OCR per page | page breaks, line confidence |
-| Voice note or audio file | 2 (cut first if late) | Batch speech recognition through a provider API (for example Groq's hosted Whisper models, or the live-call STT provider's pre-recorded endpoint; check current model names and limits) | utterance boundaries, timestamps, confidence, speaker labels if diarization is available |
+| Input                       | Round                 | Extraction                                                                                                                                                                              | Structure hints produced                                                                         |
+| --------------------------- | --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| Plain message text          | 2                     | none (already text)                                                                                                                                                                     | none                                                                                             |
+| PDF with a text layer       | 2                     | Python PDF text extraction (choose a maintained library, for example pdfplumber or pypdf; check licence)                                                                                | page breaks                                                                                      |
+| DOCX                        | 2                     | Python DOCX reader                                                                                                                                                                      | paragraph and list boundaries                                                                    |
+| Email file (EML)            | 2                     | Python standard email parsing; body text only, quoted replies stripped where detectable                                                                                                 | headers become channel metadata, not segments                                                    |
+| WhatsApp chat export (text) | 2                     | Python line parser for the export's date, time, sender and message format (check both the Android and iOS export formats)                                                               | one hint per message: sender, timestamp. The user maps which sender is the client at upload time |
+| Screenshot (PNG, JPEG)      | 2 (cut first if late) | OCR (for example Tesseract through a Python wrapper, or a hosted OCR; check accuracy on WhatsApp screenshots)                                                                           | line confidence                                                                                  |
+| Scanned PDF (no text layer) | 3                     | OCR per page                                                                                                                                                                            | page breaks, line confidence                                                                     |
+| Voice note or audio file    | 2 (cut first if late) | Batch speech recognition through a provider API (for example Groq's hosted Whisper models, or the live-call STT provider's pre-recorded endpoint; check current model names and limits) | utterance boundaries, timestamps, confidence, speaker labels if diarization is available         |
 
 ### 3. Deliverables
 
@@ -221,27 +229,29 @@ Rule hits are computed per segment. The result is announced with `source.ingeste
 6. **Duplicate detection:** the content hash of the extracted plain text. A duplicate becomes `failed` with reason `DUPLICATE_OF` and the earlier source's id (`guard-multisource-spec.md` section 5).
 7. **Failure handling:** reason codes and retry:
 
-   | Reason code | Meaning |
-   |---|---|
-   | `UNSUPPORTED_FILE` | Type not supported |
-   | `EMPTY_TEXT` | Nothing readable found |
-   | `TOO_LONG` | Over the plain-text cap of 200,000 characters |
-   | `OCR_FAILED` | OCR could not read the image |
-   | `TRANSCRIPTION_FAILED` | Speech recognition failed |
-   | `PROVIDER_UNAVAILABLE` | External provider down |
-   | `DUPLICATE_OF` | Same content already in the project |
+   | Reason code            | Meaning                                       |
+   | ---------------------- | --------------------------------------------- |
+   | `UNSUPPORTED_FILE`     | Type not supported                            |
+   | `EMPTY_TEXT`           | Nothing readable found                        |
+   | `TOO_LONG`             | Over the plain-text cap of 200,000 characters |
+   | `OCR_FAILED`           | OCR could not read the image                  |
+   | `TRANSCRIPTION_FAILED` | Speech recognition failed                     |
+   | `PROVIDER_UNAVAILABLE` | External provider down                        |
+   | `DUPLICATE_OF`         | Same content already in the project           |
 
    The API's "retry failed source" republishes `source.created` with a new event id.
 
 ### 4. Detailed steps
 
 #### Step 1. Contracts and generation (06:00–07:00)
+
 1. Add the extractor message shapes to `shared/contracts/src/v2/extractor`: the extraction request (from the event), the completion request (to the internal endpoint) and the structure hints. The hints are boundaries as character positions in the plain text, plus a speaker, a time range and a confidence per hinted unit.
 2. Export JSON Schema, generate the Python models, and commit both. CI staleness check.
 
 #### Step 2. Segmenter (06:30–10:00)
 
 Write the tests first. Cases:
+
 - plain text: identical segments to the v1 sentence indexer (reuse v1 tests);
 - page hints: no segment crosses a page boundary;
 - chat hints: one message is never merged with the next, and a long message is split into sentences, all with the message's sender and timestamp;
@@ -251,6 +261,7 @@ Write the tests first. Cases:
 - emoji and Indic script positions, as in v1.
 
 #### Step 3. Python extractor (07:00–15:00)
+
 1. Project setup with the chosen dependency manager; lint (Ruff) and test (pytest) tasks wired into the task runner.
 2. A consumer loop on `br.sources` with its own consumer group. Handles `source.created` for file, voice_note and email kinds only; acknowledges others without action.
 3. **Idempotency:** before extracting, call the internal endpoint's "begin extraction" (sets `extracting` only if the status is `pending`). If not pending, skip.
@@ -278,6 +289,7 @@ Write the tests first. Cases:
 7. **Tests:** one fixture per input type, created by the team (a short PDF, a DOCX, an EML, a chat export written by the team, a screenshot of a mock chat, a 20-second recorded voice note). Provider calls are mocked in tests; one live check script is excluded from CI.
 
 #### Step 4. Segmentation activity (10:00–15:00)
+
 1. **Triggered** from the source router consumer (text kinds) and a new consumer on `source.extracted`.
 2. **In one transaction:**
    - lock the source row;
@@ -292,12 +304,14 @@ Write the tests first. Cases:
 #### Step 5. Upload user experience hooks (14:00–18:00)
 
 These provide the data; the UI itself is built in Phase 13:
+
 - the upload request includes the kind, the client sender name for chat exports, and the speaker mapping for audio;
 - the source list endpoint returns status and failure reason for live progress (pending, extracting, segmenting, ingested, failed).
 
 #### Step 6. End-to-end check (18:00–20:00)
 
 With the local platform:
+
 1. upload each fixture through the API;
 2. watch the events in Redpanda Console;
 3. check segments and rule hits in Studio;
@@ -307,15 +321,15 @@ Record the timings.
 
 ### 5. Behaviour specifications
 
-| Input | Expected |
-|---|---|
-| Message text | Segments identical to v1 sentences; `source.ingested` within about a second |
-| PDF with two pages | Segments never cross the page break |
-| WhatsApp export, client = "Meera" | Meera's messages `client`, others `you`, system lines skipped |
-| Screenshot with blurry text | Segments with low confidence; G10 limits them later |
-| Voice note, provider down | Source `failed`, `PROVIDER_UNAVAILABLE`, retry button works |
-| Same PDF uploaded twice | Second `failed`, `DUPLICATE_OF` |
-| Extractor crashes mid-file | Sweep fails the source after 15 minutes; retry works |
+| Input                             | Expected                                                                    |
+| --------------------------------- | --------------------------------------------------------------------------- |
+| Message text                      | Segments identical to v1 sentences; `source.ingested` within about a second |
+| PDF with two pages                | Segments never cross the page break                                         |
+| WhatsApp export, client = "Meera" | Meera's messages `client`, others `you`, system lines skipped               |
+| Screenshot with blurry text       | Segments with low confidence; G10 limits them later                         |
+| Voice note, provider down         | Source `failed`, `PROVIDER_UNAVAILABLE`, retry button works                 |
+| Same PDF uploaded twice           | Second `failed`, `DUPLICATE_OF`                                             |
+| Extractor crashes mid-file        | Sweep fails the source after 15 minutes; retry works                        |
 
 ### 6. Acceptance criteria
 
@@ -335,4 +349,3 @@ Record the timings.
 ### 8. Exit gate
 
 `phase-11-part-2` tagged: text, PDF, DOCX, EML and chat-export sources become segments with rule hits and `source.ingested`. OCR and audio are working, or recorded as cut, with the reason.
-
