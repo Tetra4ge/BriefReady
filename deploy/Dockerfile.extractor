@@ -1,0 +1,8 @@
+# The Python file and audio extractor: docker build -f deploy/Dockerfile.extractor .
+FROM python:3.12-slim
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
+WORKDIR /app/backend/extractor
+COPY backend/extractor/pyproject.toml backend/extractor/uv.lock ./
+RUN uv sync --frozen --no-dev
+COPY backend/extractor/ ./
+CMD ["uv", "run", "--no-dev", "python", "-m", "extractor.consumer"]

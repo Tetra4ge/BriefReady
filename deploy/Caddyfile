@@ -1,0 +1,9 @@
+# Caddy gets and renews the HTTPS certificates by itself.
+# API_HOST and RT_HOST come from deploy/.env, for example api.20-1-2-3.sslip.io.
+{$API_HOST} {
+	reverse_proxy api:4000
+}
+
+{$RT_HOST} {
+	reverse_proxy realtime:4100
+}

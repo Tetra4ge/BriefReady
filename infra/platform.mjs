@@ -379,15 +379,23 @@ async function reset() {
   console.log("Deleted. Run `npm run platform:up` to start clean.");
 }
 
+// For a server where the containers already run: topics and the Temporal namespace only.
+async function bootstrap() {
+  createTopics();
+  setupTemporal();
+  console.log("Topics and the Temporal namespace are ready.");
+}
+
 const commands = {
   up,
+  bootstrap,
   down,
   reset,
   status: async () => report(await services()),
 };
 const command = commands[process.argv[2]];
 if (!command) {
-  console.error("Use: up, down, reset or status");
+  console.error("Use: up, bootstrap, down, reset or status");
   process.exit(2);
 }
 try {
