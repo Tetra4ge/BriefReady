@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 /** Sign-in against the local platform: `npm run platform:up` first. */
 const port = 3100;
 const env = Object.fromEntries(
-  readFileSync(".env.development.local", "utf8")
+  readFileSync(".env.local", "utf8")
     .split("\n")
     .filter((l) => l && !l.startsWith("#"))
     .map((l) => {

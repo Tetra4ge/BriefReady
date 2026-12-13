@@ -5,6 +5,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { connect } from "node:net";
 import { createInterface } from "node:readline/promises";
 import { fileURLToPath } from "node:url";
+import { backendEnv, mergeEnv, parseEnv, webEnv } from "./lib/env-files.mjs";
 import { failures, table } from "./lib/status.mjs";
 import { topicExists, topics } from "./lib/topics.mjs";
 
@@ -102,48 +103,32 @@ function supabaseStatus() {
   return JSON.parse(out.slice(out.indexOf("{"), out.lastIndexOf("}") + 1));
 }
 
-/** The values the apps need, written to git-ignored files on every start. */
+/** The values the apps need, written to two git-ignored files on every start. */
 function writeEnvFiles(env) {
   const local = supabaseStatus();
   const header =
-    "# Written by `npm run platform:up`. Local development only; never commit.\n";
-  writeFileSync(
-    `${root}backend/api/.env.local`,
-    header +
-      [
-        `DATABASE_URL=postgresql://br_api:${env.API_DB_PASSWORD}@127.0.0.1:54322/postgres`,
-        `SUPABASE_URL=${local.API_URL}`,
-        `SUPABASE_SECRET_KEY=${local.SECRET_KEY}`,
-        "REDIS_URL=redis://127.0.0.1:16379",
-        "KAFKA_BROKERS=localhost:19092",
-        "TEMPORAL_ADDRESS=localhost:17233",
-        "OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:14318",
-        "WEB_ORIGINS=http://localhost:3000,http://localhost:3001",
-      ].join("\n") +
-      "\n",
+    "# Kept current by `npm run platform:up`. Local development only; never commit.\n# Add your own values (such as GROQ_API_KEY) below; they are kept.\n";
+  const values = {
+    supabaseUrl: local.API_URL,
+    secretKey: local.SECRET_KEY,
+    publishableKey: local.PUBLISHABLE_KEY,
+    apiPassword: env.API_DB_PASSWORD,
+    internalPassword: env.INTERNAL_DB_PASSWORD,
+  };
+  const read = (path) => (existsSync(path) ? readFileSync(path, "utf8") : "");
+  const backendFile = `${root}backend/.env.local`;
+  const webFile = `${root}frontend/web/.env.local`;
+  const webText = read(webFile);
+  // the backend reuses the Groq key from the web file until it has its own
+  const { GROQ_API_KEY, GROQ_MODEL } = parseEnv(webText);
+  const fallback = Object.fromEntries(
+    Object.entries({ GROQ_API_KEY, GROQ_MODEL }).filter(([, v]) => v),
   );
   writeFileSync(
-    `${root}backend/workers/.env.local`,
-    header +
-      [
-        `DATABASE_URL=postgresql://br_internal:${env.INTERNAL_DB_PASSWORD}@127.0.0.1:54322/postgres`,
-        "KAFKA_BROKERS=localhost:19092",
-        "TEMPORAL_ADDRESS=localhost:17233",
-        "OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:14318",
-        "EVENT_RELAY=debezium",
-      ].join("\n") +
-      "\n",
+    backendFile,
+    mergeEnv(read(backendFile), backendEnv(values), header, fallback),
   );
-  writeFileSync(
-    `${root}frontend/web/.env.development.local`,
-    header +
-      [
-        `NEXT_PUBLIC_SUPABASE_URL=${local.API_URL}`,
-        `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=${local.PUBLISHABLE_KEY}`,
-        "NEXT_PUBLIC_API_URL=http://localhost:4000",
-      ].join("\n") +
-      "\n",
-  );
+  writeFileSync(webFile, mergeEnv(webText, webEnv(values), header));
 }
 
 const portOpen = (port) =>
