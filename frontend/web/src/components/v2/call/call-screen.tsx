@@ -372,7 +372,7 @@ export function CallScreen({
         {announcement}
       </div>
 
-      <header className="rounded-card border-border bg-surface flex flex-wrap items-center justify-between gap-3 border p-4">
+      <header className="rounded-dialog border-border bg-surface flex flex-wrap items-center justify-between gap-3 border p-5 shadow-sm">
         <div>
           <p className="text-small text-text-secondary">
             Live discovery call · {callId.slice(0, 8)}
@@ -382,7 +382,7 @@ export function CallScreen({
 
         <div className="flex flex-wrap items-center gap-3">
           {catchingUp && (
-            <span className="rounded-chip bg-amber-100 text-small px-2.5 py-1 font-medium text-amber-900">
+            <span className="rounded-chip bg-label-unclear-bg text-label-unclear text-small px-2.5 py-1 font-medium">
               Catching up…
             </span>
           )}
@@ -393,7 +393,7 @@ export function CallScreen({
             type="button"
             disabled={ending}
             onClick={handleEndCall}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-red-600 px-3 py-2 text-sm font-medium text-white hover:bg-red-700 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-card bg-label-missing min-h-10 px-4 py-2 text-sm font-semibold text-white hover:brightness-110 disabled:opacity-50"
           >
             <PhoneOff aria-hidden className="size-4" />
             {ending ? "Ending..." : "End call"}
@@ -404,7 +404,7 @@ export function CallScreen({
       {banner && (
         <div
           role="alert"
-          className="rounded-card flex items-center gap-2 border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950"
+          className="rounded-card bg-label-unclear-bg text-label-unclear flex items-center gap-2 px-4 py-3 text-sm"
         >
           <AlertTriangle aria-hidden className="size-4 shrink-0" />
           <span>{banner}</span>
@@ -413,7 +413,7 @@ export function CallScreen({
 
       {/* Audio channels & meters */}
       <div className="grid gap-3 md:grid-cols-2">
-        <div className="rounded-card border-border bg-surface flex items-center justify-between gap-3 border p-3">
+        <div className="rounded-dialog border-border bg-surface flex items-center justify-between gap-3 border p-4 shadow-sm">
           <div className="flex items-center gap-2">
             <Mic aria-hidden className="size-4" />
             <span className="text-sm font-medium">You (Mic)</span>
@@ -441,7 +441,7 @@ export function CallScreen({
           </div>
         </div>
 
-        <div className="rounded-card border-border bg-surface flex items-center justify-between gap-3 border p-3">
+        <div className="rounded-dialog border-border bg-surface flex items-center justify-between gap-3 border p-4 shadow-sm">
           <div className="flex items-center gap-2">
             <MonitorSpeaker aria-hidden className="size-4" />
             <span className="text-sm font-medium">
@@ -452,7 +452,7 @@ export function CallScreen({
           <div className="flex flex-1 items-center gap-2">
             <div className="bg-surface-muted h-2 flex-1 overflow-hidden rounded-full">
               <div
-                className="h-full bg-emerald-500 transition-all"
+                className="bg-label-confirmed h-full transition-all"
                 style={{ width: `${clientMuted ? 0 : clientLevel}%` }}
               />
             </div>
@@ -479,7 +479,7 @@ export function CallScreen({
           {/* Coach card */}
           <section
             aria-label="Live coach suggestion"
-            className="rounded-card border-border bg-brand-yellow-soft border p-4"
+            className="rounded-dialog border-brand-yellow bg-brand-yellow-soft border p-5 shadow-sm"
           >
             <div className="flex items-center justify-between gap-2">
               <span className="text-small flex items-center gap-1.5 font-semibold uppercase tracking-wide">
@@ -487,7 +487,7 @@ export function CallScreen({
                 Ask next
               </span>
               {suggestion?.asked && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-medium text-emerald-900">
+                <span className="inline-flex items-center gap-1 rounded-full bg-label-confirmed-bg text-label-confirmed px-2.5 py-0.5 text-xs font-medium">
                   <CheckCircle2 aria-hidden className="size-3.5" />
                   Asked on call
                 </span>
@@ -563,7 +563,7 @@ export function CallScreen({
         {/* Two caption lanes */}
         <section
           aria-label="Live captions"
-          className="rounded-card border-border bg-surface flex flex-col border p-4"
+          className="rounded-dialog border-border bg-surface flex flex-col border p-5 shadow-sm"
         >
           <h2 className="font-heading text-sm font-semibold uppercase tracking-wide">
             Live captions
