@@ -12,6 +12,7 @@ import {
   validatorCompiler,
   type ZodTypeProvider,
 } from "fastify-type-provider-zod";
+import { logOptions } from "@briefready/observability";
 import type { Redis } from "ioredis";
 import {
   type CallTicketRecord,
@@ -27,6 +28,7 @@ import { AppError, fail, STATUS } from "./errors";
 import { rateLimiter } from "./rate-limit";
 import { ROUTES } from "./routes";
 import * as agreementsService from "./services/agreements";
+import { createStatus } from "./services/status";
 import * as portalService from "./services/portal";
 
 export type AppDeps = Services & {
@@ -38,6 +40,8 @@ export type AppDeps = Services & {
   limits: Limits;
   rateKeyPrefix?: string;
   logger?: boolean;
+  /** Where log lines go; tests read them here. */
+  logStream?: { write(line: string): void };
   trustProxy?: boolean;
   /** Serve the OpenAPI page at /docs (development only). */
   docs?: boolean;
@@ -94,7 +98,13 @@ function toAppError(error: unknown): AppError {
 
 export async function buildApp(deps: AppDeps) {
   const app = Fastify({
-    logger: deps.logger ?? true,
+    logger:
+      deps.logger === false
+        ? false
+        : {
+            ...logOptions(),
+            ...(deps.logStream ? { stream: deps.logStream } : {}),
+          },
     bodyLimit: BODY_LIMIT,
     trustProxy: deps.trustProxy ?? false,
     genReqId: (raw) => {
@@ -479,6 +489,17 @@ export async function buildApp(deps: AppDeps) {
       await limit(`portal:${token}`, portalTokenLimit);
       return agreementsService.signPublicBrief(deps.db, token, request.body);
     },
+  );
+
+  const status = createStatus(
+    deps.db,
+    deps.health,
+    process.env["APP_VERSION"] ?? "development",
+  );
+  app.get(
+    "/v1/status",
+    { schema: { hide: true }, onRequest: [perIp] },
+    async () => status(),
   );
 
   app.get("/health/live", { schema: { hide: true } }, async () => ({

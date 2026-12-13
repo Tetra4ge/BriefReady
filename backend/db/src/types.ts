@@ -234,6 +234,7 @@ export interface Embedding {
   entityKind: EntityKind;
   id: Generated<string>;
   model: string;
+  projectId: string | null;
   vector: string;
   workspaceId: string;
 }

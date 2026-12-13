@@ -31,7 +31,8 @@
     "platform:seed": "npm run seed --workspace=@briefready/testing",
     "dev:web": "turbo run dev --filter=@briefready/web",
     "test:db": "turbo run test:db --concurrency=1",
-    "memory:backfill": "npm run backfill --workspace=@briefready/events"
+    "memory:backfill": "npm run backfill --workspace=@briefready/events",
+    "check:repo": "node infra/check-repo.mjs"
   },
   "devDependencies": {
     "@types/node": "24.19.5",

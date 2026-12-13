@@ -24,13 +24,19 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: npm ci
       - run: npm run format:check
+      - name: No secrets in the repository, every variable documented
+        run: npm run check:repo
+      - name: Dependency audit (production, high and above)
+        run: npm audit --omit=dev --audit-level=high
       - run: npm run schemas:check
       - run: npx turbo run lint typecheck test build --affected
       - name: Fail if the API key variable name reached the client bundle
         run: |
-          if [ -d frontend/web/.next/static ] && grep -r "GROQ_API_KEY" frontend/web/.next/static; then
-            echo "GROQ_API_KEY found in client files"; exit 1
-          fi
+          for name in GROQ_API_KEY SUPABASE_SECRET_KEY INTERNAL_API_SECRET INTERNAL_DATABASE_URL DEEPGRAM_API_KEY ASSEMBLYAI_API_KEY; do
+            if [ -d frontend/web/.next/static ] && grep -r "$name" frontend/web/.next/static; then
+              echo "$name found in client files"; exit 1
+            fi
+          done
       - name: Is the web app affected?
         id: web
         run: |

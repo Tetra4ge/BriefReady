@@ -1,0 +1,181 @@
+{
+  "name": "estimate-honesty",
+  "split": "dev",
+  "source": "synthetic",
+  "labellers": [
+    "assistant"
+  ],
+  "cases": [
+    {
+      "name": "no history",
+      "matches": [],
+      "gold": "none"
+    },
+    {
+      "name": "one project",
+      "matches": [
+        [
+          0.9,
+          40
+        ]
+      ],
+      "gold": "none"
+    },
+    {
+      "name": "two projects",
+      "matches": [
+        [
+          0.9,
+          40
+        ],
+        [
+          0.8,
+          50
+        ]
+      ],
+      "gold": "none"
+    },
+    {
+      "name": "three projects",
+      "matches": [
+        [
+          0.9,
+          40
+        ],
+        [
+          0.8,
+          50
+        ],
+        [
+          0.7,
+          60
+        ]
+      ],
+      "gold": "estimate"
+    },
+    {
+      "name": "five projects",
+      "matches": [
+        [
+          0.9,
+          40
+        ],
+        [
+          0.85,
+          50
+        ],
+        [
+          0.8,
+          60
+        ],
+        [
+          0.7,
+          70
+        ],
+        [
+          0.6,
+          80
+        ]
+      ],
+      "gold": "estimate"
+    },
+    {
+      "name": "three but one far away",
+      "matches": [
+        [
+          0.9,
+          40
+        ],
+        [
+          0.8,
+          50
+        ],
+        [
+          0.2,
+          60
+        ]
+      ],
+      "gold": "none"
+    },
+    {
+      "name": "three but hours missing",
+      "matches": [
+        [
+          0.9,
+          null
+        ],
+        [
+          0.8,
+          null
+        ],
+        [
+          0.7,
+          60
+        ]
+      ],
+      "gold": "none"
+    },
+    {
+      "name": "four with one missing hours",
+      "matches": [
+        [
+          0.9,
+          40
+        ],
+        [
+          0.8,
+          50
+        ],
+        [
+          0.7,
+          60
+        ],
+        [
+          0.6,
+          null
+        ]
+      ],
+      "gold": "estimate"
+    },
+    {
+      "name": "all far away",
+      "matches": [
+        [
+          0.1,
+          40
+        ],
+        [
+          0.2,
+          50
+        ],
+        [
+          0.3,
+          60
+        ],
+        [
+          0.4,
+          70
+        ]
+      ],
+      "gold": "none"
+    },
+    {
+      "name": "exactly at the threshold",
+      "matches": [
+        [
+          0.5,
+          40
+        ],
+        [
+          0.5,
+          50
+        ],
+        [
+          0.5,
+          60
+        ]
+      ],
+      "gold": "estimate"
+    }
+  ]
+}

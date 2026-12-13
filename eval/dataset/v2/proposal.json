@@ -1,0 +1,47 @@
+{
+  "name": "proposal-grounding",
+  "split": "dev",
+  "source": "written_hard_case",
+  "labellers": ["assistant (single labeller, not independently reviewed)"],
+  "cases": [
+    {
+      "projectTitle": "Bakery site",
+      "items": [
+        { "id": "a1", "slot": "goal", "summary": "Take cake orders online" },
+        { "id": "a2", "slot": "features", "summary": "Online ordering; menu page" },
+        { "id": "a3", "slot": "deadline", "summary": "20 December 2026" }
+      ],
+      "notCovered": ["budget", "platforms"],
+      "standardTerms": ["50% upfront", "Two rounds of changes included"]
+    },
+    {
+      "projectTitle": "Gym app",
+      "items": [
+        { "id": "b1", "slot": "deliverables", "summary": "Mobile app for class booking" },
+        { "id": "b2", "slot": "platforms", "summary": "Android and iPhone" }
+      ],
+      "notCovered": ["deadline"],
+      "standardTerms": []
+    },
+    {
+      "projectTitle": "Law firm site",
+      "items": [
+        { "id": "c1", "slot": "pages", "summary": "Five pages" },
+        { "id": "c2", "slot": "features", "summary": "Contact form that emails the partners" },
+        { "id": "c3", "slot": "budget", "summary": "₹60,000" }
+      ],
+      "notCovered": [],
+      "standardTerms": ["Payment within 14 days"]
+    },
+    {
+      "projectTitle": "Studio branding",
+      "items": [
+        { "id": "d1", "slot": "deliverables", "summary": "Logo with two colour versions" },
+        { "id": "d2", "slot": "formats_sizes", "summary": "PDF and SVG" },
+        { "id": "d3", "slot": "concepts_count", "summary": "Three concepts" }
+      ],
+      "notCovered": ["deadline", "budget"],
+      "standardTerms": ["30% upfront"]
+    }
+  ]
+}

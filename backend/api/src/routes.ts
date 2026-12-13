@@ -6,6 +6,7 @@ import * as agreements from "./services/agreements";
 import * as calls from "./services/calls";
 import * as deadLetters from "./services/dead-letters";
 import * as internalExtraction from "./services/internal-extraction";
+import * as lifecycle from "./services/lifecycle";
 import * as memory from "./services/memory";
 import * as projects from "./services/projects";
 import * as review from "./services/review";
@@ -424,6 +425,11 @@ export const ROUTES: Route[] = [
     response: api.Approval,
     status: 201,
     handler: memory.createProposal,
+  },
+  {
+    method: "GET",
+    url: `${P}/export`,
+    handler: lifecycle.exportProject,
   },
   {
     method: "GET",

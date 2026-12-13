@@ -12,6 +12,22 @@
 
 Read that figure with care: the fixtures were written alongside the guard, so it shows the guard does what it was designed to do. It does not show how often a real model fabricates, or what slips past.
 
+## Version 2 measurements (13 December 2026)
+
+Run with `npm run --workspace=@briefready/eval v2`. No model is called. Dev split only, assistant-written data, one labeller, no independent review, so every number is indicative. The results are in `eval/results-v2/latest.json` and shown on the Trust page.
+
+| Id  | Metric                                         | Result   | Baseline                       | Cases                     |
+| --- | ---------------------------------------------- | -------- | ------------------------------ | ------------------------- |
+| V7  | Sentinel precision and recall, code layer only | see file | not measured (needs the model) | 24 messages               |
+| V8  | Clarifications wrongly raised, code layer only | see file | not measured                   | clarifications in the set |
+| V9  | Memory search recall at 5                      | 80%      | keyword-only 80%               | 20 queries                |
+| V10 | Proposal grounding, template path              | 100%     | not measured                   | 4 projects                |
+| V11 | Estimate honesty                               | 100%     | none                           | 10 synthetic histories    |
+
+Read these with care. V9 shows hybrid search did **not** beat keyword-only search on this set. The local embedder captures shared wording, not deep meaning. V10 and V11 check code that was written to satisfy them, so they show the rules hold, not that real proposals are good. V7 and V8 cover the code half of the sentinel only; the model half, and the baseline "model without code checks", have not been run.
+
+Not measured yet: V1 to V6 and V12 (they need recorded model replies or call recordings). Chaos and load tests have not been run (`docs/security/chaos-tests.md`).
+
 ## Dataset
 
 Target: at least 30 requests (10 dev, 20 or more held-out), each either collected with the sender's permission and anonymised, or written by the team. The seven example requests are excluded. Collection and labelling rules are in [`eval/labelling-guide.md`](../eval/labelling-guide.md).

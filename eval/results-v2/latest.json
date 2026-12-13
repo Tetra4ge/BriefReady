@@ -1,0 +1,127 @@
+{
+  "runAt": "2026-12-13T13:20:20.140Z",
+  "split": "dev",
+  "model": "none (no model was called)",
+  "note": "Dev split only. Small, assistant-written sets: indicative, not a benchmark.",
+  "metrics": [
+    {
+      "id": "V7p",
+      "name": "Sentinel precision (code layer)",
+      "improvement": "agreements",
+      "status": "measured",
+      "value": 100,
+      "unit": "percent",
+      "datasetSize": 24,
+      "method": "Of the change requests the code layer would raise, the share with the right kind. The model half is not included."
+    },
+    {
+      "id": "V7r",
+      "name": "Sentinel recall (code layer)",
+      "improvement": "agreements",
+      "status": "measured",
+      "value": 86.7,
+      "unit": "percent",
+      "datasetSize": 15,
+      "method": "Of the gold additions, removals and changes, the share raised with the right kind."
+    },
+    {
+      "id": "V8",
+      "name": "Change-request false-alarm rate (code layer)",
+      "improvement": "agreements",
+      "status": "measured",
+      "value": 0,
+      "unit": "percent",
+      "datasetSize": 9,
+      "method": "Clarifications that would wrongly become change requests."
+    },
+    {
+      "id": "V9",
+      "name": "Memory search recall at 5",
+      "improvement": "memory",
+      "status": "measured",
+      "value": 80,
+      "baselineValue": 80,
+      "baselineName": "keyword-only search",
+      "unit": "percent",
+      "datasetSize": 20,
+      "method": "Each query searches its own project's segments; a hit is a gold segment in the top five. Hybrid is the local embedder fused with keywords."
+    },
+    {
+      "id": "V11",
+      "name": "Estimate honesty",
+      "improvement": "memory",
+      "status": "measured",
+      "value": 100,
+      "unit": "percent",
+      "datasetSize": 10,
+      "method": "Synthetic histories: the answer must be 'no estimate' when fewer than 3 similar projects have recorded hours, and an estimate with at least 3 listed otherwise."
+    },
+    {
+      "id": "V10",
+      "name": "Proposal grounding (template path)",
+      "improvement": "memory",
+      "status": "measured",
+      "value": 100,
+      "unit": "percent",
+      "datasetSize": 4,
+      "method": "Statements in the drafts made without a model that trace to a confirmed item, a not-covered slot or a standard term. The model-written paragraph is not covered.",
+      "note": "The drafts made with a model were not measured."
+    },
+    {
+      "id": "V1",
+      "name": "Reconciliation accuracy",
+      "improvement": "foundation",
+      "status": "not_measured",
+      "unit": "percent",
+      "method": "Needs recorded model replies or call recordings, which have not been made."
+    },
+    {
+      "id": "V2",
+      "name": "Contradiction detection recall",
+      "improvement": "foundation",
+      "status": "not_measured",
+      "unit": "percent",
+      "method": "Needs recorded model replies or call recordings, which have not been made."
+    },
+    {
+      "id": "V3",
+      "name": "Speaker-rule catch rate",
+      "improvement": "foundation",
+      "status": "not_measured",
+      "unit": "percent",
+      "method": "Needs recorded model replies or call recordings, which have not been made."
+    },
+    {
+      "id": "V4",
+      "name": "Live radar slot accuracy",
+      "improvement": "live call",
+      "status": "not_measured",
+      "unit": "percent",
+      "method": "Needs recorded model replies or call recordings, which have not been made."
+    },
+    {
+      "id": "V5",
+      "name": "Speech-to-radar latency",
+      "improvement": "live call",
+      "status": "not_measured",
+      "unit": "percent",
+      "method": "Needs recorded model replies or call recordings, which have not been made."
+    },
+    {
+      "id": "V6",
+      "name": "Assent precision",
+      "improvement": "live call",
+      "status": "not_measured",
+      "unit": "percent",
+      "method": "Needs recorded model replies or call recordings, which have not been made."
+    },
+    {
+      "id": "V12",
+      "name": "Pipeline reliability",
+      "improvement": "foundation",
+      "status": "not_measured",
+      "unit": "percent",
+      "method": "Needs recorded model replies or call recordings, which have not been made."
+    }
+  ]
+}

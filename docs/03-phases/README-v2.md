@@ -32,7 +32,7 @@ The v1 specs (`TRD.md`, `data-contracts.md`, `assumption-guard-spec.md`, `rules-
 
 ---
 
-**Phases 9 and 10 are built.** See the [handover](handover-after-phase-10.md).
+**Phases 9 to 16 are built** (phase 16 has no cloud release: nothing is deployed). See [limitations](../limitations.md) and the [runbook](../runbook.md).
 
 ## 2. Phase list
 

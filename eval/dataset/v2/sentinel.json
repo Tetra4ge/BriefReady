@@ -1,0 +1,38 @@
+{
+  "name": "scope-sentinel",
+  "split": "dev",
+  "source": "written_hard_case",
+  "labellers": ["assistant (single labeller, not independently reviewed)"],
+  "signed": {
+    "features": { "slot": "features", "label": "Features", "value": "Online ordering; menu page; contact form" },
+    "pages": { "slot": "pages", "label": "Pages", "value": "Home; menu; about; contact" },
+    "deadline": { "slot": "deadline", "label": "Deadline", "value": "20 December 2026" },
+    "budget": { "slot": "budget", "label": "Budget", "value": "50,000" }
+  },
+  "cases": [
+    { "text": "Can we also add a blog?", "field": "features", "gold": "addition" },
+    { "text": "Please add a gallery page as well", "field": "pages", "gold": "addition" },
+    { "text": "We would also like WhatsApp chat on the site", "field": "features", "gold": "addition" },
+    { "text": "Could you also include a loyalty card feature?", "field": "features", "gold": "addition" },
+    { "text": "Add a careers page too", "field": "pages", "gold": "addition" },
+    { "text": "We don't need the order page any more", "field": "features", "gold": "removal" },
+    { "text": "Let's drop the contact form", "field": "features", "gold": "removal" },
+    { "text": "No longer need the About page", "field": "pages", "gold": "removal" },
+    { "text": "Remove the menu page, we will use a PDF", "field": "pages", "gold": "removal" },
+    { "text": "Skip the online ordering for now", "field": "features", "gold": "removal" },
+    { "text": "Actually make it 22 December", "field": "deadline", "gold": "change" },
+    { "text": "Let's change the budget to 70,000", "field": "budget", "gold": "change" },
+    { "text": "We want 6 pages instead", "field": "pages", "gold": "change" },
+    { "text": "Can the deadline move to 5 January?", "field": "deadline", "gold": "change" },
+    { "text": "Our budget is now 65,000", "field": "budget", "gold": "change" },
+    { "text": "Just confirming, 20 December, right?", "field": "deadline", "gold": "clarification" },
+    { "text": "So the budget is 50,000 as agreed", "field": "budget", "gold": "clarification" },
+    { "text": "Yes, the contact form and the menu page", "field": "features", "gold": "clarification" },
+    { "text": "Great, online ordering and the menu page are what we want", "field": "features", "gold": "clarification" },
+    { "text": "Home, menu, about and contact, correct?", "field": "pages", "gold": "clarification" },
+    { "text": "Thanks, looking forward to it", "field": "features", "gold": "clarification" },
+    { "text": "Just checking the launch is 20 December 2026", "field": "deadline", "gold": "clarification" },
+    { "text": "Confirming 50,000 for everything", "field": "budget", "gold": "clarification" },
+    { "text": "Is the contact form still part of it?", "field": "features", "gold": "clarification" }
+  ]
+}
