@@ -24,6 +24,17 @@ What BriefReady does not do well, what has not been checked, and how to operate 
 - The content security policy allows inline scripts, which the framework needs for static pages.
 - Dependency audit on 11 December 2026: no known vulnerabilities.
 
+## Agreements, memory and proposals
+
+- A typed name is a record of agreement, not a legally verified e-signature.
+- The scope sentinel reads each new source after a brief is signed. It raises a request only when the model and the wording checks agree; otherwise it asks a question. Its model half has not been measured.
+- Memory search uses a local embedder (hashed words and character triples). It finds shared wording; on the test set it did not beat plain keyword search. Keyword search uses the English text configuration, so other languages match only by plain substring.
+- An effort estimate needs three or more similar past projects with recorded hours and says "no estimate" otherwise. Similarity from the local embedder is rough; the threshold (0.5) was set by hand on the demo data.
+- The freelancer is not emailed when a client signs; the project status and change request badge update instead.
+- Retention deletes sources, their segments, evidence and vectors. Items stay, but lose the evidence that was removed. The daily schedule is not created automatically (see the runbook).
+- Logs: only the API's output has been scanned for client text.
+- Chaos and load tests have not been run. Nothing has been deployed.
+
 ## AI provider limits
 
 - Groq's documented limits for this model are about 8,000 tokens a minute and 200,000 a day, shared by everyone using the app. By estimate that is one or two analyses a minute and a few dozen a day. Check the limits on your own account.
