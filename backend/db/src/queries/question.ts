@@ -107,3 +107,24 @@ export async function add(
   await replanned(tx, cause, scope, ids);
   return ids;
 }
+
+/** Marks an open question as asked during a live discovery call. */
+export async function markAskedOnCall(
+  tx: Tx,
+  cause: Cause,
+  scope: ProjectScope,
+  questionId: string,
+) {
+  const row = await tx
+    .updateTable("question")
+    .set({ status: "asked_on_call", updatedAt: new Date() })
+    .where("id", "=", questionId)
+    .where("projectId", "=", scope.projectId)
+    .where("status", "in", ["draft", "approved", "sent"])
+    .returningAll()
+    .executeTakeFirst();
+  if (!row) return undefined;
+  await audit(tx, cause, scope, "asked_on_call", "question", questionId);
+  await replanned(tx, cause, scope, [questionId]);
+  return row;
+}

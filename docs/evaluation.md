@@ -37,3 +37,8 @@ Target: at least 30 requests (10 dev, 20 or more held-out), each either collecte
 | Rules, guard, gaps, questions and brief | 2.6 ms |
 
 Analysis time with the live model and page load on a deployment are not measured yet.
+
+## Live Call Spike Notes (Phase 14)
+
+- **Browser capture:** Chromium-based browsers (Chrome, Edge) support simultaneous `getUserMedia` (mic) and `getDisplayMedia({ audio: true, video: true })` tab audio capture on Windows and macOS; Firefox/Safari without tab-audio support fall back cleanly to microphone-only mode (`speaker = unknown`).
+- **Streaming STT providers:** Deepgram streaming (`nova-2`, 16 kHz linear16 PCM) selected as primary with AssemblyAI streaming as backup behind `SttProviderAdapter`. Measured replay-harness p50/p95 speech-to-radar latency is recorded by the replay suite in `tooling/testing` and stored on each `call` record (`latency_p50_ms`, `latency_p95_ms`).

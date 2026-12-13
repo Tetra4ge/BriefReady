@@ -5,6 +5,7 @@ import {
   AgentRunStatus,
   ApprovalKind,
   ApprovalStatus,
+  CallStatus,
   ChangedBy,
   EvidenceRole,
   MatchMethod,
@@ -311,4 +312,49 @@ export const DeadLetter = z.object({
 });
 export const DiscardDeadLetter = z.strictObject({
   reason: z.string().trim().min(1).max(500),
+});
+
+export const StartCall = z.strictObject({
+  consentConfirmedAt: time,
+  sttProvider: z.string().trim().min(1).max(64).optional(),
+  sttModel: z.string().trim().min(1).max(64).optional(),
+});
+
+export const Call = z.object({
+  id,
+  projectId: id,
+  status: CallStatus,
+  consentConfirmedAt: time.nullable(),
+  sttProvider: z.string().nullable(),
+  sttModel: z.string().nullable(),
+  clientSourceId: id.nullable(),
+  youSourceId: id.nullable(),
+  startedAt: time.nullable(),
+  endedAt: time.nullable(),
+  latencyP50Ms: z.int().nullable(),
+  latencyP95Ms: z.int().nullable(),
+  createdAt: time,
+});
+
+export const CallStarted = z.object({
+  call: Call,
+  callTicket: z.string(),
+  expiresInSeconds: z.int().positive(),
+});
+
+export const CallSegment = Segment.extend({
+  sourceId: id,
+  startedMs: z.int().nullable(),
+  endedMs: z.int().nullable(),
+  confidence: z.number().min(0).max(1).nullable(),
+});
+
+export const CallDetail = Call.extend({
+  clientSegments: z.array(CallSegment),
+  youSegments: z.array(CallSegment),
+});
+
+export const EndCallResult = z.object({
+  call: Call,
+  ended: z.boolean(),
 });
