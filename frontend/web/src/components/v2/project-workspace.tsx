@@ -17,6 +17,8 @@ import type { z } from "zod";
 import { LabelBadge, buttonClass, cx } from "@/components/ui/ui";
 import { adaptV2ProjectView } from "@/state/v2/adapter";
 import { AgreementsTab, type AgreementsRequest } from "./agreements-tab";
+import { MemoryTab } from "./memory-tab";
+import { ProposalTab } from "./proposal-tab";
 import { AddSourcePanel } from "./add-source-panel";
 import { LiveAnnouncer, LiveToast, changedCardClass } from "./live-feedback";
 import { SourcesTab } from "./sources-tab";
@@ -34,6 +36,8 @@ export type WorkspaceTabId =
   | "questions"
   | "brief"
   | "agreement"
+  | "ask"
+  | "proposal"
   | "checklist"
   | "sources"
   | "timeline";
@@ -142,7 +146,13 @@ export function ProjectWorkspace({
               ["review", "Review"],
               ["questions", "Questions"],
               ["brief", "Brief"],
-              ...(agreements ? [["agreement", "Agreement"] as const] : []),
+              ...(agreements
+                ? ([
+                    ["agreement", "Agreement"],
+                    ["ask", "Ask"],
+                    ["proposal", "Proposal"],
+                  ] as const)
+                : []),
               ["checklist", "Checklist"],
               ["sources", `Sources (${sources.length})`],
               ["timeline", `Timeline (${runs.length})`],
@@ -277,6 +287,27 @@ export function ProjectWorkspace({
               projectStatus={project.status}
               request={agreements.request}
               onChanged={agreements.onChanged}
+            />
+          </Tabs.Content>
+        )}
+
+        {agreements && (
+          <Tabs.Content value="ask">
+            <MemoryTab
+              basePath={agreements.basePath}
+              request={agreements.request}
+              onOpenSource={handleJumpToEvidence}
+            />
+          </Tabs.Content>
+        )}
+        {agreements && params?.workspaceId && (
+          <Tabs.Content value="proposal">
+            <ProposalTab
+              basePath={agreements.basePath}
+              workspaceId={params.workspaceId}
+              projectId={project.id}
+              readiness={project.readinessPercent}
+              request={agreements.request}
             />
           </Tabs.Content>
         )}

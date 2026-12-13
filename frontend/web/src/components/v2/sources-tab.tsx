@@ -83,6 +83,20 @@ export function SourcesTab({
                   {source.kind} · {source.author} ·{" "}
                   {new Date(source.receivedAt).toLocaleDateString()}
                 </p>
+                {source.repeatOf && (
+                  <p className="text-small text-label-unclear mt-1">
+                    Looks like a repeat of{" "}
+                    {(() => {
+                      const earlier = sources.find(
+                        (s) => s.id === source.repeatOf,
+                      );
+                      return earlier
+                        ? (earlier.fileName ?? earlier.channelLabel)
+                        : "an earlier source";
+                    })()}
+                    . Nothing was merged.
+                  </p>
+                )}
               </button>
             </li>
           );
