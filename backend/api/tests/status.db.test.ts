@@ -1,5 +1,7 @@
-import { close as closeDb } from "@briefready/db/testing";
+import { createDb } from "@briefready/db";
+import { apiUrl, close as closeDb } from "@briefready/db/testing";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { createStatus } from "../src/services/status";
 import { testApp, type TestApp } from "./helpers";
 
 let t: TestApp;
@@ -40,5 +42,20 @@ describe("status", () => {
     const a = (await t.app.inject({ method: "GET", url: "/v1/status" })).json();
     const b = (await t.app.inject({ method: "GET", url: "/v1/status" })).json();
     expect(b.checkedAt).toBe(a.checkedAt);
+  });
+  it("does not count unpublished events when Debezium relays them", async () => {
+    const db = createDb(apiUrl, 1);
+    try {
+      const polling = await createStatus(db, {}, "t", "polling")();
+      const debezium = await createStatus(db, {}, "t", "debezium")();
+      expect(polling.pipeline?.unpublishedEvents).toEqual(expect.any(Number));
+      expect(debezium.pipeline).toEqual({
+        unpublishedEvents: null,
+        oldestUnpublishedSeconds: null,
+        openDeadLetters: expect.any(Number),
+      });
+    } finally {
+      await db.destroy();
+    }
   });
 });

@@ -495,6 +495,7 @@ export async function buildApp(deps: AppDeps) {
     deps.db,
     deps.health,
     process.env["APP_VERSION"] ?? "development",
+    process.env["EVENT_RELAY"] ?? "polling",
   );
   app.get(
     "/v1/status",
