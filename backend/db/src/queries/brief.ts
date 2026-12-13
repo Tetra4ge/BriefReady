@@ -1,5 +1,7 @@
+import { sql } from "kysely";
 import { createHash } from "node:crypto";
 import type { Tx } from "../client";
+import * as items from "./item";
 import { createLink } from "./portal";
 import { audit, emit, type Cause, type Scope } from "./record";
 
@@ -19,6 +21,7 @@ export async function createVersion(
   cause: Cause,
   scope: ProjectScope,
   snapshot: Record<string, unknown>,
+  contentHash?: string,
 ) {
   const number = ((await list(tx, scope.projectId))[0]?.number ?? 0) + 1;
   // an edit after sending makes the sent version stale: its link can no longer sign it
@@ -35,7 +38,8 @@ export async function createVersion(
       ...scope,
       number,
       snapshot: text,
-      contentHash: createHash("sha256").update(text).digest("hex"),
+      contentHash:
+        contentHash ?? createHash("sha256").update(text).digest("hex"),
     })
     .returningAll()
     .executeTakeFirstOrThrow();
@@ -101,4 +105,38 @@ export async function send(
     linkId: link.id,
   });
   return link;
+}
+
+/** What a brief snapshot is built from: confirmed-capable items, active slots and the workspace's terms. */
+export async function snapshotInputs(tx: Tx, projectId: string) {
+  const project = await tx
+    .selectFrom("project")
+    .select([
+      "workspaceId",
+      "activeSlots",
+      sql<string[]>`project_types::text[]`.as("projectTypes"),
+    ])
+    .where("id", "=", projectId)
+    .executeTakeFirstOrThrow();
+  const settings = await tx
+    .selectFrom("workspaceSettings")
+    .select("standardTerms")
+    .where("workspaceId", "=", project.workspaceId)
+    .executeTakeFirst();
+  const current = await items.list(tx, projectId);
+  return {
+    activeSlots: (project.activeSlots ?? []) as string[],
+    projectTypes: project.projectTypes ?? [],
+    standardTerms: settings?.standardTerms ?? [],
+    items: current
+      .filter((i) => !i.hidden)
+      .map((i) => ({
+        id: i.id,
+        itemVersionId: i.current.id,
+        slot: i.slot,
+        label: i.current.label,
+        summary: i.current.summary,
+        quote: i.current.evidence[0]?.quote ?? i.current.summary,
+      })),
+  };
 }
