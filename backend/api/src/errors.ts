@@ -23,11 +23,10 @@ export class AppError extends Error {
   }
 }
 
-export const fail = (
-  ...args: ConstructorParameters<typeof AppError>
-): never => {
+// a function declaration, so that TypeScript treats a call to it as the end of the branch
+export function fail(...args: ConstructorParameters<typeof AppError>): never {
   throw new AppError(...args);
-};
+}
 
 /** Also used when row-level security hides a row: existence is never revealed. */
 export const found = <T>(value: T | undefined | null | false): T =>
