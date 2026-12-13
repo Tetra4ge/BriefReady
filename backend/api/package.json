@@ -18,6 +18,7 @@
   "dependencies": {
     "@briefready/auth": "*",
     "@briefready/contracts": "*",
+    "@briefready/core": "*",
     "@briefready/db": "*",
     "@fastify/cors": "^11.4.3",
     "@fastify/helmet": "^13.2.1",

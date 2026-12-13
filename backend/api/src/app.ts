@@ -16,6 +16,7 @@ import type { Redis } from "ioredis";
 import {
   type CallTicketRecord,
   QuestionSet,
+  SignBrief,
   RealtimeTicketRecord,
 } from "@briefready/contracts/v2";
 import { randomBytes, randomUUID, timingSafeEqual } from "node:crypto";
@@ -25,6 +26,7 @@ import { inWorkspace, type Request, type Services } from "./context";
 import { AppError, fail, STATUS } from "./errors";
 import { rateLimiter } from "./rate-limit";
 import { ROUTES } from "./routes";
+import * as agreementsService from "./services/agreements";
 import * as portalService from "./services/portal";
 
 export type AppDeps = Services & {
@@ -234,7 +236,16 @@ export async function buildApp(deps: AppDeps) {
       schema: {
         ...(route.internal ? { hide: true } : { security: [{ bearer: [] }] }),
         ...(names.length && {
-          params: z.object(Object.fromEntries(names.map((n) => [n, z.uuid()]))),
+          params: z.object(
+            Object.fromEntries(
+              names.map((n) => [
+                n,
+                n === "number" || n === "other"
+                  ? z.coerce.number().int().positive()
+                  : z.uuid(),
+              ]),
+            ),
+          ),
         }),
         ...(route.query && { querystring: route.query }),
         ...(route.body && { body: route.body }),
@@ -250,6 +261,7 @@ export async function buildApp(deps: AppDeps) {
           db: deps.db,
           storage: deps.storage,
           publishEvent: deps.publishEvent,
+          webOrigin: deps.webOrigins[0] ?? "http://localhost:3000",
           issueCallTicket,
           user: request.user!,
           params: (request.params ?? {}) as Record<string, string>,
@@ -318,6 +330,7 @@ export async function buildApp(deps: AppDeps) {
     db: deps.db,
     storage: deps.storage,
     publishEvent: deps.publishEvent,
+    webOrigin,
     user: request.user!,
     params: (request.params ?? {}) as Record<string, string>,
     query: (request.query ?? {}) as Record<string, string | undefined>,
@@ -431,6 +444,39 @@ export async function buildApp(deps: AppDeps) {
         token,
         request.body.answers,
       );
+    },
+  );
+
+  route.get(
+    "/v1/portal/:token/brief",
+    {
+      schema: {
+        hide: true,
+        params: z.object({ token: z.string().min(16).max(128) }),
+      },
+      onRequest: [perIp],
+    },
+    async (request) => {
+      const { token } = request.params;
+      await limit(`portal:${token}`, portalTokenLimit);
+      return agreementsService.getPublicBrief(deps.db, token);
+    },
+  );
+
+  route.post(
+    "/v1/portal/:token/sign",
+    {
+      schema: {
+        hide: true,
+        params: z.object({ token: z.string().min(16).max(128) }),
+        body: SignBrief,
+      },
+      onRequest: [perIp],
+    },
+    async (request) => {
+      const { token } = request.params;
+      await limit(`portal:${token}`, portalTokenLimit);
+      return agreementsService.signPublicBrief(deps.db, token, request.body);
     },
   );
 

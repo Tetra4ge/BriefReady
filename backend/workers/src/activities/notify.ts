@@ -1,5 +1,11 @@
 export type EmailTemplateKind =
-  "portal_link" | "recap" | "follow_up" | "client_answered" | "member_invite";
+  "portal_link"
+  | "recap"
+  | "follow_up"
+  | "client_answered"
+  | "member_invite"
+  | "brief_send"
+  | "brief_signed";
 
 export type OutgoingEmail = {
   to: string;
@@ -36,6 +42,8 @@ export function renderEmailTemplate(
     follow_up: "Quick follow-up on your project",
     client_answered: "Client answered your questions",
     member_invite: "You have been invited to BriefReady",
+    brief_send: "Please review and sign your project brief",
+    brief_signed: "Your client signed the brief",
   };
 
   const subject = input.subject ?? defaultSubjects[kind];

@@ -102,6 +102,29 @@ export async function decide(
   const ids = (row.payload as { questionIds?: string[] }).questionIds;
   if (decision === "rejected" && row.kind === "portal_link" && ids?.length)
     await question.setStatus(tx, ids, "approved", "draft");
+  if (decision === "rejected" && row.kind === "brief_send") {
+    // the brief goes back to a draft; the link that was made for it stops working
+    const sent = row.payload as { linkId?: string; briefVersionId?: string };
+    if (sent.linkId)
+      await tx
+        .updateTable("portalLink")
+        .set({ revoked: true })
+        .where("id", "=", sent.linkId)
+        .execute();
+    if (sent.briefVersionId)
+      await tx
+        .updateTable("briefVersion")
+        .set({ status: "draft" })
+        .where("id", "=", sent.briefVersionId)
+        .where("status", "=", "sent")
+        .execute();
+    await tx
+      .updateTable("project")
+      .set({ status: "ready" })
+      .where("id", "=", row.projectId)
+      .where("status", "=", "awaiting_signature")
+      .execute();
+  }
   await audit(tx, cause, scope, decision, "approval", id);
   await emit(tx, cause, scope, "approval.decided", {
     approvalId: id,

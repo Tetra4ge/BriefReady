@@ -2,6 +2,7 @@ import * as api from "@briefready/contracts/v2";
 import { z } from "zod";
 import { TEXT_BODY_LIMIT } from "./config";
 import type { Request } from "./context";
+import * as agreements from "./services/agreements";
 import * as calls from "./services/calls";
 import * as deadLetters from "./services/dead-letters";
 import * as internalExtraction from "./services/internal-extraction";
@@ -311,6 +312,56 @@ export const ROUTES: Route[] = [
     url: `${P}/calls/:callId/end`,
     response: api.EndCallResult,
     handler: calls.endCall,
+  },
+  {
+    method: "GET",
+    url: `${P}/briefs`,
+    response: list(api.BriefVersionSummary),
+    handler: agreements.listBriefs,
+  },
+  {
+    method: "GET",
+    url: `${P}/briefs/:number`,
+    response: api.BriefVersion,
+    handler: agreements.getBrief,
+  },
+  {
+    method: "GET",
+    url: `${P}/briefs/:number/diff/:other`,
+    response: api.BriefDiff,
+    handler: agreements.diffBriefs,
+  },
+  {
+    method: "POST",
+    url: `${P}/briefs/:number/send`,
+    response: api.Approval,
+    status: 201,
+    handler: agreements.sendBrief,
+  },
+  {
+    method: "GET",
+    url: `${P}/change-requests`,
+    query: api.ChangeRequestQuery,
+    response: list(api.ChangeRequest),
+    handler: agreements.listChangeRequests,
+  },
+  {
+    method: "POST",
+    url: `${P}/change-requests/:changeId/accept`,
+    response: api.ChangeRequest,
+    handler: agreements.acceptChangeRequest,
+  },
+  {
+    method: "POST",
+    url: `${P}/change-requests/:changeId/reject`,
+    response: api.ChangeRequest,
+    handler: agreements.rejectChangeRequest,
+  },
+  {
+    method: "POST",
+    url: `${P}/change-requests/:changeId/ask`,
+    response: api.ChangeRequest,
+    handler: agreements.askAboutChangeRequest,
   },
   {
     method: "GET",

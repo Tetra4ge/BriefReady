@@ -23,6 +23,7 @@ const select = (tx: Tx, projectId: string) =>
       "e.quote as evidenceQuote",
       "g.sourceId as evidenceSourceId",
       "v.itemId as itemId",
+      "v.id as heldVersionId",
       "v.summary as proposedValue",
     ])
     .where("c.projectId", "=", projectId);

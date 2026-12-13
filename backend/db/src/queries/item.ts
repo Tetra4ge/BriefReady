@@ -1,3 +1,4 @@
+import { sql } from "kysely";
 import type { Label } from "@briefready/contracts";
 import type { Tx } from "../client";
 import { audit, emit, type Cause, type Scope } from "./record";
@@ -325,4 +326,69 @@ export async function addHeldVersion(
     .returning("id")
     .execute();
   return { itemVersionId: made.id, evidenceIds: rows.map((r) => r.id) };
+}
+
+/**
+ * Accepting a change request: a new current version built from the held one
+ * (its evidence is copied), with the wording the accepted change gives.
+ */
+export async function applyAccepted(
+  tx: Tx,
+  cause: Cause,
+  scope: ProjectScope,
+  itemId: string,
+  heldVersionId: string,
+  result: { summary: string; hidden: boolean },
+) {
+  const held = await tx
+    .selectFrom("itemVersion")
+    .select(["reason", "origin"])
+    .where("id", "=", heldVersionId)
+    .executeTakeFirstOrThrow();
+  const made = await tx
+    .insertInto("itemVersion")
+    .values({
+      workspaceId: scope.workspaceId,
+      itemId,
+      number: await nextNumber(tx, itemId),
+      label: "confirmed",
+      summary: result.summary,
+      reason: `Accepted change request: ${held.reason}`,
+      origin: held.origin,
+      changedBy: "user",
+      userId: cause.actor.id,
+    })
+    .returning("id")
+    .executeTakeFirstOrThrow();
+  const evidence = await tx
+    .selectFrom("evidence")
+    .select(["segmentId", "start", "end", "quote", "matchMethod", "role"])
+    .where("itemVersionId", "=", heldVersionId)
+    .execute();
+  if (evidence.length)
+    await tx
+      .insertInto("evidence")
+      .values(
+        evidence.map((e) => ({
+          ...e,
+          workspaceId: scope.workspaceId,
+          itemVersionId: made.id,
+        })),
+      )
+      .execute();
+  await tx
+    .updateTable("item")
+    .set({
+      currentVersionId: made.id,
+      hidden: result.hidden,
+      revision: sql`revision + 1`,
+    })
+    .where("id", "=", itemId)
+    .execute();
+  await audit(tx, cause, scope, "revise", "item", itemId);
+  await emit(tx, cause, scope, "items.changed", {
+    items: [
+      { itemId, from: "confirmed", to: result.hidden ? null : "confirmed" },
+    ],
+  });
 }

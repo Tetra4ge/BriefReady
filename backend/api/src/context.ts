@@ -23,6 +23,8 @@ export type Services = {
   db: Db;
   storage: Storage;
   publishEvent?: EventPublisher;
+  /** Where the web app lives; links sent to clients start with it. */
+  webOrigin?: string;
   issueCallTicket?: (
     record: CallTicketRecord,
   ) => Promise<{ ticket: string; expiresInSeconds: number }>;
