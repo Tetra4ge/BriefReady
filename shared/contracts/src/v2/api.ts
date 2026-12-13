@@ -198,6 +198,7 @@ export const Source = z.object({
   failureReason: z.string().nullable(),
   fileName: z.string().nullable(),
   mimeType: z.string().nullable(),
+  repeatOf: id.nullable().default(null),
   createdAt: time,
 });
 export const Segment = z.object({
@@ -432,4 +433,69 @@ export const PortalBrief = z.object({
   signedByName: z.string().nullable(),
   signedAt: time.nullable(),
   expiresAt: time.nullable(),
+});
+
+export const MemoryQuery = z.object({ q: z.string().trim().min(1).max(200) });
+export const MemoryCard = z.object({
+  segmentId: id,
+  text: z.string(),
+  speaker: Speaker,
+  position: z.int(),
+  sourceId: id,
+  channelLabel: z.string(),
+  receivedAt: time,
+  projectId: id,
+  projectTitle: z.string(),
+  supports: z.array(z.object({ itemId: id, slot: z.string() })),
+});
+export const PastProject = z.object({
+  id,
+  title: z.string(),
+  projectTypes: z.array(ProjectType),
+  scopeSummary: z.string(),
+  actualEffortHours: z.number().nullable(),
+  completedAt: time.nullable(),
+  createdAt: time,
+});
+export const CreatePastProject = z.strictObject({
+  title: z.string().trim().min(1).max(200),
+  projectTypes: z.array(ProjectType).max(4).default([]),
+  scopeSummary: z.string().trim().max(4000).default(""),
+  actualEffortHours: z.number().min(0).max(100000).nullable().default(null),
+});
+export const UpdatePastProject = CreatePastProject.partial();
+export const ClosingPrefill = z.object({
+  title: z.string(),
+  projectTypes: z.array(ProjectType),
+  scopeSummary: z.string(),
+});
+const EstimateBasis = z.object({
+  id,
+  title: z.string(),
+  similarity: z.number(),
+  hours: z.number().nullable(),
+});
+export const Estimate = z.discriminatedUnion("kind", [
+  z.object({
+    kind: z.literal("estimate"),
+    medianHours: z.number(),
+    minHours: z.number(),
+    maxHours: z.number(),
+    basis: z.array(EstimateBasis),
+  }),
+  z.object({ kind: z.literal("none"), reason: z.string() }),
+]);
+export const CreateProposal = z.strictObject({
+  force: z.boolean().default(false),
+});
+export const ProposalDraft = z.object({
+  understanding: z.string(),
+  understandingSource: z.enum(["model", "template"]),
+  phases: z.array(z.object({ title: z.string(), itemIds: z.array(id) })),
+  notIncluded: z.array(z.string()),
+  timeline: z.string(),
+  estimate: Estimate,
+  terms: z.array(z.string()),
+  text: z.string(),
+  degraded: z.boolean(),
 });

@@ -307,13 +307,25 @@ This shape is also the response schema sent to the provider. Keep it flat and sm
 | Field | Type | Description |
 | ### 8.4 Agreement shapes (Phase 15)
 
-| Shape         | Fields                                                                                                                                                                       |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| BriefVersion  | number, status (`draft`, `sent`, `signed`, `superseded`), contentHash, signedByName, signedAt, createdAt; the full one adds `snapshot` (brief, checklist, items)             |
-| BriefDiff     | from, to, fields (sectionId, fieldId, label, kind `added`, `removed` or `changed`, before, after, item version ids), checklist (added, removed), notCovered (added, removed) |
-| ChangeRequest | id, againstVersion, kind (`addition`, `removal`, `change`), slot, signedValue, proposedValue, evidenceQuote, evidenceSourceId, itemId, impactNote, status, createdAt         |
-| SignBrief     | signerName (1 to 120 characters), agreed (must be true), comment (optional, at most 2,000 characters)                                                                        |
-| PortalBrief   | state (`ready`, `signed`, `outdated`, `expired`), projectTitle, freelancerName, versionNumber, snapshot, contentHash, signedByName, signedAt, expiresAt                      |
+| Shape | Fields |
+| ### 8.5 Memory and proposal shapes (Phase 15, part 2)
+
+| Shape          | Fields                                                                                                                                    |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| MemoryCard     | segmentId, text, speaker, position, sourceId, channelLabel, receivedAt, projectId, projectTitle, supports (list of itemId, slot)          |
+| PastProject    | id, title, projectTypes, scopeSummary, actualEffortHours (nullable), completedAt, createdAt                                               |
+| ClosingPrefill | title, projectTypes, scopeSummary                                                                                                         |
+| Estimate       | kind `estimate` (medianHours, minHours, maxHours, basis: list of id, title, similarity, hours) or kind `none` (reason)                    |
+| ProposalDraft  | understanding, understandingSource (`model`, `template`), phases (title, itemIds), notIncluded, timeline, estimate, terms, text, degraded |
+
+A source also carries `repeatOf` (nullable id): set when most of its segments nearly match an earlier source. It is a flag only; sources are never merged.
+
+------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BriefVersion | number, status (`draft`, `sent`, `signed`, `superseded`), contentHash, signedByName, signedAt, createdAt; the full one adds `snapshot` (brief, checklist, items) |
+| BriefDiff | from, to, fields (sectionId, fieldId, label, kind `added`, `removed` or `changed`, before, after, item version ids), checklist (added, removed), notCovered (added, removed) |
+| ChangeRequest | id, againstVersion, kind (`addition`, `removal`, `change`), slot, signedValue, proposedValue, evidenceQuote, evidenceSourceId, itemId, impactNote, status, createdAt |
+| SignBrief | signerName (1 to 120 characters), agreed (must be true), comment (optional, at most 2,000 characters) |
+| PortalBrief | state (`ready`, `signed`, `outdated`, `expired`), projectTitle, freelancerName, versionNumber, snapshot, contentHash, signedByName, signedAt, expiresAt |
 
 ------------- | ------------------------------ | ------------------------------------------------------------------- |
 | id | string | Field id (equal to slot id) |

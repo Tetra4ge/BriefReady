@@ -6,6 +6,7 @@ import * as agreements from "./services/agreements";
 import * as calls from "./services/calls";
 import * as deadLetters from "./services/dead-letters";
 import * as internalExtraction from "./services/internal-extraction";
+import * as memory from "./services/memory";
 import * as projects from "./services/projects";
 import * as review from "./services/review";
 import * as sources from "./services/sources";
@@ -362,6 +363,67 @@ export const ROUTES: Route[] = [
     url: `${P}/change-requests/:changeId/ask`,
     response: api.ChangeRequest,
     handler: agreements.askAboutChangeRequest,
+  },
+  {
+    method: "GET",
+    url: `${P}/memory`,
+    query: api.MemoryQuery,
+    response: list(api.MemoryCard),
+    handler: memory.searchProject,
+  },
+  {
+    method: "GET",
+    url: `${W}/memory`,
+    query: api.MemoryQuery,
+    response: list(api.MemoryCard),
+    handler: memory.searchWorkspace,
+  },
+  {
+    method: "GET",
+    url: `${W}/past-projects`,
+    response: list(api.PastProject),
+    handler: memory.listPastProjects,
+  },
+  {
+    method: "POST",
+    url: `${W}/past-projects`,
+    body: api.CreatePastProject,
+    response: api.PastProject,
+    status: 201,
+    handler: memory.createPastProject,
+  },
+  {
+    method: "PATCH",
+    url: `${W}/past-projects/:pastProjectId`,
+    body: api.UpdatePastProject,
+    response: api.PastProject,
+    handler: memory.updatePastProject,
+  },
+  {
+    method: "DELETE",
+    url: `${W}/past-projects/:pastProjectId`,
+    status: 204,
+    handler: memory.deletePastProject,
+  },
+  {
+    method: "GET",
+    url: `${P}/closing-prefill`,
+    response: api.ClosingPrefill,
+    handler: memory.closingPrefill,
+  },
+  {
+    method: "GET",
+    url: `${P}/estimate`,
+    response: api.Estimate,
+    handler: memory.getEstimate,
+  },
+  {
+    method: "POST",
+    url: `${P}/proposals`,
+    body: api.CreateProposal,
+    response: api.Approval,
+    status: 201,
+    handler: memory.createProposal,
   },
   {
     method: "GET",

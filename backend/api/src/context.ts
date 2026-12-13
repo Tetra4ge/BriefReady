@@ -9,6 +9,7 @@ import {
   type Db,
   type Tx,
 } from "@briefready/db";
+import type { createLlmGateway } from "@briefready/llm";
 import { fail, found } from "./errors";
 import type { Storage } from "./storage";
 
@@ -25,6 +26,8 @@ export type Services = {
   publishEvent?: EventPublisher;
   /** Where the web app lives; links sent to clients start with it. */
   webOrigin?: string;
+  /** The language model; without it, proposals are written from templates. */
+  gateway?: ReturnType<typeof createLlmGateway>;
   issueCallTicket?: (
     record: CallTicketRecord,
   ) => Promise<{ ticket: string; expiresInSeconds: number }>;

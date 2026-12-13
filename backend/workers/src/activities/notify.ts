@@ -1,5 +1,5 @@
 export type EmailTemplateKind =
-  "portal_link"
+  | "portal_link"
   | "recap"
   | "follow_up"
   | "client_answered"

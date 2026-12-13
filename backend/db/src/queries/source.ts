@@ -25,6 +25,7 @@ const select = (tx: Tx, projectId: string) =>
       "failureReason",
       "fileName",
       "mimeType",
+      "repeatOf",
       "createdAt",
     ])
     .where("projectId", "=", projectId);

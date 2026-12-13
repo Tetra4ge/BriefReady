@@ -1,5 +1,10 @@
 import { createVerifier } from "@briefready/auth";
 import { createDb } from "@briefready/db";
+import {
+  createFallbackGroqProvider,
+  createGroqProvider,
+  createLlmGateway,
+} from "@briefready/llm";
 import { Redis } from "ioredis";
 import { Kafka, logLevel } from "kafkajs";
 import { buildApp } from "./app";
@@ -18,8 +23,18 @@ const kafka = new Kafka({
 const producer = kafka.producer();
 await producer.connect().catch(() => {});
 
+// without a key, proposals are written from templates
+const primary = createGroqProvider(process.env);
+const gateway = primary
+  ? createLlmGateway({
+      primary,
+      fallback: createFallbackGroqProvider(process.env),
+    })
+  : undefined;
+
 const app = await buildApp({
   db,
+  gateway,
   redis,
   storage: supabaseStorage(env.supabaseUrl, env.supabaseSecretKey),
   publishEvent: async (topic, key, value, headers) => {

@@ -262,6 +262,7 @@ export async function buildApp(deps: AppDeps) {
           storage: deps.storage,
           publishEvent: deps.publishEvent,
           webOrigin: deps.webOrigins[0] ?? "http://localhost:3000",
+          gateway: deps.gateway,
           issueCallTicket,
           user: request.user!,
           params: (request.params ?? {}) as Record<string, string>,

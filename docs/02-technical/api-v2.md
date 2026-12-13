@@ -66,6 +66,13 @@ The binding description of `backend/api` (Phase 10). Request and response shapes
 | `GET /v1/portal/{token}/brief`                                                      | token           | The brief for signing: state `ready`, `signed`, `outdated` or `expired`, with the snapshot                                                                                                                                                |                                                                   |
 | `POST /v1/portal/{token}/sign`                                                      | token           | `{ signerName, agreed: true, comment? }`; checks the content hash; once only                                                                                                                                                              | `brief.signed`                                                    |
 
+| `GET P/memory?q=` | viewer | Ask your project: quote cards from this project only, by hybrid search (meaning plus exact words). Never a generated answer | |
+| `GET W/memory?q=` | editor | The same across the workspace (owners and editors only) | |
+| `GET W/past-projects`, `POST W/past-projects`, `PATCH W/past-projects/{id}`, `DELETE W/past-projects/{id}` | viewer / editor | The freelancer's completed projects; each is embedded when saved | |
+| `GET P/closing-prefill` | editor | Title, types and scope summary taken from the signed brief, for "Mark project closed" | |
+| `GET P/estimate` | viewer | The effort estimate from similar past projects, with its basis, or "No estimate: fewer than 3 similar past projects" | |
+| `POST P/proposals` | editor | Drafts a proposal from confirmed items (needs the readiness threshold, or `force: true`) and files it as an approval of kind `proposal`; nothing is sent | `approval.requested` |
+
 | `GET P/runs` | viewer | Agent runs with steps | |
 | `POST W/quick-import` | editor | "Save as project": client, project and message source | `source.created` |
 
@@ -89,3 +96,9 @@ Dead-letter administration is not built yet: it arrives with the dead letters th
 ## Signing (Phase 15)
 
 A signature is a record of agreement for project clarity. It is not a legally verified e-signature, and the signing page says so. The sign link is single-use, belongs to one exact brief version, and stops working when that version is changed or superseded ("This brief changed; ask for the latest link").
+
+## Memory and proposals (Phase 15, part 2)
+
+Search returns the client's own words with their source and time, ranked by reciprocal rank fusion of the top 20 by vector and the top 20 by keyword, then cut to 10. Embeddings come from a local, deterministic embedder (`local-hash-1024-v1`: hashed words and character triples, 1,024 dimensions, no network); a hosted model can replace it behind the same interface, and vectors are keyed by model so both can coexist. Keyword search uses PostgreSQL's English configuration; other languages match by plain substring only.
+
+An effort estimate needs at least three similar past projects with recorded hours and a similarity of at least 0.5; otherwise the answer is "No estimate: fewer than 3 similar past projects". The estimate is the median and the range of those projects' own hours. No scaling is applied.
