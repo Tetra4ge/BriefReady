@@ -23,6 +23,16 @@ const FollowUpResponse = z.object({
   message: z.string().min(1).max(1500),
 });
 
+const FollowUpJsonSchema = {
+  type: "object",
+  additionalProperties: false,
+  required: ["subject", "message"],
+  properties: {
+    subject: { type: "string" },
+    message: { type: "string" },
+  },
+} as const;
+
 type Gateway = ReturnType<typeof createLlmGateway>;
 
 /** Deterministic template used whenever the model is unavailable or adds an unsupported claim. */
@@ -71,7 +81,9 @@ export function hasUnsupportedFollowUpClaim(
     ...input.openAskFirstQuestions.map((q) => q.text),
   ].join(" ");
 
-  return unsupportedClaim(draftMessage, allowedSupport);
+  // "1." and "2." only number the questions; they are not claims
+  const withoutListNumbers = draftMessage.replace(/^\s*\d+[.)]\s+/gm, "");
+  return unsupportedClaim(withoutListNumbers, allowedSupport) ?? null;
 }
 
 /**
@@ -126,6 +138,7 @@ export async function runFollowUpDrafterGraph(
         "Open questions (include each verbatim):",
         questionLines,
       ].join("\n"),
+      schema: FollowUpJsonSchema,
     },
     schema: FollowUpResponse,
     clientName: input.clientName,
