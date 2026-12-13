@@ -13,12 +13,16 @@ export type DashboardProject = ProjectDto & {
   unreadCount?: number;
 };
 
-const STATUS_FILTERS: Array<{ id: ProjectStatus | "all"; label: string }> = [
+type Filter = ProjectStatus | "all" | "changes";
+
+const STATUS_FILTERS: Array<{ id: Filter; label: string }> = [
   { id: "all", label: "All" },
   { id: "discovery", label: "Discovery" },
   { id: "awaiting_client", label: "Awaiting client" },
   { id: "ready", label: "Ready" },
+  { id: "awaiting_signature", label: "Awaiting signature" },
   { id: "signed", label: "Signed" },
+  { id: "changes", label: "Has change requests" },
 ];
 
 export function ProjectsDashboard({
@@ -33,13 +37,17 @@ export function ProjectsDashboard({
     clientName: string;
   }) => Promise<void> | void;
 }) {
-  const [filter, setFilter] = useState<ProjectStatus | "all">("all");
+  const [filter, setFilter] = useState<Filter>("all");
   const [createOpen, setCreateOpen] = useState(false);
   const [title, setTitle] = useState("");
   const [clientName, setClientName] = useState("");
 
   const visible =
-    filter === "all" ? projects : projects.filter((p) => p.status === filter);
+    filter === "all"
+      ? projects
+      : filter === "changes"
+        ? projects.filter((p) => (p.openChangeRequests ?? 0) > 0)
+        : projects.filter((p) => p.status === filter);
 
   const handleCreate = async (e: FormEvent) => {
     e.preventDefault();
@@ -111,6 +119,14 @@ export function ProjectsDashboard({
                       {project.status.replaceAll("_", " ")}
                     </p>
                   </div>
+                  {(project.openChangeRequests ?? 0) > 0 && (
+                    <span className="rounded-chip bg-label-unclear-bg text-label-unclear text-small px-2 py-0.5 font-semibold">
+                      {project.openChangeRequests} change{" "}
+                      {project.openChangeRequests === 1
+                        ? "request"
+                        : "requests"}
+                    </span>
+                  )}
                   {(project.unreadCount ?? 0) > 0 && (
                     <span className="rounded-chip bg-brand-yellow text-brand-charcoal text-small px-2 py-0.5 font-semibold">
                       {project.unreadCount} new

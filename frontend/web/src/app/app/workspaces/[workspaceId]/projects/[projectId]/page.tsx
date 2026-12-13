@@ -206,6 +206,18 @@ export default function ProjectDetailPage() {
         onSelectSource={(id) => setSelectedSourceId(id)}
         onOpenHistory={(item) => setHistoryItem(item)}
         onAddMessage={handleAddMessage}
+        agreements={{
+          basePath,
+          request: (path, init) => api.request(path, init),
+          onChanged: () => {
+            void queryClient.invalidateQueries({
+              queryKey: queryKeys.project(workspaceId, projectId),
+            });
+            void queryClient.invalidateQueries({
+              queryKey: queryKeys.items(workspaceId, projectId),
+            });
+          },
+        }}
       />
 
       <ItemHistoryDrawer

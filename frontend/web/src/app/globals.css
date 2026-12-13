@@ -185,3 +185,9 @@ body {
     color: #000;
   }
 }
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

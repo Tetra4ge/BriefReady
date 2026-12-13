@@ -1031,6 +1031,12 @@
                         "minimum": -9007199254740991,
                         "maximum": 9007199254740991
                       },
+                      "openChangeRequests": {
+                        "default": 0,
+                        "type": "integer",
+                        "minimum": -9007199254740991,
+                        "maximum": 9007199254740991
+                      },
                       "createdAt": {
                         "type": "string",
                         "format": "date-time",
@@ -1047,6 +1053,7 @@
                       "readinessPercent",
                       "currentBriefVersion",
                       "signedBriefVersion",
+                      "openChangeRequests",
                       "createdAt"
                     ],
                     "additionalProperties": false
@@ -1170,6 +1177,12 @@
                       "minimum": -9007199254740991,
                       "maximum": 9007199254740991
                     },
+                    "openChangeRequests": {
+                      "default": 0,
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
                     "createdAt": {
                       "type": "string",
                       "format": "date-time",
@@ -1186,6 +1199,7 @@
                     "readinessPercent",
                     "currentBriefVersion",
                     "signedBriefVersion",
+                    "openChangeRequests",
                     "createdAt"
                   ],
                   "additionalProperties": false
@@ -1293,6 +1307,12 @@
                       "minimum": -9007199254740991,
                       "maximum": 9007199254740991
                     },
+                    "openChangeRequests": {
+                      "default": 0,
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
                     "createdAt": {
                       "type": "string",
                       "format": "date-time",
@@ -1309,6 +1329,7 @@
                     "readinessPercent",
                     "currentBriefVersion",
                     "signedBriefVersion",
+                    "openChangeRequests",
                     "createdAt"
                   ],
                   "additionalProperties": false
@@ -1437,6 +1458,12 @@
                       "minimum": -9007199254740991,
                       "maximum": 9007199254740991
                     },
+                    "openChangeRequests": {
+                      "default": 0,
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
                     "createdAt": {
                       "type": "string",
                       "format": "date-time",
@@ -1453,6 +1480,7 @@
                     "readinessPercent",
                     "currentBriefVersion",
                     "signedBriefVersion",
+                    "openChangeRequests",
                     "createdAt"
                   ],
                   "additionalProperties": false
@@ -1625,6 +1653,12 @@
                       "minimum": -9007199254740991,
                       "maximum": 9007199254740991
                     },
+                    "openChangeRequests": {
+                      "default": 0,
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
                     "createdAt": {
                       "type": "string",
                       "format": "date-time",
@@ -1641,6 +1675,7 @@
                     "readinessPercent",
                     "currentBriefVersion",
                     "signedBriefVersion",
+                    "openChangeRequests",
                     "createdAt"
                   ],
                   "additionalProperties": false

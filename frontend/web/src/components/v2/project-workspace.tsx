@@ -16,6 +16,7 @@ import { useMemo, useState } from "react";
 import type { z } from "zod";
 import { LabelBadge, buttonClass, cx } from "@/components/ui/ui";
 import { adaptV2ProjectView } from "@/state/v2/adapter";
+import { AgreementsTab, type AgreementsRequest } from "./agreements-tab";
 import { AddSourcePanel } from "./add-source-panel";
 import { LiveAnnouncer, LiveToast, changedCardClass } from "./live-feedback";
 import { SourcesTab } from "./sources-tab";
@@ -29,7 +30,13 @@ type SourceDetailDto = z.infer<typeof SourceDetail>;
 type AgentRunDto = z.infer<typeof AgentRun>;
 
 export type WorkspaceTabId =
-  "review" | "questions" | "brief" | "checklist" | "sources" | "timeline";
+  | "review"
+  | "questions"
+  | "brief"
+  | "agreement"
+  | "checklist"
+  | "sources"
+  | "timeline";
 
 export function ProjectWorkspace({
   project,
@@ -45,6 +52,7 @@ export function ProjectWorkspace({
   onSelectSource,
   onOpenHistory,
   onAddMessage,
+  agreements,
 }: {
   project: ProjectDto;
   items: ItemDto[];
@@ -58,6 +66,11 @@ export function ProjectWorkspace({
   onDismissToast: () => void;
   onSelectSource: (sourceId: string) => void;
   onOpenHistory: (item: ItemDto) => void;
+  agreements?: {
+    basePath: string;
+    request: AgreementsRequest;
+    onChanged: () => void;
+  };
   onAddMessage: (input: {
     text: string;
     author: "client" | "you";
@@ -129,6 +142,7 @@ export function ProjectWorkspace({
               ["review", "Review"],
               ["questions", "Questions"],
               ["brief", "Brief"],
+              ...(agreements ? [["agreement", "Agreement"] as const] : []),
               ["checklist", "Checklist"],
               ["sources", `Sources (${sources.length})`],
               ["timeline", `Timeline (${runs.length})`],
@@ -255,6 +269,17 @@ export function ProjectWorkspace({
             </p>
           )}
         </Tabs.Content>
+
+        {agreements && (
+          <Tabs.Content value="agreement">
+            <AgreementsTab
+              basePath={agreements.basePath}
+              projectStatus={project.status}
+              request={agreements.request}
+              onChanged={agreements.onChanged}
+            />
+          </Tabs.Content>
+        )}
 
         <Tabs.Content value="checklist" className="space-y-2">
           {view.items

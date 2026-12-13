@@ -185,6 +185,7 @@ export const Project = z.object({
   readinessPercent: z.int(),
   currentBriefVersion: z.int().nullable(),
   signedBriefVersion: z.int().nullable(),
+  openChangeRequests: z.int().default(0),
   createdAt: time,
 });
 export const Source = z.object({
