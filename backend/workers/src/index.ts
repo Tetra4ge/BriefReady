@@ -19,9 +19,10 @@ import { createAnalyzeActivity } from "./activities/analyze";
 import { createCallWrapUpActivities } from "./activities/call-wrap-up";
 import { createAnalysisStarterConsumer } from "./consumers/analysis-starter";
 import { createCallEndedConsumer } from "./consumers/call-ended";
+import { workersDatabaseUrl } from "./config";
 
 async function main() {
-  const databaseUrl = process.env.DATABASE_URL;
+  const databaseUrl = workersDatabaseUrl();
   const brokersRaw = process.env.KAFKA_BROKERS ?? "localhost:19092";
   const temporalAddress = process.env.TEMPORAL_ADDRESS ?? "localhost:17233";
   if (!databaseUrl) {
