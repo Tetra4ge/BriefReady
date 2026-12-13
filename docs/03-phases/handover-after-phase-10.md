@@ -16,40 +16,40 @@ Check your setup with `npm run test` (no Docker needed) and `npm run test:db` (p
 
 ## Folders
 
-| Folder | Holds |
-|---|---|
-| `frontend/web` | The Next.js app |
-| `backend/` | `api`, `workers`, `realtime`, `extractor`, `db`, `auth`, `events`, `llm`, `agents`, `observability` |
-| `shared/` | `contracts`, `config`, `core`: used by both sides |
-| `tooling/` | `testing` (fixtures and the demo seed), `tsconfig`, `eslint-config` |
+| Folder         | Holds                                                                                               |
+| -------------- | --------------------------------------------------------------------------------------------------- |
+| `frontend/web` | The Next.js app                                                                                     |
+| `backend/`     | `api`, `workers`, `realtime`, `extractor`, `db`, `auth`, `events`, `llm`, `agents`, `observability` |
+| `shared/`      | `contracts`, `config`, `core`: used by both sides                                                   |
+| `tooling/`     | `testing` (fixtures and the demo seed), `tsconfig`, `eslint-config`                                 |
 
 Do not create `apps/`, `packages/` or `services/`: nothing builds them.
 
 ## Adding code without build errors
 
-| You are adding | Also do this |
-|---|---|
-| A dependency on another of our packages | Add `"@briefready/<name>": "*"` to your `package.json`, then `npm install` at the root |
-| An import between packages | Check it is allowed in `tooling/eslint-config/boundaries.js`, or lint fails |
-| A folder in `shared/core/src` with an `index.ts` (such as `segmenter`) | Add an entry under `exports` in `shared/core/package.json`; without it `@briefready/core/segmenter` does not resolve |
-| A new module in the v2 contracts | Export it from `shared/contracts/src/v2/index.ts` |
-| Database tests in a package without them | Copy `vitest.config.mts` and `vitest.db.config.mts` from `backend/db`, add a `test:db` script, name the files `*.db.test.ts` |
-| A program that `npm run dev` should start (workers, realtime) | Give its `package.json` a `dev` script |
-| Environment variables for workers or realtime | `platform:up` writes env files for the API and web only. Extend `infra/platform.mjs`, and add a `.env.example` |
-| A development dependency from `core` on `testing` | Don't: the task runner rejects the cycle |
+| You are adding                                                         | Also do this                                                                                                                                                                                |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| A dependency on another of our packages                                | Add `"@briefready/<name>": "*"` to your `package.json`, then `npm install` at the root                                                                                                      |
+| An import between packages                                             | Check it is allowed in `tooling/eslint-config/boundaries.js`, or lint fails                                                                                                                 |
+| A folder in `shared/core/src` with an `index.ts` (such as `segmenter`) | Add an entry under `exports` in `shared/core/package.json`; without it `@briefready/core/segmenter` does not resolve                                                                        |
+| A new module in the v2 contracts                                       | Export it from `shared/contracts/src/v2/index.ts`                                                                                                                                           |
+| Database tests in a package without them                               | Copy `vitest.config.mts` and `vitest.db.config.mts` from `backend/db`, add a `test:db` script, name the files `*.db.test.ts`                                                                |
+| A program that `npm run dev` should start (workers, realtime)          | Give its `package.json` a `dev` script                                                                                                                                                      |
+| An environment variable for a backend service                          | Add it to `backendEnv` in `infra/lib/env-files.mjs` (with a test) and to `backend/.env.example`. All backend services share `backend/.env.local`; the web app has `frontend/web/.env.local` |
+| A development dependency from `core` on `testing`                      | Don't: the task runner rejects the cycle                                                                                                                                                    |
 
 ## What you can build on
 
-| Need | Use |
-|---|---|
-| Event types and payload checks | `@briefready/contracts/v2` (`eventPayloads`, `topicFor`, `EventEnvelope`) |
-| Python models of the source events | `backend/extractor/generated/`, made by `npm run schemas` |
-| Database access | `@briefready/db`: one module per aggregate, `withUser` for requests, `withInternal` for workers |
-| Writing an event | Every state-changing function in the query layer writes its own; `emit` for new ones |
-| Segmenter output | `sources.saveSegments` stores segments and rule hits and writes `source.ingested` |
-| Agent output | `agentRuns.start/addStep/finish`, `items.add`, `items.addVersion`, `questions.add` |
-| Portal, briefs, calls, embeddings | `portal`, `briefs`, `calls`, `embeddings` in the same package |
-| HTTP routes | [API description](../02-technical/api-v2.md); add a row to `backend/api/src/routes.ts` |
+| Need                               | Use                                                                                             |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------- |
+| Event types and payload checks     | `@briefready/contracts/v2` (`eventPayloads`, `topicFor`, `EventEnvelope`)                       |
+| Python models of the source events | `backend/extractor/generated/`, made by `npm run schemas`                                       |
+| Database access                    | `@briefready/db`: one module per aggregate, `withUser` for requests, `withInternal` for workers |
+| Writing an event                   | Every state-changing function in the query layer writes its own; `emit` for new ones            |
+| Segmenter output                   | `sources.saveSegments` stores segments and rule hits and writes `source.ingested`               |
+| Agent output                       | `agentRuns.start/addStep/finish`, `items.add`, `items.addVersion`, `questions.add`              |
+| Portal, briefs, calls, embeddings  | `portal`, `briefs`, `calls`, `embeddings` in the same package                                   |
+| HTTP routes                        | [API description](../02-technical/api-v2.md); add a row to `backend/api/src/routes.ts`          |
 
 ## Things that will bite you
 
@@ -66,12 +66,12 @@ Do not create `apps/`, `packages/` or `services/`: nothing builds them.
 
 ## Not built, on purpose
 
-| What | Belongs to |
-|---|---|
-| Dead-letter routes (list, replay, discard) | Phase 11, with the dead letters |
-| Sending invitation emails; turning an approval into a portal link | Phase 13 |
-| Screens for clients, projects and review (`/app` only lists workspaces) | Phase 13 |
-| Storing tensions from an analysis (the seed has none) | Phase 12 |
+| What                                                                    | Belongs to                      |
+| ----------------------------------------------------------------------- | ------------------------------- |
+| Dead-letter routes (list, replay, discard)                              | Phase 11, with the dead letters |
+| Sending invitation emails; turning an approval into a portal link       | Phase 13                        |
+| Screens for clients, projects and review (`/app` only lists workspaces) | Phase 13                        |
+| Storing tensions from an analysis (the seed has none)                   | Phase 12                        |
 
 ## Still open from Phases 9 and 10
 
