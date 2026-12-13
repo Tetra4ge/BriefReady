@@ -14,6 +14,7 @@ export async function upsert(
   model: string,
   vector: number[],
   contentHash: string | null = null,
+  projectId: string | null = null,
 ) {
   await tx
     .insertInto("embedding")
@@ -24,11 +25,12 @@ export async function upsert(
       model,
       vector: literal(vector),
       contentHash,
+      projectId,
     })
     .onConflict((c) =>
       c
         .columns(["entityKind", "entityId", "model"])
-        .doUpdateSet({ vector: literal(vector), contentHash }),
+        .doUpdateSet({ vector: literal(vector), contentHash, projectId }),
     )
     .execute();
 }

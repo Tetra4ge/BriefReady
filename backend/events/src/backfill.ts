@@ -20,7 +20,7 @@ export async function backfillEmbeddings(db: Db) {
     items: await tx
       .selectFrom("item as i")
       .innerJoin("itemVersion as v", "v.id", "i.currentVersionId")
-      .select(["i.id", "i.workspaceId", "v.summary"])
+      .select(["i.id", "i.workspaceId", "i.projectId", "v.summary"])
       .where("i.hidden", "=", false)
       .where("v.label", "=", "confirmed")
       .execute(),

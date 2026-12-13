@@ -118,13 +118,7 @@ export async function remove(
     .where("projectId", "=", id)
     .where("storagePath", "is not", null)
     .execute();
-  // embeddings have no foreign key to what they describe (ADR-012)
-  await sql`
-    delete from embedding where workspace_id = ${workspaceId} and entity_id in (
-      select g.id from segment g join source s on s.id = g.source_id where s.project_id = ${id}
-      union select i.id from item i where i.project_id = ${id}
-      union select b.id from brief_version b where b.project_id = ${id}
-    )`.execute(tx);
+  // the project's embeddings go with it (embedding.project_id cascades)
   await tx.deleteFrom("project").where("id", "=", id).execute();
   await audit(
     tx,

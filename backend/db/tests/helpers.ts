@@ -249,6 +249,7 @@ export async function fixture() {
   });
   await insert("embedding", {
     ...w,
+    project_id: project,
     entity_kind: "segment",
     entity_id: segment,
     model: "test",

@@ -16,6 +16,10 @@ import { Client, Connection } from "@temporalio/client";
 import { NativeConnection, Worker } from "@temporalio/worker";
 import { fileURLToPath } from "node:url";
 import { createAnalyzeActivity } from "./activities/analyze";
+import {
+  createRetentionActivity,
+  supabaseFileRemover,
+} from "./activities/retention";
 import { createCallWrapUpActivities } from "./activities/call-wrap-up";
 import { createAnalysisStarterConsumer } from "./consumers/analysis-starter";
 import { createCallEndedConsumer } from "./consumers/call-ended";
@@ -73,6 +77,16 @@ async function main() {
     activities: {
       ...createAnalyzeActivity({ db, gateway }),
       ...createCallWrapUpActivities({ db, gateway }),
+      ...createRetentionActivity({
+        db,
+        removeFiles:
+          process.env.SUPABASE_URL && process.env.SUPABASE_SECRET_KEY
+            ? supabaseFileRemover(
+                process.env.SUPABASE_URL,
+                process.env.SUPABASE_SECRET_KEY,
+              )
+            : undefined,
+      }),
     },
   });
   const workerRun = worker.run();

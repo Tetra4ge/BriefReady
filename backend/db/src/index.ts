@@ -18,6 +18,7 @@ export * as pastProjects from "./queries/past-project";
 export * as portal from "./queries/portal";
 export * as projects from "./queries/project";
 export * as questions from "./queries/question";
+export * as retention from "./queries/retention";
 export { audit, emit } from "./queries/record";
 export type { Cause, Scope } from "./queries/record";
 export * as sources from "./queries/source";

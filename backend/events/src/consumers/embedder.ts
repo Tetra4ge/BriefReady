@@ -22,6 +22,7 @@ type Kind = "segment" | "item" | "brief";
 async function embed(
   tx: Tx,
   workspaceId: string,
+  projectId: string,
   kind: Kind,
   entityId: string,
   text: string,
@@ -40,6 +41,7 @@ async function embed(
     LOCAL_EMBEDDING_MODEL,
     vector,
     hash,
+    projectId,
   );
   return vector;
 }
@@ -54,7 +56,14 @@ export async function embedSource(
   const vectors: number[][] = [];
   for (const segment of detail.segments)
     vectors.push(
-      await embed(tx, scope.workspaceId, "segment", segment.id, segment.text),
+      await embed(
+        tx,
+        scope.workspaceId,
+        scope.projectId,
+        "segment",
+        segment.id,
+        segment.text,
+      ),
     );
   const others = await memory.projectSegmentVectors(
     tx,
@@ -85,7 +94,7 @@ export const embedderHandler: EventHandler = async (
         .where("i.id", "=", change.itemId)
         .executeTakeFirst();
       if (item && !item.hidden && item.label === "confirmed")
-        await embed(tx, workspaceId, "item", item.id, item.summary);
+        await embed(tx, workspaceId, projectId, "item", item.id, item.summary);
     }
   } else if (eventType === "brief.signed") {
     const p = payload as EventPayload<"brief.signed">;
@@ -111,6 +120,7 @@ export const embedderHandler: EventHandler = async (
       await embed(
         tx,
         workspaceId,
+        projectId,
         "brief",
         partId(row.id, section.id),
         `${section.title}\n${section.fields.map((f) => `${f.label}: ${f.value}`).join("\n")}`,
