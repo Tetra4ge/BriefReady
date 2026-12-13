@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { Brief } from "@briefready/contracts";
 import { BriefDocument } from "@/components/v2/brief-document";
 import { SignForm } from "./sign-form";
+import { PortalFrame } from "./portal-frame";
 import { PortalForm, type PortalQuestionItem } from "./portal-form";
 
 export const dynamic = "force-dynamic";
@@ -66,7 +67,7 @@ function BriefPage({ token, brief }: { token: string; brief: BriefPayload }) {
     !brief.snapshot
   )
     return (
-      <main className="mx-auto max-w-2xl px-4 py-12">
+      <PortalFrame>
         <div
           role="alert"
           className="rounded-card border-border bg-surface space-y-3 border p-6"
@@ -78,10 +79,10 @@ function BriefPage({ token, brief }: { token: string; brief: BriefPayload }) {
             {brief.state === "expired" ? messages.expired : messages.outdated}
           </p>
         </div>
-      </main>
+      </PortalFrame>
     );
   return (
-    <main className="mx-auto max-w-2xl space-y-6 px-4 py-8">
+    <PortalFrame>
       <header className="space-y-2">
         <p className="text-small text-text-secondary font-medium">
           {brief.freelancerName}
@@ -94,7 +95,7 @@ function BriefPage({ token, brief }: { token: string; brief: BriefPayload }) {
           at the bottom.
         </p>
       </header>
-      <div className="rounded-card border-border bg-surface border p-4">
+      <div className="rounded-dialog border-border bg-surface border p-6 shadow-sm">
         <BriefDocument
           brief={brief.snapshot.brief}
           signature={
@@ -116,7 +117,7 @@ function BriefPage({ token, brief }: { token: string; brief: BriefPayload }) {
           This brief is already signed.
         </p>
       )}
-    </main>
+    </PortalFrame>
   );
 }
 
@@ -149,7 +150,7 @@ export default async function ClientPortalPage({
   if (!portal || portal.status === "expired") {
     const freelancer = portal?.freelancerName || "the freelancer";
     return (
-      <main className="mx-auto max-w-2xl px-4 py-12">
+      <PortalFrame>
         <div
           role="alert"
           className="rounded-card border-border bg-surface space-y-3 border p-6"
@@ -159,12 +160,12 @@ export default async function ClientPortalPage({
             This link has expired. Ask {freelancer} for a new one.
           </p>
         </div>
-      </main>
+      </PortalFrame>
     );
   }
 
   return (
-    <main className="mx-auto max-w-2xl space-y-6 px-4 py-8">
+    <PortalFrame>
       <header className="space-y-2">
         <p className="text-small text-text-secondary font-medium">
           {portal.freelancerName}
@@ -188,6 +189,6 @@ export default async function ClientPortalPage({
         freelancerName={portal.freelancerName}
         questions={portal.questions}
       />
-    </main>
+    </PortalFrame>
   );
 }

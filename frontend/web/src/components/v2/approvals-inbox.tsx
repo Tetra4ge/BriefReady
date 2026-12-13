@@ -4,7 +4,7 @@ import type { Approval } from "@briefready/contracts/v2";
 import { Check, Copy, Edit3, X } from "lucide-react";
 import { useState } from "react";
 import type { z } from "zod";
-import { Button, copyText, cx } from "@/components/ui/ui";
+import { Button, copyText, cx, inputClass } from "@/components/ui/ui";
 
 type ApprovalDto = z.infer<typeof Approval>;
 
@@ -163,7 +163,7 @@ export function ApprovalsInbox({
                       rows={5}
                       value={draftText}
                       onChange={(e) => setDraftText(e.target.value)}
-                      className="rounded-card border-border bg-surface w-full border p-3 text-sm"
+                      className={inputClass}
                     />
                   </label>
                 ) : (

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Button } from "@/components/ui/ui";
+import { Button, inputClass } from "@/components/ui/ui";
 
 export function SignForm({
   token,
@@ -78,7 +78,7 @@ export function SignForm({
           value={name}
           onChange={(e) => setName(e.target.value)}
           autoComplete="name"
-          className="border-border w-full rounded border px-3 py-2"
+          className={inputClass}
         />
       </label>
       <label className="block space-y-1">
@@ -90,7 +90,7 @@ export function SignForm({
           rows={3}
           value={comment}
           onChange={(e) => setComment(e.target.value)}
-          className="border-border w-full rounded border px-3 py-2"
+          className={inputClass}
         />
       </label>
       <label className="flex items-start gap-2">

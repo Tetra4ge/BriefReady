@@ -16,9 +16,9 @@ import {
   type ReactNode,
 } from "react";
 import type { Label } from "@briefready/contracts";
-import { buttonClass, column, cx, type Variant } from "./cx";
+import { buttonClass, column, cx, inputClass, type Variant } from "./cx";
 
-export { buttonClass, column, cx };
+export { buttonClass, column, cx, inputClass };
 
 export function Button({
   variant,

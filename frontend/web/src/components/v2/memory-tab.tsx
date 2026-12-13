@@ -4,7 +4,7 @@ import type { MemoryCard } from "@briefready/contracts/v2";
 import { useQuery } from "@tanstack/react-query";
 import { useState, type FormEvent } from "react";
 import type { z } from "zod";
-import { Button } from "@/components/ui/ui";
+import { Button, inputClass } from "@/components/ui/ui";
 import type { AgreementsRequest } from "./agreements-tab";
 
 type Card = z.infer<typeof MemoryCard>;
@@ -43,7 +43,7 @@ export function MemoryTab({
           maxLength={200}
           onChange={(e) => setDraft(e.target.value)}
           placeholder="Search what the client said, for example “payment”"
-          className="border-border w-full rounded border px-3 py-2"
+          className={inputClass}
         />
         <Button type="submit" variant="primary" disabled={!draft.trim()}>
           Search

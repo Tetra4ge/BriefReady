@@ -4,7 +4,7 @@ import type { Project, ProjectStatus } from "@briefready/contracts/v2";
 import { Plus } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import type { z } from "zod";
-import { Button, Modal, PageHeading, cx } from "@/components/ui/ui";
+import { Button, Modal, PageHeading, cx, inputClass } from "@/components/ui/ui";
 
 type ProjectDto = z.infer<typeof Project>;
 
@@ -194,7 +194,7 @@ export function ProjectsDashboard({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Bakery website"
-              className="rounded-card border-border bg-surface w-full border px-3 py-2 text-sm"
+              className={inputClass}
             />
           </label>
           <label className="text-small block space-y-1">
@@ -205,7 +205,7 @@ export function ProjectsDashboard({
               value={clientName}
               onChange={(e) => setClientName(e.target.value)}
               placeholder="Ananya Rao"
-              className="rounded-card border-border bg-surface w-full border px-3 py-2 text-sm"
+              className={inputClass}
             />
           </label>
           <div className="flex justify-end gap-2">

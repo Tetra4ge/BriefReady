@@ -77,7 +77,7 @@ export function Section({
   children: ReactNode;
 }) {
   return (
-    <section className="space-y-3">
+    <section className="rounded-dialog border-border bg-surface space-y-3 border p-6 shadow-sm sm:p-8">
       <h2 className="font-heading text-h2 font-semibold">{title}</h2>
       <span aria-hidden className="bg-brand-yellow block h-1 w-10" />
       {children}
