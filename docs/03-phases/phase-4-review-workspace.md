@@ -2,15 +2,16 @@
 
 # Phase 4 — Review Workspace
 
-| At a glance | |
-|---|---|
-| **Milestones** | Layout and store against sample JSON → two-way highlighting and item cards → live API wiring, guard dialog, overrides and assumptions |
-| **Depends on** | Phase 0 (tokens, contracts, sample results); Phase 1 API for live wiring |
+| At a glance    |                                                                                                                                               |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Milestones** | Layout and store against sample JSON → two-way highlighting and item cards → live API wiring, guard dialog, overrides and assumptions         |
+| **Depends on** | Phase 0 (tokens, contracts, sample results); Phase 1 API for live wiring                                                                      |
 | **Specs used** | [`ui-design-system.md`](../02-technical/ui-design-system.md) sections 2.1–2.6, 2.10, 3, 5; PRD US-01 to US-04, US-07, US-12; TRD section 4.12 |
 
 ## 1. Goal
 
 Turn an AnalysisResult into a clear, fast, accessible review screen where:
+
 - the client's words are on the left and the labelled findings on the right;
 - every finding can be traced to its exact words in one click, in both directions;
 - the user can correct labels or add their own assumptions without blurring what the client actually said.
@@ -32,6 +33,7 @@ Turn an AnalysisResult into a clear, fast, accessible review screen where:
 ## 3. Detailed steps
 
 ### Step 1. Shell and store
+
 1. Build the header, footer and banner components with the design tokens. Banners take a type (rules-only, recorded, demo, non-English, rate-limited) and show the text from the UI spec section 4.
 2. Create the workspace store with these fields:
    - status (idle, analysing, ready, error);
@@ -62,6 +64,7 @@ Turn an AnalysisResult into a clear, fast, accessible review screen where:
 5. Load the Phase 0 sample results through a developer-only query flag, so the UI can be built before the API is stable.
 
 ### Step 2. Layout and states
+
 1. One route with three states.
    - **Input:** the home page from the UI spec section 2.2.
    - **Analysing:** the workspace layout, with the analysing panel on the right.
@@ -72,12 +75,14 @@ Turn an AnalysisResult into a clear, fast, accessible review screen where:
 5. Cancel: pressing New request during analysis aborts the fetch.
 
 ### Step 3. Request viewer and highlighting
+
 1. Render the original text as a sequence of segments built from the sentence index and all spans. The spans are:
    - every evidence span;
    - every rule hit;
    - every tension span.
 
    Split the text at every span boundary, so each segment knows which spans cover it.
+
 2. Show a small sentence number marker ("S3") at the start of each sentence, in secondary colour. It must not be selectable as part of copied text.
 3. Styles:
    - evidence of the selected item: yellow-soft background with a pulse;
@@ -97,6 +102,7 @@ Turn an AnalysisResult into a clear, fast, accessible review screen where:
    - selecting an item scrolls (mock the scroll call).
 
 ### Step 4. Item cards and Review tab
+
 1. **Filter chips** with counts. "All" is the default; filtering never hides tension cards.
 2. **Tension cards** at the top: title, explanation, and two quote chips that select the spans.
 3. **Slot groups** in slot order. The header shows the slot name and the slot's combined label (the weakest of its items).
@@ -117,6 +123,7 @@ Turn an AnalysisResult into a clear, fast, accessible review screen where:
 7. Keyboard: arrow keys move between cards when a card has focus; Enter selects; the menu opens with the menu key or Shift+F10.
 
 ### Step 5. Top bar and guard dialog
+
 1. **Readiness meter:**
    - a segmented bar in proportion (Confirmed, Unclear, Missing);
    - text "{confirmed} of {total} decisions confirmed";
@@ -127,6 +134,7 @@ Turn an AnalysisResult into a clear, fast, accessible review screen where:
 4. **Project-type chips:** type names. When no type was found, show a "Type unknown" chip linked to the `project_type` question.
 
 ### Step 6. Live wiring
+
 1. Replace the sample loading with the real API call. Map ApiError codes to banners or inline messages (TRD section 7).
 2. Show the analysing panel with real step lines (UI spec section 2.3). Phase 6 adds the instant rule preview.
 3. Run the end-to-end smoke test on a preview deploy:
@@ -141,14 +149,14 @@ Turn an AnalysisResult into a clear, fast, accessible review screen where:
 
 ## 4. Behaviour specifications
 
-| Action | Result |
-|---|---|
-| Click an Unclear card for Deadline | Left pane scrolls to "before Christmas", which pulses; the card is outlined |
-| Filter "Missing" | Only Missing slot groups show; tension cards stay; counts unchanged |
-| Override Unclear to Confirmed | Badge changes; "changed by you" and "confirmed by you" shown; readiness +1 |
-| Add assumption "2 revision rounds" on revisions | Violet card in Revisions group; readiness unchanged |
-| New request after edits | Confirmation dialog; on confirm the input state returns with an empty box |
-| Result with rules-only mode | Blue banner above the tabs; everything else works |
+| Action                                          | Result                                                                      |
+| ----------------------------------------------- | --------------------------------------------------------------------------- |
+| Click an Unclear card for Deadline              | Left pane scrolls to "before Christmas", which pulses; the card is outlined |
+| Filter "Missing"                                | Only Missing slot groups show; tension cards stay; counts unchanged         |
+| Override Unclear to Confirmed                   | Badge changes; "changed by you" and "confirmed by you" shown; readiness +1  |
+| Add assumption "2 revision rounds" on revisions | Violet card in Revisions group; readiness unchanged                         |
+| New request after edits                         | Confirmation dialog; on confirm the input state returns with an empty box   |
+| Result with rules-only mode                     | Blue banner above the tabs; everything else works                           |
 
 ## 5. Acceptance criteria
 

@@ -28,7 +28,11 @@ export default function ProjectsPage() {
 
   const api = useMemo(() => createApiV2Client({ getAccessToken }), []);
 
-  const { data: projects = [], isLoading, error } = useQuery({
+  const {
+    data: projects = [],
+    isLoading,
+    error,
+  } = useQuery({
     queryKey: queryKeys.projects(workspaceId),
     queryFn: () =>
       api.request<ProjectDto[]>(`/v1/workspaces/${workspaceId}/projects`),

@@ -23,10 +23,7 @@ const SPEAKER_BADGE: Record<string, string> = {
   unknown: "bg-surface-muted text-text-secondary",
 };
 
-function renderHighlightedText(
-  text: string,
-  highlights: HighlightRange[],
-) {
+function renderHighlightedText(text: string, highlights: HighlightRange[]) {
   if (highlights.length === 0) return text;
   const sorted = [...highlights]
     .filter((h) => h.end > h.start && h.start >= 0)
@@ -102,7 +99,10 @@ export function SourceViewer({
   }
 
   return (
-    <div className="space-y-3" aria-label={`Source viewer: ${source.fileName ?? source.kind}`}>
+    <div
+      className="space-y-3"
+      aria-label={`Source viewer: ${source.fileName ?? source.kind}`}
+    >
       <header className="border-border flex flex-wrap items-center justify-between gap-2 border-b pb-2">
         <div>
           <h3 className="font-heading text-h3 font-semibold">
@@ -120,7 +120,7 @@ export function SourceViewer({
       {source.segments.length === 0 ? (
         <p className="text-small text-text-secondary">
           {source.status === "failed"
-            ? source.failureReason ?? "Extraction failed for this source."
+            ? (source.failureReason ?? "Extraction failed for this source.")
             : "Waiting for segments to be processed."}
         </p>
       ) : (

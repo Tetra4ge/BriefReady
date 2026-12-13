@@ -237,10 +237,7 @@ export function createRealtimeClient(options: RealtimeClientOptions) {
 
   function scheduleReconnect(): void {
     if (closed || reconnectTimer) return;
-    const delay = Math.min(
-      500 * 2 ** reconnectAttempt,
-      maxReconnectDelayMs,
-    );
+    const delay = Math.min(500 * 2 ** reconnectAttempt, maxReconnectDelayMs);
     reconnectAttempt++;
     reconnectTimer = setTimeout(() => {
       reconnectTimer = null;

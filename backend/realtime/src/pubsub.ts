@@ -10,8 +10,14 @@ export type RedisPubClient = {
 export type RedisSubClient = {
   subscribe(channel: string): Promise<unknown>;
   unsubscribe(channel: string): Promise<unknown>;
-  on(event: "message", listener: (channel: string, message: string) => void): unknown;
-  off?(event: "message", listener: (channel: string, message: string) => void): unknown;
+  on(
+    event: "message",
+    listener: (channel: string, message: string) => void,
+  ): unknown;
+  off?(
+    event: "message",
+    listener: (channel: string, message: string) => void,
+  ): unknown;
 };
 
 export type DiffHandler = (diff: RealtimeDiff) => void;
@@ -60,14 +66,19 @@ export function createPubSub(
   }
 
   async function publishDiff(diff: RealtimeDiff): Promise<void> {
-    await pubClient.publish(projectChannel(diff.projectId), JSON.stringify(diff));
+    await pubClient.publish(
+      projectChannel(diff.projectId),
+      JSON.stringify(diff),
+    );
   }
 
   async function close(): Promise<void> {
     const active = [...refCounts.keys()];
     refCounts.clear();
     await Promise.all(
-      active.map((projectId) => subClient.unsubscribe(projectChannel(projectId))),
+      active.map((projectId) =>
+        subClient.unsubscribe(projectChannel(projectId)),
+      ),
     );
     subClient.off?.("message", onMessage);
   }

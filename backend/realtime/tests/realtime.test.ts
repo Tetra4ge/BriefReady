@@ -46,7 +46,10 @@ function createMemoryTicketStore(): TicketStore {
 
 function createMemoryVersionStore(): VersionStore {
   const counters = new Map<string, number>();
-  const sortedSets = new Map<string, Array<{ score: number; member: string }>>();
+  const sortedSets = new Map<
+    string,
+    Array<{ score: number; member: string }>
+  >();
   return {
     async incr(key) {
       const next = (counters.get(key) ?? 0) + 1;

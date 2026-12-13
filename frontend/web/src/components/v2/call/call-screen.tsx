@@ -226,7 +226,9 @@ export function CallScreen({
       await ctx.audioWorklet.addModule("/pcm-worklet.js");
       const source = ctx.createMediaStreamSource(stream);
       const node = new AudioWorkletNode(ctx, "pcm-16k-processor");
-      node.port.onmessage = (e: MessageEvent<{ pcm: ArrayBuffer; rms: number }>) => {
+      node.port.onmessage = (
+        e: MessageEvent<{ pcm: ArrayBuffer; rms: number }>,
+      ) => {
         if (cancelled) return;
         const level = Math.min(100, Math.round(e.data.rms * 300));
         if (channel === "you") setYouLevel(level);
@@ -247,7 +249,8 @@ export function CallScreen({
     }
 
     async function startCapture() {
-      const hasMedia = typeof navigator !== "undefined" && navigator.mediaDevices;
+      const hasMedia =
+        typeof navigator !== "undefined" && navigator.mediaDevices;
       if (!hasMedia) {
         setTabSupported(false);
         setBanner("Browser audio capture is unavailable in this environment.");
@@ -441,7 +444,8 @@ export function CallScreen({
           <div className="flex items-center gap-2">
             <MonitorSpeaker aria-hidden className="size-4" />
             <span className="text-sm font-medium">
-              Client (Meeting tab{!tabSupported || micOnlyMode ? " unavailable" : ""})
+              Client (Meeting tab
+              {!tabSupported || micOnlyMode ? " unavailable" : ""})
             </span>
           </div>
           <div className="flex flex-1 items-center gap-2">

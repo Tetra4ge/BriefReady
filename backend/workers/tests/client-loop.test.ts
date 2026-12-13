@@ -86,14 +86,20 @@ describe("clientLoopWorkflow (Temporal time-skipping)", () => {
       const worker = await Worker.create({
         connection: env.nativeConnection,
         taskQueue: "client-loop-test",
-        workflowsPath: new URL("../src/workflows/client-loop.ts", import.meta.url)
-          .pathname,
+        workflowsPath: new URL(
+          "../src/workflows/client-loop.ts",
+          import.meta.url,
+        ).pathname,
         activities: {
           hasOpenAskFirstQuestions: async () => true,
           draftAndRequestFollowUp: async () => ({
             approvalId: `appr-${++approvalSeq}`,
           }),
-          sendApprovedFollowUp: async ({ approvalId }: { approvalId: string }) => {
+          sendApprovedFollowUp: async ({
+            approvalId,
+          }: {
+            approvalId: string;
+          }) => {
             sent.push(approvalId);
           },
           notifyMaxFollowUpsReached: stopped,

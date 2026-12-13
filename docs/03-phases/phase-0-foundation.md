@@ -2,15 +2,16 @@
 
 # Phase 0 — Foundation
 
-| At a glance | |
-|---|---|
-| **Depends on** | Nothing |
-| **Unblocks** | Every other phase |
+| At a glance    |                                                                                                                                                                      |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Depends on** | Nothing                                                                                                                                                              |
+| **Unblocks**   | Every other phase                                                                                                                                                    |
 | **Specs used** | TRD sections 2, 3, 6, 12, 13; [`data-contracts.md`](../02-technical/data-contracts.md); [`rules-checklists-lexicon.md`](../02-technical/rules-checklists-lexicon.md) |
 
 ## 1. Goal
 
 At the end of this phase there should be:
+
 - a public repository;
 - a running app skeleton deployed to a public URL;
 - automated checks on every push;
@@ -34,11 +35,13 @@ From that point, Phases 1–4 can work in parallel without blocking each other.
 ## 3. Detailed steps
 
 ### Step 1. Create the repository
+
 1. Create the public GitHub repository with a README title line and the MIT licence.
 2. Add a `.gitignore` covering Node, the framework build folder, environment files and editor folders.
 3. Turn on branch protection for `main`: require a pull request and passing checks. Allow admins to bypass only in an emergency (Gate D hotfix).
 
 ### Step 2. Scaffold the app
+
 1. Generate a Next.js app using the official create command, choosing:
    - TypeScript;
    - ESLint;
@@ -48,6 +51,7 @@ From that point, Phases 1–4 can work in parallel without blocking each other.
    - the default import alias.
 
    Check the current create-command options in the Next.js docs; they change between versions.
+
 2. Turn on TypeScript strict mode, plus the options that forbid unused locals and unchecked index access.
 3. Install the libraries from TRD section 2: Zod, Zustand, the Radix packages listed, the Lucide icon package, Vitest and its config helpers, Playwright, and Prettier. Pin exact versions.
 4. Add npm scripts: develop, build, start, lint, type-check, test, test in watch mode, end-to-end test, and evaluate (a placeholder until Phase 7).
@@ -56,6 +60,7 @@ From that point, Phases 1–4 can work in parallel without blocking each other.
 7. Load Poppins and Inter with the framework's font loader in the root layout.
 
 ### Step 3. Write the contracts
+
 1. Create one schema file per group in `src/lib/contracts`: enums, api, text, rules, model-output, items, questions, outputs, config, eval.
 2. Follow [`data-contracts.md`](../02-technical/data-contracts.md) field by field: names, types, required or optional, length limits, enums.
 3. Export the derived types from one index file.
@@ -63,6 +68,7 @@ From that point, Phases 1–4 can work in parallel without blocking each other.
 5. Write the two sample AnalysisResult files by hand, based on `ex-bakery` and `ex-vague`. Validate them with the schema in a unit test, so Phase 4 can rely on them.
 
 ### Step 4. Fill the configuration
+
 1. Create `slots.json`, `checklists.json`, `type-keywords.json`, `lexicon.json`, `date-patterns.json`, `amount-patterns.json`, `question-templates.json` and `examples.json` exactly as in [`rules-checklists-lexicon.md`](../02-technical/rules-checklists-lexicon.md).
 2. Create `app.json` with:
    - input limits: 10 to 6,000;
@@ -82,6 +88,7 @@ From that point, Phases 1–4 can work in parallel without blocking each other.
    - all seven examples are 10–6,000 characters.
 
 ### Step 5. Deploy and automate
+
 1. Link the Vercel project and set the environment variables from TRD section 6 for production and preview.
 2. Add the security headers from TRD section 4.11 in the framework config.
 3. Create the CI workflow: checkout, set up Node (current LTS), install from the lockfile, lint, type-check, unit tests, build.

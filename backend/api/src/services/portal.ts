@@ -1,4 +1,10 @@
-import { approvals, clients, portal, projects, withPortal } from "@briefready/db";
+import {
+  approvals,
+  clients,
+  portal,
+  projects,
+  withPortal,
+} from "@briefready/db";
 import type { QuestionSet } from "@briefready/contracts/v2";
 import type { z } from "zod";
 import { inProject, type Request } from "../context";
@@ -78,10 +84,7 @@ export const regeneratePortalLink = (r: Request, webOrigin: string) =>
     };
   });
 
-export async function getPublicPortal(
-  db: Request["db"],
-  token: string,
-) {
+export async function getPublicPortal(db: Request["db"], token: string) {
   return withPortal(db, async (tx) => {
     const meta = await portal.open(tx, token);
     if (!meta || meta.status === "not_found") {

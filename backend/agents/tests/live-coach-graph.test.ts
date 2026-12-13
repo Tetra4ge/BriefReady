@@ -247,9 +247,9 @@ describe("live coach graph", () => {
     expect(step2.suggestion?.questionId).toBe(QUESTIONS[1]!.id);
 
     // Asking within 60s doesn't re-suggest Q1
-    expect(
-      step2.nextState.lastSuggestedAtByQuestionId[QUESTIONS[0]!.id],
-    ).toBe(1000);
+    expect(step2.nextState.lastSuggestedAtByQuestionId[QUESTIONS[0]!.id]).toBe(
+      1000,
+    );
     expect(4000 - 1000).toBeLessThan(COACH_COOLDOWN_MS);
   });
 

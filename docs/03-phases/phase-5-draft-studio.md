@@ -2,16 +2,17 @@
 
 # Phase 5 — Draft Studio: Questions, Brief, Checklist (named improvement 3)
 
-| At a glance | |
-|---|---|
-| **Milestones** | Ranker, brief, checklist and plain-text copy live by **Gate B** → editing, all copy formats, print and standard terms |
-| **Depends on** | Phases 2 and 3 (final items and tensions), Phase 4 (workspace and store) |
+| At a glance    |                                                                                                                                                                                                                                 |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Milestones** | Ranker, brief, checklist and plain-text copy live by **Gate B** → editing, all copy formats, print and standard terms                                                                                                           |
+| **Depends on** | Phases 2 and 3 (final items and tensions), Phase 4 (workspace and store)                                                                                                                                                        |
 | **Specs used** | TRD sections 4.7–4.9; [`rules-checklists-lexicon.md`](../02-technical/rules-checklists-lexicon.md) sections 7, 8, 10; [`ui-design-system.md`](../02-technical/ui-design-system.md) sections 2.7–2.9, 6; PRD US-05, US-06, US-11 |
 
 ## 1. Goal
 
 Turn the reviewed items into three things the user can send or keep immediately:
-- a **ranked list of client questions**, with the most blocking ones marked *Ask first* and a reason for each, copyable as plain text, Markdown, WhatsApp or email;
+
+- a **ranked list of client questions**, with the most blocking ones marked _Ask first_ and a reason for each, copyable as plain text, Markdown, WhatsApp or email;
 - a **brief** built only from Confirmed facts, with every gap shown honestly as "To be confirmed";
 - a **deliverables checklist** built only from Confirmed facts.
 
@@ -33,6 +34,7 @@ All of it must be editable inline and must update instantly when the user overri
 ## 3. Detailed steps
 
 ### Step 1. Question ranker
+
 1. Build one candidate per slot whose combined label is Unclear or Missing, and one per tension.
 2. Choose the text:
    - the model's question for that slot, if it passes the checks (at most 160 characters, ends with "?", no client quote longer than 60 characters);
@@ -49,6 +51,7 @@ All of it must be editable inline and must update instantly when the user overri
    - no question exists for a Confirmed slot.
 
 ### Step 2. Brief and checklist composers
+
 1. **Brief.** Follow the section layout in [`rules-checklists-lexicon.md`](../02-technical/rules-checklists-lexicon.md) section 8. For each active slot:
    - Confirmed items: join their summaries with "; " as the value. Set `status` to confirmed and list the source item ids;
    - no Confirmed item: the value is "To be confirmed". If the slot has an Unclear item, set `clientWording` to its shortest quote;
@@ -60,6 +63,7 @@ All of it must be editable inline and must update instantly when the user overri
 6. Wire the composers into the server pipeline, and use the same functions in the browser through store selectors with overrides and edits applied.
 
 ### Step 3. Tabs and plain-text copy (Gate B)
+
 1. **Questions tab:**
    - tier headers;
    - numbered rows with question text, `why` line and gap chips (clicking one selects the item in Review);
@@ -74,6 +78,7 @@ All of it must be editable inline and must update instantly when the user overri
 5. Deploy and run the Gate B checks (section 5).
 
 ### Step 4. Editing
+
 1. **Editable text component:**
    - click or Enter to edit;
    - Enter saves (Shift+Enter makes a new line in brief fields);
@@ -91,6 +96,7 @@ All of it must be editable inline and must update instantly when the user overri
 5. When a label override changes the composition, the composer reruns. User edits for fields that still exist are kept. Edits for removed questions are dropped, and the toast says so.
 
 ### Step 5. Copy formats
+
 1. **Formatters**, all pure:
    - **Plain:** section titles in capitals, numbered questions, "To be confirmed" as written.
    - **Markdown:** headings, lists, italics for "To be confirmed".
@@ -111,6 +117,7 @@ All of it must be editable inline and must update instantly when the user overri
 3. Snapshot tests for each formatter on `ex-bakery` and `ex-architect`.
 
 ### Step 6. Standard terms and print
+
 1. **Standard terms dialog** (S-02):
    - list of terms (at most 10, at most 120 characters each);
    - add, edit, delete, reorder;
@@ -122,23 +129,25 @@ All of it must be editable inline and must update instantly when the user overri
 
 ## 4. Behaviour specifications
 
-| Situation | Result |
-|---|---|
-| `ex-bakery` | Ask first includes Deadline ("before Christmas" is a festival date, so Unclear). Budget gets a question only if the model labelled "around 25k" Unclear; the guard neither forces nor blocks that. Pages, Revisions and Domain and hosting appear as questions |
-| `ex-vague` | Ask first: Deliverables, Deadline, Budget (or Project type if no type detected); seven questions visible |
-| User overrides Budget to Confirmed | Budget question disappears; brief Budget field shows the summary with "confirmed by you" |
-| WhatsApp copy on `ex-architect` | Greeting, numbered questions, tension question present, under 1,500 characters or trimmed with the follow-up line |
-| No Confirmed items at all | Brief shows "To be confirmed" everywhere; Checklist empty state; questions still ranked |
-| Standard term "2 revision rounds included" saved | Appears under "Your standard terms"; Revisions field still "To be confirmed" |
+| Situation                                        | Result                                                                                                                                                                                                                                                         |
+| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ex-bakery`                                      | Ask first includes Deadline ("before Christmas" is a festival date, so Unclear). Budget gets a question only if the model labelled "around 25k" Unclear; the guard neither forces nor blocks that. Pages, Revisions and Domain and hosting appear as questions |
+| `ex-vague`                                       | Ask first: Deliverables, Deadline, Budget (or Project type if no type detected); seven questions visible                                                                                                                                                       |
+| User overrides Budget to Confirmed               | Budget question disappears; brief Budget field shows the summary with "confirmed by you"                                                                                                                                                                       |
+| WhatsApp copy on `ex-architect`                  | Greeting, numbered questions, tension question present, under 1,500 characters or trimmed with the follow-up line                                                                                                                                              |
+| No Confirmed items at all                        | Brief shows "To be confirmed" everywhere; Checklist empty state; questions still ranked                                                                                                                                                                        |
+| Standard term "2 revision rounds included" saved | Appears under "Your standard terms"; Revisions field still "To be confirmed"                                                                                                                                                                                   |
 
 ## 5. Acceptance criteria
 
 **Gate B:**
+
 - [ ] Every example produces ranked questions with Ask first, a brief, a checklist and readiness, live on production.
 - [ ] Plain-text copy works for questions and the brief.
 - [ ] The G6 composer test passes.
 
 **Phase complete:**
+
 - [ ] Inline editing, reorder, delete and add work by keyboard and pointer.
 - [ ] All four copy formats produce the snapshot-tested output.
 - [ ] Standard terms persist across reloads and never appear as client evidence.

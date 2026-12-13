@@ -1,9 +1,5 @@
 export type EmailTemplateKind =
-  | "portal_link"
-  | "recap"
-  | "follow_up"
-  | "client_answered"
-  | "member_invite";
+  "portal_link" | "recap" | "follow_up" | "client_answered" | "member_invite";
 
 export type OutgoingEmail = {
   to: string;
@@ -45,7 +41,10 @@ export function renderEmailTemplate(
   const subject = input.subject ?? defaultSubjects[kind];
   const textParts = [input.message];
   if (input.actionUrl) {
-    textParts.push("", `${input.actionLabel ?? "Open link"}: ${input.actionUrl}`);
+    textParts.push(
+      "",
+      `${input.actionLabel ?? "Open link"}: ${input.actionUrl}`,
+    );
   }
   const text = textParts.join("\n");
 

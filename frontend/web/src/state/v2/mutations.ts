@@ -214,7 +214,11 @@ export function useHideItem(deps: ProjectMutationDeps) {
   const key = queryKeys.items(deps.workspaceId, deps.projectId);
 
   return useMutation({
-    mutationFn: (input: { itemId: string; revision: number; hidden: boolean }) =>
+    mutationFn: (input: {
+      itemId: string;
+      revision: number;
+      hidden: boolean;
+    }) =>
       deps.api.hideItem(deps.workspaceId, deps.projectId, input.itemId, {
         revision: input.revision,
         hidden: input.hidden,

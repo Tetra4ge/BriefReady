@@ -75,9 +75,7 @@ export function PortalForm({
         },
       );
       if (!response.ok) {
-        setError(
-          `This link has expired. Ask ${freelancerName} for a new one.`,
-        );
+        setError(`This link has expired. Ask ${freelancerName} for a new one.`);
         return;
       }
       setSubmitted(true);
@@ -123,7 +121,9 @@ export function PortalForm({
               maxLength={MAX_ANSWER_LENGTH}
               disabled={isSkipped || busy}
               value={isSkipped ? "" : value}
-              onChange={(e) => updateAnswer(question.questionId, e.target.value)}
+              onChange={(e) =>
+                updateAnswer(question.questionId, e.target.value)
+              }
               placeholder={
                 isSkipped ? "Skipped for now" : "Write your answer here…"
               }
@@ -135,7 +135,9 @@ export function PortalForm({
               <div className="flex flex-wrap gap-2">
                 <Button
                   disabled={busy}
-                  onClick={() => updateAnswer(question.questionId, "not sure yet")}
+                  onClick={() =>
+                    updateAnswer(question.questionId, "not sure yet")
+                  }
                 >
                   Not sure yet
                 </Button>

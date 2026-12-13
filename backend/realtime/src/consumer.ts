@@ -1,7 +1,4 @@
-import {
-  parseKafkaMessage,
-  type KafkaHeaders,
-} from "@briefready/events";
+import { parseKafkaMessage, type KafkaHeaders } from "@briefready/events";
 import type { Consumer, Kafka } from "kafkajs";
 import { REALTIME_TOPICS, eventToDiff } from "./diff";
 import {

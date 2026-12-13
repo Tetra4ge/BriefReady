@@ -5,6 +5,7 @@
 Phases 0–8 built v1: a stateless tool that turns one pasted request into a verified brief. It works locally, with about 280 tests.
 
 Phases 9–16 turn it into **BriefReady v2**, an event-driven, multi-agent requirements platform:
+
 - projects that remember every source;
 - a real backend (database, API, event bus, durable workflows, workers);
 - a client portal that closes the loop;
@@ -18,14 +19,14 @@ These documents contain **no code**. They describe what to build, in what order,
 
 ## 1. Read these first
 
-| Document | Why |
-|---|---|
-| [ARCHITECTURE-v2](../02-technical/ARCHITECTURE-v2.md) | The whole system: services, agents, real-time design, security |
-| [Decisions (ADRs)](../02-technical/decisions-v2.md) | Why each technology was chosen, including keeping the TypeScript core |
-| [Codebase structure and migration map](../02-technical/codebase-structure-v2.md) | Where every current file moves and where every new part lives |
-| [Data model](../02-technical/data-model-v2.md) | The Postgres schema, row-level security and state machines |
-| [Events](../02-technical/events-v2.md) | The event envelope, topics, catalogue, producer and consumer rules |
-| [Multi-source guard](../02-technical/guard-multisource-spec.md) | G1, G2 and G7 extended; G8–G10 and the reconciler rules R1–R6 |
+| Document                                                                         | Why                                                                   |
+| -------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| [ARCHITECTURE-v2](../02-technical/ARCHITECTURE-v2.md)                            | The whole system: services, agents, real-time design, security        |
+| [Decisions (ADRs)](../02-technical/decisions-v2.md)                              | Why each technology was chosen, including keeping the TypeScript core |
+| [Codebase structure and migration map](../02-technical/codebase-structure-v2.md) | Where every current file moves and where every new part lives         |
+| [Data model](../02-technical/data-model-v2.md)                                   | The Postgres schema, row-level security and state machines            |
+| [Events](../02-technical/events-v2.md)                                           | The event envelope, topics, catalogue, producer and consumer rules    |
+| [Multi-source guard](../02-technical/guard-multisource-spec.md)                  | G1, G2 and G7 extended; G8–G10 and the reconciler rules R1–R6         |
 
 The v1 specs (`TRD.md`, `data-contracts.md`, `assumption-guard-spec.md`, `rules-checklists-lexicon.md`, `llm-prompt-spec.md`, `ui-design-system.md`) stay binding for everything v2 does not change.
 
@@ -37,16 +38,16 @@ The v1 specs (`TRD.md`, `data-contracts.md`, `assumption-guard-spec.md`, `rules-
 
 Eight phases, numbered on from v1's 0–8. Most phases have two or three **parts**: each part keeps its own goal, deliverables, steps, acceptance criteria and exit gate, and the phase is done when all its parts are.
 
-| Phase | Branch | Parts | Round |
-|---|---|---|---|
-| [9 Platform foundation](phase-9-platform-foundation.md) | `phase-9-platform-foundation` | 1 Monorepo restructure · 2 Local platform | 2 |
-| [10 Data model and API](phase-10-data-api.md) | `phase-10-data-api` | 1 Database and domain model · 2 API, authentication and workspaces | 2 |
-| [11 Event pipeline and ingestion](phase-11-events-ingestion.md) | `phase-11-events-ingestion` | 1 Event backbone · 2 Extractor and segmenter | 2 |
-| [12 LLM gateway and agent runtime](phase-12-agent-runtime.md) | `phase-12-agent-runtime` | single part | 2 |
-| [13 Live app and client loop](phase-13-live-app-client-loop.md) | `phase-13-live-app-client-loop` | 1 Realtime gateway and web app v2 · 2 Client portal loop | 2 |
-| [14 Live discovery-call coach](phase-14-live-discovery-call.md) | `phase-14-live-discovery-call` | single part | 3 (improvement 1) |
-| [15 Signed briefs, scope sentinel and memory](phase-15-agreements-memory.md) | `phase-15-agreements-memory` | 1 Brief versions and scope sentinel · 2 Project memory and proposals | 3 (improvements 2 and 3) |
-| [16 Hardening, evaluation and release](phase-16-hardening-evaluation-release.md) | `phase-16-hardening-evaluation-release` | 1 Observability, security, resilience · 2 Evaluation v2 and Trust page · 3 Cloud release and submission | 2 and 3 |
+| Phase                                                                            | Branch                                  | Parts                                                                                                   | Round                    |
+| -------------------------------------------------------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------- | ------------------------ |
+| [9 Platform foundation](phase-9-platform-foundation.md)                          | `phase-9-platform-foundation`           | 1 Monorepo restructure · 2 Local platform                                                               | 2                        |
+| [10 Data model and API](phase-10-data-api.md)                                    | `phase-10-data-api`                     | 1 Database and domain model · 2 API, authentication and workspaces                                      | 2                        |
+| [11 Event pipeline and ingestion](phase-11-events-ingestion.md)                  | `phase-11-events-ingestion`             | 1 Event backbone · 2 Extractor and segmenter                                                            | 2                        |
+| [12 LLM gateway and agent runtime](phase-12-agent-runtime.md)                    | `phase-12-agent-runtime`                | single part                                                                                             | 2                        |
+| [13 Live app and client loop](phase-13-live-app-client-loop.md)                  | `phase-13-live-app-client-loop`         | 1 Realtime gateway and web app v2 · 2 Client portal loop                                                | 2                        |
+| [14 Live discovery-call coach](phase-14-live-discovery-call.md)                  | `phase-14-live-discovery-call`          | single part                                                                                             | 3 (improvement 1)        |
+| [15 Signed briefs, scope sentinel and memory](phase-15-agreements-memory.md)     | `phase-15-agreements-memory`            | 1 Brief versions and scope sentinel · 2 Project memory and proposals                                    | 3 (improvements 2 and 3) |
+| [16 Hardening, evaluation and release](phase-16-hardening-evaluation-release.md) | `phase-16-hardening-evaluation-release` | 1 Observability, security, resilience · 2 Evaluation v2 and Trust page · 3 Cloud release and submission | 2 and 3                  |
 
 ```mermaid
 flowchart LR
@@ -71,6 +72,7 @@ The Round 2 deadline is fixed at **Sun 13 Dec, 10:00**. Round 3 runs from **Wed 
 ### Gate R2-0 — v1 live first (Fri 11 Dec, by 14:00)
 
 Before any v2 work is merged to `main`, finish v1's open items from `docs/round-2-progress.md`:
+
 1. record the example answers with a real key;
 2. deploy;
 3. run the acceptance checklist on production.
@@ -79,16 +81,17 @@ From then on, v1 is the safety net (ADR-007). v2 work happens on phase branches 
 
 ### Round 2 build
 
-| Phase | Window |
-|---|---|
-| 9 Platform foundation | Fri 11:00 – 20:00 (Part 2 from 13:00) |
-| 10 Data model and API | Fri 16:00 – Sat 12:00 (Part 2 from Fri 20:00) |
-| 11 Event pipeline and ingestion | Fri 20:00 – Sat 20:00 (Part 2 from Sat 06:00) |
-| 12 Agent runtime | Sat 06:00 – Sun 00:00 |
-| 13 Live app and client loop | Sat 08:00 – Sun 04:00 (Part 2 from Sat 14:00) |
+| Phase                                                      | Window                                                                                |
+| ---------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| 9 Platform foundation                                      | Fri 11:00 – 20:00 (Part 2 from 13:00)                                                 |
+| 10 Data model and API                                      | Fri 16:00 – Sat 12:00 (Part 2 from Fri 20:00)                                         |
+| 11 Event pipeline and ingestion                            | Fri 20:00 – Sat 20:00 (Part 2 from Sat 06:00)                                         |
+| 12 Agent runtime                                           | Sat 06:00 – Sun 00:00                                                                 |
+| 13 Live app and client loop                                | Sat 08:00 – Sun 04:00 (Part 2 from Sat 14:00)                                         |
 | 16 Round 2 slice: hardening, evaluation, deploy and submit | Evaluation from Fri 15:00; hardening Sat 22:00 – Sun 05:00; release Sun 03:00 – 08:30 |
 
 **Checkpoints:**
+
 - **Sat 12:00 — "spine":** a message added through the API produces events, segments and a persisted analysis visible in the database.
 - **Sat 20:00 — "loop":** the web app shows a project updating live, and a portal answer confirms an item.
 - **Sun 07:00 — code freeze, tag `round-2`:**
@@ -97,6 +100,7 @@ From then on, v1 is the safety net (ADR-007). v2 work happens on phase branches 
   - acceptance checklist passed.
 
 **If behind at the Sat 20:00 checkpoint, cut in this order** (each cut keeps the same contracts, so it can be restored for Round 3):
+
 1. OCR and audio-file extraction (Phase 11 Part 2): keep text messages, PDF and DOCX.
 2. Debezium (Phase 11 Part 1): run the polling relay.
 3. The follow-up workflow (Phase 13 Part 2): keep portal links.
@@ -106,11 +110,11 @@ Never cut the guard, row-level security, idempotent consumers or Quick analyse.
 
 ### Between rounds and Round 3
 
-| Phase | Window |
-|---|---|
-| 14 Live call (improvement 1) | Sun 13 Dec 12:00 – Tue 15 Dec 20:00 |
-| 15 Agreements and memory (improvements 2 and 3) | Mon 14 Dec – Thu 17 Dec 12:00 (parts in parallel) |
-| 16 Round 3 slice: chaos and load tests, improvement metrics, final release | Mon 14 Dec – Fri 18 Dec 09:30 |
+| Phase                                                                      | Window                                            |
+| -------------------------------------------------------------------------- | ------------------------------------------------- |
+| 14 Live call (improvement 1)                                               | Sun 13 Dec 12:00 – Tue 15 Dec 20:00               |
+| 15 Agreements and memory (improvements 2 and 3)                            | Mon 14 Dec – Thu 17 Dec 12:00 (parts in parallel) |
+| 16 Round 3 slice: chaos and load tests, improvement metrics, final release | Mon 14 Dec – Fri 18 Dec 09:30                     |
 
 Code freeze for Round 3 is Fri 18 Dec 06:00.
 
@@ -133,6 +137,7 @@ This choice is the team's. Confirm it against the full requirements in the offic
 ## 5. Rules of the v2 build
 
 All rules in `CLAUDE.md` still apply:
+
 - branch per phase, named by its technical name, with commits prefixed by it;
 - the test is written before the code;
 - no test calls a real model;

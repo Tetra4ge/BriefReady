@@ -379,8 +379,10 @@ export function guardSourceFindings(
           : undefined;
       const inQuestionOnly =
         prevQuestion !== undefined &&
-        unsupportedClaim(prop.summary, `${combinedSupport} ${prevQuestion.text}`) ===
-          null;
+        unsupportedClaim(
+          prop.summary,
+          `${combinedSupport} ${prevQuestion.text}`,
+        ) === null;
 
       if (inQuestionOnly) {
         label = "unclear";

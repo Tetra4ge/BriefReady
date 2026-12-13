@@ -37,40 +37,40 @@ This document defines how BriefReady is built: architecture, stack, repository s
 
 ### 1.2 Layers
 
-| Layer | Runs on | Responsibility |
-|---|---|---|
-| Presentation | Browser | Input, analysing state, review workspace, draft studio, Trust page, How-it-works page |
-| Client state | Browser | Current request, analysis result, user edits, overrides, assumptions, standard terms |
-| API | Server (serverless function) | Validate request, apply rate limit, run the pipeline, return the result |
-| Pipeline (orchestrator) | Server | Calls the modules in order, measures timings, decides between full and rules-only mode |
-| Normaliser and indexer | Server + browser | Freeze the original text, build the normalised copy, the index map and the sentence index |
-| Rules engine | Server + browser | Vague terms, dates, amounts, project-type hints, with exact positions |
-| LLM layer | Server | Prompt builder, provider adapter, response parsing and schema validation |
-| Trust layer | Server | Assumption Guard (G1–G7), gap engine, consistency checker |
-| Output layer | Server + browser | Question ranker, brief composer, checklist composer, readiness, copy formatters |
-| Configuration | Bundled JSON | Checklists, slots, weights, lexicon, patterns, question templates, examples |
-| Evaluation | Developer machine and CI | Test set, runner, metrics files consumed by the Trust page |
+| Layer                   | Runs on                      | Responsibility                                                                            |
+| ----------------------- | ---------------------------- | ----------------------------------------------------------------------------------------- |
+| Presentation            | Browser                      | Input, analysing state, review workspace, draft studio, Trust page, How-it-works page     |
+| Client state            | Browser                      | Current request, analysis result, user edits, overrides, assumptions, standard terms      |
+| API                     | Server (serverless function) | Validate request, apply rate limit, run the pipeline, return the result                   |
+| Pipeline (orchestrator) | Server                       | Calls the modules in order, measures timings, decides between full and rules-only mode    |
+| Normaliser and indexer  | Server + browser             | Freeze the original text, build the normalised copy, the index map and the sentence index |
+| Rules engine            | Server + browser             | Vague terms, dates, amounts, project-type hints, with exact positions                     |
+| LLM layer               | Server                       | Prompt builder, provider adapter, response parsing and schema validation                  |
+| Trust layer             | Server                       | Assumption Guard (G1–G7), gap engine, consistency checker                                 |
+| Output layer            | Server + browser             | Question ranker, brief composer, checklist composer, readiness, copy formatters           |
+| Configuration           | Bundled JSON                 | Checklists, slots, weights, lexicon, patterns, question templates, examples               |
+| Evaluation              | Developer machine and CI     | Test set, runner, metrics files consumed by the Trust page                                |
 
 ### 1.3 Request lifecycle (one analysis)
 
-| Step | Module | Input | Output |
-|---|---|---|---|
-| 1 | API route | HTTP body | Validated AnalyzeRequest or an error response |
-| 2 | Rate limiter | Client IP | Allow or 429 |
-| 3 | Normaliser | Raw text | NormalisedText (original, normalised, index map) |
-| 4 | Sentence indexer | NormalisedText | SentenceIndex (numbered sentences with positions) |
-| 5 | Rules engine | Original text, sentences | RuleHits (vague terms, dates, amounts) and type hints |
-| 6 | Checklist resolver | Type hints | Candidate active checklist (final after model types) |
-| 7 | Prompt builder | Sentences, rule hits, candidate checklist | Provider request |
-| 8 | LLM adapter | Provider request | Raw JSON text, or a provider error |
-| 9 | Response parser | Raw JSON | ModelOutput (schema-valid), or a parse error that triggers one retry, then rules-only |
-| 10 | Checklist resolver | Model project types plus hints | Final active checklist |
-| 11 | Assumption Guard | ModelOutput, original text, sentences, rule hits, active checklist | Guarded items, guard report |
-| 12 | Gap engine | Guarded items, active checklist | Items with full slot coverage |
-| 13 | Consistency checker | Items, rule hits | Tensions |
-| 14 | Question ranker | Items, tensions, model question texts, templates, weights | Ranked questions |
-| 15 | Composers | Items | Brief, checklist, readiness |
-| 16 | API route | All of the above | AnalysisResult JSON |
+| Step | Module              | Input                                                              | Output                                                                                |
+| ---- | ------------------- | ------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| 1    | API route           | HTTP body                                                          | Validated AnalyzeRequest or an error response                                         |
+| 2    | Rate limiter        | Client IP                                                          | Allow or 429                                                                          |
+| 3    | Normaliser          | Raw text                                                           | NormalisedText (original, normalised, index map)                                      |
+| 4    | Sentence indexer    | NormalisedText                                                     | SentenceIndex (numbered sentences with positions)                                     |
+| 5    | Rules engine        | Original text, sentences                                           | RuleHits (vague terms, dates, amounts) and type hints                                 |
+| 6    | Checklist resolver  | Type hints                                                         | Candidate active checklist (final after model types)                                  |
+| 7    | Prompt builder      | Sentences, rule hits, candidate checklist                          | Provider request                                                                      |
+| 8    | LLM adapter         | Provider request                                                   | Raw JSON text, or a provider error                                                    |
+| 9    | Response parser     | Raw JSON                                                           | ModelOutput (schema-valid), or a parse error that triggers one retry, then rules-only |
+| 10   | Checklist resolver  | Model project types plus hints                                     | Final active checklist                                                                |
+| 11   | Assumption Guard    | ModelOutput, original text, sentences, rule hits, active checklist | Guarded items, guard report                                                           |
+| 12   | Gap engine          | Guarded items, active checklist                                    | Items with full slot coverage                                                         |
+| 13   | Consistency checker | Items, rule hits                                                   | Tensions                                                                              |
+| 14   | Question ranker     | Items, tensions, model question texts, templates, weights          | Ranked questions                                                                      |
+| 15   | Composers           | Items                                                              | Brief, checklist, readiness                                                           |
+| 16   | API route           | All of the above                                                   | AnalysisResult JSON                                                                   |
 
 In rules-only mode, steps 7–9 are skipped, and step 11 runs with an empty ModelOutput (only rule-hit Unclear items and gap-engine Missing items are produced).
 
@@ -78,23 +78,23 @@ In rules-only mode, steps 7–9 are skipped, and step 11 runs with an empty Mode
 
 ## 2. Technology stack
 
-| Concern | Choice | Notes |
-|---|---|---|
-| Language | TypeScript in strict mode | One language end to end |
-| Framework | Next.js, current stable major, App Router, `src` directory | UI and API in one repository; serverless route keeps the key private |
-| Styling | Tailwind CSS | Design tokens from [`ui-design-system.md`](ui-design-system.md) set in the Tailwind theme |
-| Accessible primitives | Radix UI (Tabs, Dialog, Tooltip, Dropdown Menu, Toggle Group) | Keyboard and screen-reader support built in |
-| Icons | Lucide icon set | Consistent line icons |
-| Fonts | Poppins (headings) and Inter (body) through the framework's font loader | Self-hosted at build time, no layout shift |
-| Client state | One small store library (Zustand) | Single store, selectors per component |
-| Validation | Zod | Runtime schemas for API input, model output and API output; types derived from schemas |
-| LLM provider | Groq, model `openai/gpt-oss-120b`, called with `fetch` | Free tier available; strict structured JSON output; model name set by environment variable |
-| Unit and integration tests | Vitest | Pure modules and the route with a mocked adapter |
-| End-to-end tests | Playwright | Smoke tests on the deployed preview |
-| Lint and format | ESLint (framework config) and Prettier | Run in CI |
-| Package manager | npm | One lockfile committed |
-| Hosting | Vercel | Git-based deploys, a preview per pull request, environment variables per environment |
-| CI | GitHub Actions | Lint, type-check, unit tests and the evaluation smoke run on every push |
+| Concern                    | Choice                                                                  | Notes                                                                                      |
+| -------------------------- | ----------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| Language                   | TypeScript in strict mode                                               | One language end to end                                                                    |
+| Framework                  | Next.js, current stable major, App Router, `src` directory              | UI and API in one repository; serverless route keeps the key private                       |
+| Styling                    | Tailwind CSS                                                            | Design tokens from [`ui-design-system.md`](ui-design-system.md) set in the Tailwind theme  |
+| Accessible primitives      | Radix UI (Tabs, Dialog, Tooltip, Dropdown Menu, Toggle Group)           | Keyboard and screen-reader support built in                                                |
+| Icons                      | Lucide icon set                                                         | Consistent line icons                                                                      |
+| Fonts                      | Poppins (headings) and Inter (body) through the framework's font loader | Self-hosted at build time, no layout shift                                                 |
+| Client state               | One small store library (Zustand)                                       | Single store, selectors per component                                                      |
+| Validation                 | Zod                                                                     | Runtime schemas for API input, model output and API output; types derived from schemas     |
+| LLM provider               | Groq, model `openai/gpt-oss-120b`, called with `fetch`                  | Free tier available; strict structured JSON output; model name set by environment variable |
+| Unit and integration tests | Vitest                                                                  | Pure modules and the route with a mocked adapter                                           |
+| End-to-end tests           | Playwright                                                              | Smoke tests on the deployed preview                                                        |
+| Lint and format            | ESLint (framework config) and Prettier                                  | Run in CI                                                                                  |
+| Package manager            | npm                                                                     | One lockfile committed                                                                     |
+| Hosting                    | Vercel                                                                  | Git-based deploys, a preview per pull request, environment variables per environment       |
+| CI                         | GitHub Actions                                                          | Lint, type-check, unit tests and the evaluation smoke run on every push                    |
 
 Each library gets one line in `docs/disclosures.md` with its licence.
 
@@ -200,6 +200,7 @@ Each module below lists its responsibility, inputs, outputs and the rules it mus
 ### 4.1 `lib/text`: normaliser and sentence indexer
 
 **Normaliser.**
+
 - Input: raw request text.
 - Output: NormalisedText.
 - The original text is kept exactly as received, except that line endings are unified to a single newline character before anything else (this unified version becomes the "original" for all positions).
@@ -213,6 +214,7 @@ Each module below lists its responsibility, inputs, outputs and the rules it mus
 - Must be pure and deterministic. Unit tests cover curly quotes, emoji, Hindi characters, repeated spaces, tabs and Windows line endings.
 
 **Sentence indexer.**
+
 - Input: original text.
 - Output: SentenceIndex. Sentences are numbered from 1, each with start and end positions in the original.
 - Boundaries:
@@ -371,15 +373,15 @@ Specified completely in [`assumption-guard-spec.md`](assumption-guard-spec.md). 
 
 ### 5.1 POST `/api/analyze`
 
-| Aspect | Specification |
-|---|---|
-| Request body | AnalyzeRequest: `text` (string, required), `standardTerms` (array of strings, optional), `exampleId` (string, optional), `demo` (`guard` or absent) |
-| Success | 200 with AnalysisResult |
-| Degraded success | 200 with AnalysisResult, `meta.mode = rules-only` and `meta.degradedReason` set |
-| Validation error | 400 with ApiError `EMPTY_INPUT`, `TOO_SHORT`, `TOO_LONG` or `INVALID_BODY` |
-| Rate limited | 429 with ApiError `RATE_LIMITED` and a retry-after value in seconds |
-| Unexpected error | 500 with ApiError `INTERNAL` and an error id (the id is logged, the text is not) |
-| Caching | No caching headers; the response must not be stored by intermediaries |
+| Aspect           | Specification                                                                                                                                       |
+| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Request body     | AnalyzeRequest: `text` (string, required), `standardTerms` (array of strings, optional), `exampleId` (string, optional), `demo` (`guard` or absent) |
+| Success          | 200 with AnalysisResult                                                                                                                             |
+| Degraded success | 200 with AnalysisResult, `meta.mode = rules-only` and `meta.degradedReason` set                                                                     |
+| Validation error | 400 with ApiError `EMPTY_INPUT`, `TOO_SHORT`, `TOO_LONG` or `INVALID_BODY`                                                                          |
+| Rate limited     | 429 with ApiError `RATE_LIMITED` and a retry-after value in seconds                                                                                 |
+| Unexpected error | 500 with ApiError `INTERNAL` and an error id (the id is logged, the text is not)                                                                    |
+| Caching          | No caching headers; the response must not be stored by intermediaries                                                                               |
 
 ### 5.2 GET `/api/health`
 
@@ -389,14 +391,14 @@ Returns status `ok`, the app version, the prompt version and the model name in u
 
 ## 6. Configuration and environment
 
-| Variable | Where | Purpose |
-|---|---|---|
-| `GROQ_API_KEY` | Server only | Provider key; never exposed to the browser |
-| `GROQ_MODEL` | Server only | Model name; default set in `app.json` |
-| `LLM_TIMEOUT_MS` | Server only | Overrides the default 25,000 |
-| `RATE_LIMIT_PER_10_MIN` | Server only | Overrides the default 10 |
-| `FORCE_RULES_ONLY` | Server only | When `true`, skips the provider (used to test the fallback and as an emergency switch during judging) |
-| `NEXT_PUBLIC_APP_VERSION` | Public | Shown in the footer and on the Trust page |
+| Variable                  | Where       | Purpose                                                                                               |
+| ------------------------- | ----------- | ----------------------------------------------------------------------------------------------------- |
+| `GROQ_API_KEY`            | Server only | Provider key; never exposed to the browser                                                            |
+| `GROQ_MODEL`              | Server only | Model name; default set in `app.json`                                                                 |
+| `LLM_TIMEOUT_MS`          | Server only | Overrides the default 25,000                                                                          |
+| `RATE_LIMIT_PER_10_MIN`   | Server only | Overrides the default 10                                                                              |
+| `FORCE_RULES_ONLY`        | Server only | When `true`, skips the provider (used to test the fallback and as an emergency switch during judging) |
+| `NEXT_PUBLIC_APP_VERSION` | Public      | Shown in the footer and on the Trust page                                                             |
 
 `app.json` holds: input limits, timeouts, the output token cap, question tier sizes, the default visible question count, the prompt version, and feature flags for each Should feature, so any of them can be switched off without a code change.
 
@@ -404,17 +406,17 @@ Returns status `ok`, the app version, the prompt version and the model name in u
 
 ## 7. Error handling model
 
-| Situation | User sees | System does |
-|---|---|---|
-| Empty or too short input | Inline message under the box | No request sent |
-| Too long input | Inline message with the character count | No request sent |
-| Rate limited | Banner: "Too many analyses in a short time. Try again in N seconds." | Returns 429 |
-| Provider timeout or unavailable | Result with the rules-only banner | Logs code and duration only |
-| Model output invalid twice | Result with the rules-only banner | Logs code only |
-| Example request and provider down | Result with the "Recorded AI output" banner | Uses the recorded fixture |
-| Network failure in browser | Inline error with a Retry button | Keeps the pasted text |
-| Unexpected server error | Banner with the error id and Retry | Logs id, code and stack trace, without text |
-| Non-English text detected | Warning above the result: "Works best with English requests" | Analysis proceeds |
+| Situation                         | User sees                                                            | System does                                 |
+| --------------------------------- | -------------------------------------------------------------------- | ------------------------------------------- |
+| Empty or too short input          | Inline message under the box                                         | No request sent                             |
+| Too long input                    | Inline message with the character count                              | No request sent                             |
+| Rate limited                      | Banner: "Too many analyses in a short time. Try again in N seconds." | Returns 429                                 |
+| Provider timeout or unavailable   | Result with the rules-only banner                                    | Logs code and duration only                 |
+| Model output invalid twice        | Result with the rules-only banner                                    | Logs code only                              |
+| Example request and provider down | Result with the "Recorded AI output" banner                          | Uses the recorded fixture                   |
+| Network failure in browser        | Inline error with a Retry button                                     | Keeps the pasted text                       |
+| Unexpected server error           | Banner with the error id and Retry                                   | Logs id, code and stack trace, without text |
+| Non-English text detected         | Warning above the result: "Works best with English requests"         | Analysis proceeds                           |
 
 Language detection: if more than 30% of letters are outside the Latin script, the warning shows. This is a heuristic, documented as such.
 
@@ -437,14 +439,14 @@ Language detection: if more than 30% of letters are outside the Latin script, th
 
 ## 9. Performance budgets
 
-| Item | Budget |
-|---|---|
-| Rules engine (6,000 characters) | under 20 ms |
-| Guard, gap engine, ranker and composers combined | under 50 ms |
-| LLM call | median under 8 s, hard timeout 25 s |
-| Total analysis (server) | median under 10 s |
-| Home page JavaScript | keep it lean: no heavy libraries on the home route |
-| Re-composition after an edit (browser) | under 16 ms, so typing never lags |
+| Item                                             | Budget                                             |
+| ------------------------------------------------ | -------------------------------------------------- |
+| Rules engine (6,000 characters)                  | under 20 ms                                        |
+| Guard, gap engine, ranker and composers combined | under 50 ms                                        |
+| LLM call                                         | median under 8 s, hard timeout 25 s                |
+| Total analysis (server)                          | median under 10 s                                  |
+| Home page JavaScript                             | keep it lean: no heavy libraries on the home route |
+| Re-composition after an edit (browser)           | under 16 ms, so typing never lags                  |
 
 ---
 

@@ -75,8 +75,7 @@ describe("createApprovalDecidedConsumer", () => {
         workspace_id: WORKSPACE_ID,
         occurred_at: "2026-12-12T12:00:00.000Z",
         actor: { kind: "user", id: WORKSPACE_ID },
-        trace_parent:
-          "00-00000000000000000000000000000000-0000000000000001-01",
+        trace_parent: "00-00000000000000000000000000000000-0000000000000001-01",
         payload: {},
       },
       eventType: "approval.decided",

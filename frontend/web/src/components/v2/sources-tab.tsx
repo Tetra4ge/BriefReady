@@ -1,6 +1,10 @@
 "use client";
 
-import type { Source, SourceDetail, SourceStatus } from "@briefready/contracts/v2";
+import type {
+  Source,
+  SourceDetail,
+  SourceStatus,
+} from "@briefready/contracts/v2";
 import type { z } from "zod";
 import { cx } from "@/components/ui/ui";
 import { SourceViewer, type HighlightRange } from "./source-viewer";

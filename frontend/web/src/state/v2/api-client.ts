@@ -179,10 +179,7 @@ export function createApiV2Client(options: ApiClientOptions) {
         { method: "POST", body: { questionIds } },
       ),
 
-    quickImport: (
-      workspaceId: string,
-      body: z.infer<typeof QuickImport>,
-    ) =>
+    quickImport: (workspaceId: string, body: z.infer<typeof QuickImport>) =>
       request<z.infer<typeof QuickImportResult>>(
         `/v1/workspaces/${workspaceId}/quick-import`,
         { method: "POST", body },

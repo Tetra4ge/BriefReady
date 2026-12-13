@@ -14,26 +14,26 @@ The application code, tests and much of the repository documentation were writte
 
 ## Libraries
 
-| Library | Licence | Use |
-|---|---|---|
-| Next.js, React, React DOM | MIT | App framework and screens |
-| Radix UI (dialog, dropdown menu, tabs, toggle group, tooltip) | MIT | Accessible controls |
-| Zod | MIT | Data validation |
-| Zustand | MIT | Client state |
-| TanStack Query | MIT | Server-state caching and optimistic mutations (v2 web app) |
-| Lucide | ISC | Icons |
-| Tailwind CSS | MIT | Styling |
-| TypeScript, Playwright | Apache-2.0 | Development and testing |
-| Vitest, Vite, ESLint, Prettier, type packages | MIT | Development and testing |
-| @axe-core/playwright | MPL-2.0 | Accessibility checks, testing only |
-| Fastify and its CORS, Helmet and Swagger plugins, fastify-type-provider-zod, openapi-types | MIT | HTTP API |
-| Kysely, kysely-codegen, node-postgres | MIT | Database access |
-| jose, @supabase/ssr, supabase-js, Supabase CLI | MIT | Sign-in and local platform |
-| ioredis, KafkaJS, Temporal SDK (`client`, `worker`, `workflow`, `activity`) | MIT | Rate limits, event bus, and durable workflows |
-| ws | MIT | Realtime WebSocket gateway (`backend/realtime`) |
-| OpenTelemetry API | Apache-2.0 | Tracing |
-| Python extractor (`pydantic`, `pypdf`, `python-docx`, `Pillow`, `httpx`, `kafka-python-ng`) | MIT / BSD / Apache-2.0 | File and audio extraction |
-| tsx, Turborepo | MIT | Running and building |
+| Library                                                                                     | Licence                | Use                                                        |
+| ------------------------------------------------------------------------------------------- | ---------------------- | ---------------------------------------------------------- |
+| Next.js, React, React DOM                                                                   | MIT                    | App framework and screens                                  |
+| Radix UI (dialog, dropdown menu, tabs, toggle group, tooltip)                               | MIT                    | Accessible controls                                        |
+| Zod                                                                                         | MIT                    | Data validation                                            |
+| Zustand                                                                                     | MIT                    | Client state                                               |
+| TanStack Query                                                                              | MIT                    | Server-state caching and optimistic mutations (v2 web app) |
+| Lucide                                                                                      | ISC                    | Icons                                                      |
+| Tailwind CSS                                                                                | MIT                    | Styling                                                    |
+| TypeScript, Playwright                                                                      | Apache-2.0             | Development and testing                                    |
+| Vitest, Vite, ESLint, Prettier, type packages                                               | MIT                    | Development and testing                                    |
+| @axe-core/playwright                                                                        | MPL-2.0                | Accessibility checks, testing only                         |
+| Fastify and its CORS, Helmet and Swagger plugins, fastify-type-provider-zod, openapi-types  | MIT                    | HTTP API                                                   |
+| Kysely, kysely-codegen, node-postgres                                                       | MIT                    | Database access                                            |
+| jose, @supabase/ssr, supabase-js, Supabase CLI                                              | MIT                    | Sign-in and local platform                                 |
+| ioredis, KafkaJS, Temporal SDK (`client`, `worker`, `workflow`, `activity`)                 | MIT                    | Rate limits, event bus, and durable workflows              |
+| ws                                                                                          | MIT                    | Realtime WebSocket gateway (`backend/realtime`)            |
+| OpenTelemetry API                                                                           | Apache-2.0             | Tracing                                                    |
+| Python extractor (`pydantic`, `pypdf`, `python-docx`, `Pillow`, `httpx`, `kafka-python-ng`) | MIT / BSD / Apache-2.0 | File and audio extraction                                  |
+| tsx, Turborepo                                                                              | MIT                    | Running and building                                       |
 
 The local platform runs Supabase (Postgres, Auth, Storage), Redpanda, Debezium, Temporal, Redis, the OpenTelemetry collector and Jaeger as containers, each under its own licence. Redpanda uses the Business Source Licence.
 

@@ -184,9 +184,7 @@ export function ApprovalsInbox({
                     <Button
                       disabled={isBusy}
                       onClick={() =>
-                        isEditing
-                          ? setEditingId(null)
-                          : startEdit(approval)
+                        isEditing ? setEditingId(null) : startEdit(approval)
                       }
                     >
                       <Edit3 aria-hidden className="size-4" />

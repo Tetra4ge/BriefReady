@@ -32,9 +32,7 @@ const activities = proxyActivities<{
  * 3. Creates approval drafts for the recap email and remaining Ask-first portal link.
  * 4. Deletes stored call audio unless workspace retention keeps it.
  */
-export async function callWrapUpWorkflow(
-  input: CallWrapUpInput,
-): Promise<{
+export async function callWrapUpWorkflow(input: CallWrapUpInput): Promise<{
   recapApprovalId: string;
   portalApprovalId: string | null;
   deletedAudioCount: number;

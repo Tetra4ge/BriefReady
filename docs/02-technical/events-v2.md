@@ -10,17 +10,17 @@ Binding specification for `backend/events`, the Redpanda topics and every produc
 
 Every event has the same envelope. The payload shape depends on the event type.
 
-| Field | Type | Rules |
-|---|---|---|
-| event_id | uuid | the outbox row id; globally unique |
-| event_type | text | from the catalogue below, for example `source.ingested` |
-| schema_version | integer | starts at 1; increment on any payload change |
-| project_id | uuid | also the partition key |
-| workspace_id | uuid | |
-| occurred_at | timestamp | when the transaction committed |
-| actor | object: kind (user, agent, system, client), id | |
-| trace_parent | text | trace context, so traces continue across services |
-| payload | object | validated against the event's schema |
+| Field          | Type                                           | Rules                                                   |
+| -------------- | ---------------------------------------------- | ------------------------------------------------------- |
+| event_id       | uuid                                           | the outbox row id; globally unique                      |
+| event_type     | text                                           | from the catalogue below, for example `source.ingested` |
+| schema_version | integer                                        | starts at 1; increment on any payload change            |
+| project_id     | uuid                                           | also the partition key                                  |
+| workspace_id   | uuid                                           |                                                         |
+| occurred_at    | timestamp                                      | when the transaction committed                          |
+| actor          | object: kind (user, agent, system, client), id |                                                         |
+| trace_parent   | text                                           | trace context, so traces continue across services       |
+| payload        | object                                         | validated against the event's schema                    |
 
 Payloads carry **ids and small facts, never client text**. Consumers read text from the database. This keeps client content out of the log and keeps events small.
 
@@ -28,15 +28,15 @@ Payloads carry **ids and small facts, never client text**. Consumers read text f
 
 ## 2. Topics
 
-| Topic | Event families | Partitions (start) | Retention |
-|---|---|---|---|
-| `br.sources` | source.* | 6 | 7 days |
-| `br.calls` | call.* | 6 | 1 day |
-| `br.analysis` | analysis.*, items.*, questions.*, tensions.* | 6 | 7 days |
-| `br.client` | portal.*, approval.* | 3 | 7 days |
-| `br.briefs` | brief.*, changerequest.* | 3 | 30 days |
-| `br.system` | retention.*, evaluation.* | 1 | 7 days |
-| `<topic>.dlq` | failed deliveries for each topic | same as source | 30 days |
+| Topic         | Event families                               | Partitions (start) | Retention |
+| ------------- | -------------------------------------------- | ------------------ | --------- |
+| `br.sources`  | source.*                                     | 6                  | 7 days    |
+| `br.calls`    | call.*                                       | 6                  | 1 day     |
+| `br.analysis` | analysis._, items._, questions._, tensions._ | 6                  | 7 days    |
+| `br.client`   | portal._, approval._                         | 3                  | 7 days    |
+| `br.briefs`   | brief._, changerequest._                     | 3                  | 30 days   |
+| `br.system`   | retention._, evaluation._                    | 1                  | 7 days    |
+| `<topic>.dlq` | failed deliveries for each topic             | same as source     | 30 days   |
 
 - **Key:** project id, so all events for one project are ordered.
 - **Partitions:** the counts are starting values; check Redpanda's current guidance before changing them.
@@ -45,32 +45,32 @@ Payloads carry **ids and small facts, never client text**. Consumers read text f
 
 ## 3. Catalogue
 
-| Event | Producer | Payload (ids and facts) | Consumers and effect |
-|---|---|---|---|
-| `source.created` | API (message, file confirm, email), portal service, call service | source id, kind, author | **extractor router**: text sources go straight to the segmenter; files and audio go to the Python extractor |
-| `source.extracted` | Python extractor | source id, page count, language guess, confidence summary | **segmenter activity**: segments, rule hits → `source.ingested` |
-| `source.ingested` | segmenter | source id, segment count, rule-hit count | **analysis starter**: starts the analysis agent run for the project (debounced per project, see section 5) |
-| `source.failed` | extractor or segmenter | source id, stage, reason code | realtime push; source shows "failed" with retry |
-| `call.started` | call service | call id | realtime push |
-| `call.segment.final` | STT bridge | call id, segment id, speaker | **live coach** (in-process for latency; the event is for audit and replay), realtime push |
-| `call.ended` | call service | call id, duration | **wrap-up workflow** |
-| `analysis.started` | agent runtime | run id, graph | realtime push (timeline) |
-| `analysis.step` | agent runtime | run id, node, duration, guard counts | realtime push (timeline) |
-| `analysis.completed` | agent runtime | run id, item changes count, question changes count | realtime push |
-| `items.changed` | agent runtime, API (user edits) | item ids with old and new label | composer (brief, readiness), question planner (if not already in the run), scope sentinel (if signed), realtime push |
-| `questions.replanned` | agent runtime | question ids in order | realtime push |
-| `tensions.changed` | agent runtime | tension ids | realtime push |
-| `approval.requested` | agent runtime, API | approval id, kind | realtime push, optional notification to the user |
-| `approval.decided` | API | approval id, decision | the waiting workflow (signal), realtime push |
-| `portal.opened` | portal service | link id | realtime push ("client opened your questions") |
-| `portal.submitted` | portal service | link id, answer count, source id | source pipeline (the answers already exist as a Source), client loop workflow (signal), realtime push |
-| `brief.version.created` | composer | version number | realtime push |
-| `brief.sent` | API | version number, link id | realtime push |
-| `brief.signed` | portal service | version number | scope sentinel armed, notification, realtime push |
-| `changerequest.raised` | scope sentinel | change request id, kind, slot | approval request, realtime push |
-| `changerequest.decided` | API | id, decision | composer (new draft if accepted), realtime push |
-| `retention.due` | scheduler | workspace id | retention workflow |
-| `evaluation.completed` | nightly evaluation | result file id | Trust page cache refresh |
+| Event                   | Producer                                                         | Payload (ids and facts)                                   | Consumers and effect                                                                                                 |
+| ----------------------- | ---------------------------------------------------------------- | --------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `source.created`        | API (message, file confirm, email), portal service, call service | source id, kind, author                                   | **extractor router**: text sources go straight to the segmenter; files and audio go to the Python extractor          |
+| `source.extracted`      | Python extractor                                                 | source id, page count, language guess, confidence summary | **segmenter activity**: segments, rule hits → `source.ingested`                                                      |
+| `source.ingested`       | segmenter                                                        | source id, segment count, rule-hit count                  | **analysis starter**: starts the analysis agent run for the project (debounced per project, see section 5)           |
+| `source.failed`         | extractor or segmenter                                           | source id, stage, reason code                             | realtime push; source shows "failed" with retry                                                                      |
+| `call.started`          | call service                                                     | call id                                                   | realtime push                                                                                                        |
+| `call.segment.final`    | STT bridge                                                       | call id, segment id, speaker                              | **live coach** (in-process for latency; the event is for audit and replay), realtime push                            |
+| `call.ended`            | call service                                                     | call id, duration                                         | **wrap-up workflow**                                                                                                 |
+| `analysis.started`      | agent runtime                                                    | run id, graph                                             | realtime push (timeline)                                                                                             |
+| `analysis.step`         | agent runtime                                                    | run id, node, duration, guard counts                      | realtime push (timeline)                                                                                             |
+| `analysis.completed`    | agent runtime                                                    | run id, item changes count, question changes count        | realtime push                                                                                                        |
+| `items.changed`         | agent runtime, API (user edits)                                  | item ids with old and new label                           | composer (brief, readiness), question planner (if not already in the run), scope sentinel (if signed), realtime push |
+| `questions.replanned`   | agent runtime                                                    | question ids in order                                     | realtime push                                                                                                        |
+| `tensions.changed`      | agent runtime                                                    | tension ids                                               | realtime push                                                                                                        |
+| `approval.requested`    | agent runtime, API                                               | approval id, kind                                         | realtime push, optional notification to the user                                                                     |
+| `approval.decided`      | API                                                              | approval id, decision                                     | the waiting workflow (signal), realtime push                                                                         |
+| `portal.opened`         | portal service                                                   | link id                                                   | realtime push ("client opened your questions")                                                                       |
+| `portal.submitted`      | portal service                                                   | link id, answer count, source id                          | source pipeline (the answers already exist as a Source), client loop workflow (signal), realtime push                |
+| `brief.version.created` | composer                                                         | version number                                            | realtime push                                                                                                        |
+| `brief.sent`            | API                                                              | version number, link id                                   | realtime push                                                                                                        |
+| `brief.signed`          | portal service                                                   | version number                                            | scope sentinel armed, notification, realtime push                                                                    |
+| `changerequest.raised`  | scope sentinel                                                   | change request id, kind, slot                             | approval request, realtime push                                                                                      |
+| `changerequest.decided` | API                                                              | id, decision                                              | composer (new draft if accepted), realtime push                                                                      |
+| `retention.due`         | scheduler                                                        | workspace id                                              | retention workflow                                                                                                   |
+| `evaluation.completed`  | nightly evaluation                                               | result file id                                            | Trust page cache refresh                                                                                             |
 
 ---
 

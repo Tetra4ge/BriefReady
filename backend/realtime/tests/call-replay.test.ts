@@ -202,10 +202,7 @@ describe("live call WebSocket replay harness", () => {
         youSourceId: "66666666-6666-4666-8666-666666666666",
         issuedAt: new Date().toISOString(),
       };
-      await redis.set(
-        `rt:call-ticket:${ticket}`,
-        JSON.stringify(ticketRecord),
-      );
+      await redis.set(`rt:call-ticket:${ticket}`, JSON.stringify(ticketRecord));
 
       let latestRadar: RadarTile[] = [];
       const ws = new WebSocket(`ws://127.0.0.1:${port}/call?ticket=${ticket}`);
@@ -272,7 +269,9 @@ describe("live call WebSocket replay harness", () => {
         await new Promise((r) => setTimeout(r, 30));
       }
 
-      for (const [slot, expectedState] of Object.entries(fixture.expectedRadar)) {
+      for (const [slot, expectedState] of Object.entries(
+        fixture.expectedRadar,
+      )) {
         const tile = latestRadar.find((t) => t.slot === slot);
         expect(tile?.state).toBe(expectedState);
       }

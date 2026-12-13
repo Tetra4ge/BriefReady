@@ -26,7 +26,10 @@ export function ItemHistoryDrawer({
           No version history recorded yet.
         </p>
       ) : (
-        <ol className="space-y-3" aria-label={`Version history for ${slotName}`}>
+        <ol
+          className="space-y-3"
+          aria-label={`Version history for ${slotName}`}
+        >
           {ordered.map((version) => (
             <li
               key={version.id}

@@ -105,7 +105,9 @@ export function SettingsPanel({
         </div>
 
         <label className="text-small block space-y-1">
-          <span className="font-medium">Standard terms (one per line, max 10)</span>
+          <span className="font-medium">
+            Standard terms (one per line, max 10)
+          </span>
           <textarea
             rows={4}
             value={termsText}

@@ -1,5 +1,8 @@
 import type { SlotId } from "@briefready/contracts";
-import type { CallServerMessage, CallTicketRecord } from "@briefready/contracts/v2";
+import type {
+  CallServerMessage,
+  CallTicketRecord,
+} from "@briefready/contracts/v2";
 import type { GuardSegment } from "@briefready/core/guard-v2";
 import { createLlmGateway, type GatewayProvider } from "@briefready/llm";
 import { describe, expect, it } from "vitest";
@@ -61,7 +64,12 @@ describe("call session & STT bridge", () => {
       youSourceId: "66666666-6666-4666-8666-666666666666",
       issuedAt: new Date().toISOString(),
     };
-    await store.set(`rt:call-ticket:${ticket}`, JSON.stringify(record), "EX", 60);
+    await store.set(
+      `rt:call-ticket:${ticket}`,
+      JSON.stringify(record),
+      "EX",
+      60,
+    );
 
     const first = await consumeCallTicket(store, ticket);
     const second = await consumeCallTicket(store, ticket);
