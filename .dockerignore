@@ -9,3 +9,7 @@
 frontend/web/tests
 eval/results*
 docs
+**/.turbo
+.github
+test-results
+*.pem
