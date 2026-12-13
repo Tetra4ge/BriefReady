@@ -1,5 +1,7 @@
 export { AddSourcePanel } from "./add-source-panel";
 export { ApprovalsInbox } from "./approvals-inbox";
+export { CallScreen } from "./call/call-screen";
+export { ConsentModal } from "./call/consent-modal";
 export { ItemHistoryDrawer } from "./item-history-drawer";
 export { LiveAnnouncer, LiveToast, changedCardClass } from "./live-feedback";
 export { ProjectWorkspace, type WorkspaceTabId } from "./project-workspace";

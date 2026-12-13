@@ -14,9 +14,12 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
+    "@briefready/agents": "*",
     "@briefready/contracts": "*",
+    "@briefready/core": "*",
     "@briefready/db": "*",
     "@briefready/events": "*",
+    "@briefready/llm": "*",
     "ioredis": "^5.11.1",
     "kafkajs": "^2.2.4",
     "ws": "^8.18.3",

@@ -9,10 +9,12 @@ import type {
   SourceDetail,
 } from "@briefready/contracts/v2";
 import * as Tabs from "@radix-ui/react-tabs";
-import { ShieldCheck } from "lucide-react";
+import { PhoneCall, ShieldCheck } from "lucide-react";
+import Link from "next/link";
+import { useParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import type { z } from "zod";
-import { LabelBadge, cx } from "@/components/ui/ui";
+import { LabelBadge, buttonClass, cx } from "@/components/ui/ui";
 import { adaptV2ProjectView } from "@/state/v2/adapter";
 import { AddSourcePanel } from "./add-source-panel";
 import { LiveAnnouncer, LiveToast, changedCardClass } from "./live-feedback";
@@ -67,6 +69,7 @@ export function ProjectWorkspace({
     channelLabel: string;
   }) => Promise<void> | void;
 }) {
+  const params = useParams<{ workspaceId?: string }>();
   const [tab, setTab] = useState<WorkspaceTabId>("review");
   const [selectedSourceId, setSelectedSourceId] = useState<string | null>(
     sources[0]?.id ?? null,
@@ -99,6 +102,15 @@ export function ProjectWorkspace({
         </div>
 
         <div className="flex items-center gap-2">
+          {params?.workspaceId && (
+            <Link
+              href={`/app/workspaces/${params.workspaceId}/projects/${project.id}/call`}
+              className={buttonClass("primary")}
+            >
+              <PhoneCall aria-hidden className="size-4" />
+              Start call
+            </Link>
+          )}
           <span className="rounded-chip bg-surface-muted text-small inline-flex items-center gap-1 px-2.5 py-1 font-medium">
             <ShieldCheck aria-hidden className="text-label-confirmed size-4" />
             Guard active

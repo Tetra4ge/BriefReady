@@ -5,6 +5,7 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
+    "./call-replay": "./src/call-replay.ts",
     "./events": "./src/events.ts",
     "./guard": "./src/guard.ts",
     "./fixtures/*": "./fixtures/*",

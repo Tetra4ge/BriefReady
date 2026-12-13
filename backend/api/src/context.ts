@@ -1,6 +1,6 @@
 import type { AuthUser } from "@briefready/auth";
 import { atLeast } from "@briefready/auth";
-import type { MemberRole } from "@briefready/contracts/v2";
+import type { CallTicketRecord, MemberRole } from "@briefready/contracts/v2";
 import {
   projects,
   withUser,
@@ -23,6 +23,9 @@ export type Services = {
   db: Db;
   storage: Storage;
   publishEvent?: EventPublisher;
+  issueCallTicket?: (
+    record: CallTicketRecord,
+  ) => Promise<{ ticket: string; expiresInSeconds: number }>;
 };
 
 /** What a use case gets for one request. */

@@ -16,7 +16,9 @@ import { Client, Connection } from "@temporalio/client";
 import { NativeConnection, Worker } from "@temporalio/worker";
 import { fileURLToPath } from "node:url";
 import { createAnalyzeActivity } from "./activities/analyze";
+import { createCallWrapUpActivities } from "./activities/call-wrap-up";
 import { createAnalysisStarterConsumer } from "./consumers/analysis-starter";
+import { createCallEndedConsumer } from "./consumers/call-ended";
 
 async function main() {
   const databaseUrl = process.env.DATABASE_URL;
@@ -65,9 +67,12 @@ async function main() {
     connection: nativeConn,
     taskQueue: "analysis",
     workflowsPath: fileURLToPath(
-      new URL("./workflows/analysis-starter.ts", import.meta.url),
+      new URL("./workflows/index.ts", import.meta.url),
     ),
-    activities: createAnalyzeActivity({ db, gateway }),
+    activities: {
+      ...createAnalyzeActivity({ db, gateway }),
+      ...createCallWrapUpActivities({ db, gateway }),
+    },
   });
   const workerRun = worker.run();
   stoppers.push({
@@ -119,6 +124,19 @@ async function main() {
     }),
   );
   console.info("[workers] consumer started: analysis-starter");
+
+  // Phase 14 call-ended wrap-up consumer
+  stoppers.push(
+    await startConsumer({
+      kafka,
+      producer,
+      db,
+      groupId: "call-wrap-up",
+      topics: ["br.calls"],
+      handler: createCallEndedConsumer(temporalClient),
+    }),
+  );
+  console.info("[workers] consumer started: call-wrap-up");
 
   const shutdown = async () => {
     console.info("[workers] shutting down...");

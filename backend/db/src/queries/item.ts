@@ -175,6 +175,7 @@ export type NewItem = {
     end: number;
     quote: string;
     matchMethod: "exact" | "normalised" | "trimmed";
+    role?: "statement" | "proposal" | "assent";
     proposedQuote?: string;
   }[];
 };

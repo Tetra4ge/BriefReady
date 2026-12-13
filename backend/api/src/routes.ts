@@ -2,6 +2,7 @@ import * as api from "@briefready/contracts/v2";
 import { z } from "zod";
 import { TEXT_BODY_LIMIT } from "./config";
 import type { Request } from "./context";
+import * as calls from "./services/calls";
 import * as deadLetters from "./services/dead-letters";
 import * as internalExtraction from "./services/internal-extraction";
 import * as projects from "./services/projects";
@@ -284,6 +285,32 @@ export const ROUTES: Route[] = [
     body: api.DecideApproval,
     response: api.Approval,
     handler: review.decideApproval,
+  },
+  {
+    method: "GET",
+    url: `${P}/calls`,
+    response: list(api.Call),
+    handler: calls.listCalls,
+  },
+  {
+    method: "POST",
+    url: `${P}/calls`,
+    body: api.StartCall,
+    response: api.CallStarted,
+    status: 201,
+    handler: calls.startCall,
+  },
+  {
+    method: "GET",
+    url: `${P}/calls/:callId`,
+    response: api.CallDetail,
+    handler: calls.getCall,
+  },
+  {
+    method: "POST",
+    url: `${P}/calls/:callId/end`,
+    response: api.EndCallResult,
+    handler: calls.endCall,
   },
   {
     method: "GET",
