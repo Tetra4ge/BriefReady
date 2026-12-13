@@ -1,0 +1,144 @@
+[
+  {
+    "id": "call-01-clear-and-clarified",
+    "title": "Clear budget and vague deadline later clarified",
+    "activeSlots": ["budget", "deadline", "approver"],
+    "turns": [
+      {
+        "channel": "client",
+        "startedMs": 1000,
+        "endedMs": 3200,
+        "confidence": 0.96,
+        "text": "Our budget is 50k for this build."
+      },
+      {
+        "channel": "client",
+        "startedMs": 4000,
+        "endedMs": 6000,
+        "confidence": 0.94,
+        "text": "We would like it ready soon."
+      },
+      {
+        "channel": "client",
+        "startedMs": 7000,
+        "endedMs": 9500,
+        "confidence": 0.97,
+        "text": "Actually make it 20 December."
+      }
+    ],
+    "proposedFindings": [
+      {
+        "slot": "budget",
+        "label": "confirmed",
+        "summary": "50k",
+        "reason": "Client stated clear budget",
+        "turnIndex": 0,
+        "quote": "50k"
+      },
+      {
+        "slot": "deadline",
+        "label": "confirmed",
+        "summary": "20 December",
+        "reason": "Client clarified launch date",
+        "turnIndex": 2,
+        "quote": "20 December"
+      }
+    ],
+    "expectedRadar": {
+      "budget": "confirmed",
+      "deadline": "confirmed",
+      "approver": "missing"
+    }
+  },
+  {
+    "id": "call-02-assent-and-unagreed",
+    "title": "Assent on call and freelancer claim with no client agreement",
+    "activeSlots": ["budget", "scope"],
+    "turns": [
+      {
+        "channel": "you",
+        "startedMs": 1000,
+        "endedMs": 3000,
+        "confidence": 0.96,
+        "text": "So budget around 50k?"
+      },
+      {
+        "channel": "client",
+        "startedMs": 6000,
+        "endedMs": 7800,
+        "confidence": 0.95,
+        "text": "Yeah, 50k is fine."
+      },
+      {
+        "channel": "you",
+        "startedMs": 9000,
+        "endedMs": 11000,
+        "confidence": 0.95,
+        "text": "We will add a blog."
+      },
+      {
+        "channel": "client",
+        "startedMs": 12000,
+        "endedMs": 14000,
+        "confidence": 0.95,
+        "text": "Let us discuss hosting next."
+      }
+    ],
+    "proposedFindings": [
+      {
+        "slot": "budget",
+        "label": "confirmed",
+        "summary": "50k",
+        "reason": "Proposed and agreed on call",
+        "turnIndex": 0,
+        "quote": "50k"
+      },
+      {
+        "slot": "scope",
+        "label": "confirmed",
+        "summary": "Add a blog",
+        "reason": "Mentioned by freelancer",
+        "turnIndex": 2,
+        "quote": "add a blog"
+      }
+    ],
+    "expectedRadar": {
+      "budget": "agreed_on_call",
+      "scope": "missing"
+    }
+  },
+  {
+    "id": "call-03-hedged-assent",
+    "title": "Hedged assent stays unclear",
+    "activeSlots": ["budget"],
+    "turns": [
+      {
+        "channel": "you",
+        "startedMs": 1000,
+        "endedMs": 2800,
+        "confidence": 0.95,
+        "text": "So budget around 50k?"
+      },
+      {
+        "channel": "client",
+        "startedMs": 4500,
+        "endedMs": 6200,
+        "confidence": 0.93,
+        "text": "Maybe around 50k."
+      }
+    ],
+    "proposedFindings": [
+      {
+        "slot": "budget",
+        "label": "confirmed",
+        "summary": "50k",
+        "reason": "Proposed by freelancer",
+        "turnIndex": 0,
+        "quote": "50k"
+      }
+    ],
+    "expectedRadar": {
+      "budget": "unclear"
+    }
+  }
+]
