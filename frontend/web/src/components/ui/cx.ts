@@ -21,3 +21,7 @@ export const buttonClass = (variant: Variant = "secondary") =>
   );
 
 export type Variant = keyof typeof VARIANT;
+
+/** One look for every text field, select and text area. */
+export const inputClass =
+  "rounded-card border-border bg-surface focus:border-brand-yellow block min-h-11 w-full border-2 px-3 py-2 transition-colors";

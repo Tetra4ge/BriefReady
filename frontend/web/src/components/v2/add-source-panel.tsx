@@ -3,7 +3,7 @@
 import type { Source } from "@briefready/contracts/v2";
 import { useState, type FormEvent } from "react";
 import type { z } from "zod";
-import { Button } from "@/components/ui/ui";
+import { Button, inputClass } from "@/components/ui/ui";
 
 type SourceDto = z.infer<typeof Source>;
 
@@ -61,7 +61,7 @@ export function AddSourcePanel({
               onChange={(e) =>
                 setAuthor(e.target.value === "you" ? "you" : "client")
               }
-              className="rounded-card border-border bg-surface w-full border px-3 py-2 text-sm"
+              className={inputClass}
             >
               <option value="client">Client</option>
               <option value="you">You</option>
@@ -74,7 +74,7 @@ export function AddSourcePanel({
               value={channelLabel}
               onChange={(e) => setChannelLabel(e.target.value)}
               placeholder="WhatsApp, Email, Call…"
-              className="rounded-card border-border bg-surface w-full border px-3 py-2 text-sm"
+              className={inputClass}
             />
           </label>
         </div>
@@ -86,7 +86,7 @@ export function AddSourcePanel({
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Paste a client reply, email, or note…"
-            className="rounded-card border-border bg-surface w-full border p-3 text-sm"
+            className={inputClass}
           />
         </label>
 

@@ -23,11 +23,11 @@ export function SiteHeader({
   children?: ReactNode;
 }) {
   return (
-    <header className="bg-brand-charcoal shrink-0 print:hidden">
+    <header className="bg-brand-charcoal sticky top-0 z-30 shrink-0 border-b border-white/10 print:hidden">
       <div
         className={cx(
           column,
-          "flex min-h-14 flex-wrap items-center justify-between gap-x-4",
+          "flex min-h-16 flex-wrap items-center justify-between gap-x-4",
         )}
       >
         <Link
@@ -38,13 +38,13 @@ export function SiteHeader({
           Brief<span className="text-brand-yellow">Ready</span>
         </Link>
         <div className="flex items-center gap-2 sm:gap-4">
-          <nav aria-label="Pages" className="flex gap-2 sm:gap-4">
+          <nav aria-label="Pages" className="flex gap-1 sm:gap-2">
             {NAV.map(([href, label]) => (
               <Link
                 key={href}
                 href={href!}
                 target={newTab ? "_blank" : undefined}
-                className="text-small flex min-h-10 items-center text-white underline"
+                className="text-small flex min-h-10 items-center rounded-full px-3 text-white/80 transition-colors hover:bg-white/10 hover:text-white"
               >
                 {label}
               </Link>
@@ -107,21 +107,38 @@ export function Header() {
 
 export function Footer() {
   return (
-    <footer className="bg-brand-charcoal text-small text-white print:hidden">
+    <footer className="bg-brand-charcoal text-small border-t border-white/10 text-white/70 print:hidden">
       <div
         className={cx(
           column,
-          "flex flex-wrap items-center gap-x-6 gap-y-1 py-4",
+          "flex flex-wrap items-center justify-between gap-x-8 gap-y-3 py-6",
         )}
       >
-        <span>
+        <span className="max-w-md">
           Your request is sent to an AI model for analysis and is not stored by
           BriefReady.
         </span>
-        <span>Version {process.env.NEXT_PUBLIC_APP_VERSION || "0.1.0"}</span>
-        <a className="underline" href="https://github.com/Tetra4ge/BriefReady">
-          Repository
-        </a>
+        <nav
+          aria-label="Footer"
+          className="flex flex-wrap items-center gap-x-6 gap-y-1"
+        >
+          <Link className="hover:text-white" href="/how-it-works">
+            How it works
+          </Link>
+          <Link className="hover:text-white" href="/trust">
+            Trust
+          </Link>
+          <Link className="hover:text-white" href="/status">
+            Status
+          </Link>
+          <a
+            className="hover:text-white"
+            href="https://github.com/Tetra4ge/BriefReady"
+          >
+            Repository
+          </a>
+          <span>Version {process.env.NEXT_PUBLIC_APP_VERSION || "0.1.0"}</span>
+        </nav>
       </div>
     </footer>
   );

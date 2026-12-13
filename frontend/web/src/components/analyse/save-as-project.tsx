@@ -4,7 +4,7 @@ import { createBrowserClient } from "@supabase/ssr";
 import { FolderPlus } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
-import { Button, Modal } from "@/components/ui/ui";
+import { Button, Modal, inputClass } from "@/components/ui/ui";
 import { ApiV2ClientError, createApiV2Client } from "@/state/v2/api-client";
 
 const PENDING_IMPORT_KEY = "briefready:pending-quick-import";
@@ -155,7 +155,7 @@ export function SaveAsProjectButton({
               value={clientName}
               onChange={(e) => setClientName(e.target.value)}
               placeholder="Ananya Rao"
-              className="rounded-card border-border bg-surface w-full border px-3 py-2 text-sm"
+              className={inputClass}
             />
           </label>
 
@@ -167,7 +167,7 @@ export function SaveAsProjectButton({
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="Bakery website"
-              className="rounded-card border-border bg-surface w-full border px-3 py-2 text-sm"
+              className={inputClass}
             />
           </label>
 

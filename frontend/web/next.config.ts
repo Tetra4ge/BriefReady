@@ -13,7 +13,11 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/(.*)",
-        headers: securityHeaders(process.env.NODE_ENV === "development"),
+        headers: securityHeaders(process.env.NODE_ENV === "development", {
+          api: process.env.NEXT_PUBLIC_API_URL,
+          supabase: process.env.NEXT_PUBLIC_SUPABASE_URL,
+          realtime: process.env.NEXT_PUBLIC_REALTIME_URL,
+        }),
       },
     ];
   },

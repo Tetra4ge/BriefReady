@@ -3,7 +3,7 @@
 import type { Settings } from "@briefready/contracts/v2";
 import { useState, type FormEvent } from "react";
 import type { z } from "zod";
-import { Button } from "@/components/ui/ui";
+import { Button, inputClass } from "@/components/ui/ui";
 
 type SettingsDto = z.infer<typeof Settings>;
 
@@ -61,10 +61,10 @@ export function SettingsPanel({
   };
 
   return (
-    <div className="space-y-6">
+    <div className="max-w-3xl space-y-6">
       <form
         onSubmit={handleSave}
-        className="rounded-card border-border bg-surface space-y-4 border p-4"
+        className="rounded-dialog border-border bg-surface space-y-4 border p-6 shadow-sm"
       >
         <h2 className="font-heading text-h2 font-semibold">
           {workspaceName} settings
@@ -88,7 +88,7 @@ export function SettingsPanel({
               max={3650}
               value={retentionDays}
               onChange={(e) => setRetentionDays(e.target.value)}
-              className="rounded-card border-border bg-surface w-full border px-3 py-2 text-sm"
+              className={inputClass}
             />
           </label>
           <label className="text-small block space-y-1">
@@ -99,7 +99,7 @@ export function SettingsPanel({
               max={336}
               value={followUpHours}
               onChange={(e) => setFollowUpHours(e.target.value)}
-              className="rounded-card border-border bg-surface w-full border px-3 py-2 text-sm"
+              className={inputClass}
             />
           </label>
         </div>
@@ -112,7 +112,7 @@ export function SettingsPanel({
             rows={4}
             value={termsText}
             onChange={(e) => setTermsText(e.target.value)}
-            className="rounded-card border-border bg-surface w-full border p-3 text-sm"
+            className={inputClass}
           />
         </label>
 
@@ -134,7 +134,7 @@ export function SettingsPanel({
               value={inviteEmail}
               onChange={(e) => setInviteEmail(e.target.value)}
               placeholder="teammate@example.com"
-              className="rounded-card border-border bg-surface flex-1 border px-3 py-2 text-sm"
+              className={`${inputClass} flex-1`}
             />
             <Button type="submit">Send invite</Button>
           </div>
