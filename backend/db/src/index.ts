@@ -13,6 +13,8 @@ export * as clients from "./queries/client";
 export * as deadLetters from "./queries/dead-letter";
 export * as embeddings from "./queries/embedding";
 export * as items from "./queries/item";
+export * as memory from "./queries/memory";
+export * as pastProjects from "./queries/past-project";
 export * as portal from "./queries/portal";
 export * as projects from "./queries/project";
 export * as questions from "./queries/question";

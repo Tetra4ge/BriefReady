@@ -1,6 +1,7 @@
 import type { EventType } from "@briefready/contracts/v2";
 import { BASE_TOPICS, DLQ_TOPICS } from "./envelope";
 import type { EventHandler } from "./consumer";
+import { embedderHandler } from "./consumers/embedder";
 import { debugHandler } from "./consumers/debug";
 import { sourceSegmenterHandler } from "./consumers/segmenter";
 import { sourceRouterHandler } from "./consumers/source-router";
@@ -45,6 +46,15 @@ export const CONSUMER_REGISTRY: readonly ConsumerSpec[] = [
     effect:
       "Segments extracted sources (file, voice_note, email) using structure hints and emits source.ingested.",
     handler: sourceSegmenterHandler,
+  },
+  {
+    name: "memory-embedder",
+    groupId: "memory-embedder",
+    topics: ["br.sources", "br.analysis", "br.briefs"],
+    eventTypes: ["source.ingested", "items.changed", "brief.signed"],
+    effect:
+      "Embeds segments, confirmed item summaries and signed brief sections (once per text and model), and flags a source that repeats an earlier one.",
+    handler: embedderHandler,
   },
   {
     name: "dead-letter-indexer",

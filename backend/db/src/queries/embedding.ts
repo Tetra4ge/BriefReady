@@ -13,6 +13,7 @@ export async function upsert(
   entityId: string,
   model: string,
   vector: number[],
+  contentHash: string | null = null,
 ) {
   await tx
     .insertInto("embedding")
@@ -22,13 +23,33 @@ export async function upsert(
       entityId,
       model,
       vector: literal(vector),
+      contentHash,
     })
     .onConflict((c) =>
       c
         .columns(["entityKind", "entityId", "model"])
-        .doUpdateSet({ vector: literal(vector) }),
+        .doUpdateSet({ vector: literal(vector), contentHash }),
     )
     .execute();
+}
+
+/** True when this exact text was already embedded with this model. */
+export async function isCurrent(
+  tx: Tx,
+  entityKind: Kind,
+  entityId: string,
+  model: string,
+  contentHash: string,
+) {
+  const row = await tx
+    .selectFrom("embedding")
+    .select("id")
+    .where("entityKind", "=", entityKind)
+    .where("entityId", "=", entityId)
+    .where("model", "=", model)
+    .where("contentHash", "=", contentHash)
+    .executeTakeFirst();
+  return Boolean(row);
 }
 
 /** Closest first, by cosine distance, inside one workspace only. */
