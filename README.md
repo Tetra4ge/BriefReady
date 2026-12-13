@@ -2,11 +2,12 @@
 
 # BriefReady
 
-### *Turn vague, multi-source client requests into a clear, evidence-backed brief — without guessing.*
+### _Turn vague, multi-source client requests into a clear, evidence-backed brief — without guessing._
 
 **Receipts, not guesses.** Nothing becomes a fact unless the client said it.
 
 <!-- Core Stack Icons -->
+
 [![Next.js](https://img.shields.io/badge/Next.js-16.5.1-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.3.1-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9.3-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -55,21 +56,21 @@
 
 Without a `GROQ_API_KEY`, BriefReady automatically degrades to deterministic **rules-only mode** and announces it clearly on screen.
 
-| Workspace (Two-Way Highlighting & Findings) | Guard Report (Four Caught Mistakes in Demo) |
-|---|---|
+| Workspace (Two-Way Highlighting & Findings)                            | Guard Report (Four Caught Mistakes in Demo)                                    |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
 | ![The request beside its labelled findings](docs/images/workspace.png) | ![The guard report listing four caught mistakes](docs/images/guard-report.png) |
 
-*Both screenshots show the built-in demo, which uses a hand-written reply with planted mistakes.*
+_Both screenshots show the built-in demo, which uses a hand-written reply with planted mistakes._
 
 ---
 
 ## 2. Problem, Vision & Core Principle
 
-Freelancers and small studios receive client requirements scattered across WhatsApp chats, emails, PDFs, DOCX files, screenshots, and voice notes. Messages like *"Build a modern website quickly, make it look professional and cheap"* sound actionable yet settle almost nothing—leaving pages, features, content ownership, deadlines, budget, and acceptance criteria unstated.
+Freelancers and small studios receive client requirements scattered across WhatsApp chats, emails, PDFs, DOCX files, screenshots, and voice notes. Messages like _"Build a modern website quickly, make it look professional and cheap"_ sound actionable yet settle almost nothing—leaving pages, features, content ownership, deadlines, budget, and acceptance criteria unstated.
 
 Traditional forms create client friction, while naive AI brief writers silently fill gaps with confident guesses that surface later as scope creep, unpaid rework, and disputes.
 
-### BriefReady's Solution: *"The Model Proposes, Code Decides"*
+### BriefReady's Solution: _"The Model Proposes, Code Decides"_
 
 An LLM reads messy language well, but it cannot be the final judge of truth. Every finding passes deterministic TypeScript verification before anything is shown or written to a brief:
 
@@ -84,6 +85,7 @@ An LLM reads messy language well, but it cannot be the final judge of truth. Eve
 ## 3. Complete Technology Stack (Icons & Matrix)
 
 ### Monorepo, Build & Languages
+
 [![Turborepo](https://img.shields.io/badge/Turborepo-2.11-EF4444?style=flat-square&logo=turborepo&logoColor=white)](https://turbo.build/)
 [![npm](https://img.shields.io/badge/npm_Workspaces-11.19-CB3837?style=flat-square&logo=npm&logoColor=white)](https://www.npmjs.com/)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D24-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
@@ -92,6 +94,7 @@ An LLM reads messy language well, but it cannot be the final judge of truth. Eve
 [![uv](https://img.shields.io/badge/uv-Python_Pkg_Mgr-DE5FE9?style=flat-square&logo=uv&logoColor=white)](https://docs.astral.sh/uv/)
 
 ### Frontend (`frontend/web`)
+
 [![Next.js](https://img.shields.io/badge/Next.js-16.5.1-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.3.1-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3.3-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
@@ -101,6 +104,7 @@ An LLM reads messy language well, but it cannot be the final judge of truth. Eve
 [![Google Fonts](https://img.shields.io/badge/Poppins_%26_Inter-Fonts-4285F4?style=flat-square&logo=googlefonts&logoColor=white)](https://fonts.google.com/)
 
 ### Backend API, Database & Auth (`backend/`)
+
 [![Fastify](https://img.shields.io/badge/Fastify-5.12.9-000000?style=flat-square&logo=fastify&logoColor=white)](https://fastify.dev/)
 [![Swagger](https://img.shields.io/badge/OpenAPI_%2F_Swagger-Auto_Docs-85EA2D?style=flat-square&logo=swagger&logoColor=black)](https://swagger.io/)
 [![Zod](https://img.shields.io/badge/Zod-4.6.7-3E67B1?style=flat-square&logo=zod&logoColor=white)](https://zod.dev/)
@@ -110,6 +114,7 @@ An LLM reads messy language well, but it cannot be the final judge of truth. Eve
 [![JWT](https://img.shields.io/badge/jose-JWT_Auth-000000?style=flat-square&logo=jsonwebtokens&logoColor=white)](https://github.com/panva/jose)
 
 ### Events, Workflows & Observability
+
 [![Redpanda](https://img.shields.io/badge/Redpanda-Kafka_API-E2401B?style=flat-square&logo=apachekafka&logoColor=white)](https://redpanda.com/)
 [![KafkaJS](https://img.shields.io/badge/KafkaJS-2.2.4-231F20?style=flat-square&logo=apachekafka&logoColor=white)](https://kafka.js.org/)
 [![Debezium](https://img.shields.io/badge/Debezium-Outbox_CDC-009639?style=flat-square&logo=debezium&logoColor=white)](https://debezium.io/)
@@ -119,6 +124,7 @@ An LLM reads messy language well, but it cannot be the final judge of truth. Eve
 [![Docker](https://img.shields.io/badge/Docker-Local_Platform-2496ED?style=flat-square&logo=docker&logoColor=white)](https://www.docker.com/)
 
 ### AI / LLM & Document Extraction
+
 [![Groq](https://img.shields.io/badge/Groq-openai%2Fgpt--oss--120b-F55036?style=flat-square&logo=openai&logoColor=white)](https://groq.com/)
 [![Whisper](https://img.shields.io/badge/Groq_Whisper-whisper--large--v3--turbo-412991?style=flat-square&logo=openai&logoColor=white)](https://groq.com/)
 [![Pydantic](https://img.shields.io/badge/Pydantic-2.6%2B-E92063?style=flat-square&logo=pydantic&logoColor=white)](https://docs.pydantic.dev/)
@@ -127,6 +133,7 @@ An LLM reads messy language well, but it cannot be the final judge of truth. Eve
 [![Pillow](https://img.shields.io/badge/Pillow-Image_OCR-3776AB?style=flat-square&logo=python&logoColor=white)](https://pillow.readthedocs.io/)
 
 ### Testing, Linting & CI
+
 [![Vitest](https://img.shields.io/badge/Vitest-5.1.2-6E9F18?style=flat-square&logo=vitest&logoColor=white)](https://vitest.dev/)
 [![Playwright](https://img.shields.io/badge/Playwright-1.66.0-2EAD33?style=flat-square&logo=playwright&logoColor=white)](https://playwright.dev/)
 [![Axe Core](https://img.shields.io/badge/Axe_Core-4.14.1-005A9C?style=flat-square&logo=accessibility&logoColor=white)](https://www.deque.com/axe/)
@@ -136,14 +143,14 @@ An LLM reads messy language well, but it cannot be the final judge of truth. Eve
 [![Ruff](https://img.shields.io/badge/Ruff-Python_Lint-D7FF64?style=flat-square&logo=ruff&logoColor=black)](https://docs.astral.sh/ruff/)
 [![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-CI-2088FF?style=flat-square&logo=githubactions&logoColor=white)](https://github.com/features/actions)
 
-| Layer | Technologies | Purpose in BriefReady |
-|---|---|---|
-| **Frontend** | Next.js `16.5.1`, React `19.3.1`, Tailwind CSS `4.3.3`, Radix UI, Lucide, Zustand `5.1.0`, Supabase SSR | Landing, Quick Analyse (`/analyse`), `/trust`, `/how-it-works`, sign-in, DLQ admin |
-| **API & Auth** | Fastify `5.12.9`, Swagger/OpenAPI, `fastify-type-provider-zod`, `jose`, Redis (`ioredis`) | Multi-tenant REST API (`:4000/docs`), JWT checks, rate limiting, caching |
-| **Database** | Supabase (Postgres, Auth, Storage, Mailpit), Kysely `0.29.9`, `pg`, `kysely-codegen` | Tenant-isolated schema with RLS (`br_member`, `br_internal`, `br_portal`) & transactional `public.outbox` |
-| **Events & Workflows** | Redpanda (`:19092`), KafkaJS, Debezium / Polling Relay, Temporal (`:17233`), OTEL + Jaeger | Ordered per-`project_id` event backbone, DLQ isolation, durable debounced workflows, distributed traces |
-| **AI & Extraction** | Groq (`openai/gpt-oss-120b` + `openai/gpt-oss-20b` fallback + `whisper-large-v3-turbo`), Python (`pypdf`, `python-docx`, `Pillow`, `pydantic`, `httpx`) | Strict JSON Schema proposals, file/email/WhatsApp/OCR/audio extraction, gateway routing/breaker/redaction |
-| **Shared Core** | `shared/contracts` (Zod + JSON Schema export), `shared/config`, `shared/core` | Deterministic rules, TypeScript segmenter, multi-source guard (`G7`–`G10`), reconciler (`R1`–`R6`), composers |
+| Layer                  | Technologies                                                                                                                                            | Purpose in BriefReady                                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| **Frontend**           | Next.js `16.5.1`, React `19.3.1`, Tailwind CSS `4.3.3`, Radix UI, Lucide, Zustand `5.1.0`, Supabase SSR                                                 | Landing, Quick Analyse (`/analyse`), `/trust`, `/how-it-works`, sign-in, DLQ admin                            |
+| **API & Auth**         | Fastify `5.12.9`, Swagger/OpenAPI, `fastify-type-provider-zod`, `jose`, Redis (`ioredis`)                                                               | Multi-tenant REST API (`:4000/docs`), JWT checks, rate limiting, caching                                      |
+| **Database**           | Supabase (Postgres, Auth, Storage, Mailpit), Kysely `0.29.9`, `pg`, `kysely-codegen`                                                                    | Tenant-isolated schema with RLS (`br_member`, `br_internal`, `br_portal`) & transactional `public.outbox`     |
+| **Events & Workflows** | Redpanda (`:19092`), KafkaJS, Debezium / Polling Relay, Temporal (`:17233`), OTEL + Jaeger                                                              | Ordered per-`project_id` event backbone, DLQ isolation, durable debounced workflows, distributed traces       |
+| **AI & Extraction**    | Groq (`openai/gpt-oss-120b` + `openai/gpt-oss-20b` fallback + `whisper-large-v3-turbo`), Python (`pypdf`, `python-docx`, `Pillow`, `pydantic`, `httpx`) | Strict JSON Schema proposals, file/email/WhatsApp/OCR/audio extraction, gateway routing/breaker/redaction     |
+| **Shared Core**        | `shared/contracts` (Zod + JSON Schema export), `shared/config`, `shared/core`                                                                           | Deterministic rules, TypeScript segmenter, multi-source guard (`G7`–`G10`), reconciler (`R1`–`R6`), composers |
 
 ---
 
@@ -340,16 +347,16 @@ flowchart TD
     N6 --> N7 --> N8 --> N9 --> N10
 ```
 
-| Workload / Node | Role | Degraded Behaviour |
-|---|---|---|
-| `intake_router` | Merges keyword type hints with LLM-detected project types, intent (`new_request`, `reply`, `change`, `small_talk`), and language | Falls back to keyword hints & marks `degraded: true` |
-| `resolve_checklist` | Resolves union of `universal` (10 slots) + project-type checklists; never drops already-active slots | Always deterministic |
-| `extractor` | Proposes `{ slot, label, summary, reason, quotes: [{ segmentId, quote }] }` | Skipped in degraded mode |
-| `guard` | Runs deterministic multi-source quote & claim verification (`guardSourceFindings`) | Always runs (produces counts) |
-| `reconcile_classify` | Classifies overlapping `Confirmed` slots as `same`, `different`, `change`, or `clarification` | Skipped when no overlaps or degraded |
-| `reconciler` | Applies rules `R1`–`R6` respecting `isBriefSigned` (raises Change Requests if signed) | Always deterministic |
-| `question_planner` | Ranks open slots (`weight * (1.2 if unclear else 1)`); preserves `userEdited` questions | Always deterministic |
-| `composer` | Writes Confirmed summaries or `"To be confirmed"` + `readinessPercent` | Always deterministic |
+| Workload / Node      | Role                                                                                                                             | Degraded Behaviour                                   |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `intake_router`      | Merges keyword type hints with LLM-detected project types, intent (`new_request`, `reply`, `change`, `small_talk`), and language | Falls back to keyword hints & marks `degraded: true` |
+| `resolve_checklist`  | Resolves union of `universal` (10 slots) + project-type checklists; never drops already-active slots                             | Always deterministic                                 |
+| `extractor`          | Proposes `{ slot, label, summary, reason, quotes: [{ segmentId, quote }] }`                                                      | Skipped in degraded mode                             |
+| `guard`              | Runs deterministic multi-source quote & claim verification (`guardSourceFindings`)                                               | Always runs (produces counts)                        |
+| `reconcile_classify` | Classifies overlapping `Confirmed` slots as `same`, `different`, `change`, or `clarification`                                    | Skipped when no overlaps or degraded                 |
+| `reconciler`         | Applies rules `R1`–`R6` respecting `isBriefSigned` (raises Change Requests if signed)                                            | Always deterministic                                 |
+| `question_planner`   | Ranks open slots (`weight * (1.2 if unclear else 1)`); preserves `userEdited` questions                                          | Always deterministic                                 |
+| `composer`           | Writes Confirmed summaries or `"To be confirmed"` + `readinessPercent`                                                           | Always deterministic                                 |
 
 ---
 
@@ -384,6 +391,7 @@ flowchart TD
 ```
 
 ### Multi-Source Guard (`G7`–`G10`) & Reconciler (`R1`–`R6`)
+
 - **`shared/core/src/guard-v2/multisource.ts`:** Extends verification across multiple ingested sources & segments (`segmentId` ownership, spoken number/date equivalence for audio transcripts, multi-source quote verification).
 - **`shared/core/src/guard-v2/reconciler.ts`:** Handles incoming updates against existing project items across 6 deterministic rules (`R1`–`R6`), emitting `transitions`, `tensions` (contradictions), and `changeRequests` when a brief is already signed.
 - **20 v1 Planted-Fabrication Fixtures** (`tooling/testing/fixtures/`) + **10 Multi-Source Planted Fixtures** verify guard integrity offline.
@@ -434,6 +442,7 @@ flowchart LR
 ```
 
 ### 10.2 Security & Privacy Controls
+
 - **No Raw Text in Kafka or Logs:** Events carry only IDs and metadata keyed by `project_id`; server logs omit request text entirely.
 - **Row-Level Security (Supabase):** Database access is scoped through `br_member`, `br_internal`, and `br_portal` roles (`backend/db/tests/security.db.test.ts`).
 - **PII Redaction in LLM Gateway:** `createRedactionSession` masks sensitive identifiers / client names before calling Groq and restores them locally after validation.
@@ -442,6 +451,7 @@ flowchart LR
 - **Prompt-Injection Defence:** Client text is fenced inside request markers and bound to strict Zod output schemas; the Assumption Guard enforces labels regardless of instructions inside the request.
 
 ### 10.3 Spot-Checked Performance (6,000-char Input, Apple M5 Node)
+
 - **Browser-side wording preview (`S-06`):** `1.3 ms` (median of 5 runs; budget `< 100 ms`)
 - **Rules + Guard + Gaps + Questions + Brief:** `2.6 ms` (median of 5 runs; budget `< 50 ms`)
 
@@ -449,11 +459,11 @@ flowchart LR
 
 ## 11. The Three Named Improvements & Metrics
 
-| Improvement | What It Does | Measured Status (`eval/results/latest.json`) |
-|---|---|---|
-| **1. Quote Verification (Assumption Guard)** | Verifies quotes, repairs formatting, downgrades unsupported claims, removes invented evidence | **20 / 20 (100%)** planted fakes caught (`M2`, fixtures written alongside guard); `M1`/`M3` pending labelled dataset |
-| **2. Vague-Term & Missing-Decision Detection** | Lexicon, date/amount patterns, and 5 project-type checklists (`universal`, `website`, `mobile_app`, `design_branding`, `software_automation`) | Not measured yet (`M4`/`M5` pending labelled dataset) |
-| **3. Prioritised, Copy-Ready Client Questions** | Ranks gaps by quote-blocking weight, vague terms, and tensions (`T1`–`T4`); copies as Plain Text, Markdown, WhatsApp, or Email | Not measured yet (`M6a`/`M6b` pending labelled dataset) |
+| Improvement                                     | What It Does                                                                                                                                  | Measured Status (`eval/results/latest.json`)                                                                         |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| **1. Quote Verification (Assumption Guard)**    | Verifies quotes, repairs formatting, downgrades unsupported claims, removes invented evidence                                                 | **20 / 20 (100%)** planted fakes caught (`M2`, fixtures written alongside guard); `M1`/`M3` pending labelled dataset |
+| **2. Vague-Term & Missing-Decision Detection**  | Lexicon, date/amount patterns, and 5 project-type checklists (`universal`, `website`, `mobile_app`, `design_branding`, `software_automation`) | Not measured yet (`M4`/`M5` pending labelled dataset)                                                                |
+| **3. Prioritised, Copy-Ready Client Questions** | Ranks gaps by quote-blocking weight, vague terms, and tensions (`T1`–`T4`); copies as Plain Text, Markdown, WhatsApp, or Email                | Not measured yet (`M6a`/`M6b` pending labelled dataset)                                                              |
 
 ---
 
@@ -496,24 +506,29 @@ BriefReady/
 ## 13. Getting Started (Run Locally)
 
 ### Prerequisites
+
 - **Node.js `>= 24`** and **npm `11+`**
-- **Docker Desktop** (~8 GB RAM) — *only for the full v2 platform*
-- **`uv`** (Python `3.11+`) — *only for the Python file/audio extractor*
+- **Docker Desktop** (~8 GB RAM) — _only for the full v2 platform_
+- **`uv`** (Python `3.11+`) — _only for the Python file/audio extractor_
 
 ### 1. Install & Configure Groq
+
 ```bash
 npm install
 cp frontend/web/.env.example frontend/web/.env.local   # Add GROQ_API_KEY (optional)
 ```
+
 Leave `GROQ_MODEL` blank to use the default `openai/gpt-oss-120b` from `shared/config/src/app.json`.
 
 ### 2. Quick Analyse Only (v1, No Docker)
+
 ```bash
 npm test                     # Unit and integration tests (no model calls)
 npm run dev:web              # Next.js at http://localhost:3000
 ```
 
 ### 3. Full v2 Platform (Docker Required)
+
 ```bash
 npm run platform:up          # Starts Postgres, Supabase Auth/Storage/Mailpit, Redpanda, Debezium, Temporal, Redis, OTEL/Jaeger
 npm run platform:seed        # Loads demo data (sign in as demo-owner@example.test; magic link at http://127.0.0.1:54324)
@@ -522,25 +537,26 @@ npm run dev                  # Starts platform + web (:3000), API (:4000/docs), 
 ```
 
 ### 4. Python File & Audio Extractor (Optional)
+
 ```bash
 cd backend/extractor
 uv sync --dev
-cp .env.example .env.local   # Set SUPABASE_SECRET_KEY (and GROQ_API_KEY for Whisper audio)
+# uses backend/.env.local, written by `npm run platform:up` (add GROQ_API_KEY there for Whisper audio)
 npm run dev --workspace=@briefready/extractor
 ```
 
 ### Root Commands (`package.json`)
 
-| Command | Action |
-|---|---|
-| `npm run dev` / `npm run dev:web` | Start full platform + apps / Quick Analyse web only |
-| `npm run build` | Build all workspaces via Turborepo |
-| `npm test` / `npm run test:db` | Offline unit & integration tests / DB, RLS & event tests |
-| `npm run test:e2e` | Playwright browser & Axe accessibility tests (`npx playwright install chromium` first) |
-| `npm run lint` / `npm run typecheck` / `npm run format:check` | Static checks across all workspaces |
-| `npm run schemas` / `npm run schemas:check` | Export JSON Schemas & regenerate Python Pydantic models |
-| `npm run record` / `npm run eval` | Record live Groq example outputs / run evaluation harness |
-| `npm run platform:up` / `status` / `down` / `reset` | Manage the local Docker platform |
+| Command                                                       | Action                                                                                 |
+| ------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `npm run dev` / `npm run dev:web`                             | Start full platform + apps / Quick Analyse web only                                    |
+| `npm run build`                                               | Build all workspaces via Turborepo                                                     |
+| `npm test` / `npm run test:db`                                | Offline unit & integration tests / DB, RLS & event tests                               |
+| `npm run test:e2e`                                            | Playwright browser & Axe accessibility tests (`npx playwright install chromium` first) |
+| `npm run lint` / `npm run typecheck` / `npm run format:check` | Static checks across all workspaces                                                    |
+| `npm run schemas` / `npm run schemas:check`                   | Export JSON Schemas & regenerate Python Pydantic models                                |
+| `npm run record` / `npm run eval`                             | Record live Groq example outputs / run evaluation harness                              |
+| `npm run platform:up` / `status` / `down` / `reset`           | Manage the local Docker platform                                                       |
 
 Local service UIs: **Web** `:3000` · **API Docs** `:4000/docs` · **Mailpit** `:54324` · **Redpanda Console** `:18080` · **Temporal UI** `:18233` · **Jaeger UI** `:16686`. See [docs/local-development.md](docs/local-development.md) for full details.
 
@@ -569,13 +585,13 @@ flowchart LR
 
 ## 15. Complete Documentation Map
 
-| Area | Document |
-|---|---|
-| **Overview & Setup** | [docs/README.md](docs/README.md) · [docs/local-development.md](docs/local-development.md) · [docs/round-2-progress.md](docs/round-2-progress.md) |
-| **Architecture & Trust** | [docs/architecture.md](docs/architecture.md) · [docs/assumption-guard.md](docs/assumption-guard.md) · [docs/evaluation.md](docs/evaluation.md) · [docs/limitations.md](docs/limitations.md) · [docs/disclosures.md](docs/disclosures.md) |
-| **Product & Specs** | [PRD](docs/01-product/PRD.md) · [TRD](docs/02-technical/TRD.md) · [Data Contracts](docs/02-technical/data-contracts.md) · [Guard Spec](docs/02-technical/assumption-guard-spec.md) · [Rules & Lexicon](docs/02-technical/rules-checklists-lexicon.md) · [LLM Prompt Spec](docs/02-technical/llm-prompt-spec.md) · [UI Design System](docs/02-technical/ui-design-system.md) |
-| **Quality** | [Test Plan](docs/04-quality/test-plan.md) · [Acceptance Checklist](docs/04-quality/acceptance-checklist.md) · [Eval Labelling Guide](eval/labelling-guide.md) |
-| **Phases (v1 & v2)** | [docs/03-phases/README-v2.md](docs/03-phases/README-v2.md) (`phase-0` through `phase-16`) |
+| Area                     | Document                                                                                                                                                                                                                                                                                                                                                                    |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Overview & Setup**     | [docs/README.md](docs/README.md) · [docs/local-development.md](docs/local-development.md) · [docs/round-2-progress.md](docs/round-2-progress.md)                                                                                                                                                                                                                            |
+| **Architecture & Trust** | [docs/architecture.md](docs/architecture.md) · [docs/assumption-guard.md](docs/assumption-guard.md) · [docs/evaluation.md](docs/evaluation.md) · [docs/limitations.md](docs/limitations.md) · [docs/disclosures.md](docs/disclosures.md)                                                                                                                                    |
+| **Product & Specs**      | [PRD](docs/01-product/PRD.md) · [TRD](docs/02-technical/TRD.md) · [Data Contracts](docs/02-technical/data-contracts.md) · [Guard Spec](docs/02-technical/assumption-guard-spec.md) · [Rules & Lexicon](docs/02-technical/rules-checklists-lexicon.md) · [LLM Prompt Spec](docs/02-technical/llm-prompt-spec.md) · [UI Design System](docs/02-technical/ui-design-system.md) |
+| **Quality**              | [Test Plan](docs/04-quality/test-plan.md) · [Acceptance Checklist](docs/04-quality/acceptance-checklist.md) · [Eval Labelling Guide](eval/labelling-guide.md)                                                                                                                                                                                                               |
+| **Phases (v1 & v2)**     | [docs/03-phases/README-v2.md](docs/03-phases/README-v2.md) (`phase-0` through `phase-16`)                                                                                                                                                                                                                                                                                   |
 
 ---
 

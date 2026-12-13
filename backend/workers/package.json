@@ -11,8 +11,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
     "test:db": "vitest run --config vitest.db.config.mts",
-    "dev": "tsx watch --env-file=.env.local src/index.ts",
-    "start": "tsx --env-file=.env.local src/index.ts"
+    "dev": "tsx watch --env-file=../.env.local src/index.ts",
+    "start": "tsx --env-file=../.env.local src/index.ts"
   },
   "dependencies": {
     "@briefready/agents": "*",

@@ -15,7 +15,7 @@ const read = (path: string) =>
   );
 
 const secrets = read("../../../infra/compose/.env");
-const api = read("../../../backend/api/.env.local");
+const api = read("../../../backend/.env.local");
 const url = api["SUPABASE_URL"]!;
 // this script only ever talks to the local platform
 if (!/^http:\/\/(127\.0\.0\.1|localhost):/.test(url))

@@ -13,7 +13,7 @@ import { supabaseStorage } from "../src/storage";
 /** The real local platform: Auth, Storage, Redis, Redpanda and Temporal. */
 const env = readEnv(
   Object.fromEntries(
-    readFileSync(new URL("../.env.local", import.meta.url), "utf8")
+    readFileSync(new URL("../../.env.local", import.meta.url), "utf8")
       .split("\n")
       .filter((l) => l && !l.startsWith("#"))
       .map((l) => {

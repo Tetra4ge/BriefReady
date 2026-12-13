@@ -10,8 +10,8 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
-    "dev": "tsx watch --env-file=.env.local src/server.ts",
-    "start": "tsx --env-file=.env.local src/server.ts",
+    "dev": "tsx watch --env-file=../.env.local src/server.ts",
+    "start": "tsx --env-file=../.env.local src/server.ts",
     "test:db": "vitest run --config vitest.db.config.mts",
     "openapi": "tsx scripts/openapi.ts"
   },
