@@ -1,6 +1,17 @@
 import { createDb } from "@briefready/db";
+import {
+  createFallbackGroqProvider,
+  createGroqProvider,
+  createLlmGateway,
+} from "@briefready/llm";
 import { Redis } from "ioredis";
 import { Kafka, logLevel } from "kafkajs";
+import { createCallSession } from "./call/call-session";
+import { createDbCallPersistence } from "./call/db-persistence";
+import {
+  createAssemblyAiAdapter,
+  createDeepgramAdapter,
+} from "./call/stt-adapter";
 import { readRealtimeEnv } from "./config";
 import { startRealtimeConsumer } from "./consumer";
 import { createRealtimeGateway } from "./gateway";
@@ -18,6 +29,19 @@ const kafka = new Kafka({
   logLevel: logLevel.WARN,
 });
 
+const llmGateway = createLlmGateway({
+  primary: createGroqProvider(process.env),
+  fallback: createFallbackGroqProvider(process.env),
+});
+
+const callPersistence = createDbCallPersistence(db, redis);
+const primaryStt = process.env.DEEPGRAM_API_KEY
+  ? createDeepgramAdapter(process.env.DEEPGRAM_API_KEY)
+  : null;
+const backupStt = process.env.ASSEMBLYAI_API_KEY
+  ? createAssemblyAiAdapter(process.env.ASSEMBLYAI_API_KEY)
+  : null;
+
 const gateway = createRealtimeGateway({
   ticketStore: redis,
   versionStore: redis,
@@ -27,6 +51,22 @@ const gateway = createRealtimeGateway({
   checkMembership: createDbMembershipChecker(db),
   webOrigins: env.webOrigins,
   heartbeatIntervalMs: env.heartbeatIntervalMs,
+  async onCallSocket(ws, ticket) {
+    const session = createCallSession(ws, ticket, {
+      gateway: llmGateway,
+      persistence: callPersistence,
+      primaryStt,
+      backupStt,
+    });
+    ws.on("message", (data) => session.handleMessage(data));
+    ws.on("close", () => {
+      void session.close();
+    });
+    ws.on("error", () => {
+      void session.close();
+    });
+    await session.start();
+  },
 });
 
 const consumer = await startRealtimeConsumer(kafka, env.consumerGroupId, {

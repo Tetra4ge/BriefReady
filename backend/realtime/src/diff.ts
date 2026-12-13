@@ -10,6 +10,7 @@ import type {
 export const REALTIME_TOPICS = [
   "br.analysis",
   "br.sources",
+  "br.calls",
   "br.client",
   "br.briefs",
 ] as const;
@@ -216,6 +217,33 @@ function mapEvent(
         ids: [p.changeRequestId],
         hint: "refetch",
         patch: { decision: p.decision },
+      };
+    }
+    case "call.started": {
+      const p = payload as EventPayload<"call.started">;
+      return {
+        kind: "call",
+        ids: [p.callId],
+        hint: "refetch",
+        patch: { status: "live" },
+      };
+    }
+    case "call.segment.final": {
+      const p = payload as EventPayload<"call.segment.final">;
+      return {
+        kind: "call",
+        ids: [p.callId, p.segmentId],
+        hint: "refetch",
+        patch: { speaker: p.speaker },
+      };
+    }
+    case "call.ended": {
+      const p = payload as EventPayload<"call.ended">;
+      return {
+        kind: "call",
+        ids: [p.callId],
+        hint: "refetch",
+        patch: { status: "ended", durationMs: p.durationMs },
       };
     }
     default:

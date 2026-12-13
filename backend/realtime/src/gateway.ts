@@ -12,6 +12,8 @@ import {
   type RedisSubClient,
 } from "./pubsub";
 import { consumeTicket, type TicketStore } from "./tickets";
+import { consumeCallTicket } from "./call/call-session";
+import type { CallTicketRecord } from "@briefready/contracts/v2";
 import {
   getLatestProjectVersion,
   getMissedDiffs,
@@ -36,6 +38,7 @@ export type RealtimeGatewayOptions = {
   webOrigins?: string[];
   heartbeatIntervalMs?: number;
   server?: Server;
+  onCallSocket?: (ws: WebSocket, ticket: CallTicketRecord) => Promise<void>;
 };
 
 type SocketState = {
@@ -58,6 +61,16 @@ const extractTicket = (url: string | undefined): string | null => {
     return parsed.searchParams.get("ticket");
   } catch {
     return null;
+  }
+};
+
+const isCallUpgradePath = (url: string | undefined): boolean => {
+  if (!url) return false;
+  try {
+    const parsed = new URL(url, "http://localhost");
+    return parsed.pathname === "/call";
+  } catch {
+    return false;
   }
 };
 
@@ -285,6 +298,22 @@ export function createRealtimeGateway(options: RealtimeGatewayOptions) {
     }
 
     const ticket = extractTicket(req.url);
+
+    if (isCallUpgradePath(req.url) && options.onCallSocket) {
+      const callRecord = await consumeCallTicket(options.ticketStore, ticket);
+      if (!callRecord) {
+        socket.write("HTTP/1.1 401 Unauthorized\r\n\r\n");
+        socket.destroy();
+        return;
+      }
+      wss.handleUpgrade(req, socket, head, (ws) => {
+        void options.onCallSocket!(ws, callRecord).catch(() => {
+          ws.close(1011, "Call session failed");
+        });
+      });
+      return;
+    }
+
     const record = await consumeTicket(options.ticketStore, ticket);
     if (!record) {
       socket.write("HTTP/1.1 401 Unauthorized\r\n\r\n");
