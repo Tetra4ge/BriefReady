@@ -252,11 +252,13 @@ describe("client portal", () => {
       asRole("br_portal", null, (client) =>
         client.query("select br_portal_sign($1, $2)", [token, name]),
       );
-    await expect(sign(c.token, "Asha")).rejects.toThrow(/nothing to sign/);
-    await sql("update portal_link set brief_version_id = $1 where id = $2", [
-      c.brief,
-      c.link,
-    ]);
+    await expect(sign(c.token, "Asha")).rejects.toThrow(/not valid/);
+    await sql(
+      `update portal_link set brief_version_id = $1,
+         content_hash = (select content_hash from brief_version where id = $1)
+       where id = $2`,
+      [c.brief, c.link],
+    );
     await sql("update brief_version set status = 'sent' where id = $1", [
       c.brief,
     ]);
@@ -267,7 +269,7 @@ describe("client portal", () => {
       [c.brief],
     );
     expect(row).toMatchObject({ status: "signed", signed_by_name: "Asha" });
-    await expect(sign(c.token, "Again")).rejects.toThrow(/nothing to sign/);
+    await expect(sign(c.token, "Again")).rejects.toThrow(/already signed/);
   });
 
   it("reads and writes nothing once expired or revoked", async () => {
