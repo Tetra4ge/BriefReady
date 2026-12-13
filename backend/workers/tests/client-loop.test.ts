@@ -171,5 +171,5 @@ describe("clientLoopWorkflow (Temporal time-skipping)", () => {
     } finally {
       await env.teardown();
     }
-  });
+  }, 120_000); // the first run downloads the time-skipping test server
 });
