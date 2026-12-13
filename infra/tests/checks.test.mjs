@@ -26,7 +26,7 @@ describe("findSecrets", () => {
     expect(findSecrets(`GROQ_API_KEY=gsk_${"a1B2".repeat(8)}`)).toEqual([
       "Groq API key",
     ]);
-    expect(findSecrets("-----BEGIN PRIVATE KEY-----")).toEqual([
+    expect(findSecrets(`-----BEGIN ${"PRIVATE"} KEY-----`)).toEqual([
       "private key block",
     ]);
   });
