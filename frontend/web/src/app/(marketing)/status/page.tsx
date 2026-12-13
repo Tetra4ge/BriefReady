@@ -11,8 +11,8 @@ type Status = {
   version: string;
   services: Record<string, "up" | "down">;
   pipeline: {
-    unpublishedEvents: number;
-    oldestUnpublishedSeconds: number;
+    unpublishedEvents: number | null;
+    oldestUnpublishedSeconds: number | null;
     openDeadLetters: number;
   } | null;
 };
@@ -74,14 +74,18 @@ export default async function StatusPage() {
           <Section title="Event pipeline">
             {status.pipeline ? (
               <ul className="list-disc pl-5">
-                <li>
-                  Events waiting to be published:{" "}
-                  {status.pipeline.unpublishedEvents}
-                </li>
-                <li>
-                  Oldest waiting event:{" "}
-                  {status.pipeline.oldestUnpublishedSeconds} seconds
-                </li>
+                {status.pipeline.unpublishedEvents !== null && (
+                  <li>
+                    Events waiting to be published:{" "}
+                    {status.pipeline.unpublishedEvents}
+                  </li>
+                )}
+                {status.pipeline.oldestUnpublishedSeconds !== null && (
+                  <li>
+                    Oldest waiting event:{" "}
+                    {status.pipeline.oldestUnpublishedSeconds} seconds
+                  </li>
+                )}
                 <li>
                   Dead letters needing a decision:{" "}
                   {status.pipeline.openDeadLetters}

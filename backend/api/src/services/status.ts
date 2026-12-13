@@ -6,8 +6,9 @@ export type Status = {
   version: string;
   services: Record<string, "up" | "down">;
   pipeline: {
-    unpublishedEvents: number;
-    oldestUnpublishedSeconds: number;
+    /** null when Debezium relays events: nothing marks outbox rows as published then. */
+    unpublishedEvents: number | null;
+    oldestUnpublishedSeconds: number | null;
     openDeadLetters: number;
   } | null;
 };
@@ -19,7 +20,9 @@ export function createStatus(
   db: Db,
   health: Record<string, () => Promise<unknown>>,
   version: string,
+  relay: string = "polling",
 ) {
+  const counted = relay === "polling";
   let cached: { at: number; value: Status } | undefined;
   return async (): Promise<Status> => {
     if (cached && Date.now() - cached.at < TTL_MS) return cached.value;
@@ -48,8 +51,10 @@ export function createStatus(
         db,
       );
       pipeline = {
-        unpublishedEvents: Number(rows[0]!.unpublishedEvents),
-        oldestUnpublishedSeconds: rows[0]!.oldestUnpublishedSeconds,
+        unpublishedEvents: counted ? Number(rows[0]!.unpublishedEvents) : null,
+        oldestUnpublishedSeconds: counted
+          ? rows[0]!.oldestUnpublishedSeconds
+          : null,
         openDeadLetters: Number(rows[0]!.openDeadLetters),
       };
     } catch {
