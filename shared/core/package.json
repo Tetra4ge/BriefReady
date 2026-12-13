@@ -13,7 +13,8 @@
     "./rules": "./src/rules/index.ts",
     "./segmenter": "./src/segmenter/index.ts",
     "./text": "./src/text/index.ts",
-    "./*": "./src/*.ts"
+    "./*": "./src/*.ts",
+    "./memory": "./src/memory/index.ts"
   },
   "scripts": {
     "lint": "eslint",
