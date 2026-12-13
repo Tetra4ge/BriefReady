@@ -30,6 +30,12 @@ export default async function WorkspaceLayout({
               Projects
             </Link>
             <Link
+              href={`/app/workspaces/${workspaceId}/past-projects`}
+              className="hover:underline"
+            >
+              Past projects
+            </Link>
+            <Link
               href={`/app/workspaces/${workspaceId}/settings`}
               className="hover:underline"
             >

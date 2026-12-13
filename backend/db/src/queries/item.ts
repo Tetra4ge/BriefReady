@@ -1,3 +1,4 @@
+import { sql } from "kysely";
 import type { Label } from "@briefready/contracts";
 import type { Tx } from "../client";
 import { audit, emit, type Cause, type Scope } from "./record";
@@ -117,7 +118,7 @@ export async function revise(
     .values({
       workspaceId: scope.workspaceId,
       itemId: item.id,
-      number: item.current.number + 1,
+      number: await nextNumber(tx, item.id),
       label,
       summary: item.current.summary,
       reason: item.current.reason,
@@ -182,6 +183,16 @@ export type NewItem = {
 
 type NewVersion = Omit<NewItem, "slot" | "isAssumption">;
 
+/** Versions held back for a change request also take numbers, so the next one is the highest plus one. */
+async function nextNumber(tx: Tx, itemId: string) {
+  const { max } = await tx
+    .selectFrom("itemVersion")
+    .select((e) => e.fn.max("number").as("max"))
+    .where("itemId", "=", itemId)
+    .executeTakeFirstOrThrow();
+  return (max ?? 0) + 1;
+}
+
 /** One version and its evidence, made the current one. */
 async function writeVersion(
   tx: Tx,
@@ -229,7 +240,14 @@ export async function addVersion(
   item: NonNullable<Awaited<ReturnType<typeof get>>>,
   next: NewVersion,
 ) {
-  await writeVersion(tx, cause, scope, item.id, item.current.number + 1, next);
+  await writeVersion(
+    tx,
+    cause,
+    scope,
+    item.id,
+    await nextNumber(tx, item.id),
+    next,
+  );
   await audit(tx, cause, scope, "revise", "item", item.id);
   await emit(tx, cause, scope, "items.changed", {
     items: [{ itemId: item.id, from: item.current.label, to: next.label }],
@@ -271,3 +289,106 @@ export const addAssumption = (
     origin: "user",
     isAssumption: true,
   });
+
+/**
+ * A proposed value kept beside the signed one: it carries the client's evidence
+ * but never becomes the item's current version until a change request is accepted.
+ */
+export async function addHeldVersion(
+  tx: Tx,
+  cause: Cause,
+  scope: ProjectScope,
+  itemId: string,
+  version: NewVersion & { evidence: NonNullable<NewVersion["evidence"]> },
+) {
+  const { evidence, ...fields } = version;
+  const made = await tx
+    .insertInto("itemVersion")
+    .values({
+      ...fields,
+      workspaceId: scope.workspaceId,
+      itemId,
+      number: await nextNumber(tx, itemId),
+      changedBy: cause.actor.kind === "client" ? "system" : cause.actor.kind,
+      userId: cause.actor.kind === "user" ? cause.actor.id : null,
+    })
+    .returning("id")
+    .executeTakeFirstOrThrow();
+  const rows = await tx
+    .insertInto("evidence")
+    .values(
+      evidence.map((e) => ({
+        ...e,
+        workspaceId: scope.workspaceId,
+        itemVersionId: made.id,
+      })),
+    )
+    .returning("id")
+    .execute();
+  return { itemVersionId: made.id, evidenceIds: rows.map((r) => r.id) };
+}
+
+/**
+ * Accepting a change request: a new current version built from the held one
+ * (its evidence is copied), with the wording the accepted change gives.
+ */
+export async function applyAccepted(
+  tx: Tx,
+  cause: Cause,
+  scope: ProjectScope,
+  itemId: string,
+  heldVersionId: string,
+  result: { summary: string; hidden: boolean },
+) {
+  const held = await tx
+    .selectFrom("itemVersion")
+    .select(["reason", "origin"])
+    .where("id", "=", heldVersionId)
+    .executeTakeFirstOrThrow();
+  const made = await tx
+    .insertInto("itemVersion")
+    .values({
+      workspaceId: scope.workspaceId,
+      itemId,
+      number: await nextNumber(tx, itemId),
+      label: "confirmed",
+      summary: result.summary,
+      reason: `Accepted change request: ${held.reason}`,
+      origin: held.origin,
+      changedBy: "user",
+      userId: cause.actor.id,
+    })
+    .returning("id")
+    .executeTakeFirstOrThrow();
+  const evidence = await tx
+    .selectFrom("evidence")
+    .select(["segmentId", "start", "end", "quote", "matchMethod", "role"])
+    .where("itemVersionId", "=", heldVersionId)
+    .execute();
+  if (evidence.length)
+    await tx
+      .insertInto("evidence")
+      .values(
+        evidence.map((e) => ({
+          ...e,
+          workspaceId: scope.workspaceId,
+          itemVersionId: made.id,
+        })),
+      )
+      .execute();
+  await tx
+    .updateTable("item")
+    .set({
+      currentVersionId: made.id,
+      hidden: result.hidden,
+      revision: sql`revision + 1`,
+    })
+    .where("id", "=", itemId)
+    .execute();
+  await audit(tx, cause, scope, "revise", "item", itemId);
+  await emit(tx, cause, scope, "items.changed", {
+    items: [
+      { itemId, from: "confirmed", to: result.hidden ? null : "confirmed" },
+    ],
+  });
+}

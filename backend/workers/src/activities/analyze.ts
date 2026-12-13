@@ -1,9 +1,16 @@
 import {
   runAnalysisGraph,
+  runScopeSentinel,
   type AnalysisInput,
   type AnalysisOutput,
+  type SentinelOutput,
 } from "@briefready/agents";
 import type { ProjectType, SlotId } from "@briefready/contracts";
+import {
+  buildSnapshot,
+  snapshotHash,
+  type SnapshotItem,
+} from "@briefready/core/agreements";
 import type {
   ExistingProjectItem,
   GuardSourceContext,
@@ -22,7 +29,13 @@ import {
 } from "@briefready/db";
 import type { createLlmGateway } from "@briefready/llm";
 import { sql } from "kysely";
-import { createHash } from "node:crypto";
+import {
+  holdSignedSlots,
+  loadSignedFields,
+  persistSentinel,
+  sentinelFindings,
+  type SignedFields,
+} from "./sentinel";
 import type { z } from "zod";
 
 export type AnalyzeActivityInput = {
@@ -147,8 +160,14 @@ async function loadAnalysisContext(
 async function persistAnalysisResult(
   tx: Tx,
   input: AnalyzeActivityInput,
-  output: AnalysisOutput,
+  analysed: AnalysisOutput,
+  signed: SignedFields | null,
+  sentinel: SentinelOutput | null,
 ) {
+  // while signed, the analysis cannot move a signed value
+  const output = signed
+    ? holdSignedSlots(analysed, new Set(signed.fields.map((f) => f.slot)))
+    : analysed;
   const scope = { workspaceId: input.workspaceId, projectId: input.projectId };
   const cause: Cause = { actor: { kind: "agent", id: "analysis-graph" } };
 
@@ -293,13 +312,22 @@ async function persistAnalysisResult(
     await emit(tx, cause, scope, "questions.replanned", { questionIds });
   }
 
-  // Brief version only if content changed
-  const snapshotHash = createHash("sha256")
-    .update(JSON.stringify(output.briefSnapshot))
-    .digest("hex");
+  if (signed && sentinel) {
+    await persistSentinel(tx, cause, scope, signed.version, sentinel, analysed);
+  }
+
+  // A new draft brief version only if the composed content changed
+  const inputs = await briefs.snapshotInputs(tx, scope.projectId);
+  const snapshot = buildSnapshot({
+    items: inputs.items as unknown as SnapshotItem[],
+    activeSlots: output.activeSlots,
+    types: [],
+    standardTerms: inputs.standardTerms,
+  });
+  const hash = snapshotHash(snapshot);
   const latestBrief = (await briefs.list(tx, scope.projectId))[0];
-  if (!latestBrief || latestBrief.contentHash !== snapshotHash) {
-    await briefs.createVersion(tx, cause, scope, output.briefSnapshot);
+  if (!latestBrief || latestBrief.contentHash !== hash) {
+    await briefs.createVersion(tx, cause, scope, snapshot, hash);
   }
 
   await tx
@@ -339,8 +367,26 @@ export function createAnalyzeActivity(deps: { db: Db; gateway: Gateway }) {
 
       const output = await runAnalysisGraph(context, deps.gateway);
 
+      // A signed brief: the scope sentinel checks what the new sources say against it
+      const signed = context.isBriefSigned
+        ? await withInternal(deps.db, (tx) =>
+            loadSignedFields(tx, input.projectId),
+          )
+        : null;
+      const sentinel = signed
+        ? await runScopeSentinel(
+            {
+              signedVersion: signed.version,
+              signed: signed.fields,
+              findings: sentinelFindings(output, context.newSources),
+              clientName: context.clientName,
+            },
+            deps.gateway,
+          )
+        : null;
+
       await withInternal(deps.db, (tx) =>
-        persistAnalysisResult(tx, input, output),
+        persistAnalysisResult(tx, input, output, signed, sentinel),
       );
     },
   };

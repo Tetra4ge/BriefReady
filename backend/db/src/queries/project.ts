@@ -19,6 +19,9 @@ const select = (tx: Tx, workspaceId: string) =>
       "currentBriefVersion",
       "signedBriefVersion",
       "createdAt",
+      sql<number>`(select count(*)::int from change_request c where c.project_id = project.id and c.status = 'open')`.as(
+        "openChangeRequests",
+      ),
     ])
     .where("workspaceId", "=", workspaceId);
 

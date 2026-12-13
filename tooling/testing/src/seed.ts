@@ -12,6 +12,7 @@ import {
   audit,
   briefs,
   clients,
+  embeddings,
   emit,
   items,
   portal,
@@ -22,6 +23,8 @@ import {
   type Db,
   type Tx,
 } from "@briefready/db";
+import { LOCAL_EMBEDDING_MODEL, localEmbed } from "@briefready/core/memory";
+import { sql } from "kysely";
 import { createHash } from "node:crypto";
 
 export type SeedOptions = { slug: string; ownerId: string; viewerId: string };
@@ -290,6 +293,76 @@ async function changeRequest(
   });
 }
 
+/** Marked as demo data in the title; four websites (enough for an estimate) and one logo job (not enough). */
+const PAST_PROJECTS: {
+  title: string;
+  types: ("website" | "design_branding")[];
+  scope: string;
+  hours: number;
+}[] = [
+  {
+    title: "[Demo] Cafe ordering site",
+    types: ["website"],
+    scope:
+      "Website with online ordering, a menu page, a contact form and payments by UPI and card",
+    hours: 52,
+  },
+  {
+    title: "[Demo] Sweet shop website",
+    types: ["website"],
+    scope:
+      "Website with online ordering, a menu page and a contact form, with payments by card",
+    hours: 60,
+  },
+  {
+    title: "[Demo] Restaurant booking site",
+    types: ["website"],
+    scope:
+      "Restaurant website with a menu page, online ordering, a contact form and payments by UPI",
+    hours: 74,
+  },
+  {
+    title: "[Demo] Deli storefront",
+    types: ["website"],
+    scope:
+      "Deli website with online ordering, a menu page, a contact form and payments by UPI and card",
+    hours: 66,
+  },
+  {
+    title: "[Demo] Studio logo pack",
+    types: ["design_branding"],
+    scope: "Logo with two colour versions and a one page style guide",
+    hours: 18,
+  },
+];
+
+async function pastProjects(tx: Tx, workspaceId: string) {
+  for (const p of PAST_PROJECTS) {
+    const made = await tx
+      .insertInto("pastProject")
+      .values({
+        workspaceId,
+        title: p.title,
+        projectTypes: sql`${p.types}::project_type[]` as never,
+        scopeSummary: p.scope,
+        actualEffortHours: p.hours,
+        completedAt: new Date(),
+      })
+      .returning("id")
+      .executeTakeFirstOrThrow();
+    const text = `${p.title}\n${p.scope}`;
+    await embeddings.upsert(
+      tx,
+      workspaceId,
+      "past_project",
+      made.id,
+      LOCAL_EMBEDDING_MODEL,
+      localEmbed(text),
+      createHash("sha256").update(text).digest("hex"),
+    );
+  }
+}
+
 /** Idempotent: a workspace with this slug is left as it is. */
 export const seed = (db: Db, options: SeedOptions) =>
   withInternal(db, async (tx) => {
@@ -338,5 +411,6 @@ export const seed = (db: Db, options: SeedOptions) =>
       }
       if (index === 1) await answeredRound(tx, scope);
     }
+    await pastProjects(tx, workspaceId);
     return { workspaceId, created: true };
   });

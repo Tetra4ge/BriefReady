@@ -152,12 +152,13 @@ describe("event envelope and codec", () => {
     expect(() => assertPollingRelayAllowed("polling")).not.toThrow();
   });
 
-  it("registers source-router, source-segmenter, dead-letter-indexer, and debug consumers", () => {
+  it("registers the debug, source, memory-embedder and dead-letter consumers", () => {
     const names = CONSUMER_REGISTRY.map((c) => c.name);
     expect(names).toEqual([
       "debug",
       "source-router",
       "source-segmenter",
+      "memory-embedder",
       "dead-letter-indexer",
     ]);
   });

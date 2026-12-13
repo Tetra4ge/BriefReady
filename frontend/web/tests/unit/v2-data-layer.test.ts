@@ -76,6 +76,7 @@ describe("patchCacheFromDiff", () => {
         failureReason: null,
         fileName: null,
         mimeType: null,
+        repeatOf: null,
         createdAt: "2026-12-12T10:00:00.000Z",
       },
     ];

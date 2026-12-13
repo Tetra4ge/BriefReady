@@ -28,6 +28,7 @@ const sampleProject: V2ProjectDto = {
   readinessPercent: 33,
   currentBriefVersion: 1,
   signedBriefVersion: null,
+  openChangeRequests: 0,
   createdAt: "2026-12-12T10:00:00.000Z",
 };
 

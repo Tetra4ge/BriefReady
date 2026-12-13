@@ -19,10 +19,11 @@
     "seed": "tsx src/seed-local.ts"
   },
   "dependencies": {
-    "@briefready/contracts": "*",
     "@briefready/config": "*",
+    "@briefready/contracts": "*",
     "@briefready/core": "*",
-    "@briefready/db": "*"
+    "@briefready/db": "*",
+    "kysely": "^0.29.9"
   },
   "devDependencies": {
     "@briefready/eslint-config": "*",

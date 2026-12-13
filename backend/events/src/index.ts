@@ -10,6 +10,8 @@ export {
   parseDlqRecord,
   startDeadLetterIndexer,
 } from "./consumers/dead-letter-indexer";
+export { backfillEmbeddings } from "./backfill";
+export { embedSource } from "./consumers/embedder";
 export { debugHandler } from "./consumers/debug";
 export {
   segmentSourceById,

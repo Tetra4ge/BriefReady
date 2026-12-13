@@ -228,6 +228,7 @@ export interface DeadLetter {
 }
 
 export interface Embedding {
+  contentHash: string | null;
   createdAt: Generated<Timestamp>;
   entityId: string;
   entityKind: EntityKind;
@@ -329,6 +330,7 @@ export interface PortalAnswer {
 
 export interface PortalLink {
   briefVersionId: string | null;
+  contentHash: string | null;
   createdAt: Generated<Timestamp>;
   expiresAt: Generated<Timestamp>;
   id: Generated<string>;
@@ -433,6 +435,7 @@ export interface Source {
   plainText: string | null;
   projectId: string;
   receivedAt: Timestamp;
+  repeatOf: string | null;
   sizeBytes: Int8 | null;
   status: Generated<SourceStatus>;
   storagePath: string | null;

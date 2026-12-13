@@ -5,6 +5,9 @@ import {
   AgentRunStatus,
   ApprovalKind,
   ApprovalStatus,
+  BriefStatus,
+  ChangeKind,
+  ChangeStatus,
   CallStatus,
   ChangedBy,
   EvidenceRole,
@@ -182,6 +185,7 @@ export const Project = z.object({
   readinessPercent: z.int(),
   currentBriefVersion: z.int().nullable(),
   signedBriefVersion: z.int().nullable(),
+  openChangeRequests: z.int().default(0),
   createdAt: time,
 });
 export const Source = z.object({
@@ -194,6 +198,7 @@ export const Source = z.object({
   failureReason: z.string().nullable(),
   fileName: z.string().nullable(),
   mimeType: z.string().nullable(),
+  repeatOf: id.nullable().default(null),
   createdAt: time,
 });
 export const Segment = z.object({
@@ -357,4 +362,140 @@ export const CallDetail = Call.extend({
 export const EndCallResult = z.object({
   call: Call,
   ended: z.boolean(),
+});
+
+export const BriefSnapshotShape = z.object({
+  brief: z.record(z.string(), z.unknown()),
+  checklist: z.array(z.record(z.string(), z.unknown())),
+  items: z.array(z.object({ itemId: id, itemVersionId: id, slot: z.string() })),
+});
+export const BriefVersionSummary = z.object({
+  number: z.int(),
+  status: BriefStatus,
+  contentHash: z.string(),
+  signedByName: z.string().nullable(),
+  signedAt: time.nullable(),
+  createdAt: time,
+});
+export const BriefVersion = BriefVersionSummary.extend({
+  snapshot: BriefSnapshotShape,
+});
+const DiffField = z.object({
+  sectionId: z.string(),
+  fieldId: z.string(),
+  label: z.string(),
+  kind: z.enum(["added", "removed", "changed"]),
+  before: z.string().nullable(),
+  after: z.string().nullable(),
+  beforeItemVersionIds: z.array(id),
+  afterItemVersionIds: z.array(id),
+});
+export const BriefDiff = z.object({
+  from: z.int(),
+  to: z.int(),
+  fields: z.array(DiffField),
+  checklist: z.object({
+    added: z.array(z.record(z.string(), z.unknown())),
+    removed: z.array(z.record(z.string(), z.unknown())),
+  }),
+  notCovered: z.object({
+    added: z.array(z.string()),
+    removed: z.array(z.string()),
+  }),
+});
+export const ChangeRequest = z.object({
+  id,
+  againstVersion: z.int(),
+  kind: ChangeKind,
+  slot: z.string(),
+  signedValue: z.string(),
+  proposedValue: z.string(),
+  evidenceQuote: z.string(),
+  evidenceSourceId: id,
+  itemId: id,
+  impactNote: z.string(),
+  status: ChangeStatus,
+  createdAt: time,
+});
+export const ChangeRequestQuery = z.object({ status: ChangeStatus.optional() });
+export const SignBrief = z.strictObject({
+  signerName: z.string().trim().min(1).max(120),
+  agreed: z.literal(true),
+  comment: z.string().trim().max(2000).optional(),
+});
+export const PortalBrief = z.object({
+  state: z.enum(["ready", "signed", "outdated", "expired"]),
+  projectTitle: z.string(),
+  freelancerName: z.string(),
+  versionNumber: z.int().nullable(),
+  snapshot: BriefSnapshotShape.nullable(),
+  contentHash: z.string().nullable(),
+  signedByName: z.string().nullable(),
+  signedAt: time.nullable(),
+  expiresAt: time.nullable(),
+});
+
+export const MemoryQuery = z.object({ q: z.string().trim().min(1).max(200) });
+export const MemoryCard = z.object({
+  segmentId: id,
+  text: z.string(),
+  speaker: Speaker,
+  position: z.int(),
+  sourceId: id,
+  channelLabel: z.string(),
+  receivedAt: time,
+  projectId: id,
+  projectTitle: z.string(),
+  supports: z.array(z.object({ itemId: id, slot: z.string() })),
+});
+export const PastProject = z.object({
+  id,
+  title: z.string(),
+  projectTypes: z.array(ProjectType),
+  scopeSummary: z.string(),
+  actualEffortHours: z.number().nullable(),
+  completedAt: time.nullable(),
+  createdAt: time,
+});
+export const CreatePastProject = z.strictObject({
+  title: z.string().trim().min(1).max(200),
+  projectTypes: z.array(ProjectType).max(4).default([]),
+  scopeSummary: z.string().trim().max(4000).default(""),
+  actualEffortHours: z.number().min(0).max(100000).nullable().default(null),
+});
+export const UpdatePastProject = CreatePastProject.partial();
+export const ClosingPrefill = z.object({
+  title: z.string(),
+  projectTypes: z.array(ProjectType),
+  scopeSummary: z.string(),
+});
+const EstimateBasis = z.object({
+  id,
+  title: z.string(),
+  similarity: z.number(),
+  hours: z.number().nullable(),
+});
+export const Estimate = z.discriminatedUnion("kind", [
+  z.object({
+    kind: z.literal("estimate"),
+    medianHours: z.number(),
+    minHours: z.number(),
+    maxHours: z.number(),
+    basis: z.array(EstimateBasis),
+  }),
+  z.object({ kind: z.literal("none"), reason: z.string() }),
+]);
+export const CreateProposal = z.strictObject({
+  force: z.boolean().default(false),
+});
+export const ProposalDraft = z.object({
+  understanding: z.string(),
+  understandingSource: z.enum(["model", "template"]),
+  phases: z.array(z.object({ title: z.string(), itemIds: z.array(id) })),
+  notIncluded: z.array(z.string()),
+  timeline: z.string(),
+  estimate: Estimate,
+  terms: z.array(z.string()),
+  text: z.string(),
+  degraded: z.boolean(),
 });

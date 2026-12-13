@@ -75,6 +75,8 @@ export type AnalysisOutput = {
   missingSlots: SlotId[];
   tensions: RaisedTension[];
   changeRequests: RaisedChangeRequest[];
+  /** Every finding the guard verified, before reconciliation. */
+  verifiedFindings: VerifiedFinding[];
   questions: PlannedQuestion[];
   briefSnapshot: {
     confirmedCount: number;
@@ -479,6 +481,7 @@ export async function runAnalysisGraph(
     missingSlots,
     tensions: reconciled.tensions,
     changeRequests: reconciled.changeRequests,
+    verifiedFindings,
     questions: planned,
     briefSnapshot: {
       confirmedCount,

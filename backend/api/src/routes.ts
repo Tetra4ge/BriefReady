@@ -2,9 +2,11 @@ import * as api from "@briefready/contracts/v2";
 import { z } from "zod";
 import { TEXT_BODY_LIMIT } from "./config";
 import type { Request } from "./context";
+import * as agreements from "./services/agreements";
 import * as calls from "./services/calls";
 import * as deadLetters from "./services/dead-letters";
 import * as internalExtraction from "./services/internal-extraction";
+import * as memory from "./services/memory";
 import * as projects from "./services/projects";
 import * as review from "./services/review";
 import * as sources from "./services/sources";
@@ -311,6 +313,117 @@ export const ROUTES: Route[] = [
     url: `${P}/calls/:callId/end`,
     response: api.EndCallResult,
     handler: calls.endCall,
+  },
+  {
+    method: "GET",
+    url: `${P}/briefs`,
+    response: list(api.BriefVersionSummary),
+    handler: agreements.listBriefs,
+  },
+  {
+    method: "GET",
+    url: `${P}/briefs/:number`,
+    response: api.BriefVersion,
+    handler: agreements.getBrief,
+  },
+  {
+    method: "GET",
+    url: `${P}/briefs/:number/diff/:other`,
+    response: api.BriefDiff,
+    handler: agreements.diffBriefs,
+  },
+  {
+    method: "POST",
+    url: `${P}/briefs/:number/send`,
+    response: api.Approval,
+    status: 201,
+    handler: agreements.sendBrief,
+  },
+  {
+    method: "GET",
+    url: `${P}/change-requests`,
+    query: api.ChangeRequestQuery,
+    response: list(api.ChangeRequest),
+    handler: agreements.listChangeRequests,
+  },
+  {
+    method: "POST",
+    url: `${P}/change-requests/:changeId/accept`,
+    response: api.ChangeRequest,
+    handler: agreements.acceptChangeRequest,
+  },
+  {
+    method: "POST",
+    url: `${P}/change-requests/:changeId/reject`,
+    response: api.ChangeRequest,
+    handler: agreements.rejectChangeRequest,
+  },
+  {
+    method: "POST",
+    url: `${P}/change-requests/:changeId/ask`,
+    response: api.ChangeRequest,
+    handler: agreements.askAboutChangeRequest,
+  },
+  {
+    method: "GET",
+    url: `${P}/memory`,
+    query: api.MemoryQuery,
+    response: list(api.MemoryCard),
+    handler: memory.searchProject,
+  },
+  {
+    method: "GET",
+    url: `${W}/memory`,
+    query: api.MemoryQuery,
+    response: list(api.MemoryCard),
+    handler: memory.searchWorkspace,
+  },
+  {
+    method: "GET",
+    url: `${W}/past-projects`,
+    response: list(api.PastProject),
+    handler: memory.listPastProjects,
+  },
+  {
+    method: "POST",
+    url: `${W}/past-projects`,
+    body: api.CreatePastProject,
+    response: api.PastProject,
+    status: 201,
+    handler: memory.createPastProject,
+  },
+  {
+    method: "PATCH",
+    url: `${W}/past-projects/:pastProjectId`,
+    body: api.UpdatePastProject,
+    response: api.PastProject,
+    handler: memory.updatePastProject,
+  },
+  {
+    method: "DELETE",
+    url: `${W}/past-projects/:pastProjectId`,
+    status: 204,
+    handler: memory.deletePastProject,
+  },
+  {
+    method: "GET",
+    url: `${P}/closing-prefill`,
+    response: api.ClosingPrefill,
+    handler: memory.closingPrefill,
+  },
+  {
+    method: "GET",
+    url: `${P}/estimate`,
+    response: api.Estimate,
+    handler: memory.getEstimate,
+  },
+  {
+    method: "POST",
+    url: `${P}/proposals`,
+    body: api.CreateProposal,
+    response: api.Approval,
+    status: 201,
+    handler: memory.createProposal,
   },
   {
     method: "GET",
