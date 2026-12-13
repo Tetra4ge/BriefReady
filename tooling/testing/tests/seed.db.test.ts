@@ -1,5 +1,11 @@
 import { randomUUID } from "node:crypto";
-import { createDb } from "@briefready/db";
+import {
+  estimateEffort,
+  LOCAL_EMBEDDING_MODEL,
+  localEmbed,
+  NO_ESTIMATE,
+} from "@briefready/core/memory";
+import { createDb, memory, withInternal } from "@briefready/db";
 import { close, internalUrl, sql } from "@briefready/db/testing";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { seed } from "../src/seed";
@@ -85,6 +91,43 @@ describe("demo data (data-model-v2.md section 5)", () => {
          and exists (select 1 from brief_version b where b.project_id = p.id and b.status = 'signed')`,
       ),
     ).toBe(1);
+  });
+
+  it("has five past projects, marked as demo data and embedded", async () => {
+    expect(
+      await count(
+        "past_project where workspace_id = $ws and title like '[Demo]%'",
+      ),
+    ).toBe(5);
+    expect(
+      await count(
+        "embedding where workspace_id = $ws and entity_kind = 'past_project'",
+      ),
+    ).toBe(5);
+  });
+
+  it("gives the website history enough for an estimate and the logo history not", async () => {
+    const near = async (types: string[], text: string) =>
+      withInternal(db, (tx) =>
+        memory.similarPastProjects(
+          tx,
+          ws,
+          LOCAL_EMBEDDING_MODEL,
+          localEmbed(text),
+          types,
+          10,
+        ),
+      );
+    const site = await near(
+      ["website"],
+      "Online ordering; menu page; contact form; payments by UPI and card",
+    );
+    expect(estimateEffort(site).kind).toBe("estimate");
+    const logo = await near(
+      ["design_branding"],
+      "A logo with two colour versions",
+    );
+    expect(estimateEffort(logo)).toEqual({ kind: "none", reason: NO_ESTIMATE });
   });
 
   it("does nothing the second time", async () => {
