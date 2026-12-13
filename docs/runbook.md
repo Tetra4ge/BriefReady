@@ -13,7 +13,7 @@
 | Postgres, Auth, Storage             | Supabase local                                      | A Supabase project per environment, pgvector enabled                                                                  |
 | Redpanda, Debezium, Temporal, Redis | Docker Compose                                      | Managed or self-hosted containers; the polling relay (`EVENT_RELAY=polling`) where logical replication is not allowed |
 
-Deploying to one Azure VM: see [deployment.md](deployment.md).
+Deploying to one Azure VM: see [deployment-azure.md](deployment-azure.md).
 
 ## Before any release
 
