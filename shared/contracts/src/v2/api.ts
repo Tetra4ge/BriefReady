@@ -5,6 +5,9 @@ import {
   AgentRunStatus,
   ApprovalKind,
   ApprovalStatus,
+  BriefStatus,
+  ChangeKind,
+  ChangeStatus,
   CallStatus,
   ChangedBy,
   EvidenceRole,
@@ -357,4 +360,75 @@ export const CallDetail = Call.extend({
 export const EndCallResult = z.object({
   call: Call,
   ended: z.boolean(),
+});
+
+export const BriefSnapshotShape = z.object({
+  brief: z.record(z.string(), z.unknown()),
+  checklist: z.array(z.record(z.string(), z.unknown())),
+  items: z.array(z.object({ itemId: id, itemVersionId: id, slot: z.string() })),
+});
+export const BriefVersionSummary = z.object({
+  number: z.int(),
+  status: BriefStatus,
+  contentHash: z.string(),
+  signedByName: z.string().nullable(),
+  signedAt: time.nullable(),
+  createdAt: time,
+});
+export const BriefVersion = BriefVersionSummary.extend({
+  snapshot: BriefSnapshotShape,
+});
+const DiffField = z.object({
+  sectionId: z.string(),
+  fieldId: z.string(),
+  label: z.string(),
+  kind: z.enum(["added", "removed", "changed"]),
+  before: z.string().nullable(),
+  after: z.string().nullable(),
+  beforeItemVersionIds: z.array(id),
+  afterItemVersionIds: z.array(id),
+});
+export const BriefDiff = z.object({
+  from: z.int(),
+  to: z.int(),
+  fields: z.array(DiffField),
+  checklist: z.object({
+    added: z.array(z.record(z.string(), z.unknown())),
+    removed: z.array(z.record(z.string(), z.unknown())),
+  }),
+  notCovered: z.object({
+    added: z.array(z.string()),
+    removed: z.array(z.string()),
+  }),
+});
+export const ChangeRequest = z.object({
+  id,
+  againstVersion: z.int(),
+  kind: ChangeKind,
+  slot: z.string(),
+  signedValue: z.string(),
+  proposedValue: z.string(),
+  evidenceQuote: z.string(),
+  evidenceSourceId: id,
+  itemId: id,
+  impactNote: z.string(),
+  status: ChangeStatus,
+  createdAt: time,
+});
+export const ChangeRequestQuery = z.object({ status: ChangeStatus.optional() });
+export const SignBrief = z.strictObject({
+  signerName: z.string().trim().min(1).max(120),
+  agreed: z.literal(true),
+  comment: z.string().trim().max(2000).optional(),
+});
+export const PortalBrief = z.object({
+  state: z.enum(["ready", "signed", "outdated", "expired"]),
+  projectTitle: z.string(),
+  freelancerName: z.string(),
+  versionNumber: z.int().nullable(),
+  snapshot: BriefSnapshotShape.nullable(),
+  contentHash: z.string().nullable(),
+  signedByName: z.string().nullable(),
+  signedAt: time.nullable(),
+  expiresAt: time.nullable(),
 });

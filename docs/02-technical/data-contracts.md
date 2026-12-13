@@ -304,14 +304,24 @@ This shape is also the response schema sent to the provider. Keep it flat and sm
 
 ### 8.3 BriefField
 
-| Field         | Type                           | Description                                                         |
-| ------------- | ------------------------------ | ------------------------------------------------------------------- |
-| id            | string                         | Field id (equal to slot id)                                         |
-| label         | string                         | Field label                                                         |
-| value         | string                         | Confirmed summary text, or "To be confirmed"                        |
-| status        | `confirmed`, `to_be_confirmed` | Status                                                              |
-| clientWording | string                         | For to-be-confirmed fields with an Unclear item: the client's words |
-| sourceItemIds | list of string                 | Items that produced the value                                       |
+| Field | Type | Description |
+| ### 8.4 Agreement shapes (Phase 15)
+
+| Shape         | Fields                                                                                                                                                                       |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| BriefVersion  | number, status (`draft`, `sent`, `signed`, `superseded`), contentHash, signedByName, signedAt, createdAt; the full one adds `snapshot` (brief, checklist, items)             |
+| BriefDiff     | from, to, fields (sectionId, fieldId, label, kind `added`, `removed` or `changed`, before, after, item version ids), checklist (added, removed), notCovered (added, removed) |
+| ChangeRequest | id, againstVersion, kind (`addition`, `removal`, `change`), slot, signedValue, proposedValue, evidenceQuote, evidenceSourceId, itemId, impactNote, status, createdAt         |
+| SignBrief     | signerName (1 to 120 characters), agreed (must be true), comment (optional, at most 2,000 characters)                                                                        |
+| PortalBrief   | state (`ready`, `signed`, `outdated`, `expired`), projectTitle, freelancerName, versionNumber, snapshot, contentHash, signedByName, signedAt, expiresAt                      |
+
+------------- | ------------------------------ | ------------------------------------------------------------------- |
+| id | string | Field id (equal to slot id) |
+| label | string | Field label |
+| value | string | Confirmed summary text, or "To be confirmed" |
+| status | `confirmed`, `to_be_confirmed` | Status |
+| clientWording | string | For to-be-confirmed fields with an Unclear item: the client's words |
+| sourceItemIds | list of string | Items that produced the value |
 
 ### 8.4 ChecklistEntry
 
