@@ -8,6 +8,7 @@ export * as approvals from "./queries/approval";
 export * as auditLog from "./queries/audit-log";
 export * as briefs from "./queries/brief";
 export * as calls from "./queries/call";
+export * as changeRequests from "./queries/change-request";
 export * as clients from "./queries/client";
 export * as deadLetters from "./queries/dead-letter";
 export * as embeddings from "./queries/embedding";

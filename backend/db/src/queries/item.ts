@@ -117,7 +117,7 @@ export async function revise(
     .values({
       workspaceId: scope.workspaceId,
       itemId: item.id,
-      number: item.current.number + 1,
+      number: await nextNumber(tx, item.id),
       label,
       summary: item.current.summary,
       reason: item.current.reason,
@@ -182,6 +182,16 @@ export type NewItem = {
 
 type NewVersion = Omit<NewItem, "slot" | "isAssumption">;
 
+/** Versions held back for a change request also take numbers, so the next one is the highest plus one. */
+async function nextNumber(tx: Tx, itemId: string) {
+  const { max } = await tx
+    .selectFrom("itemVersion")
+    .select((e) => e.fn.max("number").as("max"))
+    .where("itemId", "=", itemId)
+    .executeTakeFirstOrThrow();
+  return (max ?? 0) + 1;
+}
+
 /** One version and its evidence, made the current one. */
 async function writeVersion(
   tx: Tx,
@@ -229,7 +239,14 @@ export async function addVersion(
   item: NonNullable<Awaited<ReturnType<typeof get>>>,
   next: NewVersion,
 ) {
-  await writeVersion(tx, cause, scope, item.id, item.current.number + 1, next);
+  await writeVersion(
+    tx,
+    cause,
+    scope,
+    item.id,
+    await nextNumber(tx, item.id),
+    next,
+  );
   await audit(tx, cause, scope, "revise", "item", item.id);
   await emit(tx, cause, scope, "items.changed", {
     items: [{ itemId: item.id, from: item.current.label, to: next.label }],
@@ -271,3 +288,41 @@ export const addAssumption = (
     origin: "user",
     isAssumption: true,
   });
+
+/**
+ * A proposed value kept beside the signed one: it carries the client's evidence
+ * but never becomes the item's current version until a change request is accepted.
+ */
+export async function addHeldVersion(
+  tx: Tx,
+  cause: Cause,
+  scope: ProjectScope,
+  itemId: string,
+  version: NewVersion & { evidence: NonNullable<NewVersion["evidence"]> },
+) {
+  const { evidence, ...fields } = version;
+  const made = await tx
+    .insertInto("itemVersion")
+    .values({
+      ...fields,
+      workspaceId: scope.workspaceId,
+      itemId,
+      number: await nextNumber(tx, itemId),
+      changedBy: cause.actor.kind === "client" ? "system" : cause.actor.kind,
+      userId: cause.actor.kind === "user" ? cause.actor.id : null,
+    })
+    .returning("id")
+    .executeTakeFirstOrThrow();
+  const rows = await tx
+    .insertInto("evidence")
+    .values(
+      evidence.map((e) => ({
+        ...e,
+        workspaceId: scope.workspaceId,
+        itemVersionId: made.id,
+      })),
+    )
+    .returning("id")
+    .execute();
+  return { itemVersionId: made.id, evidenceIds: rows.map((r) => r.id) };
+}

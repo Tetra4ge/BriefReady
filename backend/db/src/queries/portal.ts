@@ -10,7 +10,12 @@ export async function createLink(
   tx: Tx,
   cause: Cause,
   scope: ProjectScope,
-  input: { questionIds: string[]; briefVersionId?: string; expiresAt?: Date },
+  input: {
+    questionIds: string[];
+    briefVersionId?: string;
+    contentHash?: string;
+    expiresAt?: Date;
+  },
 ) {
   const token = randomBytes(32).toString("base64url");
   const { id } = await tx
@@ -65,8 +70,34 @@ export async function answer(
   );
 }
 
-export async function sign(tx: Tx, token: string, signer: string) {
-  await sql`select br_portal_sign(${token}, ${signer})`.execute(tx);
+/** What the signing page shows; `state` says whether it can still be signed. */
+export async function briefForSigning(tx: Tx, token: string) {
+  const { rows } = await sql<{
+    state: "ready" | "signed" | "outdated" | "expired" | "not_found";
+    versionNumber: number | null;
+    snapshot: unknown;
+    contentHash: string | null;
+    signedByName: string | null;
+    signedAt: Date | null;
+    projectTitle: string;
+    freelancerName: string;
+    expiresAt: Date | null;
+  }>`select * from br_portal_brief(${token})`.execute(tx);
+  return rows[0]!;
+}
+
+/** Fails with "This brief changed; ask for the latest link" when the version is no longer the one sent. */
+export async function sign(
+  tx: Tx,
+  token: string,
+  signer: string,
+  comment?: string,
+) {
+  const { rows } = await sql<{ versionNumber: number; signedAt: Date }>`
+    select * from br_portal_sign(${token}, ${signer}, ${comment ?? null})`.execute(
+    tx,
+  );
+  return rows[0]!;
 }
 
 /**

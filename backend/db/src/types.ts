@@ -7,23 +7,36 @@ import type { ColumnType } from "kysely";
 
 export type ActorKind = "agent" | "client" | "system" | "user";
 
-export type AgentGraph = "analysis" | "follow_up" | "live_coach" | "proposal" | "scope_sentinel" | "wrap_up";
+export type AgentGraph =
+  | "analysis"
+  | "follow_up"
+  | "live_coach"
+  | "proposal"
+  | "scope_sentinel"
+  | "wrap_up";
 
-export type AgentRunStatus = "failed" | "running" | "succeeded" | "waiting_approval";
+export type AgentRunStatus =
+  "failed" | "running" | "succeeded" | "waiting_approval";
 
 export type AmountKind = "explicit" | "range" | "vague";
 
-export type ApprovalKind = "brief_send" | "change_request" | "follow_up" | "portal_link" | "proposal" | "recap_email";
+export type ApprovalKind =
+  | "brief_send"
+  | "change_request"
+  | "follow_up"
+  | "portal_link"
+  | "proposal"
+  | "recap_email";
 
 export type ApprovalStatus = "approved" | "expired" | "pending" | "rejected";
 
-export type ArrayType<T> = ArrayTypeImpl<T> extends (infer U)[]
-  ? U[]
-  : ArrayTypeImpl<T>;
+export type ArrayType<T> =
+  ArrayTypeImpl<T> extends (infer U)[] ? U[] : ArrayTypeImpl<T>;
 
-export type ArrayTypeImpl<T> = T extends ColumnType<infer S, infer I, infer U>
-  ? ColumnType<S[], I[], U[]>
-  : T[];
+export type ArrayTypeImpl<T> =
+  T extends ColumnType<infer S, infer I, infer U>
+    ? ColumnType<S[], I[], U[]>
+    : T[];
 
 export type BriefStatus = "draft" | "sent" | "signed" | "superseded";
 
@@ -35,17 +48,23 @@ export type ChangeKind = "addition" | "change" | "clarification" | "removal";
 
 export type ChangeStatus = "accepted" | "open" | "rejected";
 
-export type DateKind = "ambiguous_numeric" | "explicit" | "festival" | "partial" | "relative";
+export type DateKind =
+  "ambiguous_numeric" | "explicit" | "festival" | "partial" | "relative";
 
 export type EntityKind = "brief" | "item" | "past_project" | "segment";
 
 export type EvidenceRole = "assent" | "proposal" | "statement";
 
-export type Generated<T> = T extends ColumnType<infer S, infer I, infer U>
-  ? ColumnType<S, I | undefined, U>
-  : ColumnType<T, T | undefined, T>;
+export type Generated<T> =
+  T extends ColumnType<infer S, infer I, infer U>
+    ? ColumnType<S, I | undefined, U>
+    : ColumnType<T, T | undefined, T>;
 
-export type Int8 = ColumnType<string, bigint | number | string, bigint | number | string>;
+export type Int8 = ColumnType<
+  string,
+  bigint | number | string,
+  bigint | number | string
+>;
 
 export type ItemLabel = "assumption" | "confirmed" | "missing" | "unclear";
 
@@ -69,11 +88,20 @@ export type MemberRole = "editor" | "owner" | "viewer";
 
 export type Numeric = ColumnType<string, number | string, number | string>;
 
-export type ProjectStatus = "awaiting_client" | "awaiting_signature" | "closed" | "discovery" | "in_delivery" | "ready" | "signed";
+export type ProjectStatus =
+  | "awaiting_client"
+  | "awaiting_signature"
+  | "closed"
+  | "discovery"
+  | "in_delivery"
+  | "ready"
+  | "signed";
 
-export type ProjectType = "design_branding" | "mobile_app" | "software_automation" | "website";
+export type ProjectType =
+  "design_branding" | "mobile_app" | "software_automation" | "website";
 
-export type QuestionStatus = "answered" | "approved" | "asked_on_call" | "dismissed" | "draft" | "sent";
+export type QuestionStatus =
+  "answered" | "approved" | "asked_on_call" | "dismissed" | "draft" | "sent";
 
 export type QuestionTier = "ask_first" | "later" | "next";
 
@@ -81,9 +109,16 @@ export type RuleHitKind = "amount" | "date" | "vague_term";
 
 export type SourceAuthor = "client" | "system" | "you";
 
-export type SourceKind = "call_channel" | "email" | "file" | "message" | "portal_answer" | "voice_note";
+export type SourceKind =
+  | "call_channel"
+  | "email"
+  | "file"
+  | "message"
+  | "portal_answer"
+  | "voice_note";
 
-export type SourceStatus = "extracting" | "failed" | "ingested" | "pending" | "segmenting";
+export type SourceStatus =
+  "extracting" | "failed" | "ingested" | "pending" | "segmenting";
 
 export type Speaker = "client" | "unknown" | "you";
 
@@ -329,6 +364,7 @@ export interface PortalAnswer {
 
 export interface PortalLink {
   briefVersionId: string | null;
+  contentHash: string | null;
   createdAt: Generated<Timestamp>;
   expiresAt: Generated<Timestamp>;
   id: Generated<string>;
