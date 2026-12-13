@@ -144,3 +144,25 @@ describe("memory", () => {
     expect(own).toBeGreaterThan(0);
   });
 });
+
+describe("backfill", () => {
+  it("embeds what exists and does nothing the second time", async () => {
+    const f = await fixture();
+    const { backfillEmbeddings } = await import("../src/index");
+    const first = await backfillEmbeddings(db);
+    expect(first.sources).toBeGreaterThan(0);
+    const total = async () =>
+      Number(
+        (
+          await sql<{ n: string }>(
+            "select count(*) n from embedding where workspace_id = $1 and model = $2",
+            [f.ws, LOCAL_EMBEDDING_MODEL],
+          )
+        )[0]!.n,
+      );
+    const once = await total();
+    expect(once).toBeGreaterThan(0);
+    await backfillEmbeddings(db);
+    expect(await total()).toBe(once);
+  });
+});
