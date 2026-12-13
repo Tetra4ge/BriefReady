@@ -39,24 +39,44 @@ export default async function App() {
   const mine = await session(data.session.access_token);
 
   return (
-    <Page title="Your workspaces">
+    <Page
+      wide
+      title="Your workspaces"
+      intro={mine?.email ? `Signed in as ${mine.email}` : undefined}
+    >
       {mine ? (
-        <Section title={mine.email ?? "Signed in"}>
-          <ul className="space-y-2">
+        <Section title="Workspaces">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {mine.workspaces.map((w) => (
               <li key={w.id}>
-                <span className="font-semibold">{w.name}</span> · {w.role}
+                <Link
+                  href={`/app/workspaces/${w.id}/projects`}
+                  className="rounded-dialog border-border bg-surface lift hover:border-brand-yellow block border p-5"
+                >
+                  <span className="font-heading text-h3 block font-semibold">
+                    {w.name}
+                  </span>
+                  <span className="text-small text-text-secondary mt-1 block capitalize">
+                    {w.role} · Open projects →
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>
         </Section>
       ) : (
-        <p role="alert">
+        <p
+          role="alert"
+          className="rounded-card bg-label-missing-bg text-label-missing px-4 py-3"
+        >
           We could not reach the BriefReady service. Try again in a moment.
         </p>
       )}
-      <div className="flex items-center gap-4">
-        <Link href="/app/dead-letters" className="text-sm underline">
+      <div className="border-border flex flex-wrap items-center gap-4 border-t pt-6">
+        <Link
+          href="/app/dead-letters"
+          className="text-small text-text-secondary hover:text-text-primary underline"
+        >
           Dead letters
         </Link>
         <form action="/auth/signout" method="post">

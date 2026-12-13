@@ -36,7 +36,10 @@ for (const [link, heading] of [
     page,
   }) => {
     await page.goto("/");
-    await page.getByRole("link", { name: link!, exact: true }).click();
+    await page
+      .getByRole("banner")
+      .getByRole("link", { name: link!, exact: true })
+      .click();
     await expect(
       page.getByRole("heading", { level: 1, name: heading }),
     ).toBeVisible();

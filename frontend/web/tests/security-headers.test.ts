@@ -14,8 +14,24 @@ describe("security headers", () => {
     expect(h["X-Content-Type-Options"]).toBe("nosniff");
     expect(h["Referrer-Policy"]).toBe("strict-origin-when-cross-origin");
     expect(h["Permissions-Policy"]).toBe(
-      "camera=(), microphone=(), geolocation=()",
+      "camera=(), microphone=(self), geolocation=()",
     );
+  });
+  it("lets the page call only the API, Supabase and the realtime gateway", () => {
+    const csp = securityHeaders(false, {
+      api: "https://api.example.com",
+      supabase: "https://abc.supabase.co",
+      realtime: "wss://rt.example.com",
+    }).find((h) => h.key === "Content-Security-Policy")!.value;
+    expect(csp).toContain(
+      "connect-src 'self' https://api.example.com https://abc.supabase.co wss://rt.example.com",
+    );
+  });
+  it("turns an http realtime address into a websocket address", () => {
+    const csp = securityHeaders(false, {
+      realtime: "http://localhost:4100",
+    }).find((h) => h.key === "Content-Security-Policy")!.value;
+    expect(csp).toContain("ws://localhost:4100");
   });
   it("allows eval only in development", () => {
     expect(get(false)["Content-Security-Policy"]).not.toContain("unsafe-eval");

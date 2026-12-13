@@ -4,13 +4,21 @@ import type { Project, ProjectStatus } from "@briefready/contracts/v2";
 import { Plus } from "lucide-react";
 import { useState, type FormEvent } from "react";
 import type { z } from "zod";
-import { Button, Modal, cx } from "@/components/ui/ui";
+import { Button, Modal, PageHeading, cx } from "@/components/ui/ui";
 
 type ProjectDto = z.infer<typeof Project>;
 
 export type DashboardProject = ProjectDto & {
   clientName?: string;
   unreadCount?: number;
+};
+
+const STATUS_TONE: Record<string, string> = {
+  discovery: "bg-info-bg text-info",
+  awaiting_client: "bg-label-unclear-bg text-label-unclear",
+  ready: "bg-label-confirmed-bg text-label-confirmed",
+  awaiting_signature: "bg-label-assumption-bg text-label-assumption",
+  signed: "bg-label-confirmed-bg text-label-confirmed",
 };
 
 type Filter = ProjectStatus | "all" | "changes";
@@ -63,6 +71,15 @@ export function ProjectsDashboard({
 
   return (
     <div className="space-y-6">
+      <PageHeading
+        title="Projects"
+        description={`${projects.length} ${projects.length === 1 ? "project" : "projects"} in this workspace`}
+      >
+        <Button variant="primary" onClick={() => setCreateOpen(true)}>
+          <Plus aria-hidden className="size-4" />
+          New project
+        </Button>
+      </PageHeading>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div
           role="group"
@@ -89,35 +106,46 @@ export function ProjectsDashboard({
             );
           })}
         </div>
-
-        <Button variant="primary" onClick={() => setCreateOpen(true)}>
-          <Plus aria-hidden className="size-4" />
-          New project
-        </Button>
       </div>
 
       {visible.length === 0 ? (
-        <p className="text-small text-text-secondary rounded-card border-border border p-6">
-          No projects match this filter yet.
-        </p>
+        <div className="rounded-dialog border-border bg-surface border border-dashed p-10 text-center">
+          <p className="font-heading text-h3 font-semibold">
+            No projects match this filter yet
+          </p>
+          <p className="text-small text-text-secondary mt-1">
+            Change the filter, or start a new project from a client message.
+          </p>
+        </div>
       ) : (
-        <ul className="grid gap-3 md:grid-cols-2" aria-label="Projects">
+        <ul
+          className="grid gap-4 md:grid-cols-2 xl:grid-cols-3"
+          aria-label="Projects"
+        >
           {visible.map((project) => (
             <li key={project.id}>
               <button
                 type="button"
                 onClick={() => onOpenProject(project.id)}
-                className="rounded-card border-border bg-surface shadow-card hover:bg-surface-muted w-full border p-4 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
+                className="rounded-dialog border-border bg-surface shadow-card lift hover:border-brand-yellow h-full w-full border p-5 text-left transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
                     <h3 className="font-heading text-h3 font-semibold">
                       {project.title}
                     </h3>
-                    <p className="text-small text-text-secondary">
-                      {project.clientName ?? "Client"} ·{" "}
-                      {project.status.replaceAll("_", " ")}
+                    <p className="text-small text-text-secondary mt-0.5">
+                      {project.clientName ?? "Client"}
                     </p>
+                    <span
+                      className={cx(
+                        "rounded-chip text-small mt-2 inline-block px-2 py-0.5 font-semibold capitalize",
+                        STATUS_TONE[project.status] ??
+                          "bg-surface-muted text-text-secondary",
+                      )}
+                    >
+                      {project.status.replaceAll("_", " ")}
+                    </span>
                   </div>
                   {(project.openChangeRequests ?? 0) > 0 && (
                     <span className="rounded-chip bg-label-unclear-bg text-label-unclear text-small px-2 py-0.5 font-semibold">
@@ -134,7 +162,7 @@ export function ProjectsDashboard({
                   )}
                 </div>
 
-                <div className="mt-3">
+                <div className="mt-4">
                   <div className="bg-surface-muted h-2 w-full overflow-hidden rounded-full">
                     <div
                       className="bg-label-confirmed h-full transition-all"
@@ -142,7 +170,7 @@ export function ProjectsDashboard({
                     />
                   </div>
                   <p className="text-small text-text-secondary mt-1">
-                    {project.readinessPercent}% ready · Updated{" "}
+                    {project.readinessPercent}% ready · Created{" "}
                     {new Date(project.createdAt).toLocaleDateString()}
                   </p>
                 </div>

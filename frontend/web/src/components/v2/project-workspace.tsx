@@ -104,15 +104,24 @@ export function ProjectWorkspace({
     <div className="space-y-4">
       <LiveAnnouncer message={liveAnnouncement} />
 
-      <header className="rounded-card border-border bg-surface flex flex-wrap items-center justify-between gap-3 border p-4">
-        <div>
-          <h1 className="font-heading text-h2 font-semibold">
-            {project.title}
-          </h1>
-          <p className="text-small text-text-secondary capitalize">
+      <header className="rounded-dialog border-border bg-surface flex flex-wrap items-center justify-between gap-4 border p-5 shadow-sm">
+        <div className="min-w-0 flex-1 basis-64">
+          <h1 className="font-heading text-h1 font-bold">{project.title}</h1>
+          <p className="text-small text-text-secondary mt-1 capitalize">
             {project.status.replaceAll("_", " ")} · {view.readiness.confirmed}{" "}
             of {view.readiness.total} decisions confirmed
           </p>
+          <div
+            aria-hidden
+            className="bg-surface-muted mt-3 h-2 max-w-sm overflow-hidden rounded-full"
+          >
+            <div
+              className="bg-label-confirmed h-full transition-all"
+              style={{
+                width: `${view.readiness.total ? Math.round((view.readiness.confirmed / view.readiness.total) * 100) : 0}%`,
+              }}
+            />
+          </div>
         </div>
 
         <div className="flex items-center gap-2">
@@ -162,7 +171,7 @@ export function ProjectWorkspace({
               key={id}
               value={id}
               className={cx(
-                "shrink-0 border-b-2 px-3 py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus-ring",
+                "shrink-0 border-b-2 px-4 py-3 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus-ring",
                 tab === id
                   ? "border-brand-yellow text-brand-charcoal"
                   : "text-text-secondary border-transparent hover:text-brand-charcoal",

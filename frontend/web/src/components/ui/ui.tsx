@@ -206,3 +206,26 @@ export async function copyText(text: string) {
     return copied;
   }
 }
+
+/** The heading block at the top of a signed-in page: title, one line, actions on the right. */
+export function PageHeading({
+  title,
+  description,
+  children,
+}: {
+  title: string;
+  description?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <div className="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h1 className="font-heading text-h1 font-bold">{title}</h1>
+        {description && (
+          <p className="text-text-secondary mt-1">{description}</p>
+        )}
+      </div>
+      {children && <div className="flex items-center gap-2">{children}</div>}
+    </div>
+  );
+}
