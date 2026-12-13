@@ -26,7 +26,7 @@ Public addresses: `https://HOST/api/...` reaches the API and `wss://HOST/realtim
 4. **Get the code.** `git clone <repository> && cd BriefReady`.
 5. **Configure.** `cp infra/deploy/env.production.example .env.production`, fill it in (`SITE_ADDRESS` is the DNS name, `WEB_ORIGINS` is the Vercel address, create `INTERNAL_API_SECRET` with `openssl rand -hex 32`).
 6. **Start.** `infra/deploy/deploy.sh`. It builds the images, starts the broker and Temporal, creates the topics, the Temporal namespace and the daily retention schedule, then starts everything else. The first build on this VM takes several minutes.
-7. **Check.** `curl https://HOST/api/health` (see the API's status route), then `docker compose --env-file .env.production -f infra/compose/compose.prod.yaml ps`.
+7. **Check.** `curl https://HOST/api/health/live` and `curl https://HOST/api/health/ready`, then `docker compose --env-file .env.production -f infra/compose/compose.prod.yaml ps`.
 8. **Web.** In Vercel set `NEXT_PUBLIC_API_URL=https://HOST/api`, `NEXT_PUBLIC_REALTIME_URL=wss://HOST/realtime`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, then deploy.
 9. **Supabase Auth.** Add the Vercel address to the allowed redirect URLs.
 10. **Smoke test** every feature by hand: sign in, quick analyse, upload a file, a live call, a client link, a signed agreement.
