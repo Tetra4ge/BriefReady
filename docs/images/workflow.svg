@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 640" width="1240" height="640" font-family="Inter, system-ui, -apple-system, Segoe UI, sans-serif">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#2b2b2b"/></marker><marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b8860b"/></marker></defs>
+<rect width="1240" height="640" rx="14" fill="#ffffff" stroke="#e3e3df"/>
+<text x="620.0" y="34" text-anchor="middle" font-size="18" font-weight="700" fill="#2b2b2b">BriefReady workflow: the model proposes, code decides</text>
+<rect x="40" y="58" width="200" height="496" rx="12" fill="#f6f6f4" fill-opacity="0.55" stroke="#d9d9d4"/>
+<rect x="40" y="58" width="200" height="30" rx="12" fill="#2b2b2b"/><rect x="40" y="74" width="200" height="14" fill="#2b2b2b"/>
+<text x="54" y="78" font-size="12" font-weight="700" letter-spacing="1" fill="#f5b700">1  CAPTURE</text>
+<text x="226" y="78" text-anchor="end" font-size="11" fill="#d9d9d4">Client request in</text>
+<rect x="52" y="106" width="176" height="84" rx="9" fill="#ffffff" stroke="#8a8a85" stroke-width="1.2"/>
+<text x="140.0" y="134" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f1f1f">Client request</text>
+<text x="140.0" y="154" text-anchor="middle" font-size="11" fill="#5c5c5c">text · PDF · DOCX · email</text>
+<text x="140.0" y="170" text-anchor="middle" font-size="11" fill="#5c5c5c">WhatsApp · image · voice note</text>
+<rect x="52" y="224" width="176" height="84" rx="9" fill="#ffffff" stroke="#8a8a85" stroke-width="1.2"/>
+<text x="140.0" y="252" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f1f1f">Entry A: Quick Analyse</text>
+<text x="140.0" y="272" text-anchor="middle" font-size="11" fill="#5c5c5c">paste text, no sign-in</text>
+<rect x="52" y="342" width="176" height="84" rx="9" fill="#ffffff" stroke="#8a8a85" stroke-width="1.2"/>
+<text x="140.0" y="370" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f1f1f">Entry B: v2 project</text>
+<text x="140.0" y="390" text-anchor="middle" font-size="11" fill="#5c5c5c">upload through the API</text>
+<rect x="280" y="58" width="200" height="496" rx="12" fill="#f6f6f4" fill-opacity="0.55" stroke="#d9d9d4"/>
+<rect x="280" y="58" width="200" height="30" rx="12" fill="#2b2b2b"/><rect x="280" y="74" width="200" height="14" fill="#2b2b2b"/>
+<text x="294" y="78" font-size="12" font-weight="700" letter-spacing="1" fill="#f5b700">2  PREPARE</text>
+<text x="466" y="78" text-anchor="end" font-size="11" fill="#d9d9d4">Plain code</text>
+<rect x="292" y="106" width="176" height="84" rx="9" fill="#ffffff" stroke="#8a8a85" stroke-width="1.2"/>
+<text x="380.0" y="134" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f1f1f">Extract text</text>
+<text x="380.0" y="154" text-anchor="middle" font-size="11" fill="#5c5c5c">PDF · DOCX · OCR · Whisper</text>
+<text x="380.0" y="170" text-anchor="middle" font-size="11" fill="#5c5c5c">(v2 only)</text>
+<rect x="292" y="224" width="176" height="84" rx="9" fill="#ffffff" stroke="#8a8a85" stroke-width="1.2"/>
+<text x="380.0" y="252" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f1f1f">Split into sentences</text>
+<text x="380.0" y="272" text-anchor="middle" font-size="11" fill="#5c5c5c">numbered S1, S2, S3 …</text>
+<rect x="292" y="342" width="176" height="84" rx="9" fill="#ffffff" stroke="#8a8a85" stroke-width="1.2"/>
+<text x="380.0" y="370" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f1f1f">Wording rules</text>
+<text x="380.0" y="390" text-anchor="middle" font-size="11" fill="#5c5c5c">vague terms · dates · amounts</text>
+<rect x="520" y="58" width="200" height="496" rx="12" fill="#f6f6f4" fill-opacity="0.55" stroke="#d9d9d4"/>
+<rect x="520" y="58" width="200" height="30" rx="12" fill="#2b2b2b"/><rect x="520" y="74" width="200" height="14" fill="#2b2b2b"/>
+<text x="534" y="78" font-size="12" font-weight="700" letter-spacing="1" fill="#f5b700">3  PROPOSE</text>
+<text x="706" y="78" text-anchor="end" font-size="11" fill="#d9d9d4">The model</text>
+<rect x="532" y="106" width="176" height="84" rx="9" fill="#ffffff" stroke="#8a8a85" stroke-width="1.2"/>
+<text x="620.0" y="134" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f1f1f">Pick the checklist</text>
+<text x="620.0" y="154" text-anchor="middle" font-size="11" fill="#5c5c5c">universal + project type</text>
+<rect x="532" y="224" width="176" height="84" rx="9" fill="#ffffff" stroke="#8a8a85" stroke-width="1.2"/>
+<text x="620.0" y="252" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f1f1f">Propose findings</text>
+<text x="620.0" y="272" text-anchor="middle" font-size="11" fill="#5c5c5c">slot + exact client quote</text>
+<rect x="532" y="342" width="176" height="84" rx="9" fill="#ffffff" stroke="#8a8a85" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="620.0" y="370" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f1f1f">AI unavailable?</text>
+<text x="620.0" y="390" text-anchor="middle" font-size="11" fill="#5c5c5c">rules-only mode, said on screen</text>
+<rect x="760" y="58" width="200" height="496" rx="12" fill="#fff4cc" fill-opacity="0.55" stroke="#ecb93e"/>
+<rect x="760" y="58" width="200" height="30" rx="12" fill="#2b2b2b"/><rect x="760" y="74" width="200" height="14" fill="#2b2b2b"/>
+<text x="774" y="78" font-size="12" font-weight="700" letter-spacing="1" fill="#f5b700">4  VERIFY</text>
+<text x="946" y="78" text-anchor="end" font-size="11" fill="#d9d9d4">Code decides</text>
+<rect x="772" y="106" width="176" height="84" rx="9" fill="#ffffff" stroke="#ecb93e" stroke-width="2"/>
+<text x="860.0" y="134" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f1f1f">Assumption Guard</text>
+<text x="860.0" y="154" text-anchor="middle" font-size="11" fill="#5c5c5c">quote real? claim supported?</text>
+<text x="860.0" y="170" text-anchor="middle" font-size="11" fill="#5c5c5c">downgrade or remove</text>
+<rect x="772" y="224" width="176" height="84" rx="9" fill="#ffffff" stroke="#8a8a85" stroke-width="1.2"/>
+<text x="860.0" y="252" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f1f1f">Reconcile sources</text>
+<text x="860.0" y="272" text-anchor="middle" font-size="11" fill="#5c5c5c">rules R1–R6 · tensions</text>
+<rect x="772" y="342" width="176" height="84" rx="9" fill="#ffffff" stroke="#8a8a85" stroke-width="1.2"/>
+<text x="860.0" y="370" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f1f1f">Find the gaps</text>
+<text x="860.0" y="390" text-anchor="middle" font-size="11" fill="#5c5c5c">unmentioned slots → Missing</text>
+<rect x="1000" y="58" width="200" height="496" rx="12" fill="#f6f6f4" fill-opacity="0.55" stroke="#d9d9d4"/>
+<rect x="1000" y="58" width="200" height="30" rx="12" fill="#2b2b2b"/><rect x="1000" y="74" width="200" height="14" fill="#2b2b2b"/>
+<text x="1014" y="78" font-size="12" font-weight="700" letter-spacing="1" fill="#f5b700">5  DELIVER</text>
+<text x="1186" y="78" text-anchor="end" font-size="11" fill="#d9d9d4">Evidence only</text>
+<rect x="1012" y="106" width="176" height="84" rx="9" fill="#ffffff" stroke="#8a8a85" stroke-width="1.2"/>
+<text x="1100.0" y="134" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f1f1f">Review</text>
+<text x="1100.0" y="154" text-anchor="middle" font-size="11" fill="#5c5c5c">Confirmed · Unclear · Missing</text>
+<text x="1100.0" y="170" text-anchor="middle" font-size="11" fill="#5c5c5c">two-way highlighting</text>
+<rect x="1012" y="224" width="176" height="84" rx="9" fill="#ffffff" stroke="#8a8a85" stroke-width="1.2"/>
+<text x="1100.0" y="252" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f1f1f">Brief + checklist</text>
+<text x="1100.0" y="272" text-anchor="middle" font-size="11" fill="#5c5c5c">Confirmed items only</text>
+<text x="1100.0" y="288" text-anchor="middle" font-size="11" fill="#5c5c5c">rest: “To be confirmed”</text>
+<rect x="1012" y="342" width="176" height="84" rx="9" fill="#ffffff" stroke="#8a8a85" stroke-width="1.2"/>
+<text x="1100.0" y="370" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f1f1f">Ranked questions</text>
+<text x="1100.0" y="390" text-anchor="middle" font-size="11" fill="#5c5c5c">Plain · MD · WhatsApp · Email</text>
+<path d="M140.0 190L140.0 224" stroke="#2b2b2b" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+<path d="M228 266.0H248V266.0H292" stroke="#2b2b2b" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+<path d="M228 384.0H248V148.0H292" stroke="#2b2b2b" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+<path d="M380.0 190V224" stroke="#2b2b2b" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+<path d="M380.0 308V342" stroke="#2b2b2b" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+<path d="M468 384.0H512V148.0H532" stroke="#2b2b2b" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+<path d="M620.0 190V224" stroke="#2b2b2b" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+<path d="M620.0 308V342" stroke="#2b2b2b" stroke-width="1.6" fill="none" marker-end="url(#ar)" stroke-dasharray="5 4"/>
+<path d="M708 266.0H752V148.0H772" stroke="#b8860b" stroke-width="1.6" fill="none" marker-end="url(#ay)"/>
+<path d="M708 384.0H772" stroke="#2b2b2b" stroke-width="1.6" fill="none" marker-end="url(#ar)" stroke-dasharray="5 4"/>
+<path d="M860.0 190V224" stroke="#2b2b2b" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+<path d="M860.0 308V342" stroke="#2b2b2b" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+<path d="M948 384.0H968V148.0H1012" stroke="#2b2b2b" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+<path d="M948 384.0H968V266.0H1012" stroke="#2b2b2b" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+<path d="M968 384.0V148.0H1012" stroke="#2b2b2b" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+<path d="M968 384.0V266.0H1012" stroke="#2b2b2b" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+<path d="M968 384.0V384.0H1012" stroke="#2b2b2b" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+<rect x="40" y="562" width="1160" height="52" rx="10" fill="#2b2b2b"/>
+<text x="56" y="583" font-size="12.5" font-weight="700" fill="#f5b700">THE LOOP</text>
+<text x="56" y="601" font-size="12" fill="#ffffff">Freelancer sends the ranked questions → client answers → answers re-enter at step 2 as a new source → the brief fills in. Once signed, later changes raise Change Requests instead of silently editing.</text>
+<path d="M1100.0 426V562" stroke="#b8860b" stroke-width="1.6" stroke-dasharray="5 4" fill="none" marker-end="url(#ay)"/>
+<path d="M380.0 562V434" stroke="#b8860b" stroke-width="1.6" stroke-dasharray="5 4" fill="none" marker-end="url(#ay)"/>
+</svg>

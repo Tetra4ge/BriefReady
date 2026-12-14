@@ -62,6 +62,22 @@ Without a `GROQ_API_KEY`, BriefReady automatically degrades to deterministic **r
 
 _Both screenshots show the built-in demo, which uses a hand-written reply with planted mistakes._
 
+### Screenshots
+
+Captured from the running app with the recorded **Bakery website** example, so no live model call is involved. The blue banner in these shots is the app saying so.
+
+| Landing page                                                                   | Paste a request or pick an example                                                            |
+| ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------- |
+| ![The landing page with the illustrated finding list](docs/images/landing.png) | ![The input page with the message box and seven example chips](docs/images/analyse-input.png) |
+
+| Review: Confirmed, Unclear, Missing with the client's quote               | Ranked questions, ready to copy                                                           |
+| ------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| ![The review tab with labelled finding cards](docs/images/review-tab.png) | ![The questions tab with Ask first, Next and Later groups](docs/images/questions-tab.png) |
+
+| Brief: Confirmed items only, the rest "To be confirmed"                      | Trust page: what is measured and what is not yet                |
+| ---------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| ![The brief tab with Overview and Scope sections](docs/images/brief-tab.png) | ![The trust page with measurement cards](docs/images/trust.png) |
+
 ---
 
 ## 2. Problem, Vision & Core Principle
@@ -79,6 +95,18 @@ An LLM reads messy language well, but it cannot be the final judge of truth. Eve
 - **Missing** — checklist decisions the client never mentioned, computed deterministically rather than guessed.
 - **Evidence-only Brief & Checklist** — built strictly from **Confirmed** items (`"To be confirmed"` everywhere else).
 - **Ranked, Copy-Ready Questions** — prioritised by quote-blocking impact, ready for Plain Text, Markdown, WhatsApp, or Email.
+
+### The Workflow, End to End
+
+![BriefReady workflow in five stages: capture, prepare, propose, verify, deliver, with the client-answer loop underneath](docs/images/workflow.svg)
+
+1. **Capture** — a request arrives as pasted text (Quick Analyse) or as uploaded files (v2 project).
+2. **Prepare** — plain code extracts text, splits it into numbered sentences, and runs the wording rules.
+3. **Propose** — the model suggests findings, each with an exact client quote. If the AI is unavailable, the app drops to rules-only mode and says so.
+4. **Verify** — the Assumption Guard checks every quote and claim, the reconciler merges sources, and the gap finder marks unmentioned checklist slots as Missing. Code can downgrade or remove a finding but never upgrade one.
+5. **Deliver** — the review, the Confirmed-only brief and checklist, and the ranked questions.
+
+The loop at the bottom (client answers re-entering as a new source, and Change Requests once a brief is signed) belongs to the v2 platform. The client-portal pieces are still being built; see the [roadmap](#14-phase-roadmap--implementation-status) for what is done.
 
 ---
 
