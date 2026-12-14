@@ -13,6 +13,8 @@
 | Postgres, Auth, Storage             | Supabase local                                      | A Supabase project per environment, pgvector enabled                                                                  |
 | Redpanda, Debezium, Temporal, Redis | Docker Compose                                      | Managed or self-hosted containers; the polling relay (`EVENT_RELAY=polling`) where logical replication is not allowed |
 
+Deploying to one Azure VM: see [deployment-azure.md](deployment-azure.md).
+
 ## Before any release
 
 1. `npm run format:check`, `npm run check:repo`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:db`, `npm run types:check --workspace=@briefready/db`, `npm run schemas:check`, `npm run test:e2e`.

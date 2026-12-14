@@ -1,0 +1,19 @@
+# One public host name; Caddy gets and renews the HTTPS certificate by itself.
+# SITE_ADDRESS is the host name only, for example briefready.centralindia.cloudapp.azure.com
+{$SITE_ADDRESS} {
+	encode zstd gzip
+
+	# https://HOST/api/...  ->  the API, with /api removed
+	handle_path /api/* {
+		reverse_proxy api:4000
+	}
+
+	# wss://HOST/realtime/...  ->  the realtime service (WebSockets pass through)
+	handle_path /realtime/* {
+		reverse_proxy realtime:4100
+	}
+
+	handle {
+		respond "BriefReady backend. The web app is hosted separately." 200
+	}
+}
